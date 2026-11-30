@@ -1,4 +1,4 @@
-import { createClient } from '@connectrpc/connect';
+import { Code, ConnectError, createClient } from '@connectrpc/connect';
 import type { Message } from '@bufbuild/protobuf';
 import { timestampDate, type Timestamp } from '@bufbuild/protobuf/wkt';
 import type { GenMessage } from '@bufbuild/protobuf/codegenv2';
@@ -107,8 +107,24 @@ import {
   type LockStatus,
   type LockSummary,
 } from '../generated/grpc/hagicode/coordination/v1/resource_lock_pb';
-import { HeroService, ListHeroesResponseSchema } from '../generated/grpc/hagicode/hero/v1/hero_pb';
+import {
+  BatchCreateHeroDtoSchema,
+  BatchCreateHeroesResponseSchema,
+  CloneHeroResponseSchema,
+  CreateHeroDtoSchema,
+  CreateHeroResponseSchema,
+  GetHeroResponseSchema,
+  HeroService,
+  ListHeroesResponseSchema,
+  ListHeroSkillsResponseSchema,
+  TrainHeroSkillsResponseSchema,
+  UpdateHeroDtoSchema,
+  UpdateHeroResponseSchema,
+} from '../generated/grpc/hagicode/hero/v1/hero_pb';
+import { GetHeroSystemSettingsResponseSchema, SystemService } from '../generated/grpc/hagicode/platform/v1/system_pb';
+import { CliOperationFailedError } from './errors';
 import type { PCode_Application_Contracts_Dto_HeroDto } from '../generated/api/models/PCode_Application_Contracts_Dto_HeroDto';
+import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from '../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto';
 import { dtoToProto, resultOf } from './grpc/mappers';
 import { getGrpcTransport } from './grpc/transport';
 import type { PCode_Application_Contracts_Dto_AnnotationSubmissionDto } from '../generated/api/models/PCode_Application_Contracts_Dto_AnnotationSubmissionDto';
@@ -158,6 +174,93 @@ import type { PCode_Web_Controllers_ScheduledPlanSaveRequest } from '../generate
 import type { PCode_Web_Controllers_UpdateSessionRequest } from '../generated/api/models/PCode_Web_Controllers_UpdateSessionRequest';
 import type { PCode_Application_Contracts_Dto_LocalSkillInventoryResponseDto } from '../generated/api/models/PCode_Application_Contracts_Dto_LocalSkillInventoryResponseDto';
 import type { PCode_Application_Contracts_Dto_LocalSkillItemDto } from '../generated/api/models/PCode_Application_Contracts_Dto_LocalSkillItemDto';
+
+/** The per-skill state a Hero holds: `inherit` means it follows the global state and holds no entry. */
+export type HeroSkillState = 'enabled' | 'disabled' | 'inherit';
+
+/** One Hero as the backend returns it. `configuration.builtInSkills` holds the Hero's own skill states (slug to state). */
+export type HeroRecordDto = Omit<PCode_Application_Contracts_Dto_HeroDto, 'configuration'> & {
+  /** Proto fields the REST model does not carry; `UpdateHero` sends them back unchanged. */
+  customAvatar?: Record<string, unknown> | null;
+  useCustomAvatar?: boolean;
+  agentCliFamily?: string | null;
+  modelFamily?: string | null;
+  agentCliModelSummary?: string | null;
+  configuration?: (PCode_Application_Contracts_Dto_HeroConfigurationDto & { builtInSkills?: Record<string, string> | null }) | null;
+};
+
+/** The body of `CreateHero` and `UpdateHero`, in the camelCase field names of the proto `CreateHeroDto` and `UpdateHeroDto`. */
+export type HeroWriteDto = {
+  name: string;
+  executorType: string;
+  cliEquipmentId: string;
+  modelEquipmentId: string;
+  icon?: string | null;
+  description?: string | null;
+  customAvatar?: Record<string, unknown> | null;
+  useCustomAvatar?: boolean;
+  removeCustomAvatar?: boolean;
+  soul?: string | null;
+  soulCatalogId?: string | null;
+  model?: string | null;
+  isEnabled?: boolean;
+  sortOrder?: number;
+  agentCliFamily?: string | null;
+  modelFamily?: string | null;
+  agentCliModelSummary?: string | null;
+  styleEquipmentId?: string | null;
+  configuration?: Record<string, unknown> | null;
+};
+
+/** The body of `BatchCreateHeroes`. The backend derives the executor type from the AgentCLI. */
+export type BatchCreateHeroesInput = {
+  count: number;
+  agentCliId: string;
+  modelId: string;
+  avatarStrategy: 'FixedSeries' | 'Random';
+  heroNames?: string[];
+};
+
+/** One AgentCLI a Hero can use, as the Hero system settings offer it. `providerType` is the executor type a Hero takes. */
+export type HeroAgentCliOptionDto = {
+  id: string;
+  name: string;
+  family: string;
+  providerType: string;
+  isEnabled: boolean;
+  isCliAvailable: boolean;
+};
+
+/** One model a Hero can use, with the AgentCLI it belongs to. */
+export type HeroModelOptionDto = {
+  id: string;
+  name: string;
+  agentCliId: string;
+  source: string;
+  isReadOnly: boolean;
+  isEditable: boolean;
+};
+
+export type HeroEquipmentCatalogDto = {
+  agentClis: HeroAgentCliOptionDto[];
+  models: HeroModelOptionDto[];
+};
+
+/** One row of a Hero's skill list: the skill, its global state, the Hero's own state and the effective state. */
+export type HeroSkillRowDto = {
+  slug: string;
+  name: string;
+  source: string;
+  globalState: string;
+  heroState: HeroSkillState;
+  effectiveState: string;
+  inCatalog: boolean;
+};
+
+export type HeroSkillChangeInput = {
+  slug: string;
+  state: HeroSkillState;
+};
 
 export type ListSessionsInput = {
   type?: PCode_Models_SessionType;
@@ -413,6 +516,24 @@ export interface HagiApi {
   getHagiTaskSchema(presetTaskId: string): Promise<PCode_Web_Controllers_PresetTaskCreationSchemaDto>;
   /** Lists every Hero the backend knows, through the `ListHeroes` RPC. Callers filter for the ones a chat can bind. */
   listHeroes(): Promise<PCode_Application_Contracts_Dto_HeroDto[]>;
+  /** Reads one Hero by id through `GetHero`, with its persisted per-skill states. An unknown id rejects with NotFound. */
+  getHero(id: string): Promise<HeroRecordDto>;
+  /** Creates one Hero through `CreateHero`. The backend validates the equipment ids and the executor type. */
+  createHero(body: HeroWriteDto): Promise<HeroRecordDto>;
+  /** Creates `count` Heroes from one AgentCLI and one model through `BatchCreateHeroes`. */
+  batchCreateHeroes(body: BatchCreateHeroesInput): Promise<HeroRecordDto[]>;
+  /** Replaces the Hero's fields through `UpdateHero`. The caller sends every field it means to keep. */
+  updateHero(id: string, body: HeroWriteDto): Promise<HeroRecordDto>;
+  /** Clones one Hero through `CloneHero` and returns the clone. */
+  cloneHero(id: string): Promise<HeroRecordDto>;
+  /** Deletes one Hero through `DeleteHero`. The backend refuses a built-in or read-only Hero. */
+  deleteHero(id: string): Promise<void>;
+  /** Lists the AgentCLI and model equipment a Hero can be created from, through `GetHeroSystemSettings`. */
+  listHeroEquipment(): Promise<HeroEquipmentCatalogDto>;
+  /** Lists every skill a Hero can choose for, with the global, Hero and effective state of each. Needs a backend with skill training. */
+  listHeroSkills(heroId: string): Promise<HeroSkillRowDto[]>;
+  /** Applies one patch of per-skill state changes to a Hero and returns its skill rows afterwards. Needs a backend with skill training. */
+  trainHeroSkills(heroId: string, changes: HeroSkillChangeInput[]): Promise<HeroSkillRowDto[]>;
   updateSession(sessionId: string, requestBody: PCode_Web_Controllers_UpdateSessionRequest): Promise<unknown>;
   /**
    * Adds user metadata entries to an existing session through the `AddSessionUserMetadata` RPC. Stored entries never change:
@@ -532,6 +653,7 @@ const vaults = () => createClient(VaultService, getGrpcTransport());
 const scheduledPlans = () => createClient(ScheduledPlansService, getGrpcTransport());
 const presetTasks = () => createClient(PresetTasksService, getGrpcTransport());
 const heroes = () => createClient(HeroService, getGrpcTransport());
+const system = () => createClient(SystemService, getGrpcTransport());
 const skills = () => createClient(SkillGalleryService, getGrpcTransport());
 const statistics = () => createClient(StatisticsService, getGrpcTransport());
 const sessions = () => createClient(SessionsService, getGrpcTransport());
@@ -542,6 +664,66 @@ const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport()
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
 async function result<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T> {
   return resultOf<T>(schema, await response);
+}
+
+/** The fields of `HeroSystemSettingsDto` the equipment lookup reads, in the protobuf JSON names. */
+type HeroSystemSettingsRecord = {
+  agentClis?: Array<{
+    id: string;
+    name: string;
+    family: string;
+    providerType: string;
+    isEnabled: boolean;
+    isCliAvailable: boolean;
+  }> | null;
+  models?: Array<{
+    id: string;
+    name: string;
+    agentCliId: string;
+    source: string;
+    isReadOnly: boolean;
+    isEditable: boolean;
+  }> | null;
+};
+
+/** The AgentCLI and model templates a Hero can be created from. Lists are empty, not absent, when the backend sends none. */
+export function heroEquipmentCatalog(settings: HeroSystemSettingsRecord): HeroEquipmentCatalogDto {
+  return {
+    agentClis: (settings.agentClis ?? []).map(cli => ({
+      id: cli.id,
+      name: cli.name,
+      family: cli.family,
+      providerType: cli.providerType,
+      isEnabled: cli.isEnabled,
+      isCliAvailable: cli.isCliAvailable,
+    })),
+    models: (settings.models ?? []).map(model => ({
+      id: model.id,
+      name: model.name,
+      agentCliId: model.agentCliId,
+      source: model.source,
+      isReadOnly: model.isReadOnly,
+      isEditable: model.isEditable,
+    })),
+  };
+}
+
+/**
+ * Runs one skill call. A backend that predates skill training answers UNIMPLEMENTED; that becomes a message that says so,
+ * instead of the generic gRPC text. Every other failure passes through unchanged.
+ */
+export async function heroSkillCall<T>(call: () => Promise<T>): Promise<T> {
+  try {
+    return await call();
+  } catch (error) {
+    if (error instanceof ConnectError && error.code === Code.Unimplemented) {
+      throw new CliOperationFailedError(
+        'The backend is too old for hero skill training: it does not provide ListHeroSkills or TrainHeroSkills. Upgrade the backend and try again.',
+      );
+    }
+
+    throw error;
+  }
 }
 
 /**
@@ -590,6 +772,29 @@ export function createGrpcHagiApi(): HagiApi {
     getHagiTaskSchema: async presetTaskId =>
       result(GetPresetTaskSchemaResponseSchema, presetTasks().getPresetTaskSchema({ presetTaskId })),
     listHeroes: async () => result(ListHeroesResponseSchema, heroes().listHeroes({})),
+    getHero: async id => result(GetHeroResponseSchema, heroes().getHero({ id })),
+    createHero: async body => result(CreateHeroResponseSchema, heroes().createHero({ body: dtoToProto(CreateHeroDtoSchema, body) })),
+    batchCreateHeroes: async body =>
+      result(
+        BatchCreateHeroesResponseSchema,
+        heroes().batchCreateHeroes({ body: dtoToProto(BatchCreateHeroDtoSchema, body) }),
+      ),
+    updateHero: async (id, body) =>
+      result(UpdateHeroResponseSchema, heroes().updateHero({ id, body: dtoToProto(UpdateHeroDtoSchema, body) })),
+    cloneHero: async id => result(CloneHeroResponseSchema, heroes().cloneHero({ id })),
+    deleteHero: async id => {
+      await heroes().deleteHero({ id });
+    },
+    listHeroEquipment: async () => heroEquipmentCatalog(await result(GetHeroSystemSettingsResponseSchema, system().getHeroSystemSettings({}))),
+    listHeroSkills: async heroId =>
+      heroSkillCall(() => result(ListHeroSkillsResponseSchema, heroes().listHeroSkills({ id: heroId }))),
+    trainHeroSkills: async (heroId, changes) =>
+      heroSkillCall(() =>
+        result(
+          TrainHeroSkillsResponseSchema,
+          heroes().trainHeroSkills({ id: heroId, changes: changes.map(change => ({ slug: change.slug, state: change.state })) }),
+        ),
+      ),
     updateSession: async (sessionId, requestBody) =>
       result(
         SaveSessionResponseSchema,

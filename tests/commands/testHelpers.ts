@@ -6,7 +6,13 @@ import { ErrorDetailSchema } from '../../src/generated/grpc/hagicode/common/v1/e
 import { PCode_Models_SessionStatus } from '../../src/generated/api/models/PCode_Models_SessionStatus';
 import { PCode_Models_SessionType } from '../../src/generated/api/models/PCode_Models_SessionType';
 import type { AppDependencies, CliIo } from '../../src/runtime/commandContext';
-import type { HagiApi, LockStatusDto, TokenMonitorUsageSnapshot } from '../../src/runtime/hagiApi';
+import type {
+  HagiApi,
+  HeroEquipmentCatalogDto,
+  HeroRecordDto,
+  LockStatusDto,
+  TokenMonitorUsageSnapshot,
+} from '../../src/runtime/hagiApi';
 
 /** Base URL injected through HAGI_API_BASE_URL so command tests never depend on a real config file. */
 export const TEST_BASE_URL = 'https://backend.test';
@@ -97,6 +103,61 @@ export function createTokenMonitorSnapshot(overrides: Partial<TokenMonitorUsageS
       ],
     },
     ...overrides,
+  };
+}
+
+/** A Hero record in the shape `GetHero` returns: proto field names, `configuration.builtInSkills` for the Hero's own skill states. */
+export function createHeroRecord(id: string, name: string, overrides: Record<string, unknown> = {}): HeroRecordDto {
+  return {
+    id,
+    name,
+    executorType: 'ClaudeCodeCli',
+    icon: null,
+    description: 'A test Hero',
+    customAvatar: null,
+    useCustomAvatar: false,
+    soul: null,
+    soulPath: null,
+    soulCatalogId: null,
+    soulDisplayName: null,
+    soulStyleType: null,
+    soulSummary: null,
+    model: 'sonnet',
+    isEnabled: true,
+    isBuiltIn: false,
+    isReadOnly: false,
+    sortOrder: 3,
+    sourceHeroId: null,
+    agentCliFamily: 'claude',
+    modelFamily: 'sonnet',
+    agentCliModelSummary: null,
+    cliEquipmentId: 'claude-code',
+    modelEquipmentId: 'sonnet',
+    styleEquipmentId: null,
+    configuration: {
+      cli: undefined,
+      model: undefined,
+      traits: [{ name: 'Careful', prompt: 'Check twice.', sortOrder: 1 }],
+      builtInSkills: { humanizer: 'disabled', impeccable: 'enabled' },
+    },
+    creationTime: '2026-11-01T00:00:00Z',
+    lastModificationTime: null,
+    ...overrides,
+  } as HeroRecordDto;
+}
+
+/** The Hero system settings of the equipment lookup: two AgentCLIs, one of them disabled, and their models. */
+export function createHeroEquipmentCatalog(): HeroEquipmentCatalogDto {
+  return {
+    agentClis: [
+      { id: 'claude-code', name: 'Claude Code', family: 'claude', providerType: 'ClaudeCodeCli', isEnabled: true, isCliAvailable: true },
+      { id: 'codex', name: 'Codex', family: 'codex', providerType: 'CodexCli', isEnabled: false, isCliAvailable: false },
+    ],
+    models: [
+      { id: 'sonnet', name: 'Sonnet', agentCliId: 'claude-code', source: 'system', isReadOnly: true, isEditable: false },
+      { id: 'opus', name: 'Opus', agentCliId: 'claude-code', source: 'system', isReadOnly: true, isEditable: false },
+      { id: 'gpt-5', name: 'GPT-5', agentCliId: 'codex', source: 'system', isReadOnly: true, isEditable: false },
+    ],
   };
 }
 
@@ -587,6 +648,15 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     listHagiTaskSchemas: vi.fn().mockResolvedValue([createHagiTaskSummary('compose-commit')]),
     getHagiTaskSchema: vi.fn().mockResolvedValue(createHagiTaskSchema()),
     listHeroes: vi.fn().mockResolvedValue([]),
+    getHero: vi.fn().mockResolvedValue(createHeroRecord('hero-1', 'Coder')),
+    createHero: vi.fn().mockResolvedValue(createHeroRecord('hero-2', 'Scout')),
+    batchCreateHeroes: vi.fn().mockResolvedValue([createHeroRecord('hero-3', 'Hero One'), createHeroRecord('hero-4', 'Hero Two')]),
+    updateHero: vi.fn().mockResolvedValue(createHeroRecord('hero-1', 'Coder')),
+    cloneHero: vi.fn().mockResolvedValue(createHeroRecord('hero-5', 'Coder (copy)')),
+    deleteHero: vi.fn().mockResolvedValue(undefined),
+    listHeroEquipment: vi.fn().mockResolvedValue(createHeroEquipmentCatalog()),
+    listHeroSkills: vi.fn().mockResolvedValue([]),
+    trainHeroSkills: vi.fn().mockResolvedValue([]),
     updateSession: vi.fn().mockResolvedValue(undefined),
     addSessionUserMetadata: vi.fn().mockResolvedValue(createSession('session-1', PCode_Models_SessionType.CHAT)),
     deleteSession: vi.fn().mockResolvedValue({ message: 'Deleted' }),

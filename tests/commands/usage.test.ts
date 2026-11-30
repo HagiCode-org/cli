@@ -127,8 +127,8 @@ describe('usage limits command: plain read', () => {
   it('exits 34 and prints UNAVAILABLE when the requested provider has no window with a figure', async () => {
     const { dependencies, stdout } = createDependencies();
 
-    expect(await runCli(['node', 'hagi', 'usage', 'limits', '--provider', 'gemini'], dependencies)).toBe(EXIT_CODES.QUOTA_UNKNOWN);
-    expect(stdout.join('')).toMatch(/^UNAVAILABLE gemini: no gemini window/);
+    expect(await runCli(['node', 'hagi', 'usage', 'limits', '--provider', 'kimi'], dependencies)).toBe(EXIT_CODES.QUOTA_UNKNOWN);
+    expect(stdout.join('')).toMatch(/^UNAVAILABLE kimi: no kimi window/);
   });
 
   it('keeps the transport exit code when the backend cannot be reached', async () => {
