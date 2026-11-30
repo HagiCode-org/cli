@@ -1,0 +1,30 @@
+{
+  "description": "Golden scenario for GetBrief. The backend test builds exactly this state and must produce `expected`. The CLI text rendering of `expected` is brief-expected.txt.",
+  "actor": { "kind": "agent", "id": "claude", "session": "s-8f2c" },
+  "sessions": { "s-8f2c": "alive", "s-dead": "ended", "s-other": "alive", "p-settings": "alive" },
+  "sprint": { "number": 3, "goal": "voice input works, Scrum data layer chartered", "start": "2026-11-24", "end": "2026-11-30" },
+  "items": [
+    { "id": "i01", "title": "Alt key voice input", "status": "in-progress", "rank": "a1", "inSprint": true, "archived": false, "responsible": { "kind": "agent", "id": "claude", "via": { "kind": "session", "id": "s-8f2c" } } },
+    { "id": "i03", "title": "Data layer proposal", "status": "in-review", "rank": "a2", "inSprint": true, "archived": false, "responsible": { "kind": "agent", "id": "claude", "via": { "kind": "session", "id": "s-8f2c" } } },
+    { "id": "i04", "title": "Unify error messages", "status": "in-progress", "rank": "a3", "inSprint": true, "archived": false, "responsible": { "kind": "agent", "id": "codex", "via": { "kind": "session", "id": "s-dead" } } },
+    { "id": "i06", "title": "Daily report sprint goal", "status": "todo", "rank": "a4", "inSprint": true, "archived": false, "responsible": null },
+    { "id": "i07", "title": "Settings page copy", "status": "closed", "closeReason": "done", "rank": "a5", "inSprint": true, "archived": false, "responsible": { "kind": "agent", "id": "claude", "via": { "kind": "session", "id": "s-8f2c" } } },
+    { "id": "i09", "title": "Voice input drops characters", "status": "blocked", "rank": "a6", "inSprint": true, "archived": false, "blockedSince": "2026-11-25T08:00:00Z", "blockedReason": "waiting on audio driver fix", "responsible": { "kind": "agent", "id": "codex", "via": { "kind": "session", "id": "s-other" } } },
+    { "id": "i05", "title": "hagi scrum command", "status": "ready", "rank": "b1", "inSprint": false, "archived": false, "responsible": null },
+    { "id": "i08", "title": "Old archived task", "status": "closed", "closeReason": "wont-do", "rank": "b2", "inSprint": false, "archived": true, "responsible": null },
+    { "id": "i10", "title": "Crash on empty prompt", "type": "bug", "status": "draft", "rank": "b3", "inSprint": false, "archived": false, "responsible": null }
+  ],
+  "expected": {
+    "sprint": { "number": 3, "goal": "voice input works, Scrum data layer chartered", "start": "2026-11-24", "end": "2026-11-30", "done": 1, "total": 6 },
+    "mine": ["i01", "i03"],
+    "next": ["i04", "i06", "i05"],
+    "attention": [
+      { "id": "i03", "reason": "waiting-for-review" },
+      { "id": "i09", "reason": "blocked-longest", "detail": "waiting on audio driver fix" },
+      { "id": "i04", "reason": "orphaned" }
+    ],
+    "orphanCount": 1,
+    "triageCount": 1,
+    "more": { "mine": 0, "next": 0, "attention": 0 }
+  }
+}

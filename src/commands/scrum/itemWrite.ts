@@ -1,0 +1,482 @@
+import type { Command } from 'commander';
+import { formatJson } from '../../formatters/json';
+import { formatScrumClaimHuman, formatScrumItemWriteHuman } from '../../formatters/scrum';
+import { addJsonOption, createCommandContext, type AppDependencies, type CommandContext } from '../../runtime/commandContext';
+import type { HagiApi } from '../../runtime/hagiApi';
+import { CliOperationFailedError, CliUsageError } from '../../runtime/errors';
+import { resolveScrumCaller } from '../../runtime/scrumActor';
+import type { ScrumClaimDto, ScrumResponsibleInput } from '../../runtime/scrumMapping';
+import { addScrumActorOptions, scrumActorFlags } from './options';
+import {
+  actorText,
+  addScrumRevisionOption,
+  addScrumWriteBase,
+  assertWriteApplied,
+  collectRepeated,
+  heldByOtherNotice,
+  parseOneOf,
+  parseScrumKindRef,
+  parseScrumRevision,
+  requireOneOf,
+  requireTextOption,
+  revisionOrRead,
+  SCRUM_FOUND_IN_KINDS,
+  SCRUM_HANDOFF_TARGETS,
+  SCRUM_ITEM_STATUSES,
+  SCRUM_CLOSE_OUTCOMES,
+  SCRUM_ITEM_TYPES,
+  SCRUM_SEVERITIES,
+  SCRUM_SOURCE_KINDS,
+  SCRUM_VIA_KINDS,
+  storedOf,
+  trimmedOrUndefined,
+} from './writeSupport';
+
+type ItemWriteBase = { actor?: string; session?: string; json?: boolean; reason?: string; revision?: string };
+
+/** The write verbs of the `item` group. The reads (`show`) are registered by `item.ts`. */
+export function registerScrumItemWriteCommands(item: Command, dependencies: AppDependencies): void {
+  const readRevision = (api: HagiApi, itemId: string) => async () => (await api.getScrumItem(itemId)).item.revision;
+
+  addScrumWriteBase(
+    item
+      .command('create')
+      .description('Create an item: a story, a bug or a task. A bug starts as draft; other types start as todo.'),
+  )
+    .option('--type <type>', 'story, bug or task.')
+    .option('--title <text>', 'The item title.')
+    .option('--description <text>', 'What the item is and why.')
+    .option('--initiative <id>', 'The initiative it belongs to. Optional.')
+    .option('--status <status>', 'Start in another status (for example ready). Optional.')
+    .option('--repo <name>', 'A repository name or URL. Repeat for more.', collectRepeated)
+    .option('--acceptance <text>', 'An acceptance criterion: text, or a command you will run yourself. Repeat for more.', collectRepeated)
+    .option('--severity <level>', 'For a bug: critical, major, minor or trivial.')
+    .option('--source <kind>', 'Where it came from: human, agent, review-finding or test-failure.')
+    .option('--source-reference <text>', 'A reference for the source, such as a review or a test run.')
+    .option('--found-in-kind <kind>', 'For a bug: item or session, where it was found.')
+    .option('--found-in-id <id>', 'The ID of the item or session it was found in.')
+    .action(async function scrumItemCreateAction(this: Command, options: ItemWriteBase & Record<string, any>) {
+      const type = requireOneOf(options.type, '--type', SCRUM_ITEM_TYPES);
+      const title = requireTextOption(options.title, '--title');
+      const status = parseOneOf(options.status, '--status', SCRUM_ITEM_STATUSES);
+      const severity = parseOneOf(options.severity, '--severity', SCRUM_SEVERITIES);
+      const sourceKind = parseOneOf(options.source, '--source', SCRUM_SOURCE_KINDS);
+      const foundInKind = parseOneOf(options.foundInKind, '--found-in-kind', SCRUM_FOUND_IN_KINDS);
+      const foundInId = trimmedOrUndefined(options.foundInId);
+      if (Boolean(foundInKind) !== Boolean(foundInId)) {
+        throw new CliUsageError('--found-in-kind and --found-in-id must be given together.');
+      }
+
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const write = await context.api.createScrumItem({
+        actor,
+        type,
+        title,
+        description: options.description ?? '',
+        initiativeId: trimmedOrUndefined(options.initiative) ?? null,
+        status: status ?? null,
+        repos: options.repo ?? [],
+        acceptance: options.acceptance ?? [],
+        severity: severity ?? null,
+        sourceKind: sourceKind ?? null,
+        sourceReference: trimmedOrUndefined(options.sourceReference) ?? null,
+        foundIn: foundInKind && foundInId ? { kind: foundInKind, id: foundInId } : null,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, 'Item', null, write.item?.revision ?? null);
+      emit(context, write, formatScrumItemWriteHuman('Created item.', storedOf(write.item, 'item')));
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(item.command('update <item-id>').description('Change an item\'s title, description, acceptance, repos, severity or initiative.')),
+  )
+    .option('--title <text>', 'A new title.')
+    .option('--description <text>', 'A new description (an empty string clears it).')
+    .option('--acceptance <text>', 'Replaces the acceptance list. Repeat for more.', collectRepeated)
+    .option('--clear-acceptance', 'Removes every acceptance criterion.')
+    .option('--repo <name>', 'Replaces the repos list. Repeat for more.', collectRepeated)
+    .option('--clear-repos', 'Removes every repo.')
+    .option('--severity <level>', 'For a bug: critical, major, minor or trivial.')
+    .option('--clear-severity', 'Removes the severity.')
+    .option('--initiative <id|none>', 'Move the item into this initiative, or `none` to take it out of its initiative.')
+    .action(async function scrumItemUpdateAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const title = options.title === undefined ? undefined : requireTextOption(options.title, '--title');
+      const severity = parseOneOf(options.severity, '--severity', SCRUM_SEVERITIES);
+      if (options.acceptance && options.clearAcceptance) {
+        throw new CliUsageError('--acceptance and --clear-acceptance cannot be used together.');
+      }
+      if (options.repo && options.clearRepos) {
+        throw new CliUsageError('--repo and --clear-repos cannot be used together.');
+      }
+      if (severity && options.clearSeverity) {
+        throw new CliUsageError('--severity and --clear-severity cannot be used together.');
+      }
+
+      // `--initiative none` clears the initiative; any other value moves the item into that initiative (goal.md section 13).
+      const initiative = options.initiative === undefined ? undefined : requireTextOption(options.initiative, '--initiative');
+      const clearInitiative = initiative === 'none';
+
+      const changes = [
+        title,
+        options.description,
+        options.acceptance,
+        options.clearAcceptance,
+        options.repo,
+        options.clearRepos,
+        severity,
+        options.clearSeverity,
+        initiative,
+      ];
+      if (changes.every(value => value === undefined || value === false)) {
+        throw new CliUsageError('Nothing to update: give at least one field to change.');
+      }
+
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+      const write = await context.api.updateScrumItem({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        title,
+        description: options.description,
+        acceptance: options.clearAcceptance ? [] : options.acceptance,
+        repos: options.clearRepos ? [] : options.repo,
+        severity: options.clearSeverity ? null : severity,
+        initiativeId: initiative !== undefined && !clearInitiative ? initiative : undefined,
+        unsetInitiative: clearInitiative,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      // The backend returns the item unchanged, with the revision that was sent, when no field differed (K1 fix 2, D-A5).
+      const unchanged = write.item?.revision === revision;
+      emit(context, write, formatScrumItemWriteHuman(unchanged ? 'No change: the item already has these values.' : 'Updated item.', storedOf(write.item, 'item')));
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(item.command('rank <item-id>').description('Move an item to the top of the backlog, or just before another item.')),
+  )
+    .option('--top', 'Move the item to the top.')
+    .option('--before <item-id>', 'Place the item just before this item.')
+    .action(async function scrumItemRankAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const before = trimmedOrUndefined(options.before);
+      if (Boolean(options.top) === Boolean(before)) {
+        throw new CliUsageError('Give exactly one of --top and --before <item-id>.');
+      }
+
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+      const write = await context.api.rankScrumItem({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        top: Boolean(options.top),
+        beforeItemId: before ?? null,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      emit(context, write, formatScrumItemWriteHuman('Ranked item.', storedOf(write.item, 'item')));
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(item.command('set-status <item-id>').description('Set an item\'s status. Closing needs `item close` with a reason.')),
+  )
+    .requiredOption('--status <status>', `One of: ${SCRUM_ITEM_STATUSES.join(', ')}.`)
+    .action(async function scrumItemSetStatusAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const status = requireOneOf(options.status, '--status', SCRUM_ITEM_STATUSES);
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const before = (await context.api.getScrumItem(id)).item;
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), async () => before.revision);
+      const write = await context.api.setScrumItemStatus({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        status,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      emitWithNotice(
+        context,
+        write,
+        formatScrumItemWriteHuman(`Set status to ${status}.`, storedOf(write.item, 'item')),
+        heldByOtherNotice(before, actor),
+      );
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(
+      item
+        .command('assign <item-id>')
+        .description('Change the responsible party of an item (reassign). Anyone may do it at any time; it replaces the current holder.'),
+    ),
+  )
+    .option('--to <kind:id>', 'The new responsible party: human:<id> or agent:<id>.')
+    .option('--via <kind:id>', 'Only with an agent: session:<id> or proposal:<id> that works on the item.')
+    .option('--clear', 'Remove the responsible party.')
+    .action(async function scrumItemAssignAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const id = requireTextOption(itemId, 'Item ID');
+      const to = trimmedOrUndefined(options.to);
+      if (Boolean(to) === Boolean(options.clear)) {
+        throw new CliUsageError('Give exactly one of --to <kind:id> and --clear.');
+      }
+
+      let responsible: ScrumResponsibleInput | null = null;
+      if (to) {
+        const holder = parseScrumKindRef(to, '--to', ['human', 'agent']);
+        const via = trimmedOrUndefined(options.via);
+        if (via && holder.kind !== 'agent') {
+          throw new CliUsageError('Only an agent can carry --via.');
+        }
+
+        const viaRef = via ? parseScrumKindRef(via, '--via', SCRUM_VIA_KINDS) : undefined;
+        responsible = {
+          kind: holder.kind as 'human' | 'agent',
+          id: holder.id,
+          via: viaRef ?? null,
+        };
+      }
+
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+      const write = await context.api.assignScrumItem({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        responsible,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      const summary = responsible ? `Assigned item to ${responsible.kind}:${responsible.id}.` : 'Cleared the responsible party.';
+      emit(context, write, formatScrumItemWriteHuman(summary, storedOf(write.item, 'item')));
+    });
+
+  addJsonOption(
+    addScrumActorOptions(
+      item
+        .command('claim <item-id>')
+        .description('Take an unowned or lost item: you become its responsible party and it goes in progress. Refused if someone else holds it.'),
+    ),
+  ).action(async function scrumItemClaimAction(this: Command, itemId: string, options: ItemWriteBase) {
+    const id = requireTextOption(itemId, 'Item ID');
+    const context = createCommandContext(this, dependencies);
+    const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+    const claim = await context.api.claimScrumItem({ actor, itemId: id });
+    if (!claim.succeeded) {
+      if (context.outputJson) {
+        context.io.stdout(formatJson(claim));
+      }
+      throw new CliOperationFailedError(claimRefusalMessage(id, claim));
+    }
+
+    emit(context, claim, formatScrumClaimHuman(claim, actorText(actor)));
+  });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(
+      item
+        .command('close <item-id>')
+        .description(
+          'Close an item. --outcome says why it ends, --note says what happened in one sentence, and --reason (optional) is the reason the feed shows. Without --reason the feed shows the note.',
+        ),
+    ),
+  )
+    .option(
+      '--outcome <outcome>',
+      'Why it ends. A story or task takes done, duplicate, wont-do, deferred or superseded. A bug takes fixed, by-design, cannot-reproduce, external, duplicate or wont-fix.',
+    )
+    .option('--note <text>', 'One sentence saying what happened. Required. It is kept on the item as its close note.')
+    .action(async function scrumItemCloseAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      // The outcome is checked before anything is read or sent, so a bad value is a usage error even on a closed item.
+      const outcome = requireOneOf(options.outcome, '--outcome', SCRUM_CLOSE_OUTCOMES);
+      const note = requireTextOption(options.note, '--note');
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      // The item is read before the write: the close notice needs the status and holder it had before.
+      const before = (await context.api.getScrumItem(id)).item;
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), async () => before.revision);
+      const write = await context.api.closeScrumItem({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        outcome,
+        note,
+        reason: trimmedOrUndefined(options.reason),
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      emitWithNotice(
+        context,
+        write,
+        formatScrumItemWriteHuman(`Closed item as ${outcome}.`, storedOf(write.item, 'item')),
+        heldByOtherNotice(before, actor),
+      );
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(item.command('reopen <item-id>').description('Reopen a closed item. Optionally pick the status it returns to.')),
+  )
+    .option('--status <status>', `The status to return to: one of ${SCRUM_ITEM_STATUSES.join(', ')}. Optional.`)
+    .action(async function scrumItemReopenAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const targetStatus = parseOneOf(options.status, '--status', SCRUM_ITEM_STATUSES);
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+      const write = await context.api.reopenScrumItem({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        targetStatus: targetStatus ?? null,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      emit(context, write, formatScrumItemWriteHuman('Reopened item.', storedOf(write.item, 'item')));
+    });
+
+  for (const [verb, description, summary] of [
+    ['archive', 'Archive a closed item. It leaves the default backlog and stays in the archive view.', 'Archived item.'],
+    ['unarchive', 'Bring an archived item back into the default backlog.', 'Unarchived item.'],
+  ] as const) {
+    addScrumRevisionOption(addScrumWriteBase(item.command(`${verb} <item-id>`).description(description))).action(
+      async function scrumItemArchiveAction(this: Command, itemId: string, options: ItemWriteBase) {
+        const id = requireTextOption(itemId, 'Item ID');
+        const context = createCommandContext(this, dependencies);
+        const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+        const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+        const input = { actor, itemId: id, expectedRevision: revision, reason: trimmedOrUndefined(options.reason) ?? null };
+        const write = verb === 'archive' ? await context.api.archiveScrumItem(input) : await context.api.unarchiveScrumItem(input);
+        assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+        emit(context, write, formatScrumItemWriteHuman(summary, storedOf(write.item, 'item')));
+      },
+    );
+  }
+
+  for (const verb of ['link', 'unlink'] as const) {
+    addScrumRevisionOption(
+      addScrumWriteBase(
+        item
+          .command(`${verb} <item-id>`)
+          .description(
+            verb === 'link'
+              ? 'Record that an item is related to a proposal, session, HagiTask session, Saga or scheduled plan. Links are optional and many.'
+              : 'Remove the record that an item is related to a proposal, session, HagiTask session, Saga or scheduled plan.',
+          ),
+      ),
+    )
+      .requiredOption('--kind <kind>', 'proposal, session, hagitask-session, saga or scheduled-plan.')
+      .requiredOption('--id <id>', 'The ID of the linked object.')
+      .action(async function scrumItemLinkAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+        const kind = requireTextOption(options.kind, '--kind');
+        const linkedId = requireTextOption(options.id, '--id');
+        const id = requireTextOption(itemId, 'Item ID');
+        const context = createCommandContext(this, dependencies);
+        const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+        const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+        const input = {
+          actor,
+          itemId: id,
+          expectedRevision: revision,
+          kind,
+          id: linkedId,
+          reason: trimmedOrUndefined(options.reason) ?? null,
+        };
+        const write = verb === 'link' ? await context.api.linkScrumItem(input) : await context.api.unlinkScrumItem(input);
+        assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+        const summary = verb === 'link' ? `Linked ${kind} ${linkedId}.` : `Unlinked ${kind} ${linkedId}.`;
+        emit(context, write, formatScrumItemWriteHuman(summary, storedOf(write.item, 'item')));
+      });
+  }
+
+  addScrumWriteBase(
+    item
+      .command('adopt <proposal-id>')
+      .description('Adopt a proposal the Scrum does not know yet as a task item, linked to it. Use it for proposals made before Scrum.'),
+  )
+    .option('--initiative <id>', 'The initiative to put it under. Optional.')
+    .action(async function scrumItemAdoptAction(this: Command, proposalId: string, options: ItemWriteBase & Record<string, any>) {
+      const id = requireTextOption(proposalId, 'Proposal ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const adopted = await context.api.adoptScrumProposal({
+        actor,
+        proposalId: id,
+        initiativeId: trimmedOrUndefined(options.initiative) ?? null,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      emit(context, adopted, formatScrumItemWriteHuman(`Adopted proposal ${id}.`, adopted));
+    });
+
+  addScrumRevisionOption(
+    addScrumWriteBase(
+      item
+        .command('hand-to-agent <item-id>')
+        .description('Create a proposal or a session for an agent to work on the item, and make it the responsible party. Optional convenience.'),
+    ),
+  )
+    .option('--target <target>', 'What to create: proposal or session.')
+    .option('--project <project-id>', 'The project the proposal or session is created in.')
+    .action(async function scrumItemHandToAgentAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
+      const target = requireOneOf(options.target, '--target', SCRUM_HANDOFF_TARGETS);
+      const projectId = requireTextOption(options.project, '--project');
+      const id = requireTextOption(itemId, 'Item ID');
+      const context = createCommandContext(this, dependencies);
+      const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
+      const revision = await revisionOrRead(parseScrumRevision(options.revision), readRevision(context.api, id));
+      const write = await context.api.handScrumItemToAgent({
+        actor,
+        itemId: id,
+        expectedRevision: revision,
+        target,
+        projectId,
+        reason: trimmedOrUndefined(options.reason) ?? null,
+      });
+      assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null);
+      const summary = `Handed item to an agent: created ${target} ${write.createdId ?? '-'}.`;
+      emit(context, write, formatScrumItemWriteHuman(summary, storedOf(write.item, 'item')));
+    });
+}
+
+function emit(context: CommandContext, value: unknown, human: string): void {
+  context.io.stdout(context.outputJson ? formatJson(value) : human);
+}
+
+/**
+ * Like `emit`, plus the non-blocking holder note. The note comes after the normal result, and in JSON it is the `notice`
+ * field, which only appears when there is a note.
+ */
+function emitWithNotice(context: CommandContext, value: object, human: string, notice: string | null): void {
+  if (context.outputJson) {
+    context.io.stdout(formatJson(notice === null ? value : { ...value, notice }));
+    return;
+  }
+
+  context.io.stdout(notice === null ? human : `${human}${notice}\n`);
+}
+
+/** The refusal names who holds the item, so the caller knows whom to ask. */
+export function claimRefusalMessage(itemId: string, claim: ScrumClaimDto): string {
+  switch (claim.rejection) {
+    case 'owned': {
+      const owner = claim.owner;
+      const via = owner?.via ? ` (via ${owner.via.kind} ${owner.via.id})` : '';
+      const holder = owner ? `${owner.kind}:${owner.id}${via}` : 'someone else';
+      return (
+        `Item ${itemId} is already held by ${holder}. The claim was refused and nothing was changed. ` +
+        'Ask the holder to hand it over. Use `item assign` only if the user asks you to take it over.'
+      );
+    }
+    case 'closed':
+      return `Item ${itemId} is closed. Reopen it (item reopen) before claiming it. Nothing was changed.`;
+    case 'archived':
+      return `Item ${itemId} is archived. Unarchive it (item unarchive) before claiming it. Nothing was changed.`;
+    default:
+      return `Item ${itemId} could not be claimed (${claim.rejection ?? 'unknown reason'}). Nothing was changed.`;
+  }
+}

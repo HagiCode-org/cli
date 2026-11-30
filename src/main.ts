@@ -7,6 +7,7 @@ import { registerProjectCommands } from './commands/project';
 import { registerProposalCommands } from './commands/proposal';
 import { registerSagaCommands } from './commands/saga';
 import { registerSkillsCommands } from './commands/skills';
+import { registerScrumCommands } from './commands/scrum';
 import { registerHeroCommands } from './commands/hero';
 import { registerUsageCommands } from './commands/usage';
 import { registerVaultCommands } from './commands/vault';
@@ -59,6 +60,7 @@ export function createCliApp(
   registerSagaCommands(program, dependencies);
   registerHeroCommands(program, dependencies);
   registerUsageCommands(program, dependencies);
+  registerScrumCommands(program, dependencies);
 
   return program;
 }

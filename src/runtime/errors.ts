@@ -49,9 +49,13 @@ export class CliUsageError extends Error {
  * The message is the backend's user-facing message.
  */
 export class CliOperationFailedError extends Error {
-  constructor(message: string) {
+  /** Structured values for `--json` (for example the object a refused write found stored). Not printed in text mode. */
+  details?: unknown;
+
+  constructor(message: string, options: { details?: unknown } = {}) {
     super(message);
     this.name = 'CliOperationFailedError';
+    this.details = options.details;
   }
 }
 
@@ -339,6 +343,7 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
     return {
       exitCode: EXIT_CODES.OPERATION_FAILED,
       message: error.message,
+      details: error.details,
     };
   }
 

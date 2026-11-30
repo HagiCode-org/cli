@@ -1,0 +1,14 @@
+Sprint 3 (2026-11-24 to 2026-11-30): 1/6 done
+Goal: voice input works, Scrum data layer chartered
+Mine (2)
+- in-progress | Alt key voice input | session s-8f2c
+- in-review | Data layer proposal | session s-8f2c
+Next (3)
+- in-progress | Unify error messages | orphaned (session s-dead ended)
+- todo | Daily report sprint goal | no owner
+- ready | hagi scrum command | no owner
+Attention (3)
+- in-review | Data layer proposal | waiting for review
+- blocked | Voice input drops characters | blocked longest: waiting on audio driver fix
+- in-progress | Unify error messages | orphaned (session s-dead ended)
+To triage: 1

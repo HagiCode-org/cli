@@ -122,6 +122,80 @@ import {
   UpdateHeroResponseSchema,
 } from '../generated/grpc/hagicode/hero/v1/hero_pb';
 import { GetHeroSystemSettingsResponseSchema, SystemService } from '../generated/grpc/hagicode/platform/v1/system_pb';
+import { ScrumService } from '../generated/grpc/hagicode/project/v1/scrum_pb';
+import {
+  mapScrumBrief,
+  mapScrumCheckReport,
+  mapScrumClaim,
+  mapScrumEvent,
+  mapScrumHandToAgentWrite,
+  mapScrumInitiative,
+  mapScrumInitiativeWrite,
+  mapScrumItem,
+  mapScrumItemDetail,
+  mapScrumItemWrite,
+  mapScrumReferenceMatch,
+  mapScrumSettings,
+  mapScrumSettingsWrite,
+  mapScrumSprint,
+  mapScrumSprintCloseWrite,
+  mapScrumSprintDetail,
+  mapScrumSprintWrite,
+  scrumActorToProto,
+  scrumArchiveFilterToProto,
+  scrumFeedLimitToProto,
+  scrumItemAcceptanceToProto,
+  scrumItemReposToProto,
+  scrumOwnerFilterToProto,
+  scrumRefInputToProto,
+  scrumResponsibleToProto,
+  scrumResult,
+  scrumRevisionToProto,
+  scrumSeverityToProto,
+  scrumWipLimitToProto,
+  type AdoptScrumProposalInput,
+  type AssignScrumItemInput,
+  type ClaimScrumItemInput,
+  type CloseScrumItemInput,
+  type CreateScrumInitiativeInput,
+  type CreateScrumItemInput,
+  type HandScrumItemToAgentInput,
+  type PlanScrumSprintInput,
+  type RankScrumItemInput,
+  type ReopenScrumItemInput,
+  type ScrumActorInput,
+  type ScrumFeedInput,
+  type ScrumInitiativeArchiveInput,
+  type ScrumItemArchiveInput,
+  type ScrumItemLinkInput,
+  type ScrumItemListInput,
+  type ScrumSprintItemInput,
+  type ScrumSprintLifecycleInput,
+  type SetScrumInitiativeStatusInput,
+  type SetScrumItemStatusInput,
+  type StartScrumSprintInput,
+  type UpdateScrumInitiativeInput,
+  type UpdateScrumItemInput,
+  type UpdateScrumSettingsInput,
+  type UpdateScrumSprintInput,
+  type ScrumBriefDto,
+  type ScrumCheckReportDto,
+  type ScrumClaimDto,
+  type ScrumEventDto,
+  type ScrumHandToAgentWriteDto,
+  type ScrumInitiativeDto,
+  type ScrumInitiativeWriteDto,
+  type ScrumItemDetailDto,
+  type ScrumItemDto,
+  type ScrumItemWriteDto,
+  type ScrumReferenceMatchDto,
+  type ScrumSettingsDto,
+  type ScrumSettingsWriteDto,
+  type ScrumSprintDetailDto,
+  type ScrumSprintDto,
+  type ScrumSprintCloseWriteDto,
+  type ScrumSprintWriteDto,
+} from './scrumMapping';
 import { CliOperationFailedError } from './errors';
 import type { PCode_Application_Contracts_Dto_HeroDto } from '../generated/api/models/PCode_Application_Contracts_Dto_HeroDto';
 import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from '../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto';
@@ -644,6 +718,58 @@ export interface HagiApi {
   /** Emergency take that displaces the holder; only for an explicit user order. */
   requisitionLock(input: RequisitionLockInput): Promise<LockStatusDto>;
   listLocks(prefix?: string): Promise<LockSummaryDto[]>;
+
+  // ----- Scrum (`hagicode.project.v1.ScrumService`). Writes return their result; a refused rule is thrown. -----
+
+  /** The read-only brief for the caller: the active sprint, the caller's items, the suggested next items and what needs a look. */
+  getScrumBrief(actor: ScrumActorInput): Promise<ScrumBriefDto>;
+  listScrumItems(input?: ScrumItemListInput): Promise<ScrumItemDto[]>;
+  getScrumItem(itemId: string): Promise<ScrumItemDetailDto>;
+  /** The items that link to, or are responsible through, the given proposal or session. */
+  listScrumItemsByReference(kind: string, id: string): Promise<ScrumReferenceMatchDto[]>;
+  listScrumInitiatives(includeArchived?: boolean): Promise<ScrumInitiativeDto[]>;
+  /** The sprint with this id; without an id, the active sprint or else the planning one. The backend answers NotFound when there is none. */
+  getScrumSprint(sprintId?: string | null): Promise<ScrumSprintDetailDto>;
+  listScrumSprints(includeArchived?: boolean): Promise<ScrumSprintDto[]>;
+  getScrumSettings(): Promise<ScrumSettingsDto>;
+  listScrumFeed(input: ScrumFeedInput): Promise<ScrumEventDto[]>;
+  /** Checks the Scrum files and reports what it finds. It never writes. */
+  checkScrum(): Promise<ScrumCheckReportDto>;
+
+  createScrumInitiative(input: CreateScrumInitiativeInput): Promise<ScrumInitiativeWriteDto>;
+  updateScrumInitiative(input: UpdateScrumInitiativeInput): Promise<ScrumInitiativeWriteDto>;
+  setScrumInitiativeStatus(input: SetScrumInitiativeStatusInput): Promise<ScrumInitiativeWriteDto>;
+  archiveScrumInitiative(input: ScrumInitiativeArchiveInput): Promise<ScrumInitiativeWriteDto>;
+  unarchiveScrumInitiative(input: ScrumInitiativeArchiveInput): Promise<ScrumInitiativeWriteDto>;
+
+  createScrumItem(input: CreateScrumItemInput): Promise<ScrumItemWriteDto>;
+  updateScrumItem(input: UpdateScrumItemInput): Promise<ScrumItemWriteDto>;
+  rankScrumItem(input: RankScrumItemInput): Promise<ScrumItemWriteDto>;
+  setScrumItemStatus(input: SetScrumItemStatusInput): Promise<ScrumItemWriteDto>;
+  assignScrumItem(input: AssignScrumItemInput): Promise<ScrumItemWriteDto>;
+  /** Takes the item for the caller. A refused claim (archived, closed or owned) is a result with `succeeded` false. */
+  claimScrumItem(input: ClaimScrumItemInput): Promise<ScrumClaimDto>;
+  closeScrumItem(input: CloseScrumItemInput): Promise<ScrumItemWriteDto>;
+  reopenScrumItem(input: ReopenScrumItemInput): Promise<ScrumItemWriteDto>;
+  archiveScrumItem(input: ScrumItemArchiveInput): Promise<ScrumItemWriteDto>;
+  unarchiveScrumItem(input: ScrumItemArchiveInput): Promise<ScrumItemWriteDto>;
+  linkScrumItem(input: ScrumItemLinkInput): Promise<ScrumItemWriteDto>;
+  unlinkScrumItem(input: ScrumItemLinkInput): Promise<ScrumItemWriteDto>;
+  /** Adopts a proposal that is not in the item system yet, and returns the new item. */
+  adoptScrumProposal(input: AdoptScrumProposalInput): Promise<ScrumItemDto>;
+  /** Creates a proposal or a session for the item and links it as the responsible party. */
+  handScrumItemToAgent(input: HandScrumItemToAgentInput): Promise<ScrumHandToAgentWriteDto>;
+
+  planScrumSprint(input: PlanScrumSprintInput): Promise<ScrumSprintWriteDto>;
+  updateScrumSprint(input: UpdateScrumSprintInput): Promise<ScrumSprintWriteDto>;
+  addScrumSprintItem(input: ScrumSprintItemInput): Promise<ScrumSprintWriteDto>;
+  unplanScrumSprintItem(input: ScrumSprintItemInput): Promise<ScrumSprintWriteDto>;
+  startScrumSprint(input: StartScrumSprintInput): Promise<ScrumSprintWriteDto>;
+  closeScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintCloseWriteDto>;
+  archiveScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintWriteDto>;
+  unarchiveScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintWriteDto>;
+
+  updateScrumSettings(input: UpdateScrumSettingsInput): Promise<ScrumSettingsWriteDto>;
 }
 
 
@@ -660,6 +786,7 @@ const sessions = () => createClient(SessionsService, getGrpcTransport());
 const sessionMessaging = () => createClient(SessionMessagingService, getGrpcTransport());
 const sessionProposal = () => createClient(SessionProposalService, getGrpcTransport());
 const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport());
+const scrum = () => createClient(ScrumService, getGrpcTransport());
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
 async function result<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T> {
@@ -1004,5 +1131,367 @@ export function createGrpcHagiApi(): HagiApi {
       return mapLockStatus(response.result!);
     },
     listLocks: async prefix => mapLockList(await resourceLocks().listLocks({ prefix })),
+
+    getScrumBrief: async actor => scrumResult(scrum().getScrumBrief({ actor: scrumActorToProto(actor) }), mapScrumBrief),
+    listScrumItems: async (input = {}) => {
+      const response = await scrum().listScrumItems({
+        initiativeId: input.initiativeId ?? undefined,
+        status: input.status ?? undefined,
+        ...scrumOwnerFilterToProto(input.owner),
+        archive: scrumArchiveFilterToProto(input.archive),
+      });
+      return response.result.map(mapScrumItem);
+    },
+    getScrumItem: async itemId => scrumResult(scrum().getScrumItem({ itemId }), mapScrumItemDetail),
+    listScrumItemsByReference: async (kind, id) => {
+      const response = await scrum().listScrumItemsByReference({ kind, id });
+      return response.result.map(mapScrumReferenceMatch);
+    },
+    listScrumInitiatives: async (includeArchived = false) => {
+      const response = await scrum().listScrumInitiatives({ includeArchived });
+      return response.result.map(mapScrumInitiative);
+    },
+    getScrumSprint: async sprintId => scrumResult(scrum().getScrumSprint({ sprintId: sprintId ?? undefined }), mapScrumSprintDetail),
+    listScrumSprints: async (includeArchived = false) => {
+      const response = await scrum().listScrumSprints({ includeArchived });
+      return response.result.map(mapScrumSprint);
+    },
+    getScrumSettings: async () => scrumResult(scrum().getScrumSettings({}), mapScrumSettings),
+    listScrumFeed: async input => {
+      const response = await scrum().listScrumFeed({
+        who: input.who,
+        actor: input.actor ? scrumActorToProto(input.actor) : undefined,
+        targetKind: input.targetKind ?? undefined,
+        targetId: input.targetId ?? undefined,
+        limit: scrumFeedLimitToProto(input.limit),
+      });
+      return response.result.map(mapScrumEvent);
+    },
+    checkScrum: async () => scrumResult(scrum().checkScrum({}), mapScrumCheckReport),
+
+    createScrumInitiative: async input =>
+      scrumResult(
+        scrum().createScrumInitiative({
+          actor: scrumActorToProto(input.actor),
+          title: input.title,
+          goal: input.goal,
+          scopeNote: input.scopeNote,
+          acceptance: input.acceptance,
+          priority: input.priority,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumInitiativeWrite,
+      ),
+    updateScrumInitiative: async input =>
+      scrumResult(
+        scrum().updateScrumInitiative({
+          actor: scrumActorToProto(input.actor),
+          initiativeId: input.initiativeId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          title: input.title,
+          goal: input.goal,
+          scopeNote: input.scopeNote,
+          acceptance: input.acceptance,
+          priority: input.priority,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumInitiativeWrite,
+      ),
+    setScrumInitiativeStatus: async input =>
+      scrumResult(
+        scrum().setScrumInitiativeStatus({
+          actor: scrumActorToProto(input.actor),
+          initiativeId: input.initiativeId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          status: input.status,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumInitiativeWrite,
+      ),
+    archiveScrumInitiative: async input =>
+      scrumResult(
+        scrum().archiveScrumInitiative({
+          actor: scrumActorToProto(input.actor),
+          initiativeId: input.initiativeId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumInitiativeWrite,
+      ),
+    unarchiveScrumInitiative: async input =>
+      scrumResult(
+        scrum().unarchiveScrumInitiative({
+          actor: scrumActorToProto(input.actor),
+          initiativeId: input.initiativeId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumInitiativeWrite,
+      ),
+
+    createScrumItem: async input =>
+      scrumResult(
+        scrum().createScrumItem({
+          actor: scrumActorToProto(input.actor),
+          type: input.type,
+          title: input.title,
+          description: input.description,
+          initiativeId: input.initiativeId ?? undefined,
+          status: input.status ?? undefined,
+          repos: input.repos,
+          acceptance: input.acceptance,
+          severity: input.severity ?? undefined,
+          sourceKind: input.sourceKind ?? undefined,
+          sourceReference: input.sourceReference ?? undefined,
+          foundIn: scrumRefInputToProto(input.foundIn),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    updateScrumItem: async input =>
+      scrumResult(
+        scrum().updateScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          title: input.title,
+          description: input.description,
+          ...scrumItemAcceptanceToProto(input.acceptance),
+          ...scrumItemReposToProto(input.repos),
+          ...scrumSeverityToProto(input.severity),
+          initiativeId: input.initiativeId,
+          unsetInitiative: input.unsetInitiative ?? false,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    rankScrumItem: async input =>
+      scrumResult(
+        scrum().rankScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          top: input.top,
+          beforeItemId: input.beforeItemId ?? undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    setScrumItemStatus: async input =>
+      scrumResult(
+        scrum().setScrumItemStatus({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          status: input.status,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    assignScrumItem: async input =>
+      scrumResult(
+        scrum().assignScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          responsible: input.responsible ? scrumResponsibleToProto(input.responsible) : undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    claimScrumItem: async input =>
+      scrumResult(scrum().claimScrumItem({ actor: scrumActorToProto(input.actor), itemId: input.itemId }), mapScrumClaim),
+    closeScrumItem: async input =>
+      scrumResult(
+        scrum().closeScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          outcome: input.outcome,
+          note: input.note,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    reopenScrumItem: async input =>
+      scrumResult(
+        scrum().reopenScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          targetStatus: input.targetStatus ?? undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    archiveScrumItem: async input =>
+      scrumResult(
+        scrum().archiveScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    unarchiveScrumItem: async input =>
+      scrumResult(
+        scrum().unarchiveScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    linkScrumItem: async input =>
+      scrumResult(
+        scrum().linkScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          kind: input.kind,
+          id: input.id,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    unlinkScrumItem: async input =>
+      scrumResult(
+        scrum().unlinkScrumItem({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          kind: input.kind,
+          id: input.id,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItemWrite,
+      ),
+    adoptScrumProposal: async input =>
+      scrumResult(
+        scrum().adoptScrumProposal({
+          actor: scrumActorToProto(input.actor),
+          proposalId: input.proposalId,
+          initiativeId: input.initiativeId ?? undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumItem,
+      ),
+    handScrumItemToAgent: async input =>
+      scrumResult(
+        scrum().handScrumItemToAgent({
+          actor: scrumActorToProto(input.actor),
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          target: input.target,
+          projectId: input.projectId,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumHandToAgentWrite,
+      ),
+
+    planScrumSprint: async input =>
+      scrumResult(
+        scrum().planScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          goal: input.goal ?? undefined,
+          start: input.start ?? undefined,
+          end: input.end ?? undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    updateScrumSprint: async input =>
+      scrumResult(
+        scrum().updateScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          goal: input.goal,
+          start: input.start,
+          end: input.end,
+          ...scrumWipLimitToProto(input.wipLimit),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    addScrumSprintItem: async input =>
+      scrumResult(
+        scrum().addScrumSprintItem({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    unplanScrumSprintItem: async input =>
+      scrumResult(
+        scrum().unplanScrumSprintItem({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          itemId: input.itemId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    startScrumSprint: async input =>
+      scrumResult(
+        scrum().startScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          start: input.start ?? undefined,
+          end: input.end ?? undefined,
+          goal: input.goal ?? undefined,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    closeScrumSprint: async input =>
+      scrumResult(
+        scrum().closeScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintCloseWrite,
+      ),
+    archiveScrumSprint: async input =>
+      scrumResult(
+        scrum().archiveScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+    unarchiveScrumSprint: async input =>
+      scrumResult(
+        scrum().unarchiveScrumSprint({
+          actor: scrumActorToProto(input.actor),
+          sprintId: input.sprintId,
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSprintWrite,
+      ),
+
+    updateScrumSettings: async input =>
+      scrumResult(
+        scrum().updateScrumSettings({
+          actor: scrumActorToProto(input.actor),
+          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          sprintLengthDays: input.sprintLengthDays,
+          defaultDefinitionOfDone: input.defaultDefinitionOfDone,
+          reason: input.reason ?? undefined,
+        }),
+        mapScrumSettingsWrite,
+      ),
   };
 }
