@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/hero/v1/achievements.proto.
  */
 export const file_hagicode_hero_v1_achievements: GenFile = /*@__PURE__*/
-  fileDesc("CiNoYWdpY29kZS9oZXJvL3YxL2FjaGlldmVtZW50cy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSIdChtHZXREYWlseUFjaGlldmVtZW50c1JlcXVlc3QiXQocR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRTbmFwc2hvdER0byJbCh1Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBI6CgRib2R5GAEgASgLMiwuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0byJmCh5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvIh4KHEdldEdsb2JhbEFjaGlldmVtZW50c1JlcXVlc3QiXwodR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIhsKGUdldEhhZ2lwb3dlclN0YXR1c1JlcXVlc3QiUgoaR2V0SGFnaXBvd2VyU3RhdHVzUmVzcG9uc2USNAoGcmVzdWx0GAEgASgLMiQuaGFnaWNvZGUuaGVyby52MS5IYWdpcG93ZXJTdGF0dXNEdG8iFgoUR2V0VXNlclBvaW50c1JlcXVlc3QiUAoVR2V0VXNlclBvaW50c1Jlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuVXNlclBvaW50c1NuYXBzaG90RHRvInwKIkFjaGlldmVtZW50UHJvZHVjdEJlaGF2aW9yR3JvdXBEdG8SEQoJZ3JvdXBfa2V5GAEgASgJEhQKDGNhdGVnb3J5X2tleRgCIAEoCRITCgtncm91cF9vcmRlchgDIAEoBRIYChBhY2hpZXZlbWVudF9rZXlzGAQgAygJIpECChtBY2hpZXZlbWVudFVubG9ja0NvbnRleHREdG8SFwoPbm90aWZpY2F0aW9uX2lkGAEgASgJEhgKEGFjaGlldmVtZW50X3R5cGUYAiABKAkSEQoJZ3JvdXBfa2V5GAMgASgJEhQKDGNhdGVnb3J5X2tleRgEIAEoCRIWCgl0aHJlc2hvbGQYBSABKAVIAIgBARIWCgltaWxlc3RvbmUYBiABKAVIAYgBARIVCg1yZXdhcmRfYW1vdW50GAcgASgDEjMKD29jY3VycmVkX2F0X3V0YxgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCDAoKX3RocmVzaG9sZEIMCgpfbWlsZXN0b25lIkkKHURhaWx5QWNoaWV2ZW1lbnRSZXdhcmRTdGVwRHRvEhEKCXRocmVzaG9sZBgBIAEoBRIVCg1yZXdhcmRfYW1vdW50GAIgASgDIqYHChdEYWlseUFjaGlldmVtZW50SXRlbUR0bxIYChBhY2hpZXZlbWVudF90eXBlGAEgASgJEhUKDWNhbm9uaWNhbF9rZXkYAiABKAkSEQoJZ3JvdXBfa2V5GAMgASgJEhMKC2dyb3VwX29yZGVyGAQgASgFEhIKCnNvcnRfb3JkZXIYBSABKAUSEQoJZ29hbF90eXBlGAYgASgJEhAKCG5hbWVfa2V5GAcgASgJEhAKCHByb2dyZXNzGAggASgFEg4KBnRhcmdldBgJIAEoBRIUCgxpc19jb21wbGV0ZWQYCiABKAgSHwoSbmV4dF9yZXdhcmRfYW1vdW50GAsgASgDSACIAQESIAoYY29tcGxldGlvbl9yZXdhcmRfYW1vdW50GAwgASgDEhsKE3RvdGFsX3Jld2FyZF9lYXJuZWQYDSABKAMSHwoSbGFzdF9yZXdhcmRfYW1vdW50GA4gASgDSAGIAQESMgoOdXBkYXRlZF9hdF91dGMYDyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKFGNvbXBsZXRlZF9zdGVwX2NvdW50GBAgASgFEhgKEHRvdGFsX3N0ZXBfY291bnQYESABKAUSGgoSY2xhaW1lZF90aHJlc2hvbGRzGBIgAygFEh4KEWN1cnJlbnRfdGhyZXNob2xkGBMgASgFSAKIAQESGwoObmV4dF90aHJlc2hvbGQYFCABKAVIA4gBARJGCg1yZXdhcmRfbGFkZGVyGBUgAygLMi8uaGFnaWNvZGUuaGVyby52MS5EYWlseUFjaGlldmVtZW50UmV3YXJkU3RlcER0bxIWCg5sZWdhY3lfYWxpYXNlcxgWIAMoCRIUCgxjYXRlZ29yeV9rZXkYFyABKAkSFwoPc291cmNlX2hpbnRfa2V5GBggASgJEhUKDWlzX2JhZGdlX29ubHkYGSABKAgSHwoSY29tcGxldGlvbl9jb250ZXh0GBogASgJSASIAQESEAoIaXNfc3RhbGUYGyABKAgSHgoRZXJyb3JfbWVzc2FnZV9rZXkYHCABKAlIBYgBAUIVChNfbmV4dF9yZXdhcmRfYW1vdW50QhUKE19sYXN0X3Jld2FyZF9hbW91bnRCFAoSX2N1cnJlbnRfdGhyZXNob2xkQhEKD19uZXh0X3RocmVzaG9sZEIVChNfY29tcGxldGlvbl9jb250ZXh0QhQKEl9lcnJvcl9tZXNzYWdlX2tleSLvBgofRGFpbHlBY2hpZXZlbWVudE5vdGlmaWNhdGlvbkR0bxIXCg9ub3RpZmljYXRpb25faWQYASABKAkSEwoLc291cmNlX2tpbmQYAiABKAkSHQoQYWNoaWV2ZW1lbnRfdHlwZRgDIAEoCUgAiAEBEhoKDWNhbm9uaWNhbF9rZXkYBCABKAlIAYgBARIWCglncm91cF9rZXkYBSABKAlIAogBARIWCglnb2FsX3R5cGUYBiABKAlIA4gBARIXCg9wcm9ncmVzc19iZWZvcmUYByABKAUSFgoOcHJvZ3Jlc3NfYWZ0ZXIYCCABKAUSDgoGdGFyZ2V0GAkgASgFEhoKEnByb2dyZXNzX2luY3JlbWVudBgKIAEoBRIVCg1yZXdhcmRfYW1vdW50GAsgASgDEhQKDGlzX2NvbXBsZXRlZBgMIAEoCBIzCg9vY2N1cnJlZF9hdF91dGMYDSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEiAKE29ubGluZV9ncm93dGhfc3RhdGUYDiABKAlIBIgBARIhChRvbmxpbmVfZ3Jvd3RoX3N0YXR1cxgPIAEoCUgFiAEBEiEKFG9ubGluZV9taW51dGVzX3RvZGF5GBAgASgFSAaIAQESHwoSbmV4dF9yZXdhcmRfYW1vdW50GBEgASgDSAeIAQESHgoRdGhyZXNob2xkX3JlYWNoZWQYEiABKAVICIgBARIbCg5uZXh0X3RocmVzaG9sZBgTIAEoBUgJiAEBEiMKG2NvbXBsZXRlZF9zdGVwX2NvdW50X2JlZm9yZRgUIAEoBRIiChpjb21wbGV0ZWRfc3RlcF9jb3VudF9hZnRlchgVIAEoBRIYChB0b3RhbF9zdGVwX2NvdW50GBYgASgFQhMKEV9hY2hpZXZlbWVudF90eXBlQhAKDl9jYW5vbmljYWxfa2V5QgwKCl9ncm91cF9rZXlCDAoKX2dvYWxfdHlwZUIWChRfb25saW5lX2dyb3d0aF9zdGF0ZUIXChVfb25saW5lX2dyb3d0aF9zdGF0dXNCFwoVX29ubGluZV9taW51dGVzX3RvZGF5QhUKE19uZXh0X3Jld2FyZF9hbW91bnRCFAoSX3RocmVzaG9sZF9yZWFjaGVkQhEKD19uZXh0X3RocmVzaG9sZCKEAwofRGFpbHlBY2hpZXZlbWVudE9ubGluZUdyb3d0aER0bxINCgVzdGF0ZRgBIAEoCRITCgZzdGF0dXMYAiABKAlIAIgBARIcChRvbmxpbmVfbWludXRlc190b2RheRgDIAEoBRIUCgxlYXJuZWRfdG9kYXkYBCABKAMSEQoJZGFpbHlfY2FwGAUgASgDEiEKGWN1cnJlbnRfbWlsZXN0b25lX21pbnV0ZXMYBiABKAUSIwoWbmV4dF9taWxlc3RvbmVfbWludXRlcxgHIAEoBUgBiAEBEh8KEm5leHRfcmV3YXJkX2Ftb3VudBgIIAEoA0gCiAEBEjkKFWxhc3RfaGVhcnRiZWF0X2F0X3V0YxgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFQoNdG9kYXlfa2V5X3V0YxgKIAEoCUIJCgdfc3RhdHVzQhkKF19uZXh0X21pbGVzdG9uZV9taW51dGVzQhUKE19uZXh0X3Jld2FyZF9hbW91bnQijAYKG0RhaWx5QWNoaWV2ZW1lbnRTbmFwc2hvdER0bxIPCgd1c2VyX2lkGAEgASgJEhEKCWN5Y2xlX2tleRgCIAEoCRI4ChRjeWNsZV9zdGFydGVkX2F0X3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoQbGFzdF9zZWVuX2F0X3V0YxgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNwoTbmV4dF9yZWZyZXNoX2F0X3V0YxgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMgoOdXBkYXRlZF9hdF91dGMYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKDnRvdGFsX3Byb2dyZXNzGAcgASgFEhQKDHRvdGFsX3RhcmdldBgIIAEoBRI/CgxhY2hpZXZlbWVudHMYCSADKAsyKS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRJdGVtRHRvEkgKDW9ubGluZV9ncm93dGgYCiABKAsyMS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRPbmxpbmVHcm93dGhEdG8STgoTbGF0ZXN0X25vdGlmaWNhdGlvbhgLIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudE5vdGlmaWNhdGlvbkR0bxJVChdwcm9kdWN0X2JlaGF2aW9yX2dyb3VwcxgMIAMoCzI0LmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRQcm9kdWN0QmVoYXZpb3JHcm91cER0bxJECg1sYXRlc3RfdW5sb2NrGA0gASgLMi0uaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudFVubG9ja0NvbnRleHREdG8SEAoIaXNfc3RhbGUYDiABKAgSHgoRZXJyb3JfbWVzc2FnZV9rZXkYDyABKAlIAIgBAUIUChJfZXJyb3JfbWVzc2FnZV9rZXki2QMKIEdsb2JhbEFjaGlldmVtZW50Tm90aWZpY2F0aW9uRHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRITCgtzb3VyY2Vfa2luZBgCIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAMgASgJEhYKDmxpZmV0aW1lX2NvdW50GAQgASgFEhsKE2NvbXBsZXRlZF9taWxlc3RvbmUYBSABKAUSFQoNcmV3YXJkX2Ftb3VudBgGIAEoAxIbCg5uZXh0X21pbGVzdG9uZRgHIAEoBUgAiAEBEiAKGGNvbXBsZXRlZF9hbGxfbWlsZXN0b25lcxgIIAEoCBIzCg9vY2N1cnJlZF9hdF91dGMYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgKIAEoA0gBiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYCyABKANIAogBAUIRCg9fbmV4dF9taWxlc3RvbmVCFQoTX3Byb2dyZXNzX3VuaXRfc2l6ZUIrCilfcmVtYWluaW5nX3Jhd19wcm9ncmVzc190b19uZXh0X21pbGVzdG9uZSL/BgoZR2xvYmFsQWNoaWV2ZW1lbnRUcmFja0R0bxIYChBhY2hpZXZlbWVudF90eXBlGAEgASgJEhYKDmxpZmV0aW1lX2NvdW50GAIgASgFEiUKGGxhc3RfY29tcGxldGVkX21pbGVzdG9uZRgDIAEoBUgAiAEBEhsKDm5leHRfbWlsZXN0b25lGAQgASgFSAGIAQESHwoXY3VycmVudF9taWxlc3RvbmVfZmxvb3IYBSABKAUSJQodcHJvZ3Jlc3NfaW5fY3VycmVudF9taWxlc3RvbmUYBiABKAUSHAoPcHJvZ3Jlc3NfdGFyZ2V0GAcgASgFSAKIAQESIAoYY29tcGxldGVkX2FsbF9taWxlc3RvbmVzGAggASgIEhwKFHJld2FyZF9wZXJfbWlsZXN0b25lGAkgASgDEhsKE3RvdGFsX3Jld2FyZF9lYXJuZWQYCiABKAMSHwoSbGFzdF9yZXdhcmRfYW1vdW50GAsgASgDSAOIAQESMgoOdXBkYXRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnJhd19wcm9ncmVzc192YWx1ZRgNIAEoA0gEiAEBEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgOIAEoA0gFiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYDyABKANIBogBARIRCglncm91cF9rZXkYECABKAkSFAoMY2F0ZWdvcnlfa2V5GBEgASgJEhAKCG5hbWVfa2V5GBIgASgJEhcKD3NvdXJjZV9oaW50X2tleRgTIAEoCRI0ChBjb21wbGV0ZWRfYXRfdXRjGBQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbChNpc19maXJzdF9leHBlcmllbmNlGBUgASgIQhsKGV9sYXN0X2NvbXBsZXRlZF9taWxlc3RvbmVCEQoPX25leHRfbWlsZXN0b25lQhIKEF9wcm9ncmVzc190YXJnZXRCFQoTX2xhc3RfcmV3YXJkX2Ftb3VudEIVChNfcmF3X3Byb2dyZXNzX3ZhbHVlQhUKE19wcm9ncmVzc191bml0X3NpemVCKwopX3JlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUi8wMKHEdsb2JhbEFjaGlldmVtZW50U25hcHNob3REdG8SDwoHdXNlcl9pZBgBIAEoCRIyCg51cGRhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTdG90YWxfcmV3YXJkX2Vhcm5lZBgDIAEoAxI7CgZ0cmFja3MYBCADKAsyKy5oYWdpY29kZS5oZXJvLnYxLkdsb2JhbEFjaGlldmVtZW50VHJhY2tEdG8STwoTbGF0ZXN0X25vdGlmaWNhdGlvbhgFIAEoCzIyLmhhZ2ljb2RlLmhlcm8udjEuR2xvYmFsQWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SVQoXcHJvZHVjdF9iZWhhdmlvcl9ncm91cHMYBiADKAsyNC5oYWdpY29kZS5oZXJvLnYxLkFjaGlldmVtZW50UHJvZHVjdEJlaGF2aW9yR3JvdXBEdG8SRAoNbGF0ZXN0X3VubG9jaxgHIAEoCzItLmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhAKCGlzX3N0YWxlGAggASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GAkgASgJSACIAQFCFAoSX2Vycm9yX21lc3NhZ2Vfa2V5IqIBCiJBY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvEjwKBWRhaWx5GAEgASgLMi0uaGFnaWNvZGUuaGVyby52MS5EYWlseUFjaGlldmVtZW50U25hcHNob3REdG8SPgoGZ2xvYmFsGAIgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIpMDChpBY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0bxIRCgl2aWV3ZXJfaWQYASABKAkSFQoNc291cmNlX2FjdGlvbhgCIAEoCRIzCg9vY2N1cnJlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhkKEXNvdXJjZV9kZWR1cGVfa2V5GAQgASgJEhcKCnByb2plY3RfaWQYBSABKAlIAIgBARIaCg1yZXBvc2l0b3J5X2lkGAYgASgJSAGIAQESFwoKc2Vzc2lvbl9pZBgHIAEoCUgCiAEBEkwKCG1ldGFkYXRhGAggAygLMjouaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0by5NZXRhZGF0YUVudHJ5Gi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUINCgtfcHJvamVjdF9pZEIQCg5fcmVwb3NpdG9yeV9pZEINCgtfc2Vzc2lvbl9pZCLiAgocSGFnaXBvd2VyQXV0b0dyb3d0aFN0YXR1c0R0bxIOCgZzdGF0dXMYASABKAkSHAoUb25saW5lX21pbnV0ZXNfdG9kYXkYAiABKAUSFAoMZWFybmVkX3RvZGF5GAMgASgDEhEKCWRhaWx5X2NhcBgEIAEoAxIhChljdXJyZW50X21pbGVzdG9uZV9taW51dGVzGAUgASgFEiMKFm5leHRfbWlsZXN0b25lX21pbnV0ZXMYBiABKAVIAIgBARIfChJuZXh0X3Jld2FyZF9hbW91bnQYByABKANIAYgBARI5ChVsYXN0X2hlYXJ0YmVhdF9hdF91dGMYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhUKDXRvZGF5X2tleV91dGMYCSABKAlCGQoXX25leHRfbWlsZXN0b25lX21pbnV0ZXNCFQoTX25leHRfcmV3YXJkX2Ftb3VudCL5AQoSSGFnaXBvd2VyU3RhdHVzRHRvEhYKDnB1YmxpY19iYWxhbmNlGAEgASgDEhUKDXRvdGFsX2JhbGFuY2UYAiABKAMSMgoOdXBkYXRlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh0KFWRhaWx5X2NvbnN1bWVkX2Ftb3VudBgEIAEoAxIVCg10b2RheV9rZXlfdXRjGAUgASgJEkoKEnZpZXdlcl9hdXRvX2dyb3d0aBgGIAEoCzIuLmhhZ2ljb2RlLmhlcm8udjEuSGFnaXBvd2VyQXV0b0dyb3d0aFN0YXR1c0R0byKEAQoVVXNlclBvaW50c1NuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSDwoHYmFsYW5jZRgCIAEoAxIVCg1ydWxlc192ZXJzaW9uGAMgASgJEjIKDnVwZGF0ZWRfYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDLaBAoXSGVyb0FjaGlldmVtZW50c1NlcnZpY2USdQoUR2V0RGFpbHlBY2hpZXZlbWVudHMSLS5oYWdpY29kZS5oZXJvLnYxLkdldERhaWx5QWNoaWV2ZW1lbnRzUmVxdWVzdBouLmhhZ2ljb2RlLmhlcm8udjEuR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRJ7ChZJbmdlc3RBY2hpZXZlbWVudEV2ZW50Ei8uaGFnaWNvZGUuaGVyby52MS5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBowLmhhZ2ljb2RlLmhlcm8udjEuSW5nZXN0QWNoaWV2ZW1lbnRFdmVudFJlc3BvbnNlEngKFUdldEdsb2JhbEFjaGlldmVtZW50cxIuLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVxdWVzdBovLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USbwoSR2V0SGFnaXBvd2VyU3RhdHVzEisuaGFnaWNvZGUuaGVyby52MS5HZXRIYWdpcG93ZXJTdGF0dXNSZXF1ZXN0GiwuaGFnaWNvZGUuaGVyby52MS5HZXRIYWdpcG93ZXJTdGF0dXNSZXNwb25zZRJgCg1HZXRVc2VyUG9pbnRzEiYuaGFnaWNvZGUuaGVyby52MS5HZXRVc2VyUG9pbnRzUmVxdWVzdBonLmhhZ2ljb2RlLmhlcm8udjEuR2V0VXNlclBvaW50c1Jlc3BvbnNlQiaqAiNQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuSGVyby5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("CiNoYWdpY29kZS9oZXJvL3YxL2FjaGlldmVtZW50cy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSIdChtHZXREYWlseUFjaGlldmVtZW50c1JlcXVlc3QiXQocR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRTbmFwc2hvdER0byJbCh1Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBI6CgRib2R5GAEgASgLMiwuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0byJmCh5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvIh4KHEdldEdsb2JhbEFjaGlldmVtZW50c1JlcXVlc3QiXwodR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIhYKFEdldFVzZXJQb2ludHNSZXF1ZXN0IlAKFUdldFVzZXJQb2ludHNSZXNwb25zZRI3CgZyZXN1bHQYASABKAsyJy5oYWdpY29kZS5oZXJvLnYxLlVzZXJQb2ludHNTbmFwc2hvdER0byJ8CiJBY2hpZXZlbWVudFByb2R1Y3RCZWhhdmlvckdyb3VwRHRvEhEKCWdyb3VwX2tleRgBIAEoCRIUCgxjYXRlZ29yeV9rZXkYAiABKAkSEwoLZ3JvdXBfb3JkZXIYAyABKAUSGAoQYWNoaWV2ZW1lbnRfa2V5cxgEIAMoCSKRAgobQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRIUCgxjYXRlZ29yeV9rZXkYBCABKAkSFgoJdGhyZXNob2xkGAUgASgFSACIAQESFgoJbWlsZXN0b25lGAYgASgFSAGIAQESFQoNcmV3YXJkX2Ftb3VudBgHIAEoAxIzCg9vY2N1cnJlZF9hdF91dGMYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgwKCl90aHJlc2hvbGRCDAoKX21pbGVzdG9uZSJJCh1EYWlseUFjaGlldmVtZW50UmV3YXJkU3RlcER0bxIRCgl0aHJlc2hvbGQYASABKAUSFQoNcmV3YXJkX2Ftb3VudBgCIAEoAyKmBwoXRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8SGAoQYWNoaWV2ZW1lbnRfdHlwZRgBIAEoCRIVCg1jYW5vbmljYWxfa2V5GAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRITCgtncm91cF9vcmRlchgEIAEoBRISCgpzb3J0X29yZGVyGAUgASgFEhEKCWdvYWxfdHlwZRgGIAEoCRIQCghuYW1lX2tleRgHIAEoCRIQCghwcm9ncmVzcxgIIAEoBRIOCgZ0YXJnZXQYCSABKAUSFAoMaXNfY29tcGxldGVkGAogASgIEh8KEm5leHRfcmV3YXJkX2Ftb3VudBgLIAEoA0gAiAEBEiAKGGNvbXBsZXRpb25fcmV3YXJkX2Ftb3VudBgMIAEoAxIbChN0b3RhbF9yZXdhcmRfZWFybmVkGA0gASgDEh8KEmxhc3RfcmV3YXJkX2Ftb3VudBgOIAEoA0gBiAEBEjIKDnVwZGF0ZWRfYXRfdXRjGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChRjb21wbGV0ZWRfc3RlcF9jb3VudBgQIAEoBRIYChB0b3RhbF9zdGVwX2NvdW50GBEgASgFEhoKEmNsYWltZWRfdGhyZXNob2xkcxgSIAMoBRIeChFjdXJyZW50X3RocmVzaG9sZBgTIAEoBUgCiAEBEhsKDm5leHRfdGhyZXNob2xkGBQgASgFSAOIAQESRgoNcmV3YXJkX2xhZGRlchgVIAMoCzIvLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudFJld2FyZFN0ZXBEdG8SFgoObGVnYWN5X2FsaWFzZXMYFiADKAkSFAoMY2F0ZWdvcnlfa2V5GBcgASgJEhcKD3NvdXJjZV9oaW50X2tleRgYIAEoCRIVCg1pc19iYWRnZV9vbmx5GBkgASgIEh8KEmNvbXBsZXRpb25fY29udGV4dBgaIAEoCUgEiAEBEhAKCGlzX3N0YWxlGBsgASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GBwgASgJSAWIAQFCFQoTX25leHRfcmV3YXJkX2Ftb3VudEIVChNfbGFzdF9yZXdhcmRfYW1vdW50QhQKEl9jdXJyZW50X3RocmVzaG9sZEIRCg9fbmV4dF90aHJlc2hvbGRCFQoTX2NvbXBsZXRpb25fY29udGV4dEIUChJfZXJyb3JfbWVzc2FnZV9rZXkiwwUKH0RhaWx5QWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SFwoPbm90aWZpY2F0aW9uX2lkGAEgASgJEhMKC3NvdXJjZV9raW5kGAIgASgJEh0KEGFjaGlldmVtZW50X3R5cGUYAyABKAlIAIgBARIaCg1jYW5vbmljYWxfa2V5GAQgASgJSAGIAQESFgoJZ3JvdXBfa2V5GAUgASgJSAKIAQESFgoJZ29hbF90eXBlGAYgASgJSAOIAQESFwoPcHJvZ3Jlc3NfYmVmb3JlGAcgASgFEhYKDnByb2dyZXNzX2FmdGVyGAggASgFEg4KBnRhcmdldBgJIAEoBRIaChJwcm9ncmVzc19pbmNyZW1lbnQYCiABKAUSFQoNcmV3YXJkX2Ftb3VudBgLIAEoAxIUCgxpc19jb21wbGV0ZWQYDCABKAgSMwoPb2NjdXJyZWRfYXRfdXRjGA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIfChJuZXh0X3Jld2FyZF9hbW91bnQYESABKANIBIgBARIeChF0aHJlc2hvbGRfcmVhY2hlZBgSIAEoBUgFiAEBEhsKDm5leHRfdGhyZXNob2xkGBMgASgFSAaIAQESIwobY29tcGxldGVkX3N0ZXBfY291bnRfYmVmb3JlGBQgASgFEiIKGmNvbXBsZXRlZF9zdGVwX2NvdW50X2FmdGVyGBUgASgFEhgKEHRvdGFsX3N0ZXBfY291bnQYFiABKAVCEwoRX2FjaGlldmVtZW50X3R5cGVCEAoOX2Nhbm9uaWNhbF9rZXlCDAoKX2dyb3VwX2tleUIMCgpfZ29hbF90eXBlQhUKE19uZXh0X3Jld2FyZF9hbW91bnRCFAoSX3RocmVzaG9sZF9yZWFjaGVkQhEKD19uZXh0X3RocmVzaG9sZEoECA4QESLIBQobRGFpbHlBY2hpZXZlbWVudFNuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSEQoJY3ljbGVfa2V5GAIgASgJEjgKFGN5Y2xlX3N0YXJ0ZWRfYXRfdXRjGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0ChBsYXN0X3NlZW5fYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI3ChNuZXh0X3JlZnJlc2hfYXRfdXRjGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIyCg51cGRhdGVkX2F0X3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOdG90YWxfcHJvZ3Jlc3MYByABKAUSFAoMdG90YWxfdGFyZ2V0GAggASgFEj8KDGFjaGlldmVtZW50cxgJIAMoCzIpLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8STgoTbGF0ZXN0X25vdGlmaWNhdGlvbhgLIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudE5vdGlmaWNhdGlvbkR0bxJVChdwcm9kdWN0X2JlaGF2aW9yX2dyb3VwcxgMIAMoCzI0LmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRQcm9kdWN0QmVoYXZpb3JHcm91cER0bxJECg1sYXRlc3RfdW5sb2NrGA0gASgLMi0uaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudFVubG9ja0NvbnRleHREdG8SEAoIaXNfc3RhbGUYDiABKAgSHgoRZXJyb3JfbWVzc2FnZV9rZXkYDyABKAlIAIgBAUIUChJfZXJyb3JfbWVzc2FnZV9rZXlKBAgKEAsi2QMKIEdsb2JhbEFjaGlldmVtZW50Tm90aWZpY2F0aW9uRHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRITCgtzb3VyY2Vfa2luZBgCIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAMgASgJEhYKDmxpZmV0aW1lX2NvdW50GAQgASgFEhsKE2NvbXBsZXRlZF9taWxlc3RvbmUYBSABKAUSFQoNcmV3YXJkX2Ftb3VudBgGIAEoAxIbCg5uZXh0X21pbGVzdG9uZRgHIAEoBUgAiAEBEiAKGGNvbXBsZXRlZF9hbGxfbWlsZXN0b25lcxgIIAEoCBIzCg9vY2N1cnJlZF9hdF91dGMYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgKIAEoA0gBiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYCyABKANIAogBAUIRCg9fbmV4dF9taWxlc3RvbmVCFQoTX3Byb2dyZXNzX3VuaXRfc2l6ZUIrCilfcmVtYWluaW5nX3Jhd19wcm9ncmVzc190b19uZXh0X21pbGVzdG9uZSL/BgoZR2xvYmFsQWNoaWV2ZW1lbnRUcmFja0R0bxIYChBhY2hpZXZlbWVudF90eXBlGAEgASgJEhYKDmxpZmV0aW1lX2NvdW50GAIgASgFEiUKGGxhc3RfY29tcGxldGVkX21pbGVzdG9uZRgDIAEoBUgAiAEBEhsKDm5leHRfbWlsZXN0b25lGAQgASgFSAGIAQESHwoXY3VycmVudF9taWxlc3RvbmVfZmxvb3IYBSABKAUSJQodcHJvZ3Jlc3NfaW5fY3VycmVudF9taWxlc3RvbmUYBiABKAUSHAoPcHJvZ3Jlc3NfdGFyZ2V0GAcgASgFSAKIAQESIAoYY29tcGxldGVkX2FsbF9taWxlc3RvbmVzGAggASgIEhwKFHJld2FyZF9wZXJfbWlsZXN0b25lGAkgASgDEhsKE3RvdGFsX3Jld2FyZF9lYXJuZWQYCiABKAMSHwoSbGFzdF9yZXdhcmRfYW1vdW50GAsgASgDSAOIAQESMgoOdXBkYXRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnJhd19wcm9ncmVzc192YWx1ZRgNIAEoA0gEiAEBEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgOIAEoA0gFiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYDyABKANIBogBARIRCglncm91cF9rZXkYECABKAkSFAoMY2F0ZWdvcnlfa2V5GBEgASgJEhAKCG5hbWVfa2V5GBIgASgJEhcKD3NvdXJjZV9oaW50X2tleRgTIAEoCRI0ChBjb21wbGV0ZWRfYXRfdXRjGBQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbChNpc19maXJzdF9leHBlcmllbmNlGBUgASgIQhsKGV9sYXN0X2NvbXBsZXRlZF9taWxlc3RvbmVCEQoPX25leHRfbWlsZXN0b25lQhIKEF9wcm9ncmVzc190YXJnZXRCFQoTX2xhc3RfcmV3YXJkX2Ftb3VudEIVChNfcmF3X3Byb2dyZXNzX3ZhbHVlQhUKE19wcm9ncmVzc191bml0X3NpemVCKwopX3JlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUi8wMKHEdsb2JhbEFjaGlldmVtZW50U25hcHNob3REdG8SDwoHdXNlcl9pZBgBIAEoCRIyCg51cGRhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTdG90YWxfcmV3YXJkX2Vhcm5lZBgDIAEoAxI7CgZ0cmFja3MYBCADKAsyKy5oYWdpY29kZS5oZXJvLnYxLkdsb2JhbEFjaGlldmVtZW50VHJhY2tEdG8STwoTbGF0ZXN0X25vdGlmaWNhdGlvbhgFIAEoCzIyLmhhZ2ljb2RlLmhlcm8udjEuR2xvYmFsQWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SVQoXcHJvZHVjdF9iZWhhdmlvcl9ncm91cHMYBiADKAsyNC5oYWdpY29kZS5oZXJvLnYxLkFjaGlldmVtZW50UHJvZHVjdEJlaGF2aW9yR3JvdXBEdG8SRAoNbGF0ZXN0X3VubG9jaxgHIAEoCzItLmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhAKCGlzX3N0YWxlGAggASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GAkgASgJSACIAQFCFAoSX2Vycm9yX21lc3NhZ2Vfa2V5IqIBCiJBY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvEjwKBWRhaWx5GAEgASgLMi0uaGFnaWNvZGUuaGVyby52MS5EYWlseUFjaGlldmVtZW50U25hcHNob3REdG8SPgoGZ2xvYmFsGAIgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIpMDChpBY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0bxIRCgl2aWV3ZXJfaWQYASABKAkSFQoNc291cmNlX2FjdGlvbhgCIAEoCRIzCg9vY2N1cnJlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhkKEXNvdXJjZV9kZWR1cGVfa2V5GAQgASgJEhcKCnByb2plY3RfaWQYBSABKAlIAIgBARIaCg1yZXBvc2l0b3J5X2lkGAYgASgJSAGIAQESFwoKc2Vzc2lvbl9pZBgHIAEoCUgCiAEBEkwKCG1ldGFkYXRhGAggAygLMjouaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0by5NZXRhZGF0YUVudHJ5Gi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUINCgtfcHJvamVjdF9pZEIQCg5fcmVwb3NpdG9yeV9pZEINCgtfc2Vzc2lvbl9pZCKEAQoVVXNlclBvaW50c1NuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSDwoHYmFsYW5jZRgCIAEoAxIVCg1ydWxlc192ZXJzaW9uGAMgASgJEjIKDnVwZGF0ZWRfYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDLpAwoXSGVyb0FjaGlldmVtZW50c1NlcnZpY2USdQoUR2V0RGFpbHlBY2hpZXZlbWVudHMSLS5oYWdpY29kZS5oZXJvLnYxLkdldERhaWx5QWNoaWV2ZW1lbnRzUmVxdWVzdBouLmhhZ2ljb2RlLmhlcm8udjEuR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRJ7ChZJbmdlc3RBY2hpZXZlbWVudEV2ZW50Ei8uaGFnaWNvZGUuaGVyby52MS5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBowLmhhZ2ljb2RlLmhlcm8udjEuSW5nZXN0QWNoaWV2ZW1lbnRFdmVudFJlc3BvbnNlEngKFUdldEdsb2JhbEFjaGlldmVtZW50cxIuLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVxdWVzdBovLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USYAoNR2V0VXNlclBvaW50cxImLmhhZ2ljb2RlLmhlcm8udjEuR2V0VXNlclBvaW50c1JlcXVlc3QaJy5oYWdpY29kZS5oZXJvLnYxLkdldFVzZXJQb2ludHNSZXNwb25zZUImqgIjUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkhlcm8uVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hagicode.hero.v1.GetDailyAchievementsRequest
@@ -109,36 +109,6 @@ export const GetGlobalAchievementsResponseSchema: GenMessage<GetGlobalAchievemen
   messageDesc(file_hagicode_hero_v1_achievements, 5);
 
 /**
- * @generated from message hagicode.hero.v1.GetHagipowerStatusRequest
- */
-export type GetHagipowerStatusRequest = Message<"hagicode.hero.v1.GetHagipowerStatusRequest"> & {
-};
-
-/**
- * Describes the message hagicode.hero.v1.GetHagipowerStatusRequest.
- * Use `create(GetHagipowerStatusRequestSchema)` to create a new message.
- */
-export const GetHagipowerStatusRequestSchema: GenMessage<GetHagipowerStatusRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 6);
-
-/**
- * @generated from message hagicode.hero.v1.GetHagipowerStatusResponse
- */
-export type GetHagipowerStatusResponse = Message<"hagicode.hero.v1.GetHagipowerStatusResponse"> & {
-  /**
-   * @generated from field: hagicode.hero.v1.HagipowerStatusDto result = 1;
-   */
-  result?: HagipowerStatusDto | undefined;
-};
-
-/**
- * Describes the message hagicode.hero.v1.GetHagipowerStatusResponse.
- * Use `create(GetHagipowerStatusResponseSchema)` to create a new message.
- */
-export const GetHagipowerStatusResponseSchema: GenMessage<GetHagipowerStatusResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 7);
-
-/**
  * @generated from message hagicode.hero.v1.GetUserPointsRequest
  */
 export type GetUserPointsRequest = Message<"hagicode.hero.v1.GetUserPointsRequest"> & {
@@ -149,7 +119,7 @@ export type GetUserPointsRequest = Message<"hagicode.hero.v1.GetUserPointsReques
  * Use `create(GetUserPointsRequestSchema)` to create a new message.
  */
 export const GetUserPointsRequestSchema: GenMessage<GetUserPointsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 8);
+  messageDesc(file_hagicode_hero_v1_achievements, 6);
 
 /**
  * @generated from message hagicode.hero.v1.GetUserPointsResponse
@@ -166,7 +136,7 @@ export type GetUserPointsResponse = Message<"hagicode.hero.v1.GetUserPointsRespo
  * Use `create(GetUserPointsResponseSchema)` to create a new message.
  */
 export const GetUserPointsResponseSchema: GenMessage<GetUserPointsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 9);
+  messageDesc(file_hagicode_hero_v1_achievements, 7);
 
 /**
  * @generated from message hagicode.hero.v1.AchievementProductBehaviorGroupDto
@@ -198,7 +168,7 @@ export type AchievementProductBehaviorGroupDto = Message<"hagicode.hero.v1.Achie
  * Use `create(AchievementProductBehaviorGroupDtoSchema)` to create a new message.
  */
 export const AchievementProductBehaviorGroupDtoSchema: GenMessage<AchievementProductBehaviorGroupDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 10);
+  messageDesc(file_hagicode_hero_v1_achievements, 8);
 
 /**
  * @generated from message hagicode.hero.v1.AchievementUnlockContextDto
@@ -250,7 +220,7 @@ export type AchievementUnlockContextDto = Message<"hagicode.hero.v1.AchievementU
  * Use `create(AchievementUnlockContextDtoSchema)` to create a new message.
  */
 export const AchievementUnlockContextDtoSchema: GenMessage<AchievementUnlockContextDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 11);
+  messageDesc(file_hagicode_hero_v1_achievements, 9);
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementRewardStepDto
@@ -272,7 +242,7 @@ export type DailyAchievementRewardStepDto = Message<"hagicode.hero.v1.DailyAchie
  * Use `create(DailyAchievementRewardStepDtoSchema)` to create a new message.
  */
 export const DailyAchievementRewardStepDtoSchema: GenMessage<DailyAchievementRewardStepDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 12);
+  messageDesc(file_hagicode_hero_v1_achievements, 10);
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementItemDto
@@ -424,7 +394,7 @@ export type DailyAchievementItemDto = Message<"hagicode.hero.v1.DailyAchievement
  * Use `create(DailyAchievementItemDtoSchema)` to create a new message.
  */
 export const DailyAchievementItemDtoSchema: GenMessage<DailyAchievementItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 13);
+  messageDesc(file_hagicode_hero_v1_achievements, 11);
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementNotificationDto
@@ -496,21 +466,6 @@ export type DailyAchievementNotificationDto = Message<"hagicode.hero.v1.DailyAch
   occurredAtUtc?: Timestamp | undefined;
 
   /**
-   * @generated from field: optional string online_growth_state = 14;
-   */
-  onlineGrowthState?: string | undefined;
-
-  /**
-   * @generated from field: optional string online_growth_status = 15;
-   */
-  onlineGrowthStatus?: string | undefined;
-
-  /**
-   * @generated from field: optional int32 online_minutes_today = 16;
-   */
-  onlineMinutesToday?: number | undefined;
-
-  /**
    * @generated from field: optional int64 next_reward_amount = 17;
    */
   nextRewardAmount?: bigint | undefined;
@@ -546,69 +501,7 @@ export type DailyAchievementNotificationDto = Message<"hagicode.hero.v1.DailyAch
  * Use `create(DailyAchievementNotificationDtoSchema)` to create a new message.
  */
 export const DailyAchievementNotificationDtoSchema: GenMessage<DailyAchievementNotificationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 14);
-
-/**
- * @generated from message hagicode.hero.v1.DailyAchievementOnlineGrowthDto
- */
-export type DailyAchievementOnlineGrowthDto = Message<"hagicode.hero.v1.DailyAchievementOnlineGrowthDto"> & {
-  /**
-   * @generated from field: string state = 1;
-   */
-  state: string;
-
-  /**
-   * @generated from field: optional string status = 2;
-   */
-  status?: string | undefined;
-
-  /**
-   * @generated from field: int32 online_minutes_today = 3;
-   */
-  onlineMinutesToday: number;
-
-  /**
-   * @generated from field: int64 earned_today = 4;
-   */
-  earnedToday: bigint;
-
-  /**
-   * @generated from field: int64 daily_cap = 5;
-   */
-  dailyCap: bigint;
-
-  /**
-   * @generated from field: int32 current_milestone_minutes = 6;
-   */
-  currentMilestoneMinutes: number;
-
-  /**
-   * @generated from field: optional int32 next_milestone_minutes = 7;
-   */
-  nextMilestoneMinutes?: number | undefined;
-
-  /**
-   * @generated from field: optional int64 next_reward_amount = 8;
-   */
-  nextRewardAmount?: bigint | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp last_heartbeat_at_utc = 9;
-   */
-  lastHeartbeatAtUtc?: Timestamp | undefined;
-
-  /**
-   * @generated from field: string today_key_utc = 10;
-   */
-  todayKeyUtc: string;
-};
-
-/**
- * Describes the message hagicode.hero.v1.DailyAchievementOnlineGrowthDto.
- * Use `create(DailyAchievementOnlineGrowthDtoSchema)` to create a new message.
- */
-export const DailyAchievementOnlineGrowthDtoSchema: GenMessage<DailyAchievementOnlineGrowthDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 15);
+  messageDesc(file_hagicode_hero_v1_achievements, 12);
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementSnapshotDto
@@ -660,11 +553,6 @@ export type DailyAchievementSnapshotDto = Message<"hagicode.hero.v1.DailyAchieve
   achievements: DailyAchievementItemDto[];
 
   /**
-   * @generated from field: hagicode.hero.v1.DailyAchievementOnlineGrowthDto online_growth = 10;
-   */
-  onlineGrowth?: DailyAchievementOnlineGrowthDto | undefined;
-
-  /**
    * @generated from field: hagicode.hero.v1.DailyAchievementNotificationDto latest_notification = 11;
    */
   latestNotification?: DailyAchievementNotificationDto | undefined;
@@ -695,7 +583,7 @@ export type DailyAchievementSnapshotDto = Message<"hagicode.hero.v1.DailyAchieve
  * Use `create(DailyAchievementSnapshotDtoSchema)` to create a new message.
  */
 export const DailyAchievementSnapshotDtoSchema: GenMessage<DailyAchievementSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 16);
+  messageDesc(file_hagicode_hero_v1_achievements, 13);
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementNotificationDto
@@ -762,7 +650,7 @@ export type GlobalAchievementNotificationDto = Message<"hagicode.hero.v1.GlobalA
  * Use `create(GlobalAchievementNotificationDtoSchema)` to create a new message.
  */
 export const GlobalAchievementNotificationDtoSchema: GenMessage<GlobalAchievementNotificationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 17);
+  messageDesc(file_hagicode_hero_v1_achievements, 14);
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementTrackDto
@@ -879,7 +767,7 @@ export type GlobalAchievementTrackDto = Message<"hagicode.hero.v1.GlobalAchievem
  * Use `create(GlobalAchievementTrackDtoSchema)` to create a new message.
  */
 export const GlobalAchievementTrackDtoSchema: GenMessage<GlobalAchievementTrackDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 18);
+  messageDesc(file_hagicode_hero_v1_achievements, 15);
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementSnapshotDto
@@ -936,7 +824,7 @@ export type GlobalAchievementSnapshotDto = Message<"hagicode.hero.v1.GlobalAchie
  * Use `create(GlobalAchievementSnapshotDtoSchema)` to create a new message.
  */
 export const GlobalAchievementSnapshotDtoSchema: GenMessage<GlobalAchievementSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 19);
+  messageDesc(file_hagicode_hero_v1_achievements, 16);
 
 /**
  * @generated from message hagicode.hero.v1.AchievementEventIngestionResultDto
@@ -958,7 +846,7 @@ export type AchievementEventIngestionResultDto = Message<"hagicode.hero.v1.Achie
  * Use `create(AchievementEventIngestionResultDtoSchema)` to create a new message.
  */
 export const AchievementEventIngestionResultDtoSchema: GenMessage<AchievementEventIngestionResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 20);
+  messageDesc(file_hagicode_hero_v1_achievements, 17);
 
 /**
  * @generated from message hagicode.hero.v1.AchievementEventRequestDto
@@ -1010,106 +898,7 @@ export type AchievementEventRequestDto = Message<"hagicode.hero.v1.AchievementEv
  * Use `create(AchievementEventRequestDtoSchema)` to create a new message.
  */
 export const AchievementEventRequestDtoSchema: GenMessage<AchievementEventRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 21);
-
-/**
- * @generated from message hagicode.hero.v1.HagipowerAutoGrowthStatusDto
- */
-export type HagipowerAutoGrowthStatusDto = Message<"hagicode.hero.v1.HagipowerAutoGrowthStatusDto"> & {
-  /**
-   * @generated from field: string status = 1;
-   */
-  status: string;
-
-  /**
-   * @generated from field: int32 online_minutes_today = 2;
-   */
-  onlineMinutesToday: number;
-
-  /**
-   * @generated from field: int64 earned_today = 3;
-   */
-  earnedToday: bigint;
-
-  /**
-   * @generated from field: int64 daily_cap = 4;
-   */
-  dailyCap: bigint;
-
-  /**
-   * @generated from field: int32 current_milestone_minutes = 5;
-   */
-  currentMilestoneMinutes: number;
-
-  /**
-   * @generated from field: optional int32 next_milestone_minutes = 6;
-   */
-  nextMilestoneMinutes?: number | undefined;
-
-  /**
-   * @generated from field: optional int64 next_reward_amount = 7;
-   */
-  nextRewardAmount?: bigint | undefined;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp last_heartbeat_at_utc = 8;
-   */
-  lastHeartbeatAtUtc?: Timestamp | undefined;
-
-  /**
-   * @generated from field: string today_key_utc = 9;
-   */
-  todayKeyUtc: string;
-};
-
-/**
- * Describes the message hagicode.hero.v1.HagipowerAutoGrowthStatusDto.
- * Use `create(HagipowerAutoGrowthStatusDtoSchema)` to create a new message.
- */
-export const HagipowerAutoGrowthStatusDtoSchema: GenMessage<HagipowerAutoGrowthStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 22);
-
-/**
- * @generated from message hagicode.hero.v1.HagipowerStatusDto
- */
-export type HagipowerStatusDto = Message<"hagicode.hero.v1.HagipowerStatusDto"> & {
-  /**
-   * @generated from field: int64 public_balance = 1;
-   */
-  publicBalance: bigint;
-
-  /**
-   * @generated from field: int64 total_balance = 2;
-   */
-  totalBalance: bigint;
-
-  /**
-   * @generated from field: google.protobuf.Timestamp updated_at_utc = 3;
-   */
-  updatedAtUtc?: Timestamp | undefined;
-
-  /**
-   * @generated from field: int64 daily_consumed_amount = 4;
-   */
-  dailyConsumedAmount: bigint;
-
-  /**
-   * @generated from field: string today_key_utc = 5;
-   */
-  todayKeyUtc: string;
-
-  /**
-   * @generated from field: hagicode.hero.v1.HagipowerAutoGrowthStatusDto viewer_auto_growth = 6;
-   */
-  viewerAutoGrowth?: HagipowerAutoGrowthStatusDto | undefined;
-};
-
-/**
- * Describes the message hagicode.hero.v1.HagipowerStatusDto.
- * Use `create(HagipowerStatusDtoSchema)` to create a new message.
- */
-export const HagipowerStatusDtoSchema: GenMessage<HagipowerStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 23);
+  messageDesc(file_hagicode_hero_v1_achievements, 18);
 
 /**
  * @generated from message hagicode.hero.v1.UserPointsSnapshotDto
@@ -1141,7 +930,7 @@ export type UserPointsSnapshotDto = Message<"hagicode.hero.v1.UserPointsSnapshot
  * Use `create(UserPointsSnapshotDtoSchema)` to create a new message.
  */
 export const UserPointsSnapshotDtoSchema: GenMessage<UserPointsSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 24);
+  messageDesc(file_hagicode_hero_v1_achievements, 19);
 
 /**
  * @generated from service hagicode.hero.v1.HeroAchievementsService
@@ -1170,14 +959,6 @@ export const HeroAchievementsService: GenService<{
     methodKind: "unary";
     input: typeof GetGlobalAchievementsRequestSchema;
     output: typeof GetGlobalAchievementsResponseSchema;
-  },
-  /**
-   * @generated from rpc hagicode.hero.v1.HeroAchievementsService.GetHagipowerStatus
-   */
-  getHagipowerStatus: {
-    methodKind: "unary";
-    input: typeof GetHagipowerStatusRequestSchema;
-    output: typeof GetHagipowerStatusResponseSchema;
   },
   /**
    * @generated from rpc hagicode.hero.v1.HeroAchievementsService.GetUserPoints

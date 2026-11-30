@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/session/v1/session_workspace.proto.
  */
 export const file_hagicode_session_v1_session_workspace: GenFile = /*@__PURE__*/
-  fileDesc("CitoYWdpY29kZS9zZXNzaW9uL3YxL3Nlc3Npb25fd29ya3NwYWNlLnByb3RvEhNoYWdpY29kZS5zZXNzaW9uLnYxIrgBCh5PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRITCgZ0YXJnZXQYAiABKAlIAIgBARIRCgRwYXRoGAMgASgJSAGIAQESJwoaY3VycmVudF9pbnRlcmZhY2VfbGFuZ3VhZ2UYBCABKAlIAogBAUIJCgdfdGFyZ2V0QgcKBV9wYXRoQh0KG19jdXJyZW50X2ludGVyZmFjZV9sYW5ndWFnZSJlCh9PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlc3BvbnNlEkIKBnJlc3VsdBgBIAEoCzIyLmhhZ2ljb2RlLnNlc3Npb24udjEuVnNDb2RlU2VydmVyTGF1bmNoUmVzcG9uc2VEdG8iSgodR2V0U2Vzc2lvbk9wZW5TcGVjRmlsZVJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRIVCg1yZWxhdGl2ZV9wYXRoGAIgASgJIl4KHkdldFNlc3Npb25PcGVuU3BlY0ZpbGVSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TcGVjRmlsZVJlc3BvbnNlRHRvIiwKFlVwZGF0ZUNlc3Npb25JZFJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJUChdVcGRhdGVDZXNzaW9uSWRSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5zZXNzaW9uLnYxLkNlc3Npb25JZFJlc3BvbnNlRHRvInIKGkNvcnJlY3RQcm9wb3NhbE5hbWVSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSQAoEYm9keRgCIAEoCzIyLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlcXVlc3REdG8iYgobQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlEkMKBnJlc3VsdBgBIAEoCzIzLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlRHRvIk0KG09wZW5TZXNzaW9uTG9jYWxQYXRoUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEgwKBHBhdGgYAiABKAkSDAoEbW9kZRgDIAEoCSIeChxPcGVuU2Vzc2lvbkxvY2FsUGF0aFJlc3BvbnNlIp8EChxWc0NvZGVTZXJ2ZXJSdW50aW1lU3RhdHVzRHRvEg4KBnN0YXR1cxgBIAEoCRIbChNhY3RpdmVfY2FwYWJpbGl0aWVzGAIgAygJEhEKBGhvc3QYAyABKAlIAIgBARIcCg9jb25maWd1cmVkX3BvcnQYBCABKAVIAYgBARIbCg5lZmZlY3RpdmVfcG9ydBgFIAEoBUgCiAEBEhUKCGJhc2VfdXJsGAYgASgJSAOIAQESFgoJYXV0aF9tb2RlGAcgASgJSASIAQESEwoGc291cmNlGAggASgJSAWIAQESFQoNc291cmNlX2xvY2tlZBgJIAEoCBISCgpoYXNfc2VjcmV0GAogASgIEhoKDXNlY3JldF9zb3VyY2UYCyABKAlIBogBARI5ChVsYXN0X2F0dGVtcHRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhcKCmxhc3RfZXJyb3IYDSABKAlIB4gBARIbCg5zdGF0dXNfbWVzc2FnZRgOIAEoCUgIiAEBQgcKBV9ob3N0QhIKEF9jb25maWd1cmVkX3BvcnRCEQoPX2VmZmVjdGl2ZV9wb3J0QgsKCV9iYXNlX3VybEIMCgpfYXV0aF9tb2RlQgkKB19zb3VyY2VCEAoOX3NlY3JldF9zb3VyY2VCDQoLX2xhc3RfZXJyb3JCEQoPX3N0YXR1c19tZXNzYWdlIpwCCh1Wc0NvZGVTZXJ2ZXJMYXVuY2hSZXNwb25zZUR0bxISCgpsYXVuY2hfdXJsGAEgASgJEh0KEGNvbm5lY3Rpb25fdG9rZW4YAiABKAlIAIgBARIRCglvcGVuX21vZGUYAyABKAkSQgoHcnVudGltZRgEIAEoCzIxLmhhZ2ljb2RlLnNlc3Npb24udjEuVnNDb2RlU2VydmVyUnVudGltZVN0YXR1c0R0bxIYCgtpbnN0YW5jZV9pZBgFIAEoCUgBiAEBEjIKDmV4cGlyZXNfYXRfdXRjGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEITChFfY29ubmVjdGlvbl90b2tlbkIOCgxfaW5zdGFuY2VfaWQitAEKF09wZW5TcGVjRmlsZVJlc3BvbnNlRHRvEg8KB2NvbnRlbnQYASABKAkSEwoLaXNfYXJjaGl2ZWQYAiABKAgSMQoNYXJjaGl2ZWRfZGF0ZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAoNdGFza19wcm9ncmVzcxgEIAEoCzIpLmhhZ2ljb2RlLnNlc3Npb24udjEuT3BlblNwZWNUYXNrUHJvZ3Jlc3MiKgoUQ2Vzc2lvbklkUmVzcG9uc2VEdG8SEgoKY2Vzc2lvbl9pZBgBIAEoCSK3AQoeQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlRHRvEhIKCnNlc3Npb25faWQYASABKAkSHgoRb2xkX3Byb3Bvc2FsX25hbWUYAiABKAlIAIgBARIZChFuZXdfcHJvcG9zYWxfbmFtZRgDIAEoCRIwCgxjb3JyZWN0ZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQhQKEl9vbGRfcHJvcG9zYWxfbmFtZSJVCh1Db3JyZWN0UHJvcG9zYWxOYW1lUmVxdWVzdER0bxIZChFuZXdfcHJvcG9zYWxfbmFtZRgBIAEoCRIZChFjb3JyZWN0aW9uX21ldGhvZBgCIAEoCTKJBQoXU2Vzc2lvbldvcmtzcGFjZVNlcnZpY2UShAEKF09wZW5TZXNzaW9uSW5Db2RlU2VydmVyEjMuaGFnaWNvZGUuc2Vzc2lvbi52MS5PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlcXVlc3QaNC5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TZXNzaW9uSW5Db2RlU2VydmVyUmVzcG9uc2USgQEKFkdldFNlc3Npb25PcGVuU3BlY0ZpbGUSMi5oYWdpY29kZS5zZXNzaW9uLnYxLkdldFNlc3Npb25PcGVuU3BlY0ZpbGVSZXF1ZXN0GjMuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uT3BlblNwZWNGaWxlUmVzcG9uc2USbAoPVXBkYXRlQ2Vzc2lvbklkEisuaGFnaWNvZGUuc2Vzc2lvbi52MS5VcGRhdGVDZXNzaW9uSWRSZXF1ZXN0GiwuaGFnaWNvZGUuc2Vzc2lvbi52MS5VcGRhdGVDZXNzaW9uSWRSZXNwb25zZRJ4ChNDb3JyZWN0UHJvcG9zYWxOYW1lEi8uaGFnaWNvZGUuc2Vzc2lvbi52MS5Db3JyZWN0UHJvcG9zYWxOYW1lUmVxdWVzdBowLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlEnsKFE9wZW5TZXNzaW9uTG9jYWxQYXRoEjAuaGFnaWNvZGUuc2Vzc2lvbi52MS5PcGVuU2Vzc2lvbkxvY2FsUGF0aFJlcXVlc3QaMS5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TZXNzaW9uTG9jYWxQYXRoUmVzcG9uc2VCKaoCJlBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5TZXNzaW9uLlYxYgZwcm90bzM", [file_google_protobuf_timestamp, file_hagicode_session_v1_sessions]);
+  fileDesc("CitoYWdpY29kZS9zZXNzaW9uL3YxL3Nlc3Npb25fd29ya3NwYWNlLnByb3RvEhNoYWdpY29kZS5zZXNzaW9uLnYxIrgBCh5PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRITCgZ0YXJnZXQYAiABKAlIAIgBARIRCgRwYXRoGAMgASgJSAGIAQESJwoaY3VycmVudF9pbnRlcmZhY2VfbGFuZ3VhZ2UYBCABKAlIAogBAUIJCgdfdGFyZ2V0QgcKBV9wYXRoQh0KG19jdXJyZW50X2ludGVyZmFjZV9sYW5ndWFnZSJlCh9PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlc3BvbnNlEkIKBnJlc3VsdBgBIAEoCzIyLmhhZ2ljb2RlLnNlc3Npb24udjEuVnNDb2RlU2VydmVyTGF1bmNoUmVzcG9uc2VEdG8iSgodR2V0U2Vzc2lvbk9wZW5TcGVjRmlsZVJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCRIVCg1yZWxhdGl2ZV9wYXRoGAIgASgJIl4KHkdldFNlc3Npb25PcGVuU3BlY0ZpbGVSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TcGVjRmlsZVJlc3BvbnNlRHRvIiwKFlVwZGF0ZUNlc3Npb25JZFJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJUChdVcGRhdGVDZXNzaW9uSWRSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5zZXNzaW9uLnYxLkNlc3Npb25JZFJlc3BvbnNlRHRvInIKGkNvcnJlY3RQcm9wb3NhbE5hbWVSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSQAoEYm9keRgCIAEoCzIyLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlcXVlc3REdG8iYgobQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlEkMKBnJlc3VsdBgBIAEoCzIzLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlRHRvIk0KG09wZW5TZXNzaW9uTG9jYWxQYXRoUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEgwKBHBhdGgYAiABKAkSDAoEbW9kZRgDIAEoCSIeChxPcGVuU2Vzc2lvbkxvY2FsUGF0aFJlc3BvbnNlIp8EChxWc0NvZGVTZXJ2ZXJSdW50aW1lU3RhdHVzRHRvEg4KBnN0YXR1cxgBIAEoCRIbChNhY3RpdmVfY2FwYWJpbGl0aWVzGAIgAygJEhEKBGhvc3QYAyABKAlIAIgBARIcCg9jb25maWd1cmVkX3BvcnQYBCABKAVIAYgBARIbCg5lZmZlY3RpdmVfcG9ydBgFIAEoBUgCiAEBEhUKCGJhc2VfdXJsGAYgASgJSAOIAQESFgoJYXV0aF9tb2RlGAcgASgJSASIAQESEwoGc291cmNlGAggASgJSAWIAQESFQoNc291cmNlX2xvY2tlZBgJIAEoCBISCgpoYXNfc2VjcmV0GAogASgIEhoKDXNlY3JldF9zb3VyY2UYCyABKAlIBogBARI5ChVsYXN0X2F0dGVtcHRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhcKCmxhc3RfZXJyb3IYDSABKAlIB4gBARIbCg5zdGF0dXNfbWVzc2FnZRgOIAEoCUgIiAEBQgcKBV9ob3N0QhIKEF9jb25maWd1cmVkX3BvcnRCEQoPX2VmZmVjdGl2ZV9wb3J0QgsKCV9iYXNlX3VybEIMCgpfYXV0aF9tb2RlQgkKB19zb3VyY2VCEAoOX3NlY3JldF9zb3VyY2VCDQoLX2xhc3RfZXJyb3JCEQoPX3N0YXR1c19tZXNzYWdlIpwCCh1Wc0NvZGVTZXJ2ZXJMYXVuY2hSZXNwb25zZUR0bxISCgpsYXVuY2hfdXJsGAEgASgJEh0KEGNvbm5lY3Rpb25fdG9rZW4YAiABKAlIAIgBARIRCglvcGVuX21vZGUYAyABKAkSQgoHcnVudGltZRgEIAEoCzIxLmhhZ2ljb2RlLnNlc3Npb24udjEuVnNDb2RlU2VydmVyUnVudGltZVN0YXR1c0R0bxIYCgtpbnN0YW5jZV9pZBgFIAEoCUgBiAEBEjIKDmV4cGlyZXNfYXRfdXRjGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEITChFfY29ubmVjdGlvbl90b2tlbkIOCgxfaW5zdGFuY2VfaWQitAEKF09wZW5TcGVjRmlsZVJlc3BvbnNlRHRvEg8KB2NvbnRlbnQYASABKAkSEwoLaXNfYXJjaGl2ZWQYAiABKAgSMQoNYXJjaGl2ZWRfZGF0ZRgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAoNdGFza19wcm9ncmVzcxgEIAEoCzIpLmhhZ2ljb2RlLnNlc3Npb24udjEuT3BlblNwZWNUYXNrUHJvZ3Jlc3MiKgoUQ2Vzc2lvbklkUmVzcG9uc2VEdG8SEgoKY2Vzc2lvbl9pZBgBIAEoCSK3AQoeQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlRHRvEhIKCnNlc3Npb25faWQYASABKAkSHgoRb2xkX3Byb3Bvc2FsX25hbWUYAiABKAlIAIgBARIZChFuZXdfcHJvcG9zYWxfbmFtZRgDIAEoCRIwCgxjb3JyZWN0ZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQhQKEl9vbGRfcHJvcG9zYWxfbmFtZSJVCh1Db3JyZWN0UHJvcG9zYWxOYW1lUmVxdWVzdER0bxIZChFuZXdfcHJvcG9zYWxfbmFtZRgBIAEoCRIZChFjb3JyZWN0aW9uX21ldGhvZBgCIAEoCSIzCh1HZXRTZXNzaW9uQ2hhbmdlZEZpbGVzUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJIl0KHkdldFNlc3Npb25DaGFuZ2VkRmlsZXNSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5zZXNzaW9uLnYxLlNlc3Npb25DaGFuZ2VkRmlsZXNEdG8ifQoWU2Vzc2lvbkNoYW5nZWRGaWxlc0R0bxISCgpzZXNzaW9uX2lkGAEgASgJEhAKCHJldmlzaW9uGAIgASgDEj0KBWl0ZW1zGAMgAygLMi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uQ2hhbmdlZEZpbGVJdGVtRHRvIq0CChlTZXNzaW9uQ2hhbmdlZEZpbGVJdGVtRHRvEgwKBHBhdGgYASABKAkSDwoHbGFzdF9vcBgCIAEoCRISCgplZGl0X2NvdW50GAMgASgFEjMKD2xhc3RfY2hhbmdlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGAoQbGFzdF90b29sX3VzZV9pZBgFIAEoCRIYCgthZGRlZF9saW5lcxgGIAEoBUgAiAEBEhoKDXJlbW92ZWRfbGluZXMYByABKAVIAYgBARIfChJwYXJlbnRfdG9vbF91c2VfaWQYCCABKAlIAogBAUIOCgxfYWRkZWRfbGluZXNCEAoOX3JlbW92ZWRfbGluZXNCFQoTX3BhcmVudF90b29sX3VzZV9pZCJQChlHZXRTZXNzaW9uRmlsZURpZmZSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSDAoEcGF0aBgCIAEoCRIRCglmdWxsX2ZpbGUYAyABKAgiVQoaR2V0U2Vzc2lvbkZpbGVEaWZmUmVzcG9uc2USNwoGcmVzdWx0GAEgASgLMicuaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uRmlsZURpZmZEdG8igAEKElNlc3Npb25GaWxlRGlmZkR0bxIMCgRwYXRoGAEgASgJEg4KBnN0YXR1cxgCIAEoCRIMCgRkaWZmGAMgASgJEhMKC2FkZGVkX2xpbmVzGAQgASgFEhUKDXJlbW92ZWRfbGluZXMYBSABKAUSEgoKc2l6ZV9ieXRlcxgGIAEoAzKEBwoXU2Vzc2lvbldvcmtzcGFjZVNlcnZpY2UShAEKF09wZW5TZXNzaW9uSW5Db2RlU2VydmVyEjMuaGFnaWNvZGUuc2Vzc2lvbi52MS5PcGVuU2Vzc2lvbkluQ29kZVNlcnZlclJlcXVlc3QaNC5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TZXNzaW9uSW5Db2RlU2VydmVyUmVzcG9uc2USgQEKFkdldFNlc3Npb25PcGVuU3BlY0ZpbGUSMi5oYWdpY29kZS5zZXNzaW9uLnYxLkdldFNlc3Npb25PcGVuU3BlY0ZpbGVSZXF1ZXN0GjMuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uT3BlblNwZWNGaWxlUmVzcG9uc2USbAoPVXBkYXRlQ2Vzc2lvbklkEisuaGFnaWNvZGUuc2Vzc2lvbi52MS5VcGRhdGVDZXNzaW9uSWRSZXF1ZXN0GiwuaGFnaWNvZGUuc2Vzc2lvbi52MS5VcGRhdGVDZXNzaW9uSWRSZXNwb25zZRJ4ChNDb3JyZWN0UHJvcG9zYWxOYW1lEi8uaGFnaWNvZGUuc2Vzc2lvbi52MS5Db3JyZWN0UHJvcG9zYWxOYW1lUmVxdWVzdBowLmhhZ2ljb2RlLnNlc3Npb24udjEuQ29ycmVjdFByb3Bvc2FsTmFtZVJlc3BvbnNlEnsKFE9wZW5TZXNzaW9uTG9jYWxQYXRoEjAuaGFnaWNvZGUuc2Vzc2lvbi52MS5PcGVuU2Vzc2lvbkxvY2FsUGF0aFJlcXVlc3QaMS5oYWdpY29kZS5zZXNzaW9uLnYxLk9wZW5TZXNzaW9uTG9jYWxQYXRoUmVzcG9uc2USgQEKFkdldFNlc3Npb25DaGFuZ2VkRmlsZXMSMi5oYWdpY29kZS5zZXNzaW9uLnYxLkdldFNlc3Npb25DaGFuZ2VkRmlsZXNSZXF1ZXN0GjMuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uQ2hhbmdlZEZpbGVzUmVzcG9uc2USdQoSR2V0U2Vzc2lvbkZpbGVEaWZmEi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uRmlsZURpZmZSZXF1ZXN0Gi8uaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uRmlsZURpZmZSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlNlc3Npb24uVjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_hagicode_session_v1_sessions]);
 
 /**
  * @generated from message hagicode.session.v1.OpenSessionInCodeServerRequest
@@ -445,6 +445,215 @@ export const CorrectProposalNameRequestDtoSchema: GenMessage<CorrectProposalName
   messageDesc(file_hagicode_session_v1_session_workspace, 15);
 
 /**
+ * @generated from message hagicode.session.v1.GetSessionChangedFilesRequest
+ */
+export type GetSessionChangedFilesRequest = Message<"hagicode.session.v1.GetSessionChangedFilesRequest"> & {
+  /**
+   * @generated from field: string session_id = 1;
+   */
+  sessionId: string;
+};
+
+/**
+ * Describes the message hagicode.session.v1.GetSessionChangedFilesRequest.
+ * Use `create(GetSessionChangedFilesRequestSchema)` to create a new message.
+ */
+export const GetSessionChangedFilesRequestSchema: GenMessage<GetSessionChangedFilesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 16);
+
+/**
+ * @generated from message hagicode.session.v1.GetSessionChangedFilesResponse
+ */
+export type GetSessionChangedFilesResponse = Message<"hagicode.session.v1.GetSessionChangedFilesResponse"> & {
+  /**
+   * @generated from field: hagicode.session.v1.SessionChangedFilesDto result = 1;
+   */
+  result?: SessionChangedFilesDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.session.v1.GetSessionChangedFilesResponse.
+ * Use `create(GetSessionChangedFilesResponseSchema)` to create a new message.
+ */
+export const GetSessionChangedFilesResponseSchema: GenMessage<GetSessionChangedFilesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 17);
+
+/**
+ * @generated from message hagicode.session.v1.SessionChangedFilesDto
+ */
+export type SessionChangedFilesDto = Message<"hagicode.session.v1.SessionChangedFilesDto"> & {
+  /**
+   * @generated from field: string session_id = 1;
+   */
+  sessionId: string;
+
+  /**
+   * @generated from field: int64 revision = 2;
+   */
+  revision: bigint;
+
+  /**
+   * @generated from field: repeated hagicode.session.v1.SessionChangedFileItemDto items = 3;
+   */
+  items: SessionChangedFileItemDto[];
+};
+
+/**
+ * Describes the message hagicode.session.v1.SessionChangedFilesDto.
+ * Use `create(SessionChangedFilesDtoSchema)` to create a new message.
+ */
+export const SessionChangedFilesDtoSchema: GenMessage<SessionChangedFilesDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 18);
+
+/**
+ * @generated from message hagicode.session.v1.SessionChangedFileItemDto
+ */
+export type SessionChangedFileItemDto = Message<"hagicode.session.v1.SessionChangedFileItemDto"> & {
+  /**
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * @generated from field: string last_op = 2;
+   */
+  lastOp: string;
+
+  /**
+   * @generated from field: int32 edit_count = 3;
+   */
+  editCount: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp last_changed_at = 4;
+   */
+  lastChangedAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: string last_tool_use_id = 5;
+   */
+  lastToolUseId: string;
+
+  /**
+   * @generated from field: optional int32 added_lines = 6;
+   */
+  addedLines?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 removed_lines = 7;
+   */
+  removedLines?: number | undefined;
+
+  /**
+   * @generated from field: optional string parent_tool_use_id = 8;
+   */
+  parentToolUseId?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.session.v1.SessionChangedFileItemDto.
+ * Use `create(SessionChangedFileItemDtoSchema)` to create a new message.
+ */
+export const SessionChangedFileItemDtoSchema: GenMessage<SessionChangedFileItemDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 19);
+
+/**
+ * @generated from message hagicode.session.v1.GetSessionFileDiffRequest
+ */
+export type GetSessionFileDiffRequest = Message<"hagicode.session.v1.GetSessionFileDiffRequest"> & {
+  /**
+   * @generated from field: string session_id = 1;
+   */
+  sessionId: string;
+
+  /**
+   * @generated from field: string path = 2;
+   */
+  path: string;
+
+  /**
+   * true: every line of the file is context, not only the changed hunks
+   *
+   * @generated from field: bool full_file = 3;
+   */
+  fullFile: boolean;
+};
+
+/**
+ * Describes the message hagicode.session.v1.GetSessionFileDiffRequest.
+ * Use `create(GetSessionFileDiffRequestSchema)` to create a new message.
+ */
+export const GetSessionFileDiffRequestSchema: GenMessage<GetSessionFileDiffRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 20);
+
+/**
+ * @generated from message hagicode.session.v1.GetSessionFileDiffResponse
+ */
+export type GetSessionFileDiffResponse = Message<"hagicode.session.v1.GetSessionFileDiffResponse"> & {
+  /**
+   * @generated from field: hagicode.session.v1.SessionFileDiffDto result = 1;
+   */
+  result?: SessionFileDiffDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.session.v1.GetSessionFileDiffResponse.
+ * Use `create(GetSessionFileDiffResponseSchema)` to create a new message.
+ */
+export const GetSessionFileDiffResponseSchema: GenMessage<GetSessionFileDiffResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 21);
+
+/**
+ * @generated from message hagicode.session.v1.SessionFileDiffDto
+ */
+export type SessionFileDiffDto = Message<"hagicode.session.v1.SessionFileDiffDto"> & {
+  /**
+   * normalized path relative to the session root
+   *
+   * @generated from field: string path = 1;
+   */
+  path: string;
+
+  /**
+   * modified | added | untracked | deleted | unchanged | binary | too-large
+   *
+   * @generated from field: string status = 2;
+   */
+  status: string;
+
+  /**
+   * unified diff text; empty for unchanged/binary/too-large
+   *
+   * @generated from field: string diff = 3;
+   */
+  diff: string;
+
+  /**
+   * @generated from field: int32 added_lines = 4;
+   */
+  addedLines: number;
+
+  /**
+   * @generated from field: int32 removed_lines = 5;
+   */
+  removedLines: number;
+
+  /**
+   * diff size in bytes (as seen when too-large)
+   *
+   * @generated from field: int64 size_bytes = 6;
+   */
+  sizeBytes: bigint;
+};
+
+/**
+ * Describes the message hagicode.session.v1.SessionFileDiffDto.
+ * Use `create(SessionFileDiffDtoSchema)` to create a new message.
+ */
+export const SessionFileDiffDtoSchema: GenMessage<SessionFileDiffDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_session_v1_session_workspace, 22);
+
+/**
  * @generated from service hagicode.session.v1.SessionWorkspaceService
  */
 export const SessionWorkspaceService: GenService<{
@@ -489,6 +698,26 @@ export const SessionWorkspaceService: GenService<{
     methodKind: "unary";
     input: typeof OpenSessionLocalPathRequestSchema;
     output: typeof OpenSessionLocalPathResponseSchema;
+  },
+  /**
+   * Reads the recently modified files of a session: the completed edit and write tool calls, newest change first.
+   *
+   * @generated from rpc hagicode.session.v1.SessionWorkspaceService.GetSessionChangedFiles
+   */
+  getSessionChangedFiles: {
+    methodKind: "unary";
+    input: typeof GetSessionChangedFilesRequestSchema;
+    output: typeof GetSessionChangedFilesResponseSchema;
+  },
+  /**
+   * Reads the Git diff of one file changed in a session, against HEAD. Read-only.
+   *
+   * @generated from rpc hagicode.session.v1.SessionWorkspaceService.GetSessionFileDiff
+   */
+  getSessionFileDiff: {
+    methodKind: "unary";
+    input: typeof GetSessionFileDiffRequestSchema;
+    output: typeof GetSessionFileDiffResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_session_v1_session_workspace, 0);
