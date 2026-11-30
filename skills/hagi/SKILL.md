@@ -1,6 +1,6 @@
 ---
 name: hagi
-description: Use when the user wants to run, verify, or update the HagiCode CLI against the Hagi API, use local Saga initialization, creation, checks, writes, or read-only queries, or asks about their own projects, proposals, chat sessions, vaults, scheduled plans, or installed skills, including user skills versus built-in skills and enabling or disabling a built-in skill. Also covers the OpenSpec workflow behind proposal commands and Super Commit, which commits a code repository through a HagiTask session. Keep package-first command guidance primary, then follow the Saga, proposal, local development, and validation references as needed. Inside a HagiCode session, read the session-data reference first for questions about the user's own data.
+description: Use when the user wants to run, verify, or update the HagiCode CLI against the Hagi API, use local Saga initialization, creation, checks, writes, or read-only queries, or asks about their own projects, proposals, chat sessions, vaults, scheduled plans, or installed skills, including user skills versus built-in skills and enabling or disabling a built-in skill. Also covers the OpenSpec workflow behind proposal commands and Super Commit, which commits a code repository through a HagiTask session. Also covers the personal Scrum: the Backlog of items, Sprints, and the `hagi scrum` brief, claim, status, close and archive commands. Keep package-first command guidance primary, then follow the Saga, proposal, local development, and validation references as needed. Inside a HagiCode session, read the session-data reference first for questions about the user's own data.
 ---
 
 # Hagi
@@ -17,6 +17,7 @@ Use this skill when the user asks to:
 - explain or execute `project`, `proposal`, `chat`, `hagitask`, `vault`, `plan`, `skills`, or `saga` commands
 - explain the OpenSpec workflow behind `proposal` commands, which stage each command starts, or how to follow a run until it settles
 - take turns on a shared resource (a game server, a test environment) with other agents through `hagi agent lock`
+- read the personal Scrum (the Backlog, items, Sprints and the brief), or claim, update, close or archive a Scrum item through `hagi scrum`
 - run, explain or check a Super Commit, which commits the uncommitted changes of a code repository through a HagiTask session
 - inspect CLI flags, environment variables, exit codes, or JSON automation behavior
 - validate proposal-session flows against a backend API
@@ -44,6 +45,7 @@ Use this skill when the user asks to:
 8. Local Saga initialization, creation, list, status, item queries, marking a planning session (`mark`), ownership, checks, freeze, ticks, status writes, amendments, archive, or creating and recording Saga Worker sessions (`session create`) -> read [`references/saga.md`](references/saga.md)
 9. A shared resource that other agents also use, or any `hagi agent lock` command -> read [`references/resource-lock.md`](references/resource-lock.md)
 10. Editing a project's `.hagicode/monospecs.yaml` directly (initialize it, add repositories from URLs, reorder them with `ui.collapseToMore`) -> use the built-in `monospecs` skill. Use `hagi project monospecs ...` instead when the backend should read, write or clone for the project (see [`references/cli-usage.md`](references/cli-usage.md#monospecs-commands))
+11. The personal Scrum: the brief before starting work, the Backlog, items, initiatives, Sprints, the event feed, or any `hagi scrum` command -> read [`references/scrum.md`](references/scrum.md) before the first write
 
 When `hagi` is loaded as a built-in skill inside a HagiCode session, read item 7 first for any question about the user's own data or skills, before the other references.
 
@@ -90,8 +92,11 @@ The current top-level command families are:
 - `skills`
 - `agent`
 - `saga`
+- `scrum`
 
 `hagi saga` provides `init`, `new`, `list`, `status`, and `items`, plus `mark`, which marks a planning session as the Saga master (`saga.id` and `saga.role=master`) without taking ownership, and the write and check commands `claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, and `archive`, `session create`, which creates a Saga Worker chat session and records it; `session list`, which reads the Worker records without a token; and `log append`, which appends one line to the orchestrator log under the execution token. Mutating commands take `--token` or `SAGA_EXECUTION_TOKEN`; `session create` takes only `SAGA_EXECUTION_TOKEN`. With `--path`, these operate on host-local files without reading backend configuration or calling the API, except `session create`, which calls the backend to find the registered project; `--project-id` resolves a project through the backend. Creating a Worker changes state, so run `session create` only when the user or a Saga run explicitly asks for it. See [`references/saga.md`](references/saga.md) for initialization, creation, offline behavior, and read-only query guarantees.
+
+`hagi scrum` runs the personal Scrum: `brief`, `backlog`, `initiative`, `item`, `sprint`, `settings`, `feed` and `check`. Read the brief (`hagi scrum brief`) before starting work; the reads never change anything, and every write goes through the backend and is recorded in the feed with the actor. Scrum has no delete command. See [`references/scrum.md`](references/scrum.md) for when to use it, the item, proposal and Saga split, and the command reference.
 
 `project repositories --id <project-id>` is read-only. It lists one project's repositories with each path relative to the project root (for example `repos/cli`). Those paths are the values a proposal's `Repository scope` names; see [`references/proposal-flow.md`](references/proposal-flow.md#repository-scope).
 
@@ -128,6 +133,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/openspec-workflow.md`](references/openspec-workflow.md) - the OpenSpec stage each proposal command starts, stage boundaries, who drives each step, and the monitoring rule
 - [`references/super-commit.md`](references/super-commit.md) - Super Commit: starting it by prompt id, its options, result reading and the explicit-request rule
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
+- [`references/scrum.md`](references/scrum.md) - the personal Scrum: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi scrum` command
 - [`references/saga.md`](references/saga.md) - local initialization, creation, ownership, checks, Saga writes, Saga Worker sessions (`session create`), and read-only queries
 - [`references/local-development.md`](references/local-development.md) - maintainer-only development, build, and repository internals
 - [`references/validation.md`](references/validation.md) - targeted verification after documentation or code changes
