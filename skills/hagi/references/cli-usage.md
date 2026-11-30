@@ -101,7 +101,7 @@ hagi
 |-- hagitask  list | schema | create | send | get | messages | answer
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger
 |-- skills    local list | enable | disable
-|-- hero      list [--json]
+|-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>]
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
@@ -411,14 +411,38 @@ hagi agent lock list --prefix eu-1/
 
 ## Hero commands
 
-`hagi hero list` reads the Heroes the backend supports now and prints the ones a chat can run with: enabled, and neither built in nor read only. These are the Heroes `--hero <name-or-id>` accepts. It is read-only.
+Every `hero` command takes its Hero as `--hero <name-or-id>`. A GUID (any letter case) is read as a Hero id; any other nonblank value is a name, matched without regard to case against every Hero, built-in ones included. A blank value is exit `2`, sent nothing. A name that matches no Hero is exit `24`. A name that matches two or more Heroes is exit `2`, changes nothing, and prints the id of each match: rerun with one of those ids.
 
-```bash
-hagi hero list --json
-```
+Every command supports `--json`. In `--json` mode stdout is one JSON document and nothing else.
 
-- `--json` prints `{ heroes: [{ heroId, name, executorType }] }`. The human view prints one line per Hero: name, `heroId`, executor type.
-- An empty list means no Hero can run a chat right now. Do not pick a Hero for the user in that case.
+### Reading
+
+- `hero list` lists the Heroes a chat can run with: enabled, and neither built in nor read only. These are the Heroes `--hero` accepts for a chat. `--json` prints `{ heroes: [{ heroId, name, executorType }] }`. An empty list means no Hero can run a chat right now; do not pick a Hero for the user in that case.
+- `hero list --all` lists every Hero the backend returns. `--json` prints `{ heroes: [{ heroId, name, executorType, isEnabled, isBuiltIn, isReadOnly }] }`.
+- `hero get --hero <ref>` prints one Hero: its id, executor type, enabled, built-in and read-only flags, sort order, AgentCLI and model equipment, style, soul, description, and its own skill states. `--json` prints `{ hero: {...} }`.
+- `hero equipment list` prints the AgentCLIs and, under each, the models the Hero system settings offer. The `--cli` and `--model` values that `create` takes are the ids printed here. `--json` prints `{ agentClis: [{ id, name, family, providerType, isEnabled, isCliAvailable, models: [...] }] }`.
+
+### Writing
+
+- `hero create --name <name> --cli <equipment-id> --model <equipment-id> [--description <text>] [--disabled] [--sort-order <n>] [--soul-catalog-id <id>]` creates one Hero. The three required options are checked before any backend call; the command never invents equipment ids. The executor type comes from the chosen AgentCLI in the settings, so an `--cli` id the settings do not list is exit `2` with the ids to use. A Hero is enabled unless `--disabled` is given. `--json` prints `{ created: { heroId, name } }`.
+- `hero batch-create --count <n> --cli <equipment-id> --model <equipment-id> [--name <name>]...` creates `n` Heroes, from `1` to `10`, one line per Hero. Repeat `--name` to pass names; without it the backend picks them. `--json` prints `{ created: [{ heroId, name }] }`.
+- `hero update --hero <ref> [--name <name>] [--description <text>] [--enable | --disable] [--sort-order <n>] [--cli <equipment-id>] [--model <equipment-id>]` changes only the fields you pass. The CLI reads the Hero first and sends every other field back unchanged, so its skill states, traits, soul and avatar stay as they are. With no change option it is exit `2` and nothing is read or sent. `--cli` also sets the executor type. `--json` prints `{ hero: {...} }`.
+- `hero clone --hero <ref>` asks the backend to clone the Hero. `--json` prints `{ cloned: { heroId, name } }`.
+- `hero delete --hero <ref> --yes` deletes the Hero. The Hero's persona files and scenario membership go with it, so `--yes` is required: without it the command exits `2`, prints the Hero's name and id, and deletes nothing. A built-in or read-only Hero is refused by the backend (exit `29`). `--json` prints `{ deleted: { heroId, name } }`.
+
+### Skill states
+
+A skill has one state on each Hero: `enabled`, `disabled`, or `inherit`. `inherit` means the Hero follows the skill's global state and holds no entry for it. The effective state is the Hero's own state when it is `enabled` or `disabled`, and the global state otherwise. Changing a skill applies to agent runs that start afterwards; a run in progress keeps the skills it started with.
+
+- `hero skills list --hero <ref>` prints every skill the Hero can choose for, with columns SKILL, SOURCE, GLOBAL, HERO and EFFECTIVE. A skill marked `(not in catalog)` is one the Hero still holds a state for, but the current catalog no longer ships. `--json` prints `{ hero, skills: [{ slug, name, source, globalState, heroState, effectiveState, inCatalog }] }`.
+- `hero skills train --hero <ref> --skill <slug> [--skill <slug>]...` sets each named skill to `enabled` on this Hero.
+- `hero skills untrain --hero <ref> --skill <slug> [--skill <slug>]...` sets each named skill to `disabled` on this Hero.
+- `hero skills reset --hero <ref> --skill <slug> [--skill <slug>]...` returns each named skill to `inherit`, which removes the Hero's entry.
+- `hero skills reset --hero <ref> --all --yes` returns every skill the Hero has a state for to `inherit`. `--all` without `--yes` is exit `2` and changes nothing.
+
+`train`, `untrain` and `reset` send one patch per call, so several `--skill` options change together. An unknown slug is exit `24`, suggests the closest known slugs, and changes nothing; a call with one unknown slug among valid ones changes nothing either. Each call prints the Hero's own state before and after each slug. `--json` prints `{ hero, changes: [{ slug, from, to }], skills: [...] }`.
+
+A backend that predates skill training answers the skill commands with a message that it is too old for skill training, and exits `30`. The other `hero` commands keep working against it.
 
 ## Usage commands
 
