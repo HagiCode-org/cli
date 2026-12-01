@@ -59,9 +59,9 @@ pnpm run generate:grpc:check
 
 `HAGICODE_PROTO_DIR` points generation at another checkout of the protos.
 
-The DTO types in `src/generated/api/models` are committed and maintained by hand (types only, no REST client). They are no longer
-generated: the backend's OpenAPI document now lists only the retained REST routes, so regenerating from it would delete the
-types of every removed route. When a proto DTO changes, edit or add the matching type there.
+The DTO types in `src/generated/api/models` are committed and maintained by hand (types only, no REST client). They are not
+generated: the backend no longer publishes an OpenAPI/Swagger document, and the few REST routes it still serves (health,
+asset and image downloads, and similar) are not used by the CLI. When a proto DTO changes, edit or add the matching type there.
 
 ## Saga asset bundle
 

@@ -5,6 +5,21 @@ Saga command. A local `--path` is resolved on the CLI host and does not read bac
 The one exception is `session create` (see [Worker sessions](#worker-sessions)), which calls the backend even with `--path`
 to find the registered project.
 
+## Command overview
+
+`hagi saga` provides `init`, `new`, `list`, `status` and `items` (the local `saga init`, `saga new`, `saga list`, `saga status` and `saga items` operations), and `method <name>`, which reads a published method (`goal`, `research`, `acceptance`, `plan`, `run`, `amend`).
+
+It also provides `mark`, which marks a planning session as the Saga master (`saga.id` and `saga.role=master`) without taking ownership, and these write and check commands:
+
+- `claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend` and `archive`
+- `session create`, which creates a Saga Worker chat session and records it
+- `session list`, which reads the Worker records without a token
+- `log append`, which appends one line to the orchestrator log under the execution token
+
+Mutating commands take `--token` or `SAGA_EXECUTION_TOKEN`; `session create` takes only `SAGA_EXECUTION_TOKEN`. With `--path`, these operate on host-local files without reading backend configuration or calling the API, except `session create`, which calls the backend to find the registered project. `--project-id` resolves a project through the backend.
+
+Creating a Worker changes state, so run `session create` only when the user or a Saga run explicitly asks for it.
+
 ## Initialize managed resources
 
 Run `init` before creating a Saga:

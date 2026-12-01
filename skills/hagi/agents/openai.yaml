@@ -1,7 +1,7 @@
 interface:
   display_name: "Hagi CLI"
-  short_description: "Operate the hagi CLI, including local Saga commands, and work with HagiCode data, skills, proposals, and Super Commit."
-  default_prompt: "Use $hagi to operate local Saga init, new, list, status, or items commands and the Saga ownership, check, freeze, tick, set-status, amend, and archive commands; look up HagiCode projects, proposals, sessions, vaults, plans, or skills; follow a proposal's OpenSpec workflow; run a Super Commit; enable or disable a built-in skill; or inspect, run, or update the CLI in repos/cli."
+  short_description: "Use inside HagiCode sessions for the user's own projects, proposals, sessions, vaults, plans, skills, Scrum and Super Commit, and to operate the hagi CLI and local Saga commands. 在 HagiCode 环境中查询我的项目、提案、会话、计划、技能、待办并提交代码。"
+  default_prompt: "Use $hagi whenever you run inside HagiCode (HAGI_SESSION_ID, HAGI_PROJECT_ID or HAGI_API_BASE_URL is set), even if the user does not mention hagi: look up HagiCode projects and their repositories, proposals, sessions, vaults, plans, or skills (我的项目、提案、会话、计划任务、技能); read or update the personal Scrum Backlog and Sprints; run a Super Commit (提交代码); take turns on a shared resource with hagi agent lock; follow a proposal's OpenSpec workflow; enable or disable a built-in skill; run local Saga commands (Saga init, new, list, status, or items commands, plus ownership, check, freeze, tick, set-status, amend, and archive); or inspect, run, or update the CLI in repos/cli."
 
 policy:
   allow_implicit_invocation: true

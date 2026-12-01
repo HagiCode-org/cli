@@ -30,7 +30,7 @@ describe('Saga asset maintenance guidance', () => {
     expect(skillManifest).toContain('local Saga initialization, creation, checks, writes, or read-only queries');
     expect(skillManifest).toContain('`saga init`, `saga new`, `saga list`, `saga status`, or `saga items`');
     expect(skillManifest).toContain('`references/saga.md`');
-    expect(skillManifest).toContain('without reading backend configuration or calling the API');
+    expect(sagaReference).toContain('without reading backend configuration or calling the API');
     expect(skillManifest).toContain('`references/session-data.md`');
     expect(skillManifest).toContain('enable or disable a built-in skill');
     expect(skillManifest).toContain('`references/proposal-flow.md`');
@@ -229,7 +229,7 @@ describe('Saga asset maintenance guidance', () => {
     ]) {
       expect(reference).toContain(detail.replace(/\s+/g, ' '));
     }
-    expect(skillManifest).toContain('`mark`, which marks a planning session as the Saga master');
+    expect(sagaReference).toContain('`mark`, which marks a planning session as the Saga master');
     for (const documentation of [cliUsage, readme]) {
       expect(documentation).toContain('hagi saga mark demo --path "./My Project"');
     }

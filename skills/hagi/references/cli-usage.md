@@ -466,7 +466,7 @@ The saga orchestrator runs this wait before every Worker it dispatches; see [`sa
 
 ## Exit codes
 
-Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of the gRPC status the backend answered with:
+Stable non-zero exits used by the CLI. The CLI talks gRPC-Web only; the HTTP numbers are the equivalents of the gRPC status the backend answered with:
 
 | Exit code | Meaning |
 | --- | --- |

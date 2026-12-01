@@ -201,6 +201,6 @@ When you name the action and its target before running `proposal create`, name i
 | `36` | Question already answered or no longer open | Read the messages again and report the state. Do not answer it again. |
 | `30` | Operation failed: the backend refused a change and returned a result with `succeeded` false, for example `skills local enable` or `disable` on a name that is neither a built-in nor a Self Evolution skill | Quote the backend message from the output and stop. Nothing changed. |
 | `60` | Transport or connection failure | Say the backend is unreachable at the named base URL. Do not retry in a loop, and do not guess another address. |
-| other non-zero | HTTP or unknown error | Quote the error message and stop. |
+| other non-zero | Backend (gRPC status) or unknown error | Quote the error message and stop. |
 
 When a command fails, report the failure. Do not fill the gap with guesses about the user's data.
