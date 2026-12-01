@@ -4,7 +4,8 @@
 List the work items, one line each: `- [ ] <ID> <name> | `. The evidence path is added when an item is ticked.
 
 - Items are small enough to verify with one command, and ordered so that earlier items do not depend on later ones.
-- Keep the list short enough to review (roughly 3 to 15 items). Use the user's work items as a start; add or split items only when needed.
+- Size each item for one implementation Worker, not only for one verification command. An item is one module, or a few closely related files, that a Worker can finish in roughly 100 turns or about two hours. Split an item that changes more than one independent area, or whose name needs "and" to join two results that can be verified separately. A Worker's context is re-read on every turn, so one oversized item costs far more than two small ones, and a Worker that has to compact its context repeatedly loses detail.
+- Keep the list short enough to review (roughly 3 to 15 items); exceed 15 only when the size rule above requires it. Use the user's work items as a start; add or split items only when needed.
 - Do not add items for committing, pushing, opening a pull request, releasing or archiving: they are outside the contract.
 - IDs match the headings of `acceptance.md`.
 - In a revision an item may be added or superseded, never deleted. A superseded item is written without brackets: `- ~ <ID> <name> | superseded in r<N>: <reason>`. A superseded item is not active: it has no node in the graph and no edges.
