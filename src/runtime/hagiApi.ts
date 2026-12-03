@@ -1308,7 +1308,7 @@ export function createGrpcHagiApi(): HagiApi {
           itemId: input.itemId,
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
           outcome: input.outcome,
-          note: input.note,
+          note: input.note ?? '',
           reason: input.reason ?? undefined,
         }),
         mapScrumItemWrite,

@@ -313,7 +313,7 @@ describe('hagi scrum item status, rank, assign and close', () => {
     }
   });
 
-  it('closes with a required outcome and a required note', async () => {
+  it('closes with a required outcome and an optional note', async () => {
     const { dependencies, api } = createDependencies({
       getScrumItem: vi.fn().mockResolvedValue(createScrumItemDetail(createScrumItem('item-1', { revision: 2 }))),
       closeScrumItem: vi.fn().mockResolvedValue(itemWrite({ status: 'closed' })),
@@ -331,14 +331,26 @@ describe('hagi scrum item status, rank, assign and close', () => {
     });
 
     for (const args of [
-      ['item', 'close', 'item-1', '--note', 'x'],
-      ['item', 'close', 'item-1', '--outcome', 'done'],
-      ['item', 'close', 'item-1', '--outcome', 'done', '--note', '  '],
+      ['item', 'close', 'item-1', '--outcome', 'done', '--revision', '2'],
+      ['item', 'close', 'item-1', '--outcome', 'done', '--note', '  ', '--revision', '2'],
     ]) {
-      const fresh = createDependencies({ closeScrumItem: vi.fn() });
-      expect(await runCli(scrum(...args), fresh.dependencies)).toBe(EXIT_CODES.USAGE);
-      expect(fresh.api.closeScrumItem).not.toHaveBeenCalled();
+      const optionalCase = createDependencies({
+        getScrumItem: vi.fn().mockResolvedValue(createScrumItemDetail(createScrumItem('item-1', { revision: 2 }))),
+        closeScrumItem: vi.fn().mockResolvedValue(itemWrite({ status: 'closed' })),
+      });
+      expect(await runCli(scrum(...args), optionalCase.dependencies)).toBe(0);
+      expect(optionalCase.api.closeScrumItem).toHaveBeenCalledWith({
+        actor: HUMAN,
+        itemId: 'item-1',
+        expectedRevision: 2,
+        outcome: 'done',
+        note: '',
+      });
     }
+
+    const missingOutcome = createDependencies({ closeScrumItem: vi.fn() });
+    expect(await runCli(scrum('item', 'close', 'item-1', '--note', 'x'), missingOutcome.dependencies)).toBe(EXIT_CODES.USAGE);
+    expect(missingOutcome.api.closeScrumItem).not.toHaveBeenCalled();
   });
 
   it('reopens with an optional target status', async () => {

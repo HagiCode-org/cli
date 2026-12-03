@@ -449,8 +449,8 @@ export type CloseScrumItemInput = {
   itemId: string;
   expectedRevision: ScrumRevisionInput;
   outcome: string;
-  note: string;
-  /** Why the item is closed, as written. Null or absent: the feed shows the note as the reason. */
+  note?: string | null;
+  /** Why the item is closed, as written. Null or absent: the feed shows the note as the reason when provided. */
   reason?: string | null;
 };
 

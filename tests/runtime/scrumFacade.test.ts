@@ -199,6 +199,12 @@ describe('Scrum facade calls', () => {
       request: { itemId: 'i1', expectedRevision: 4, outcome: 'completed', note: 'merged' },
     });
     expect(write).toEqual({ succeeded: true, conflict: null, item: expect.objectContaining({ id: 'i1', status: 'done' }) });
+
+    await api.closeScrumItem({ actor, itemId: 'i1', expectedRevision: 4, outcome: 'completed' });
+    expect(calls[1]).toMatchObject({
+      method: 'closeScrumItem',
+      request: { itemId: 'i1', expectedRevision: 4, outcome: 'completed', note: '' },
+    });
   });
 
   it('passes a rule refusal through as the error the backend raised', async () => {

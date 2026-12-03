@@ -283,7 +283,7 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
       item
         .command('close <item-id>')
         .description(
-          'Close an item. --outcome says why it ends, --note says what happened in one sentence, and --reason (optional) is the reason the feed shows. Without --reason the feed shows the note.',
+          'Close an item. --outcome says why it ends, --note (optional) says what happened in one sentence, and --reason (optional) is the reason the feed shows. Without --reason the feed shows the note when provided.',
         ),
     ),
   )
@@ -291,11 +291,11 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
       '--outcome <outcome>',
       'Why it ends. A story or task takes done, duplicate, wont-do, deferred or superseded. A bug takes fixed, by-design, cannot-reproduce, external, duplicate or wont-fix.',
     )
-    .option('--note <text>', 'One sentence saying what happened. Required. It is kept on the item as its close note.')
+    .option('--note <text>', 'Optional one-sentence note saying what happened. Kept on the item as its close note.')
     .action(async function scrumItemCloseAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
       // The outcome is checked before anything is read or sent, so a bad value is a usage error even on a closed item.
       const outcome = requireOneOf(options.outcome, '--outcome', SCRUM_CLOSE_OUTCOMES);
-      const note = requireTextOption(options.note, '--note');
+      const note = trimmedOrUndefined(options.note) ?? '';
       const id = requireTextOption(itemId, 'Item ID');
       const context = createCommandContext(this, dependencies);
       const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env);
