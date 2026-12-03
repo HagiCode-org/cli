@@ -15,6 +15,14 @@ describe('hagi skill trigger keywords', () => {
     }
   });
 
+  it('tells the agent to load the skill before reading the file system', () => {
+    expect(description).toMatch(/load this skill FIRST/);
+    expect(description).toMatch(/not from the file system/);
+    for (const word of ['项目有哪些仓库', '进行中的提案', '什么时候触发', '装了哪些技能']) {
+      expect(description, word).toContain(word);
+    }
+  });
+
   it('tells the agent to trigger without the user saying hagi', () => {
     expect(description).toMatch(/proactively/);
     expect(description).toMatch(/never says hagi/);
@@ -41,7 +49,7 @@ describe('hagi skill trigger keywords', () => {
     expect(rules).toBeGreaterThan(proactive);
 
     const body = skill.slice(quickStart, rules);
-    for (const word of ['HAGI_PROJECT_ID', 'hagi scrum brief', 'hagi agent lock acquire', 'auto-compose-commit', 'Change state only when asked']) {
+    for (const word of ['HAGI_PROJECT_ID', 'hagi project repositories', 'hagi proposal list', 'hagi plan list', 'hagi skills local list', 'hagi scrum brief', 'hagi agent lock acquire', 'auto-compose-commit', 'Change state only when asked']) {
       expect(body, word).toContain(word);
     }
   });
