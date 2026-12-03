@@ -37,6 +37,15 @@ export type PCode_Web_Controllers_CreateSessionRequest = {
    * When true, system will automatically generate a meaningful title after description optimization
    */
   isDefaultTitle?: boolean;
+  /**
+   * Whether the submitter asserts that the title and description are already optimized, so the backend
+   * should skip background AI description optimization. Only valid for Proposal sessions.
+   */
+  skipOptimization?: boolean | null;
+  /**
+   * The proposal name (folder name under openspec/changes) to use when optimization is skipped.
+   */
+  proposalName?: string | null;
   executorType?: PCode_Models_AIProviderType;
   gitHubIssue?: PCode_Web_Controllers_GitHubIssueMetadata;
 };

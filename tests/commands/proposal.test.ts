@@ -24,7 +24,7 @@ type StubBackend = {
   url: string;
   calls: Array<{ rpc: string; client: string | null }>;
   /** The OpenSession requests as the backend received them (protobuf messages). */
-  openSessionRequests: Array<{ metadata: Record<string, string> }>;
+  openSessionRequests: Array<{ metadata: Record<string, string>; skipOptimization?: boolean; proposalName?: string }>;
   server: Server;
 };
 const runningBackends: Server[] = [];
@@ -42,8 +42,12 @@ async function stubBackend(session: Record<string, unknown>, openSessionFailure?
     requestPathPrefix: '/grpc',
     routes: router => {
       router.service(SessionsService, {
-        openSession: (request: { body: { metadata: Record<string, string> } }, context: HandlerContext) => {
-          openSessionRequests.push({ metadata: { ...request.body.metadata } });
+        openSession: (request: { body: { metadata: Record<string, string>; skipOptimization?: boolean; proposalName?: string } }, context: HandlerContext) => {
+          openSessionRequests.push({
+            metadata: { ...request.body.metadata },
+            skipOptimization: request.body.skipOptimization,
+            proposalName: request.body.proposalName,
+          });
           if (openSessionFailure) {
             throw openSessionFailure;
           }
@@ -154,6 +158,142 @@ describe('proposal commands over the wire', () => {
     expect(backend.openSessionRequests).toHaveLength(1);
   });
 
+  it('sends skipOptimization on the OpenSession request only when --skip-optimization is given', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal'], createDefaultDependencies(env, captureIo().io))).resolves.toBe(0);
+    await expect(runCli(createArgs, createDefaultDependencies(env, captureIo().io))).resolves.toBe(0);
+
+    expect(backend.openSessionRequests[0].skipOptimization).toBe(true);
+    expect(backend.openSessionRequests[1].skipOptimization).toBeUndefined();
+  });
+
+  it('sends the trimmed --proposal-name with the skip, and no name on the default request', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', '  demo-proposal  '], createDefaultDependencies(env, captureIo().io))).resolves.toBe(0);
+    await expect(runCli(createArgs, createDefaultDependencies(env, captureIo().io))).resolves.toBe(0);
+
+    expect(backend.openSessionRequests[0].proposalName).toBe('demo-proposal');
+    expect(backend.openSessionRequests[1].proposalName).toBeUndefined();
+  });
+
+  it('rejects --skip-optimization without --proposal-name before any request is sent', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const stderr: string[] = [];
+    const io: CliIo = { stdout: () => undefined, stderr: value => { stderr.push(value); } };
+
+    await expect(runCli([...createArgs, '--skip-optimization'], createDefaultDependencies(env, io))).resolves.toBe(EXIT_CODES.USAGE);
+
+    expect(backend.openSessionRequests).toHaveLength(0);
+    expect(stderr.join('')).toContain('--skip-optimization requires --proposal-name <name>');
+  });
+
+  it('rejects a blank --proposal-name with --skip-optimization before any request is sent', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const stderr: string[] = [];
+    const io: CliIo = { stdout: () => undefined, stderr: value => { stderr.push(value); } };
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', '   '], createDefaultDependencies(env, io))).resolves.toBe(EXIT_CODES.USAGE);
+
+    expect(backend.openSessionRequests).toHaveLength(0);
+    expect(stderr.join('')).toContain('--skip-optimization requires --proposal-name <name>');
+  });
+
+  it('rejects --proposal-name without --skip-optimization before any request is sent', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const stderr: string[] = [];
+    const io: CliIo = { stdout: () => undefined, stderr: value => { stderr.push(value); } };
+
+    await expect(runCli([...createArgs, '--proposal-name', 'demo-proposal'], createDefaultDependencies(env, io))).resolves.toBe(EXIT_CODES.USAGE);
+
+    expect(backend.openSessionRequests).toHaveLength(0);
+    expect(stderr.join('')).toContain('--proposal-name is only accepted with --skip-optimization');
+  });
+
+  it('prints that optimization was skipped and the generate next step in human output', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const { io, stdout } = captureIo();
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal'], createDefaultDependencies(env, io))).resolves.toBe(0);
+
+    const output = stdout.join('');
+    expect(output).toContain('Proposal created (optimization skipped)');
+    expect(output).toContain('next');
+    expect(output).toContain('hagi proposal generate --session-id session-2 --proposal-content-language <language>');
+    expect(output).not.toContain('optimize-description');
+  });
+
+  it('prints the default human heading when --skip-optimization is not given', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const { io, stdout } = captureIo();
+
+    await expect(runCli(createArgs, createDefaultDependencies(env, io))).resolves.toBe(0);
+
+    expect(stdout.join('')).toMatch(/^Proposal session created\n/);
+    expect(stdout.join('')).not.toContain('optimization skipped');
+  });
+
+  it('keeps the --json keys with --skip-optimization and omits the skipped heading', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const { io, stdout } = captureIo();
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal', '--json'], createDefaultDependencies(env, io))).resolves.toBe(0);
+
+    const output = stdout.join('');
+    expect(Object.keys(JSON.parse(output))).toEqual(['session', 'nextCommand']);
+    expect(output).not.toContain('optimization skipped');
+  });
+
+  it('combines --skip-optimization with --default-title and --metadata in one request', async () => {
+    const backend = await stubBackend({ ...createWireSession('session-2'), userMetadata: { role: 'worker' } });
+    const env = { HAGI_API_BASE_URL: backend.url };
+
+    await expect(runCli(
+      [...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal', '--metadata', 'role=worker'],
+      createDefaultDependencies(env, captureIo().io),
+    )).resolves.toBe(0);
+
+    expect(backend.openSessionRequests).toHaveLength(1);
+    expect(backend.openSessionRequests[0]).toEqual({ metadata: { role: 'worker' }, skipOptimization: true, proposalName: 'demo-proposal' });
+  });
+
+  it('rejects malformed metadata with --skip-optimization before any request is sent', async () => {
+    const backend = await stubBackend(createWireSession('session-2'));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const stderr: string[] = [];
+    const io: CliIo = { stdout: () => undefined, stderr: value => { stderr.push(value); } };
+
+    await expect(runCli(
+      [...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal', '--metadata', 'role'],
+      createDefaultDependencies(env, io),
+    )).resolves.toBe(EXIT_CODES.USAGE);
+
+    expect(backend.openSessionRequests).toHaveLength(0);
+    expect(stderr.join('')).toContain('--metadata expects key=value');
+  });
+
+  it('shows the backend message when it rejects a --skip-optimization create request', async () => {
+    const message = 'Only Proposal sessions can skip description optimization.';
+    const backend = await stubBackend(createWireSession('session-2'), new ConnectError(message, Code.InvalidArgument));
+    const env = { HAGI_API_BASE_URL: backend.url };
+    const stderr: string[] = [];
+    const io: CliIo = { stdout: () => undefined, stderr: value => { stderr.push(value); } };
+
+    await expect(runCli([...createArgs, '--skip-optimization', '--proposal-name', 'demo-proposal'], createDefaultDependencies(env, io))).resolves.toBe(EXIT_CODES.HTTP_BAD_REQUEST);
+
+    expect(stderr.join('')).toContain(message);
+    expect(backend.openSessionRequests).toHaveLength(1);
+  });
+
   it('keeps the proposal create --json output keys unchanged and free of client or achievement fields', async () => {
     const backend = await stubBackend(createWireSession('session-2'));
     const env = { HAGI_API_BASE_URL: backend.url };
@@ -166,7 +306,7 @@ describe('proposal commands over the wire', () => {
     expect(output).not.toMatch(/client|achievement/i);
   });
 
-  it('keeps the proposal create option list unchanged apart from the metadata options', async () => {
+  it('keeps the proposal create option list unchanged apart from the metadata and skip-optimization options', async () => {
     const env = { HAGI_API_BASE_URL: TEST_BASE_URL };
     const { io, stdout } = captureIo();
 
@@ -182,6 +322,8 @@ describe('proposal commands over the wire', () => {
       '--default-title',
       '--enable-independent-workspace',
       '--base-branch <branch>',
+      '--skip-optimization',
+      '--proposal-name <name>',
       '--metadata <key=value>',
       '--metadata-json <file|->',
       '-h, --help',
