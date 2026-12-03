@@ -184,6 +184,25 @@ hagi proposal messages --session-id <session-id> --last 1 --json
 - `proposal messages --pending-question` prints only the pending question of the session, from the same read; it exits `24` when none is pending. `proposal answer` answers that question. See [Answering a pending question](#answering-a-pending-question).
 - Which stage each command starts, and how to follow a run, is in [openspec-workflow.md](openspec-workflow.md).
 
+### Create with optimization skipped
+
+`proposal create --skip-optimization` moves the new session straight to `Drafting` without the AI description optimization. Use only for text that is already optimized; otherwise omit the flag. With the flag, `--proposal-name <name>` is required, because optimization would otherwise have written the name. The decision rules and examples are in [proposal-flow.md](proposal-flow.md#skipping-optimization).
+
+```bash
+hagi proposal create --project-id <project-id> --chief-complaint "Repository scope
+Writable repositories:
+- repos/web
+Read-only repositories:
+- none
+
+<final, already optimized text>" --title "<title>" --skip-optimization --proposal-name "<proposal-name>" --json
+hagi proposal generate --session-id <session-id> --proposal-content-language <language>
+```
+
+- Sends `skipOptimization` and `proposalName` only when the flag is given. `--skip-optimization` without `--proposal-name <name>` and `--proposal-name` without the flag both fail with a usage error before any request. No AI provider is called, and the title and description are stored as submitted.
+- The session records the `optimizationSkipped` metadata marker. Generation is not started automatically from the CLI; run `proposal generate` next.
+- Human output says `Proposal created (optimization skipped)`. The `--json` output keeps the same keys.
+
 ## Chat reads and message paging
 
 `chat get` is a plain read using the shared session summary: JSON is `{ session }`. It does not start or wait for work. There is no chat `--wait` or `chat answer` command; proposal/HagiTask wait and answer behavior is unchanged.

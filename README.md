@@ -369,6 +369,18 @@ Read-only repositories:
 Tighten the settings page copy" --default-title --metadata role=worker --metadata master="$MASTER_ID" --json
 ```
 
+`proposal create --skip-optimization` skips the background AI description optimization and moves the session straight to `Drafting`, the stage a successful optimization reaches. Use it only for text that is already optimized: the title and description are stored as submitted, no AI provider is called, and the session records an `optimizationSkipped` metadata marker. A skipped session gets no name from optimization, so `--skip-optimization` requires `--proposal-name <name>`; the backend checks its format and uniqueness. `--proposal-name` is rejected without `--skip-optimization`, because optimization writes the name in that case. Automatic generation rules do not change, so run `proposal generate` for the next step. When unsure, omit the flag. The decision rules are in [`skills/hagi/references/proposal-flow.md`](skills/hagi/references/proposal-flow.md#skipping-optimization).
+
+```bash
+hagi proposal create --project-id "$PROJECT_ID" --chief-complaint "Repository scope
+Writable repositories:
+- none
+Read-only repositories:
+- none
+
+Final, already optimized proposal text" --title "Tighten settings page copy" --skip-optimization --proposal-name "tighten-settings-copy" --json
+```
+
 ## Vault Commands
 
 Create a vault with a local folder to browse. The new id is read from `vault.id`:

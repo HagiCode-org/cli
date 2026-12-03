@@ -200,6 +200,61 @@ Tighten the settings page copy" \
 - Metadata is write-once and visible to every reader of the session. Do not put secrets in it.
 - The output `session` object carries `userMetadata` when the session has entries. Read it to confirm the markers were stored.
 
+## Skipping optimization
+
+`proposal create --skip-optimization` skips the background AI description optimization. The session goes straight to `Drafting`, the stage a successful optimization reaches, and the submitted title and description are kept as they are. Only the submitter can know whether the text is final, and the backend does not check it, so the flag is an assertion you make.
+
+A skipped session gets no proposal name from optimization, so the flag must come with `--proposal-name <name>`. Choose the name yourself: it becomes the proposal's folder name under `openspec/changes`, and the backend checks its format and that no other proposal uses it. `--proposal-name` without `--skip-optimization` is a usage error, since optimization already writes the name in that case.
+
+**The default is to omit the flag.** When you are unsure whether the text is optimized, create the proposal without `--skip-optimization`.
+
+| Situation | Decision | Why |
+| --- | --- | --- |
+| The title and description were already produced by an optimization step, a reviewed brief, or an approved spec, and are complete and structured | Skip | An AI rewrite would add cost and could change approved wording |
+| The text is final and must reach the proposal unchanged (for example, repositories and permissions are spelled out and must not be reinterpreted) | Skip | The submitter owns the wording |
+| The submission is a raw idea, a one-line request, rough notes, or an unedited chat excerpt | Do not skip | Optimization turns it into a usable description |
+| The title is missing, a placeholder, or does not match the description | Do not skip | Optimization generates the title and proposal name |
+| The text is not in the intended proposal content language, or mixes languages | Do not skip | Optimization normalizes the content language |
+| The agent is unsure whether the text counts as optimized | Do not skip | The default path is safe and the flag is an explicit assertion |
+
+Skip only when every check passes: the text is already optimized and complete, the title is final, the language is the intended one, and the scope is final. Any doubt means the default path.
+
+Example of a skip, where the text came out of a reviewed optimization and is final:
+
+```bash
+hagi proposal create \
+  --project-id <project-id> \
+  --chief-complaint "Repository scope
+Writable repositories:
+- repos/cli
+Read-only repositories:
+- none
+
+Support --skip-optimization on proposal create. Document the flag next to the command." \
+  --title "Skip optimization on proposal create" \
+  --skip-optimization \
+  --proposal-name "skip-optimization-on-create" \
+  --json
+```
+
+Example of not skipping, where the input is a raw idea that still needs optimization:
+
+```bash
+hagi proposal create \
+  --project-id <project-id> \
+  --chief-complaint "Repository scope
+Writable repositories:
+- repos/cli
+Read-only repositories:
+- none
+
+make the cli faster" \
+  --default-title \
+  --json
+```
+
+After a skipped create, the next step is `hagi proposal generate --session-id <session-id> --proposal-content-language <language>`. The CLI does not start generation on its own.
+
 ## Validation focus
 
 After each lifecycle step:
