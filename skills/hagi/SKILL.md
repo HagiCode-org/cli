@@ -42,7 +42,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 1. Published package usage -> read [`references/cli-usage.md`](references/cli-usage.md)
 2. Explicit proposal lifecycle work -> read [`references/proposal-flow.md`](references/proposal-flow.md)
 3. Which OpenSpec stage a proposal command starts, or following a run to its end -> read [`references/openspec-workflow.md`](references/openspec-workflow.md)
-4. Super Commit, committing a code repository through a HagiTask session -> read [`references/super-commit.md`](references/super-commit.md)
+4. Super Commit, committing a code repository through a HagiTask session -> read [`references/super-commit.md`](references/super-commit.md). Before any commit, push or branch in a MonoSpecs repository, by Super Commit or by plain `git`, use the built-in `repo-workflow` skill to check the repository's `metadata.workflow`
 5. Source-tree development in `repos/cli` -> read [`references/local-development.md`](references/local-development.md)
 6. Post-change validation -> read [`references/validation.md`](references/validation.md)
 7. The user's own data, inside a HagiCode session -> read [`references/session-data.md`](references/session-data.md)
