@@ -224,14 +224,17 @@ For fresh-thread recovery, pass the explicit existing HagiCode session ID, not a
 
 ## Session metadata
 
-`chat create` and `proposal create` take write-once metadata entries. An orchestrator marks the sessions it starts with them, for example a master marker and worker markers, and finds them again through `userMetadata`.
+`chat create`, `proposal create` and `hagitask create` take write-once metadata entries. An orchestrator marks the sessions it starts with them, for example a master marker and worker markers, and finds them again through `userMetadata`.
 
 ```bash
 hagi chat create --title "Master" --project-id <project-id> --metadata role=master --metadata batch=2026-11-07 --json
 hagi chat create --title "Worker 1" --project-id <project-id> --metadata role=worker --metadata master=<master-session-id> --json
 printf '{"role":"worker","master":"<master-session-id>"}' | hagi chat create --title "Worker 2" --project-id <project-id> --metadata-json - --json
 hagi proposal create --project-id <project-id> --chief-complaint "<text>" --default-title --metadata role=worker --metadata master=<master-session-id> --json
+hagi hagitask create --title "Worker 3" --project-id <project-id> --prompt-id <prompt-id> --metadata role=worker --metadata master=<master-session-id> --json
 ```
+
+`hagitask create` has no metadata field in its request, so it writes the entries with one more call after the session is created. If that call fails, the session exists without its metadata and the error names the session id.
 
 - `--metadata key=value` is repeatable. The text is split at the first `=`, so a value may contain `=`.
 - `--metadata-json <file|->` reads a JSON object of string values from a file, or from stdin with `-`. It is repeatable.
