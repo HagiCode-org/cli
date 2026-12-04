@@ -589,4 +589,46 @@ describe('hagi hagitask create (src/commands/hagitask/create.ts)', () => {
       expect(JSON.parse(stdout.join('')).scope).toBeNull();
     });
   });
+
+  describe('metadata', () => {
+    it('writes the --metadata entries to the created session after the create call', async () => {
+      const { dependencies, api } = createDependencies();
+
+      expect(await runCli(create('--prompt-id', 'x.en-US', '--metadata', 'extreme-mode=claude', '--metadata', 'batch=2'), dependencies)).toBe(0);
+      expect(api.createHagiTaskSession).toHaveBeenCalledTimes(1);
+      expect(api.addSessionUserMetadata).toHaveBeenCalledExactlyOnceWith('hagitask-1', { 'extreme-mode': 'claude', batch: '2' });
+    });
+
+    it('merges a --metadata-json file with --metadata entries', async () => {
+      const { dependencies, api } = createDependencies();
+      const path = writeInput('meta.json', '{"master":"abc"}');
+
+      expect(await runCli(create('--prompt-id', 'x.en-US', '--metadata', 'role=worker', '--metadata-json', path), dependencies)).toBe(0);
+      expect(api.addSessionUserMetadata).toHaveBeenCalledWith('hagitask-1', { role: 'worker', master: 'abc' });
+    });
+
+    it('writes no metadata when no metadata option is given', async () => {
+      const { dependencies, api } = createDependencies();
+
+      expect(await runCli(create('--prompt-id', 'x.en-US'), dependencies)).toBe(0);
+      expect(api.addSessionUserMetadata).not.toHaveBeenCalled();
+    });
+
+    it('rejects a malformed --metadata entry before any request', async () => {
+      const { dependencies, api, stderr } = createDependencies();
+
+      expect(await runCli(create('--prompt-id', 'x.en-US', '--metadata', 'no-equals-sign'), dependencies)).toBe(EXIT_CODES.USAGE);
+      expect(stderr.join('')).toContain('--metadata expects key=value');
+      expect(api.createHagiTaskSession).not.toHaveBeenCalled();
+      expect(api.addSessionUserMetadata).not.toHaveBeenCalled();
+    });
+
+    it('names the created session when its metadata cannot be written', async () => {
+      const { dependencies, api, stderr } = createDependencies();
+      vi.mocked(api.addSessionUserMetadata).mockRejectedValueOnce(new Error('key refused'));
+
+      expect(await runCli(create('--prompt-id', 'x.en-US', '--metadata', 'role=worker'), dependencies)).not.toBe(0);
+      expect(stderr.join('')).toContain('HagiTask session hagitask-1 was created, but its metadata was not written: key refused');
+    });
+  });
 });

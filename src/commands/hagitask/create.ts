@@ -12,10 +12,12 @@ import {
   requireOptionValue,
   type AppDependencies,
 } from '../../runtime/commandContext';
-import { CliUsageError } from '../../runtime/errors';
+import { CliOperationFailedError, CliUsageError } from '../../runtime/errors';
 import { parseHeroReference } from '../../runtime/heroReference';
 import { loadStructuredJson } from '../../runtime/inputLoader';
-import type { HagiApi } from '../../runtime/hagiApi';
+import type { HagiApi, SessionMetadataMap } from '../../runtime/hagiApi';
+import { addMetadataOptions, resolveMetadataOptions } from '../../runtime/metadataOptions';
+import type { PCode_Models_SessionResponseDto } from '../../generated/api/models/PCode_Models_SessionResponseDto';
 import {
   buildHagiTaskScope,
   type HagiTaskScopeRequest,
@@ -50,10 +52,34 @@ type HagiTaskCreateOptions = {
   targetBranchMode?: string;
   targetBranchName?: string;
   scriptKey?: string;
+  metadata?: string[];
+  metadataJson?: string[];
   json?: boolean;
 };
 
 const HERO_SELECTION_MODES = ['first', 'random'];
+
+/**
+ * Writes the metadata of a session the backend has just created. The create request has no metadata field, so the entries
+ * go through `AddSessionUserMetadata`, as the saga master mark does. A failure here leaves the session created without its
+ * metadata, so the error names the session instead of hiding it.
+ */
+async function addMetadataToCreatedSession(
+  api: HagiApi,
+  created: PCode_Models_SessionResponseDto,
+  metadata: SessionMetadataMap,
+): Promise<PCode_Models_SessionResponseDto> {
+  const sessionId = toSessionView(created).sessionId;
+  try {
+    return await api.addSessionUserMetadata(sessionId, metadata);
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : String(error);
+    throw new CliOperationFailedError(
+      `HagiTask session ${sessionId} was created, but its metadata was not written: ${reason}`,
+      { details: { sessionId } },
+    );
+  }
+}
 
 /** Collects a repeatable option into an array. */
 function collectOption(value: string, previous: string[] = []): string[] {
@@ -144,7 +170,7 @@ function validateCreateOptions(options: HagiTaskCreateOptions, taskId?: string, 
 }
 
 export function registerHagiTaskCreateCommand(parent: Command, dependencies: AppDependencies): void {
-  addJsonOption(
+  addMetadataOptions(addJsonOption(
     parent
       .command('create')
       .description('Create a HagiTask session. Read the task schema first with `hagitask schema --task-id <id>`, then pass the input JSON with --input.'),
@@ -172,11 +198,16 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
     .option('--pull-rebase', 'Run git pull --rebase before pushing, when push is requested.')
     .option('--target-branch-mode <mode>', 'Target branch mode: current, new-custom or ai-generated-new. new-custom needs --target-branch-name.')
     .option('--target-branch-name <name>', 'Custom target branch name. Requires --target-branch-mode new-custom.')
-    .option('--script-key <key>', 'Optional stable scenario script key.')
+    .option('--script-key <key>', 'Optional stable scenario script key.'),
+    'hagitask create',
+    '--title "<title>" --project-id <id> --prompt-id <id>',
+  )
     .action(async function hagiTaskCreateAction(this: Command, options: HagiTaskCreateOptions) {
       const taskId = normalizeOptionalString(options.taskId);
       const promptId = normalizeOptionalString(options.promptId);
       validateCreateOptions(options, taskId, promptId);
+      // Parsed before any request, so a usage error never reaches the backend.
+      const metadata = resolveMetadataOptions({ entries: options.metadata, jsonSources: options.metadataJson });
       const hero = options.hero !== undefined ? parseHeroReference(options.hero) : undefined;
 
       const scopeFlags = parseScopeFlags({
@@ -226,7 +257,8 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
       };
 
       // Only a session the backend returned is reported as created. A rejection propagates unchanged.
-      const session = await context.api.createHagiTaskSession(request);
+      const created = await context.api.createHagiTaskSession(request);
+      const session = metadata ? await addMetadataToCreatedSession(context.api, created, metadata) : created;
       const view = toSessionView(session);
 
       if (context.outputJson) {
