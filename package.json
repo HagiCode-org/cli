@@ -2,10 +2,23 @@
   "name": "@hagicode/cli",
   "version": "0.1.0",
   "description": "HagiCode CLI for project, proposal, vault, chat, and AutoTask management.",
+  "keywords": [
+    "agentic-coding",
+    "ai-agent",
+    "autotask",
+    "cli",
+    "hagicode",
+    "hagicode-org",
+    "openspec",
+    "proposal",
+    "vault"
+  ],
   "homepage": "https://github.com/HagiCode-org/cli#readme",
   "bugs": {
     "url": "https://github.com/HagiCode-org/cli/issues"
   },
+  "license": "AGPL-3.0-or-later",
+  "author": "HagiCode",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/HagiCode-org/cli.git"
@@ -13,50 +26,33 @@
   "bin": {
     "hagi": "dist/cli.js"
   },
-  "main": "./dist/main.js",
   "files": [
     "dist",
     "README.md",
     "skills",
     "resources/saga"
   ],
-  "packageManager": "pnpm@12.16.1",
-  "engines": {
-    "node": ">=24.0.0"
+  "main": "./dist/main.js",
+  "publishConfig": {
+    "access": "public",
+    "provenance": true,
+    "registry": "https://registry.npmjs.org/"
   },
   "scripts": {
     "clean": "rimraf dist",
-    "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; pnpm run clean && vite build && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
-    "build:single": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; rimraf dist-single && vite build --config vite.single.config.ts && node -e \"require('node:fs').chmodSync('dist-single/hagi', 0o755)\"",
-    "dev": "tsx ./src/cli.ts",
+    "build": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; pnpm run clean && vp build && node -e \"require('node:fs').chmodSync('dist/cli.js', 0o755)\"",
+    "build:single": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; rimraf dist-single && vp build --config vite.single.config.ts && node -e \"require('node:fs').chmodSync('dist-single/hagi', 0o755)\"",
+    "dev": "vpx ./src/cli.ts",
     "generate:grpc": "node ./buildTools/generate-grpc.mjs",
     "generate:grpc:check": "node ./buildTools/generate-grpc.mjs --check",
     "hooks:install": "git config core.hooksPath .githooks",
     "pack:check": "node ./scripts/verify-package.mjs",
     "verify:single": "pnpm run build && pnpm run build:single && node ./scripts/verify-single-file.mjs",
-    "test": "vitest run",
-    "test:watch": "vitest",
+    "test": "vp test run",
+    "test:watch": "vp test",
     "typecheck": "export NODE_OPTIONS=\"${NODE_OPTIONS:-} --max-old-space-size=8192\"; tsc --noEmit -p tsconfig.json",
     "check:registry": "node scripts/check-registry-neutrality.mjs",
     "test:registry": "node --test scripts/check-registry-neutrality.node-test.mjs"
-  },
-  "keywords": [
-    "hagicode",
-    "hagicode-org",
-    "cli",
-    "openspec",
-    "proposal",
-    "autotask",
-    "vault",
-    "ai-agent",
-    "agentic-coding"
-  ],
-  "author": "HagiCode",
-  "license": "AGPL-3.0-or-later",
-  "publishConfig": {
-    "access": "public",
-    "provenance": true,
-    "registry": "https://registry.npmjs.org/"
   },
   "dependencies": {
     "@bufbuild/protobuf": "2.16.0",
@@ -71,7 +67,12 @@
     "rimraf": "^6.1.2",
     "tsx": "^4.20.6",
     "typescript": "^6.0.3",
-    "vite": "^8.0.3",
-    "vitest": "^5.0.5"
-  }
+    "vite": "catalog:",
+    "vite-plus": "catalog:",
+    "vitest": "catalog:"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "packageManager": "pnpm@12.16.1"
 }
