@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_UpdateProjectDto = {
-  name: string;
-  path: string;
-  description?: string | null;
-};
-
+  name: string
+  path: string
+  description?: string | null
+}

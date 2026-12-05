@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_VsCodeLaunchResponseDto = {
   /**
    * Indicates whether VS Code was launched successfully
    */
-  success: boolean;
+  success: boolean
   /**
    * Message describing the result of the operation
    */
-  message: string;
-};
-
+  message: string
+}

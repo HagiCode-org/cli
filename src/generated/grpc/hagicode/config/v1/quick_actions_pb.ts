@@ -2,17 +2,21 @@
 // @generated from file hagicode/config/v1/quick_actions.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Value } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Value } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/quick_actions.proto.
  */
-export const file_hagicode_config_v1_quick_actions: GenFile = /*@__PURE__*/
-  fileDesc("CiZoYWdpY29kZS9jb25maWcvdjEvcXVpY2tfYWN0aW9ucy5wcm90bxISaGFnaWNvZGUuY29uZmlnLnYxIlQKGUV4ZWN1dGVRdWlja0FjdGlvblJlcXVlc3QSNwoEYm9keRgBIAEoCzIpLmhhZ2ljb2RlLmNvbmZpZy52MS5RdWlja0FjdGlvbkNvbW1hbmREdG8iWAoaRXhlY3V0ZVF1aWNrQWN0aW9uUmVzcG9uc2USOgoGcmVzdWx0GAEgASgLMiouaGFnaWNvZGUuY29uZmlnLnYxLlF1aWNrQWN0aW9uUmVzcG9uc2VEdG8iHgocR2V0UXVpY2tBY3Rpb25Db25maWdzUmVxdWVzdCJaCh1HZXRRdWlja0FjdGlvbkNvbmZpZ3NSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5jb25maWcudjEuUXVpY2tBY3Rpb25zQ29uZmlnRHRvIvoBChVRdWlja0FjdGlvbkNvbW1hbmREdG8SDwoHY29tbWFuZBgBIAEoCRISCgpwcm9qZWN0X2lkGAIgASgJEhUKCHN1Yl9wYXRoGAMgASgJSACIAQESFgoOY29ycmVsYXRpb25faWQYBCABKAkSTQoKcGFyYW1ldGVycxgFIAMoCzI5LmhhZ2ljb2RlLmNvbmZpZy52MS5RdWlja0FjdGlvbkNvbW1hbmREdG8uUGFyYW1ldGVyc0VudHJ5GjEKD1BhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgsKCV9zdWJfcGF0aCKIAQoTUXVpY2tBY3Rpb25FcnJvckR0bxIMCgRjb2RlGAEgASgJEg8KB21lc3NhZ2UYAiABKAkSJwoHZGV0YWlscxgDIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5WYWx1ZRIRCgl0aW1lc3RhbXAYBCABKAkSFgoOY29ycmVsYXRpb25faWQYBSABKAki7QEKFlF1aWNrQWN0aW9uUmVzcG9uc2VEdG8SDwoHc3VjY2VzcxgBIAEoCBIRCglleGl0X2NvZGUYAiABKAUSEwoGb3V0cHV0GAMgASgJSACIAQESEgoFZXJyb3IYBCABKAlIAYgBARIZChFleGVjdXRpb25fdGltZV9tcxgFIAEoAxIWCg5jb3JyZWxhdGlvbl9pZBgGIAEoCRI+Cg1lcnJvcl9kZXRhaWxzGAcgASgLMicuaGFnaWNvZGUuY29uZmlnLnYxLlF1aWNrQWN0aW9uRXJyb3JEdG9CCQoHX291dHB1dEIICgZfZXJyb3IixwEKGFF1aWNrQWN0aW9uQ29uZmlnSXRlbUR0bxITCgthY3Rpb25fdHlwZRgBIAEoCRIUCgxkaXNwbGF5X25hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIVCghjYXRlZ29yeRgEIAEoCUgBiAEBEhkKEXJlcXVpcmVzX3N1Yl9wYXRoGAUgASgIEhcKD3RpbWVvdXRfc2Vjb25kcxgGIAEoBUIOCgxfZGVzY3JpcHRpb25CCwoJX2NhdGVnb3J5IpcBChVRdWlja0FjdGlvbnNDb25maWdEdG8SPgoIY29tbWFuZHMYASADKAsyLC5oYWdpY29kZS5jb25maWcudjEuUXVpY2tBY3Rpb25Db25maWdJdGVtRHRvEh8KF2RlZmF1bHRfdGltZW91dF9zZWNvbmRzGAIgASgFEh0KFW1heF9vdXRwdXRfc2l6ZV9ieXRlcxgDIAEoBTKIAgoTUXVpY2tBY3Rpb25zU2VydmljZRJzChJFeGVjdXRlUXVpY2tBY3Rpb24SLS5oYWdpY29kZS5jb25maWcudjEuRXhlY3V0ZVF1aWNrQWN0aW9uUmVxdWVzdBouLmhhZ2ljb2RlLmNvbmZpZy52MS5FeGVjdXRlUXVpY2tBY3Rpb25SZXNwb25zZRJ8ChVHZXRRdWlja0FjdGlvbkNvbmZpZ3MSMC5oYWdpY29kZS5jb25maWcudjEuR2V0UXVpY2tBY3Rpb25Db25maWdzUmVxdWVzdBoxLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRRdWlja0FjdGlvbkNvbmZpZ3NSZXNwb25zZUIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbmZpZy5WMWIGcHJvdG8z", [file_google_protobuf_struct]);
+export const file_hagicode_config_v1_quick_actions: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiZoYWdpY29kZS9jb25maWcvdjEvcXVpY2tfYWN0aW9ucy5wcm90bxISaGFnaWNvZGUuY29uZmlnLnYxIlQKGUV4ZWN1dGVRdWlja0FjdGlvblJlcXVlc3QSNwoEYm9keRgBIAEoCzIpLmhhZ2ljb2RlLmNvbmZpZy52MS5RdWlja0FjdGlvbkNvbW1hbmREdG8iWAoaRXhlY3V0ZVF1aWNrQWN0aW9uUmVzcG9uc2USOgoGcmVzdWx0GAEgASgLMiouaGFnaWNvZGUuY29uZmlnLnYxLlF1aWNrQWN0aW9uUmVzcG9uc2VEdG8iHgocR2V0UXVpY2tBY3Rpb25Db25maWdzUmVxdWVzdCJaCh1HZXRRdWlja0FjdGlvbkNvbmZpZ3NSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5jb25maWcudjEuUXVpY2tBY3Rpb25zQ29uZmlnRHRvIvoBChVRdWlja0FjdGlvbkNvbW1hbmREdG8SDwoHY29tbWFuZBgBIAEoCRISCgpwcm9qZWN0X2lkGAIgASgJEhUKCHN1Yl9wYXRoGAMgASgJSACIAQESFgoOY29ycmVsYXRpb25faWQYBCABKAkSTQoKcGFyYW1ldGVycxgFIAMoCzI5LmhhZ2ljb2RlLmNvbmZpZy52MS5RdWlja0FjdGlvbkNvbW1hbmREdG8uUGFyYW1ldGVyc0VudHJ5GjEKD1BhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgsKCV9zdWJfcGF0aCKIAQoTUXVpY2tBY3Rpb25FcnJvckR0bxIMCgRjb2RlGAEgASgJEg8KB21lc3NhZ2UYAiABKAkSJwoHZGV0YWlscxgDIAEoCzIWLmdvb2dsZS5wcm90b2J1Zi5WYWx1ZRIRCgl0aW1lc3RhbXAYBCABKAkSFgoOY29ycmVsYXRpb25faWQYBSABKAki7QEKFlF1aWNrQWN0aW9uUmVzcG9uc2VEdG8SDwoHc3VjY2VzcxgBIAEoCBIRCglleGl0X2NvZGUYAiABKAUSEwoGb3V0cHV0GAMgASgJSACIAQESEgoFZXJyb3IYBCABKAlIAYgBARIZChFleGVjdXRpb25fdGltZV9tcxgFIAEoAxIWCg5jb3JyZWxhdGlvbl9pZBgGIAEoCRI+Cg1lcnJvcl9kZXRhaWxzGAcgASgLMicuaGFnaWNvZGUuY29uZmlnLnYxLlF1aWNrQWN0aW9uRXJyb3JEdG9CCQoHX291dHB1dEIICgZfZXJyb3IixwEKGFF1aWNrQWN0aW9uQ29uZmlnSXRlbUR0bxITCgthY3Rpb25fdHlwZRgBIAEoCRIUCgxkaXNwbGF5X25hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIVCghjYXRlZ29yeRgEIAEoCUgBiAEBEhkKEXJlcXVpcmVzX3N1Yl9wYXRoGAUgASgIEhcKD3RpbWVvdXRfc2Vjb25kcxgGIAEoBUIOCgxfZGVzY3JpcHRpb25CCwoJX2NhdGVnb3J5IpcBChVRdWlja0FjdGlvbnNDb25maWdEdG8SPgoIY29tbWFuZHMYASADKAsyLC5oYWdpY29kZS5jb25maWcudjEuUXVpY2tBY3Rpb25Db25maWdJdGVtRHRvEh8KF2RlZmF1bHRfdGltZW91dF9zZWNvbmRzGAIgASgFEh0KFW1heF9vdXRwdXRfc2l6ZV9ieXRlcxgDIAEoBTKIAgoTUXVpY2tBY3Rpb25zU2VydmljZRJzChJFeGVjdXRlUXVpY2tBY3Rpb24SLS5oYWdpY29kZS5jb25maWcudjEuRXhlY3V0ZVF1aWNrQWN0aW9uUmVxdWVzdBouLmhhZ2ljb2RlLmNvbmZpZy52MS5FeGVjdXRlUXVpY2tBY3Rpb25SZXNwb25zZRJ8ChVHZXRRdWlja0FjdGlvbkNvbmZpZ3MSMC5oYWdpY29kZS5jb25maWcudjEuR2V0UXVpY2tBY3Rpb25Db25maWdzUmVxdWVzdBoxLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRRdWlja0FjdGlvbkNvbmZpZ3NSZXNwb25zZUIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbmZpZy5WMWIGcHJvdG8z",
+    [file_google_protobuf_struct],
+  )
 
 /**
  * @generated from message hagicode.config.v1.ExecuteQuickActionRequest
@@ -21,15 +25,14 @@ export type ExecuteQuickActionRequest = Message<"hagicode.config.v1.ExecuteQuick
   /**
    * @generated from field: hagicode.config.v1.QuickActionCommandDto body = 1;
    */
-  body?: QuickActionCommandDto | undefined;
-};
+  body?: QuickActionCommandDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.ExecuteQuickActionRequest.
  * Use `create(ExecuteQuickActionRequestSchema)` to create a new message.
  */
-export const ExecuteQuickActionRequestSchema: GenMessage<ExecuteQuickActionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 0);
+export const ExecuteQuickActionRequestSchema: GenMessage<ExecuteQuickActionRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 0)
 
 /**
  * @generated from message hagicode.config.v1.ExecuteQuickActionResponse
@@ -38,28 +41,25 @@ export type ExecuteQuickActionResponse = Message<"hagicode.config.v1.ExecuteQuic
   /**
    * @generated from field: hagicode.config.v1.QuickActionResponseDto result = 1;
    */
-  result?: QuickActionResponseDto | undefined;
-};
+  result?: QuickActionResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.ExecuteQuickActionResponse.
  * Use `create(ExecuteQuickActionResponseSchema)` to create a new message.
  */
-export const ExecuteQuickActionResponseSchema: GenMessage<ExecuteQuickActionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 1);
+export const ExecuteQuickActionResponseSchema: GenMessage<ExecuteQuickActionResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 1)
 
 /**
  * @generated from message hagicode.config.v1.GetQuickActionConfigsRequest
  */
-export type GetQuickActionConfigsRequest = Message<"hagicode.config.v1.GetQuickActionConfigsRequest"> & {
-};
+export type GetQuickActionConfigsRequest = Message<"hagicode.config.v1.GetQuickActionConfigsRequest"> & {}
 
 /**
  * Describes the message hagicode.config.v1.GetQuickActionConfigsRequest.
  * Use `create(GetQuickActionConfigsRequestSchema)` to create a new message.
  */
-export const GetQuickActionConfigsRequestSchema: GenMessage<GetQuickActionConfigsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 2);
+export const GetQuickActionConfigsRequestSchema: GenMessage<GetQuickActionConfigsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 2)
 
 /**
  * @generated from message hagicode.config.v1.GetQuickActionConfigsResponse
@@ -68,15 +68,14 @@ export type GetQuickActionConfigsResponse = Message<"hagicode.config.v1.GetQuick
   /**
    * @generated from field: hagicode.config.v1.QuickActionsConfigDto result = 1;
    */
-  result?: QuickActionsConfigDto | undefined;
-};
+  result?: QuickActionsConfigDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetQuickActionConfigsResponse.
  * Use `create(GetQuickActionConfigsResponseSchema)` to create a new message.
  */
-export const GetQuickActionConfigsResponseSchema: GenMessage<GetQuickActionConfigsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 3);
+export const GetQuickActionConfigsResponseSchema: GenMessage<GetQuickActionConfigsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 3)
 
 /**
  * @generated from message hagicode.config.v1.QuickActionCommandDto
@@ -85,35 +84,34 @@ export type QuickActionCommandDto = Message<"hagicode.config.v1.QuickActionComma
   /**
    * @generated from field: string command = 1;
    */
-  command: string;
+  command: string
 
   /**
    * @generated from field: string project_id = 2;
    */
-  projectId: string;
+  projectId: string
 
   /**
    * @generated from field: optional string sub_path = 3;
    */
-  subPath?: string | undefined;
+  subPath?: string | undefined
 
   /**
    * @generated from field: string correlation_id = 4;
    */
-  correlationId: string;
+  correlationId: string
 
   /**
    * @generated from field: map<string, string> parameters = 5;
    */
-  parameters: { [key: string]: string };
-};
+  parameters: { [key: string]: string }
+}
 
 /**
  * Describes the message hagicode.config.v1.QuickActionCommandDto.
  * Use `create(QuickActionCommandDtoSchema)` to create a new message.
  */
-export const QuickActionCommandDtoSchema: GenMessage<QuickActionCommandDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 4);
+export const QuickActionCommandDtoSchema: GenMessage<QuickActionCommandDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 4)
 
 /**
  * @generated from message hagicode.config.v1.QuickActionErrorDto
@@ -122,35 +120,34 @@ export type QuickActionErrorDto = Message<"hagicode.config.v1.QuickActionErrorDt
   /**
    * @generated from field: string code = 1;
    */
-  code: string;
+  code: string
 
   /**
    * @generated from field: string message = 2;
    */
-  message: string;
+  message: string
 
   /**
    * @generated from field: google.protobuf.Value details = 3;
    */
-  details?: Value | undefined;
+  details?: Value | undefined
 
   /**
    * @generated from field: string timestamp = 4;
    */
-  timestamp: string;
+  timestamp: string
 
   /**
    * @generated from field: string correlation_id = 5;
    */
-  correlationId: string;
-};
+  correlationId: string
+}
 
 /**
  * Describes the message hagicode.config.v1.QuickActionErrorDto.
  * Use `create(QuickActionErrorDtoSchema)` to create a new message.
  */
-export const QuickActionErrorDtoSchema: GenMessage<QuickActionErrorDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 5);
+export const QuickActionErrorDtoSchema: GenMessage<QuickActionErrorDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 5)
 
 /**
  * @generated from message hagicode.config.v1.QuickActionResponseDto
@@ -159,45 +156,44 @@ export type QuickActionResponseDto = Message<"hagicode.config.v1.QuickActionResp
   /**
    * @generated from field: bool success = 1;
    */
-  success: boolean;
+  success: boolean
 
   /**
    * @generated from field: int32 exit_code = 2;
    */
-  exitCode: number;
+  exitCode: number
 
   /**
    * @generated from field: optional string output = 3;
    */
-  output?: string | undefined;
+  output?: string | undefined
 
   /**
    * @generated from field: optional string error = 4;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: int64 execution_time_ms = 5;
    */
-  executionTimeMs: bigint;
+  executionTimeMs: bigint
 
   /**
    * @generated from field: string correlation_id = 6;
    */
-  correlationId: string;
+  correlationId: string
 
   /**
    * @generated from field: hagicode.config.v1.QuickActionErrorDto error_details = 7;
    */
-  errorDetails?: QuickActionErrorDto | undefined;
-};
+  errorDetails?: QuickActionErrorDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.QuickActionResponseDto.
  * Use `create(QuickActionResponseDtoSchema)` to create a new message.
  */
-export const QuickActionResponseDtoSchema: GenMessage<QuickActionResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 6);
+export const QuickActionResponseDtoSchema: GenMessage<QuickActionResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 6)
 
 /**
  * @generated from message hagicode.config.v1.QuickActionConfigItemDto
@@ -206,40 +202,39 @@ export type QuickActionConfigItemDto = Message<"hagicode.config.v1.QuickActionCo
   /**
    * @generated from field: string action_type = 1;
    */
-  actionType: string;
+  actionType: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: optional string category = 4;
    */
-  category?: string | undefined;
+  category?: string | undefined
 
   /**
    * @generated from field: bool requires_sub_path = 5;
    */
-  requiresSubPath: boolean;
+  requiresSubPath: boolean
 
   /**
    * @generated from field: int32 timeout_seconds = 6;
    */
-  timeoutSeconds: number;
-};
+  timeoutSeconds: number
+}
 
 /**
  * Describes the message hagicode.config.v1.QuickActionConfigItemDto.
  * Use `create(QuickActionConfigItemDtoSchema)` to create a new message.
  */
-export const QuickActionConfigItemDtoSchema: GenMessage<QuickActionConfigItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 7);
+export const QuickActionConfigItemDtoSchema: GenMessage<QuickActionConfigItemDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 7)
 
 /**
  * @generated from message hagicode.config.v1.QuickActionsConfigDto
@@ -248,25 +243,24 @@ export type QuickActionsConfigDto = Message<"hagicode.config.v1.QuickActionsConf
   /**
    * @generated from field: repeated hagicode.config.v1.QuickActionConfigItemDto commands = 1;
    */
-  commands: QuickActionConfigItemDto[];
+  commands: QuickActionConfigItemDto[]
 
   /**
    * @generated from field: int32 default_timeout_seconds = 2;
    */
-  defaultTimeoutSeconds: number;
+  defaultTimeoutSeconds: number
 
   /**
    * @generated from field: int32 max_output_size_bytes = 3;
    */
-  maxOutputSizeBytes: number;
-};
+  maxOutputSizeBytes: number
+}
 
 /**
  * Describes the message hagicode.config.v1.QuickActionsConfigDto.
  * Use `create(QuickActionsConfigDtoSchema)` to create a new message.
  */
-export const QuickActionsConfigDtoSchema: GenMessage<QuickActionsConfigDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_quick_actions, 8);
+export const QuickActionsConfigDtoSchema: GenMessage<QuickActionsConfigDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_quick_actions, 8)
 
 /**
  * @generated from service hagicode.config.v1.QuickActionsService
@@ -278,20 +272,18 @@ export const QuickActionsService: GenService<{
    * @generated from rpc hagicode.config.v1.QuickActionsService.ExecuteQuickAction
    */
   executeQuickAction: {
-    methodKind: "unary";
-    input: typeof ExecuteQuickActionRequestSchema;
-    output: typeof ExecuteQuickActionResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ExecuteQuickActionRequestSchema
+    output: typeof ExecuteQuickActionResponseSchema
+  }
   /**
    * Quick action settings.
    *
    * @generated from rpc hagicode.config.v1.QuickActionsService.GetQuickActionConfigs
    */
   getQuickActionConfigs: {
-    methodKind: "unary";
-    input: typeof GetQuickActionConfigsRequestSchema;
-    output: typeof GetQuickActionConfigsResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_quick_actions, 0);
-
+    methodKind: "unary"
+    input: typeof GetQuickActionConfigsRequestSchema
+    output: typeof GetQuickActionConfigsResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_quick_actions, 0)

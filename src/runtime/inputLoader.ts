@@ -1,31 +1,29 @@
-import { readFile } from 'node:fs/promises';
-import { CliUsageError } from './errors';
+import { readFile } from "node:fs/promises"
+import { CliUsageError } from "./errors"
 
 async function readStdin(): Promise<string> {
-  const chunks: Buffer[] = [];
+  const chunks: Buffer[] = []
 
   // Read process.stdin at call time so tests and callers can substitute the stream.
   for await (const chunk of process.stdin) {
-    chunks.push(typeof chunk === 'string' ? Buffer.from(chunk) : chunk);
+    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk)
   }
 
-  return Buffer.concat(chunks).toString('utf8');
+  return Buffer.concat(chunks).toString("utf8")
 }
 
 export async function loadStructuredJson<T>(source: string): Promise<T> {
-  const normalizedSource = source.trim();
+  const normalizedSource = source.trim()
   if (!normalizedSource) {
-    throw new CliUsageError('Provide --input <file> or --input - for stdin.');
+    throw new CliUsageError("Provide --input <file> or --input - for stdin.")
   }
 
-  const raw = normalizedSource === '-'
-    ? await readStdin()
-    : await readFile(normalizedSource, 'utf8');
+  const raw = normalizedSource === "-" ? await readStdin() : await readFile(normalizedSource, "utf8")
 
   try {
-    return JSON.parse(raw) as T;
+    return JSON.parse(raw) as T
   } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new CliUsageError(`Invalid JSON input from ${normalizedSource}: ${message}`);
+    const message = error instanceof Error ? error.message : String(error)
+    throw new CliUsageError(`Invalid JSON input from ${normalizedSource}: ${message}`)
   }
 }

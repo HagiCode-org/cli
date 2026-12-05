@@ -2,9 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Models_OpenSpecFileInfo } from './PCode_Models_OpenSpecFileInfo';
+import type { PCode_Models_OpenSpecFileInfo } from "./PCode_Models_OpenSpecFileInfo"
 export type PCode_Models_OpenSpecFilesInfo = {
-  basePath?: string | null;
-  files?: Array<PCode_Models_OpenSpecFileInfo> | null;
-};
-
+  basePath?: string | null
+  files?: Array<PCode_Models_OpenSpecFileInfo> | null
+}

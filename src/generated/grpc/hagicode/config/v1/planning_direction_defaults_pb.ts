@@ -2,28 +2,29 @@
 // @generated from file hagicode/config/v1/planning_direction_defaults.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/planning_direction_defaults.proto.
  */
-export const file_hagicode_config_v1_planning_direction_defaults: GenFile = /*@__PURE__*/
-  fileDesc("CjRoYWdpY29kZS9jb25maWcvdjEvcGxhbm5pbmdfZGlyZWN0aW9uX2RlZmF1bHRzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiJQojR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QicAokR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icAomVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QSRgoEYm9keRgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icwonVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8iXQosUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8SEQoJYWdlbnRfY2xpGAEgASgJEhoKEmVuYWJsZWRfZGlyZWN0aW9ucxgCIAMoCSKUAQokUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJElQKCmFnZW50X2NsaXMYAiADKAsyQC5oYWdpY29kZS5jb25maWcudjEuUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8y0wIKIFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNTZXJ2aWNlEpEBChxHZXRQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzEjcuaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXF1ZXN0GjguaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXNwb25zZRKaAQofVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0cxI6LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw");
+export const file_hagicode_config_v1_planning_direction_defaults: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CjRoYWdpY29kZS9jb25maWcvdjEvcGxhbm5pbmdfZGlyZWN0aW9uX2RlZmF1bHRzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiJQojR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QicAokR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icAomVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QSRgoEYm9keRgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icwonVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8iXQosUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8SEQoJYWdlbnRfY2xpGAEgASgJEhoKEmVuYWJsZWRfZGlyZWN0aW9ucxgCIAMoCSKUAQokUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJElQKCmFnZW50X2NsaXMYAiADKAsyQC5oYWdpY29kZS5jb25maWcudjEuUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8y0wIKIFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNTZXJ2aWNlEpEBChxHZXRQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzEjcuaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXF1ZXN0GjguaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXNwb25zZRKaAQofVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0cxI6LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw",
+  )
 
 /**
  * @generated from message hagicode.config.v1.GetPlanningDirectionDefaultsRequest
  */
-export type GetPlanningDirectionDefaultsRequest = Message<"hagicode.config.v1.GetPlanningDirectionDefaultsRequest"> & {
-};
+export type GetPlanningDirectionDefaultsRequest = Message<"hagicode.config.v1.GetPlanningDirectionDefaultsRequest"> & {}
 
 /**
  * Describes the message hagicode.config.v1.GetPlanningDirectionDefaultsRequest.
  * Use `create(GetPlanningDirectionDefaultsRequestSchema)` to create a new message.
  */
-export const GetPlanningDirectionDefaultsRequestSchema: GenMessage<GetPlanningDirectionDefaultsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 0);
+export const GetPlanningDirectionDefaultsRequestSchema: GenMessage<GetPlanningDirectionDefaultsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_planning_direction_defaults, 0)
 
 /**
  * @generated from message hagicode.config.v1.GetPlanningDirectionDefaultsResponse
@@ -32,15 +33,14 @@ export type GetPlanningDirectionDefaultsResponse = Message<"hagicode.config.v1.G
   /**
    * @generated from field: hagicode.config.v1.ProposalPlanningDirectionDefaultsDto result = 1;
    */
-  result?: ProposalPlanningDirectionDefaultsDto | undefined;
-};
+  result?: ProposalPlanningDirectionDefaultsDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetPlanningDirectionDefaultsResponse.
  * Use `create(GetPlanningDirectionDefaultsResponseSchema)` to create a new message.
  */
-export const GetPlanningDirectionDefaultsResponseSchema: GenMessage<GetPlanningDirectionDefaultsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 1);
+export const GetPlanningDirectionDefaultsResponseSchema: GenMessage<GetPlanningDirectionDefaultsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_planning_direction_defaults, 1)
 
 /**
  * @generated from message hagicode.config.v1.UpdatePlanningDirectionDefaultsRequest
@@ -49,15 +49,14 @@ export type UpdatePlanningDirectionDefaultsRequest = Message<"hagicode.config.v1
   /**
    * @generated from field: hagicode.config.v1.ProposalPlanningDirectionDefaultsDto body = 1;
    */
-  body?: ProposalPlanningDirectionDefaultsDto | undefined;
-};
+  body?: ProposalPlanningDirectionDefaultsDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdatePlanningDirectionDefaultsRequest.
  * Use `create(UpdatePlanningDirectionDefaultsRequestSchema)` to create a new message.
  */
-export const UpdatePlanningDirectionDefaultsRequestSchema: GenMessage<UpdatePlanningDirectionDefaultsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 2);
+export const UpdatePlanningDirectionDefaultsRequestSchema: GenMessage<UpdatePlanningDirectionDefaultsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_planning_direction_defaults, 2)
 
 /**
  * @generated from message hagicode.config.v1.UpdatePlanningDirectionDefaultsResponse
@@ -66,15 +65,14 @@ export type UpdatePlanningDirectionDefaultsResponse = Message<"hagicode.config.v
   /**
    * @generated from field: hagicode.config.v1.ProposalPlanningDirectionDefaultsDto result = 1;
    */
-  result?: ProposalPlanningDirectionDefaultsDto | undefined;
-};
+  result?: ProposalPlanningDirectionDefaultsDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdatePlanningDirectionDefaultsResponse.
  * Use `create(UpdatePlanningDirectionDefaultsResponseSchema)` to create a new message.
  */
-export const UpdatePlanningDirectionDefaultsResponseSchema: GenMessage<UpdatePlanningDirectionDefaultsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 3);
+export const UpdatePlanningDirectionDefaultsResponseSchema: GenMessage<UpdatePlanningDirectionDefaultsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_planning_direction_defaults, 3)
 
 /**
  * @generated from message hagicode.config.v1.ProposalPlanningDirectionAgentCliDefaultsDto
@@ -83,20 +81,21 @@ export type ProposalPlanningDirectionAgentCliDefaultsDto = Message<"hagicode.con
   /**
    * @generated from field: string agent_cli = 1;
    */
-  agentCli: string;
+  agentCli: string
 
   /**
    * @generated from field: repeated string enabled_directions = 2;
    */
-  enabledDirections: string[];
-};
+  enabledDirections: string[]
+}
 
 /**
  * Describes the message hagicode.config.v1.ProposalPlanningDirectionAgentCliDefaultsDto.
  * Use `create(ProposalPlanningDirectionAgentCliDefaultsDtoSchema)` to create a new message.
  */
-export const ProposalPlanningDirectionAgentCliDefaultsDtoSchema: GenMessage<ProposalPlanningDirectionAgentCliDefaultsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 4);
+export const ProposalPlanningDirectionAgentCliDefaultsDtoSchema: GenMessage<ProposalPlanningDirectionAgentCliDefaultsDto> =
+  /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 4)
 
 /**
  * @generated from message hagicode.config.v1.ProposalPlanningDirectionDefaultsDto
@@ -105,20 +104,19 @@ export type ProposalPlanningDirectionDefaultsDto = Message<"hagicode.config.v1.P
   /**
    * @generated from field: string schema_version = 1;
    */
-  schemaVersion: string;
+  schemaVersion: string
 
   /**
    * @generated from field: repeated hagicode.config.v1.ProposalPlanningDirectionAgentCliDefaultsDto agent_clis = 2;
    */
-  agentClis: ProposalPlanningDirectionAgentCliDefaultsDto[];
-};
+  agentClis: ProposalPlanningDirectionAgentCliDefaultsDto[]
+}
 
 /**
  * Describes the message hagicode.config.v1.ProposalPlanningDirectionDefaultsDto.
  * Use `create(ProposalPlanningDirectionDefaultsDtoSchema)` to create a new message.
  */
-export const ProposalPlanningDirectionDefaultsDtoSchema: GenMessage<ProposalPlanningDirectionDefaultsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 5);
+export const ProposalPlanningDirectionDefaultsDtoSchema: GenMessage<ProposalPlanningDirectionDefaultsDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_planning_direction_defaults, 5)
 
 /**
  * @generated from service hagicode.config.v1.PlanningDirectionDefaultsService
@@ -130,20 +128,18 @@ export const PlanningDirectionDefaultsService: GenService<{
    * @generated from rpc hagicode.config.v1.PlanningDirectionDefaultsService.GetPlanningDirectionDefaults
    */
   getPlanningDirectionDefaults: {
-    methodKind: "unary";
-    input: typeof GetPlanningDirectionDefaultsRequestSchema;
-    output: typeof GetPlanningDirectionDefaultsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetPlanningDirectionDefaultsRequestSchema
+    output: typeof GetPlanningDirectionDefaultsResponseSchema
+  }
   /**
    * Saves the planning direction defaults. Field errors travel in the status details.
    *
    * @generated from rpc hagicode.config.v1.PlanningDirectionDefaultsService.UpdatePlanningDirectionDefaults
    */
   updatePlanningDirectionDefaults: {
-    methodKind: "unary";
-    input: typeof UpdatePlanningDirectionDefaultsRequestSchema;
-    output: typeof UpdatePlanningDirectionDefaultsResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_planning_direction_defaults, 0);
-
+    methodKind: "unary"
+    input: typeof UpdatePlanningDirectionDefaultsRequestSchema
+    output: typeof UpdatePlanningDirectionDefaultsResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_planning_direction_defaults, 0)

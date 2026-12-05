@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_HeroTraitPresetDto = {
-  id: string;
-  name: string;
-  summary?: string | null;
-  prompt: string;
-  sortOrder?: number;
-};
-
+  id: string
+  name: string
+  summary?: string | null
+  prompt: string
+  sortOrder?: number
+}

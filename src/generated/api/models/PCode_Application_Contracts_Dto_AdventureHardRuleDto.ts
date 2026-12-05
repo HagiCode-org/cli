@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_AdventureHardRuleDto = {
-  ruleId?: string | null;
-  bucketRange?: string | null;
-  constraint?: string | null;
-};
-
+  ruleId?: string | null
+  bucketRange?: string | null
+  constraint?: string | null
+}

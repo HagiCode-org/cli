@@ -9,26 +9,25 @@ export type PCode_Application_Contracts_Dto_EnvironmentCapabilitiesDto = {
   /**
    * Operating system platform (windows, macos, linux)
    */
-  platform?: string | null;
+  platform?: string | null
   /**
    * Container mount path
    */
-  containerMountPath?: string | null;
+  containerMountPath?: string | null
   /**
    * Whether container first-run check is enabled
    */
-  containerFirstRunEnabled?: boolean | null;
+  containerFirstRunEnabled?: boolean | null
   /**
    * Whether the application has write access to project root directory
    */
-  hasWriteAccessToProjectRoot?: boolean | null;
+  hasWriteAccessToProjectRoot?: boolean | null
   /**
    * Whether Git is installed
    */
-  hasGitInstalled?: boolean | null;
+  hasGitInstalled?: boolean | null
   /**
    * Whether VS Code is installed
    */
-  hasVsCodeInstalled?: boolean | null;
-};
-
+  hasVsCodeInstalled?: boolean | null
+}

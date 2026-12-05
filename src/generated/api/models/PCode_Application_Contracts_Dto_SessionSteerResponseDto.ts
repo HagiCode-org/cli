@@ -9,9 +9,9 @@ export type PCode_Application_Contracts_Dto_SessionSteerResponseDto = {
   /**
    * Steer outcome: `steered` when a running task took the message, `queued` when it was sent as the next message
    */
-  outcome: string;
+  outcome: string
   /**
    * Id of the transcript message, when the backend returned one
    */
-  messageId?: string;
-};
+  messageId?: string
+}

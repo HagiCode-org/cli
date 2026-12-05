@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityRequestDto = {
-  slug?: string | null;
-  enabled?: boolean;
-};
-
+  slug?: string | null
+  enabled?: boolean
+}

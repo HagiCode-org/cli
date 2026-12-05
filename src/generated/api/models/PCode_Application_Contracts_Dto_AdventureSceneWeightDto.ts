@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_AdventureSceneWeightDto = {
-  main?: number;
-  secondary?: number;
-  rare?: number;
-};
-
+  main?: number
+  secondary?: number
+  rare?: number
+}

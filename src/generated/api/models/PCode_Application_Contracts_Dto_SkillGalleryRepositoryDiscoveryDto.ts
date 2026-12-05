@@ -3,12 +3,11 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_SkillGalleryRepositoryDiscoveryDto = {
-  mode?: string | null;
-  requestedQuery?: string | null;
-  normalizedSource?: string | null;
-  repositoryUrl?: string | null;
-  outcome?: string | null;
-  errorCode?: string | null;
-  message?: string | null;
-};
-
+  mode?: string | null
+  requestedQuery?: string | null
+  normalizedSource?: string | null
+  repositoryUrl?: string | null
+  outcome?: string | null
+  errorCode?: string | null
+  message?: string | null
+}

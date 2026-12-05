@@ -9,30 +9,29 @@ export type PCode_Application_Contracts_Dto_ChatProfileDto = {
   /**
    * Custom nickname persisted for chat identity rendering.
    */
-  nickname?: string | null;
+  nickname?: string | null
   /**
    * Whether a custom nickname has been saved.
    */
-  hasCustomNickname?: boolean;
+  hasCustomNickname?: boolean
   /**
    * Managed image identifier for the current avatar.
    */
-  avatarImageId?: string | null;
+  avatarImageId?: string | null
   /**
    * Server preview URL for the current avatar.
    */
-  avatarPreviewUrl?: string | null;
+  avatarPreviewUrl?: string | null
   /**
    * Managed hagiimag URL for the current avatar.
    */
-  avatarHagiImageUrl?: string | null;
+  avatarHagiImageUrl?: string | null
   /**
    * Whether a custom avatar has been saved.
    */
-  hasCustomAvatar?: boolean;
+  hasCustomAvatar?: boolean
   /**
    * When the chat profile was last updated.
    */
-  updatedAt?: string | null;
-};
-
+  updatedAt?: string | null
+}

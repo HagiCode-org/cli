@@ -10,6 +10,5 @@ export type PCode_Application_Contracts_Dto_ExecuteProposalRequestDto = {
    * Optional hero override for this proposal execution request.
    * The hero must belong to the execute-stage script roster and be eligible.
    */
-  heroId?: string | null;
-};
-
+  heroId?: string | null
+}

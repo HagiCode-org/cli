@@ -2,17 +2,21 @@
 // @generated from file hagicode/project/v1/hagi_input.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/hagi_input.proto.
  */
-export const file_hagicode_project_v1_hagi_input: GenFile = /*@__PURE__*/
-  fileDesc("CiRoYWdpY29kZS9wcm9qZWN0L3YxL2hhZ2lfaW5wdXQucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiWAoXUGVyc2lzdEhhZ2lJbnB1dFJlcXVlc3QSPQoEYm9keRgBIAEoCzIvLmhhZ2ljb2RlLnByb2plY3QudjEuSGFnaUlucHV0TWVzc2FnZVJlcXVlc3REdG8iXAoYUGVyc2lzdEhhZ2lJbnB1dFJlc3BvbnNlEkAKBnJlc3VsdBgBIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuSGFnaUlucHV0TWVzc2FnZVJlc3BvbnNlRHRvIikKG0hhZ2lJbnB1dE1lc3NhZ2VSZXNwb25zZUR0bxIKCgJpZBgBIAEoCSKdAQoaSGFnaUlucHV0TWVzc2FnZVJlcXVlc3REdG8SFAoHY29udGVudBgBIAEoCUgAiAEBEhsKDnNvdXJjZV9jb250ZXh0GAIgASgJSAGIAQESLQoJdGltZXN0YW1wGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIKCghfY29udGVudEIRCg9fc291cmNlX2NvbnRleHQygwEKEEhhZ2lJbnB1dFNlcnZpY2USbwoQUGVyc2lzdEhhZ2lJbnB1dBIsLmhhZ2ljb2RlLnByb2plY3QudjEuUGVyc2lzdEhhZ2lJbnB1dFJlcXVlc3QaLS5oYWdpY29kZS5wcm9qZWN0LnYxLlBlcnNpc3RIYWdpSW5wdXRSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+export const file_hagicode_project_v1_hagi_input: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiRoYWdpY29kZS9wcm9qZWN0L3YxL2hhZ2lfaW5wdXQucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiWAoXUGVyc2lzdEhhZ2lJbnB1dFJlcXVlc3QSPQoEYm9keRgBIAEoCzIvLmhhZ2ljb2RlLnByb2plY3QudjEuSGFnaUlucHV0TWVzc2FnZVJlcXVlc3REdG8iXAoYUGVyc2lzdEhhZ2lJbnB1dFJlc3BvbnNlEkAKBnJlc3VsdBgBIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuSGFnaUlucHV0TWVzc2FnZVJlc3BvbnNlRHRvIikKG0hhZ2lJbnB1dE1lc3NhZ2VSZXNwb25zZUR0bxIKCgJpZBgBIAEoCSKdAQoaSGFnaUlucHV0TWVzc2FnZVJlcXVlc3REdG8SFAoHY29udGVudBgBIAEoCUgAiAEBEhsKDnNvdXJjZV9jb250ZXh0GAIgASgJSAGIAQESLQoJdGltZXN0YW1wGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIKCghfY29udGVudEIRCg9fc291cmNlX2NvbnRleHQygwEKEEhhZ2lJbnB1dFNlcnZpY2USbwoQUGVyc2lzdEhhZ2lJbnB1dBIsLmhhZ2ljb2RlLnByb2plY3QudjEuUGVyc2lzdEhhZ2lJbnB1dFJlcXVlc3QaLS5oYWdpY29kZS5wcm9qZWN0LnYxLlBlcnNpc3RIYWdpSW5wdXRSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.project.v1.PersistHagiInputRequest
@@ -21,15 +25,14 @@ export type PersistHagiInputRequest = Message<"hagicode.project.v1.PersistHagiIn
   /**
    * @generated from field: hagicode.project.v1.HagiInputMessageRequestDto body = 1;
    */
-  body?: HagiInputMessageRequestDto | undefined;
-};
+  body?: HagiInputMessageRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.PersistHagiInputRequest.
  * Use `create(PersistHagiInputRequestSchema)` to create a new message.
  */
-export const PersistHagiInputRequestSchema: GenMessage<PersistHagiInputRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_hagi_input, 0);
+export const PersistHagiInputRequestSchema: GenMessage<PersistHagiInputRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_hagi_input, 0)
 
 /**
  * @generated from message hagicode.project.v1.PersistHagiInputResponse
@@ -38,15 +41,14 @@ export type PersistHagiInputResponse = Message<"hagicode.project.v1.PersistHagiI
   /**
    * @generated from field: hagicode.project.v1.HagiInputMessageResponseDto result = 1;
    */
-  result?: HagiInputMessageResponseDto | undefined;
-};
+  result?: HagiInputMessageResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.PersistHagiInputResponse.
  * Use `create(PersistHagiInputResponseSchema)` to create a new message.
  */
-export const PersistHagiInputResponseSchema: GenMessage<PersistHagiInputResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_hagi_input, 1);
+export const PersistHagiInputResponseSchema: GenMessage<PersistHagiInputResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_hagi_input, 1)
 
 /**
  * @generated from message hagicode.project.v1.HagiInputMessageResponseDto
@@ -55,15 +57,14 @@ export type HagiInputMessageResponseDto = Message<"hagicode.project.v1.HagiInput
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
-};
+  id: string
+}
 
 /**
  * Describes the message hagicode.project.v1.HagiInputMessageResponseDto.
  * Use `create(HagiInputMessageResponseDtoSchema)` to create a new message.
  */
-export const HagiInputMessageResponseDtoSchema: GenMessage<HagiInputMessageResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_hagi_input, 2);
+export const HagiInputMessageResponseDtoSchema: GenMessage<HagiInputMessageResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_hagi_input, 2)
 
 /**
  * @generated from message hagicode.project.v1.HagiInputMessageRequestDto
@@ -72,25 +73,24 @@ export type HagiInputMessageRequestDto = Message<"hagicode.project.v1.HagiInputM
   /**
    * @generated from field: optional string content = 1;
    */
-  content?: string | undefined;
+  content?: string | undefined
 
   /**
    * @generated from field: optional string source_context = 2;
    */
-  sourceContext?: string | undefined;
+  sourceContext?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp timestamp = 3;
    */
-  timestamp?: Timestamp | undefined;
-};
+  timestamp?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.HagiInputMessageRequestDto.
  * Use `create(HagiInputMessageRequestDtoSchema)` to create a new message.
  */
-export const HagiInputMessageRequestDtoSchema: GenMessage<HagiInputMessageRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_hagi_input, 3);
+export const HagiInputMessageRequestDtoSchema: GenMessage<HagiInputMessageRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_hagi_input, 3)
 
 /**
  * @generated from service hagicode.project.v1.HagiInputService
@@ -100,10 +100,8 @@ export const HagiInputService: GenService<{
    * @generated from rpc hagicode.project.v1.HagiInputService.PersistHagiInput
    */
   persistHagiInput: {
-    methodKind: "unary";
-    input: typeof PersistHagiInputRequestSchema;
-    output: typeof PersistHagiInputResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_hagi_input, 0);
-
+    methodKind: "unary"
+    input: typeof PersistHagiInputRequestSchema
+    output: typeof PersistHagiInputResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_hagi_input, 0)

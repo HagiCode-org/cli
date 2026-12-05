@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_DataManagement_MessageDatabaseFileDeleteResultDto = {
-  shardKey?: string | null;
-  fileName?: string | null;
-  success?: boolean;
-  message?: string | null;
-  deletedAt?: string;
-};
-
+  shardKey?: string | null
+  fileName?: string | null
+  success?: boolean
+  message?: string | null
+  deletedAt?: string
+}

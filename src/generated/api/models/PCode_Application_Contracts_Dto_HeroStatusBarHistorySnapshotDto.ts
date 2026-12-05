@@ -2,9 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto } from './PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto';
+import type { PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto } from "./PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto"
 export type PCode_Application_Contracts_Dto_HeroStatusBarHistorySnapshotDto = {
-  generatedAtUtc?: string;
-  items?: Array<PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto> | null;
-};
-
+  generatedAtUtc?: string
+  items?: Array<PCode_Application_Contracts_Dto_HeroStatusBarHistoryItemDto> | null
+}

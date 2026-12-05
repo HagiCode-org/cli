@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_CancelledMessageInfo = {
   /**
    * The mode of the cancelled message
    */
-  mode: string | null;
+  mode: string | null
   /**
    * Content preview of the cancelled message
    */
-  contentPreview: string | null;
-};
-
+  contentPreview: string | null
+}

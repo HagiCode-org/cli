@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_MonoSpecsConfigDetailsDto = {
   /**
    * The version of the MonoSpecs configuration format.
    */
-  version?: string | null;
+  version?: string | null
   /**
    * The relative path to the repository directory (e.g., "repos").
    */
-  repoDirectory?: string | null;
-};
-
+  repoDirectory?: string | null
+}

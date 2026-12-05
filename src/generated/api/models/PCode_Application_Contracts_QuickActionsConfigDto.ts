@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Application_Contracts_QuickActionConfigItemDto } from './PCode_Application_Contracts_QuickActionConfigItemDto';
+import type { PCode_Application_Contracts_QuickActionConfigItemDto } from "./PCode_Application_Contracts_QuickActionConfigItemDto"
 /**
  * DTO for available quick actions configuration
  */
@@ -10,14 +10,13 @@ export type PCode_Application_Contracts_QuickActionsConfigDto = {
   /**
    * List of available commands
    */
-  commands?: Array<PCode_Application_Contracts_QuickActionConfigItemDto> | null;
+  commands?: Array<PCode_Application_Contracts_QuickActionConfigItemDto> | null
   /**
    * Default timeout in seconds
    */
-  defaultTimeoutSeconds?: number;
+  defaultTimeoutSeconds?: number
   /**
    * Maximum output size in bytes
    */
-  maxOutputSizeBytes?: number;
-};
-
+  maxOutputSizeBytes?: number
+}

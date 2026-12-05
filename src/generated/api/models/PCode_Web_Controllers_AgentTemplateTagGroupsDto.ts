@@ -9,14 +9,13 @@ export type PCode_Web_Controllers_AgentTemplateTagGroupsDto = {
   /**
    * Stable language tags.
    */
-  languages?: Array<string> | null;
+  languages?: Array<string> | null
   /**
    * Stable domain tags.
    */
-  domains?: Array<string> | null;
+  domains?: Array<string> | null
   /**
    * Stable role tags.
    */
-  roles?: Array<string> | null;
-};
-
+  roles?: Array<string> | null
+}

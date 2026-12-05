@@ -2,19 +2,23 @@
 // @generated from file hagicode/hero/v1/scenarios.proto (package hagicode.hero.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { HeroScenarioMemberDto } from "./hero_settings_pb";
-import { file_hagicode_hero_v1_hero_settings } from "./hero_settings_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { HeroScenarioMemberDto } from "./hero_settings_pb"
+import { file_hagicode_hero_v1_hero_settings } from "./hero_settings_pb"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/hero/v1/scenarios.proto.
  */
-export const file_hagicode_hero_v1_scenarios: GenFile = /*@__PURE__*/
-  fileDesc("CiBoYWdpY29kZS9oZXJvL3YxL3NjZW5hcmlvcy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSKyAgofSGVyb1NjZW5hcmlvRmF2b3JpdGVTbmFwc2hvdER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoBRJtChhzY2VuYXJpb19oZXJvX2lkc19ieV9rZXkYAiADKAsySy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlU25hcHNob3REdG8uU2NlbmFyaW9IZXJvSWRzQnlLZXlFbnRyeRIZChFmYWxsYmFja19oZXJvX2lkcxgDIAMoCRptChlTY2VuYXJpb0hlcm9JZHNCeUtleUVudHJ5EgsKA2tleRgBIAEoCRI/CgV2YWx1ZRgCIAEoCzIwLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVIZXJvSWRzRHRvOgI4ASIyCh5IZXJvU2NlbmFyaW9GYXZvcml0ZUhlcm9JZHNEdG8SEAoIaGVyb19pZHMYASADKAki6QEKF0hlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoBRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJDCghzbmFwc2hvdBgGIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVTbmFwc2hvdER0byLfAQoeSGVyb1NjZW5hcmlvRmF2b3JpdGVTdW1tYXJ5RHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoBRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1zY2VuYXJpb19rZXlzGAYgAygJEhsKE2ZhbGxiYWNrX2hlcm9fY291bnQYByABKAUivgEKI0hlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvEmEKD3ZlcnNpb25zX2J5X2tleRgBIAMoCzJILmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVMaXZlVmVyc2lvbnNEdG8uVmVyc2lvbnNCeUtleUVudHJ5GjQKElZlcnNpb25zQnlLZXlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAU6AjgBIiIKIExpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXF1ZXN0ImUKIUxpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXNwb25zZRJACgZyZXN1bHQYASADKAsyMC5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlU3VtbWFyeUR0byIsCh5HZXRIZXJvU2NlbmFyaW9GYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkiXAofR2V0SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvIn8KIUNyZWF0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIMCgRuYW1lGAEgASgJEkwKDWV4cGVjdGVkX2xpdmUYAiABKAsyNS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvIl8KIkNyZWF0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USOQoGcmVzdWx0GAEgASgLMikuaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9GYXZvcml0ZUR0byJXCiFSZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAMgASgFIl8KIlJlbmFtZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USOQoGcmVzdWx0GAEgASgLMikuaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9GYXZvcml0ZUR0byKXAQohVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YAiABKAUSTAoNZXhwZWN0ZWRfbGl2ZRgDIAEoCzI1LmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVMaXZlVmVyc2lvbnNEdG8iXwoiVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvIkkKIURlbGV0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIKCgJpZBgBIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAIgASgFIjQKIkRlbGV0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USDgoGcmVzdWx0GAEgASgIIpYBCiBBcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIKCgJpZBgBIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAIgASgFEkwKDWV4cGVjdGVkX2xpdmUYAyABKAsyNS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvImkKIUFwcGx5SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlQXBwbHlSZXN1bHREdG8iwgIKIkhlcm9TY2VuYXJpb0Zhdm9yaXRlQXBwbHlSZXN1bHREdG8SEwoLZmF2b3JpdGVfaWQYASABKAkSGAoQZmF2b3JpdGVfdmVyc2lvbhgCIAEoBRI6CglzY2VuYXJpb3MYAyADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0bxIfChdwcmVzZXJ2ZWRfc2NlbmFyaW9fa2V5cxgEIAMoCRI5CghmYWxsYmFjaxgFIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvUm9zdGVyRHRvElUKEnNraXBwZWRfcmVmZXJlbmNlcxgGIAMoCzI5LmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVTa2lwcGVkUmVmZXJlbmNlRHRvInEKJ0hlcm9TY2VuYXJpb0Zhdm9yaXRlU2tpcHBlZFJlZmVyZW5jZUR0bxIUCgxzY2VuYXJpb19rZXkYASABKAkSFAoHaGVyb19pZBgCIAEoCUgAiAEBEg4KBnJlYXNvbhgDIAEoCUIKCghfaGVyb19pZCIaChhMaXN0SGVyb1NjZW5hcmlvc1JlcXVlc3QiVAoZTGlzdEhlcm9TY2VuYXJpb3NSZXNwb25zZRI3CgZyZXN1bHQYASADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0byIlCiNMaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVxdWVzdCJnCiRMaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVzcG9uc2USPwoGcmVzdWx0GAEgAygLMi8uaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9TZWxlY3RhYmxlSGVyb0R0byJuCh1TYXZlSGVyb1NjZW5hcmlvUm9zdGVyUmVxdWVzdBISCgpzY3JpcHRfa2V5GAEgASgJEjkKBGJvZHkYAiABKAsyKy5oYWdpY29kZS5oZXJvLnYxLlNhdmVIZXJvU2NlbmFyaW9Sb3N0ZXJEdG8iWQoeU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlclJlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvUm9zdGVyRHRvIu0DChVQcm9tcHRJbWFnZVN1bW1hcnlEdG8SDgoGc3RhdHVzGAEgASgJEhAKA3VybBgCIAEoCUgAiAEBEhAKA2FsdBgDIAEoCUgBiAEBEhYKCXNpZ25hdHVyZRgEIAEoCUgCiAEBEi4KCnVwZGF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKD3N0YWdlX3N0eWxlX2tleRgGIAEoCUgDiAEBEh4KEXN0YWdlX3N0eWxlX2xhYmVsGAcgASgJSASIAQESFgoJYXJ0X3N0eWxlGAggASgJSAWIAQESGQoMZGlzcGxheV9tb2RlGAkgASgJSAaIAQESHQoQcHJvbXB0X2RpcmVjdGlvbhgKIAEoCUgHiAEBEhMKBnNvdXJjZRgLIAEoCUgIiAEBEhoKDWVycm9yX21lc3NhZ2UYDCABKAlICYgBAUIGCgRfdXJsQgYKBF9hbHRCDAoKX3NpZ25hdHVyZUISChBfc3RhZ2Vfc3R5bGVfa2V5QhQKEl9zdGFnZV9zdHlsZV9sYWJlbEIMCgpfYXJ0X3N0eWxlQg8KDV9kaXNwbGF5X21vZGVCEwoRX3Byb21wdF9kaXJlY3Rpb25CCQoHX3NvdXJjZUIQCg5fZXJyb3JfbWVzc2FnZSK6CAoVSGVyb1NjZW5hcmlvUm9zdGVyRHRvEhIKCnNjcmlwdF9rZXkYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhgKC2Rlc2NyaXB0aW9uGAMgASgJSACIAQESEQoJZ3JvdXBfa2V5GAQgASgJEhIKCnNvcnRfb3JkZXIYBSABKAUSHQoQZGlzcGxheV9uYW1lX2tleRgGIAEoCUgBiAEBEhwKD2Rlc2NyaXB0aW9uX2tleRgHIAEoCUgCiAEBEhEKBGljb24YCCABKAlIA4gBARIjChZwcm9tcHRfc3RhZ2Vfc3R5bGVfa2V5GAkgASgJSASIAQESJQoYcHJvbXB0X3N0YWdlX3N0eWxlX2xhYmVsGAogASgJSAWIAQESHQoQcHJvbXB0X2FydF9zdHlsZRgLIAEoCUgGiAEBEiAKE3Byb21wdF9kaXNwbGF5X21vZGUYDCABKAlIB4gBARJFChRwcm9tcHRfaW1hZ2Vfc3VtbWFyeRgNIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuUHJvbXB0SW1hZ2VTdW1tYXJ5RHRvEigKG3NjZW5lX2JhY2tncm91bmRfaW1hZ2Vfc2xvdBgOIAEoBUgIiAEBElAKDWRpc3BsYXlfbmFtZXMYDyADKAsyOS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0by5EaXNwbGF5TmFtZXNFbnRyeRJPCgxkZXNjcmlwdGlvbnMYECADKAsyOS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0by5EZXNjcmlwdGlvbnNFbnRyeRIPCgd2ZXJzaW9uGBEgASgFEjgKB21lbWJlcnMYEiADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb01lbWJlckR0bxIMCgRraW5kGBMgASgJEhEKCWlzX2xvY2tlZBgUIAEoCBIYCgtsb2NrX3JlYXNvbhgVIAEoCUgJiAEBGjMKEURpc3BsYXlOYW1lc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaMwoRRGVzY3JpcHRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIOCgxfZGVzY3JpcHRpb25CEwoRX2Rpc3BsYXlfbmFtZV9rZXlCEgoQX2Rlc2NyaXB0aW9uX2tleUIHCgVfaWNvbkIZChdfcHJvbXB0X3N0YWdlX3N0eWxlX2tleUIbChlfcHJvbXB0X3N0YWdlX3N0eWxlX2xhYmVsQhMKEV9wcm9tcHRfYXJ0X3N0eWxlQhYKFF9wcm9tcHRfZGlzcGxheV9tb2RlQh4KHF9zY2VuZV9iYWNrZ3JvdW5kX2ltYWdlX3Nsb3RCDgoMX2xvY2tfcmVhc29uIukBCh1IZXJvU2NlbmFyaW9TZWxlY3RhYmxlSGVyb0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhEKBGljb24YAyABKAlIAIgBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgBiAEBEhUKDWV4ZWN1dG9yX3R5cGUYBSABKAkSEgoKaXNfZW5hYmxlZBgGIAEoCBITCgtpc19idWlsdF9pbhgHIAEoCBIUCgxpc19yZWFkX29ubHkYCCABKAgSEgoKc29ydF9vcmRlchgJIAEoBUIHCgVfaWNvbkIOCgxfZGVzY3JpcHRpb24iYQoZU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlckR0bxIQCghoZXJvX2lkcxgBIAMoCRIdChBleHBlY3RlZF92ZXJzaW9uGAIgASgFSACIAQFCEwoRX2V4cGVjdGVkX3ZlcnNpb24yxwoKFEhlcm9TY2VuYXJpb3NTZXJ2aWNlEmwKEUxpc3RIZXJvU2NlbmFyaW9zEiouaGFnaWNvZGUuaGVyby52MS5MaXN0SGVyb1NjZW5hcmlvc1JlcXVlc3QaKy5oYWdpY29kZS5oZXJvLnYxLkxpc3RIZXJvU2NlbmFyaW9zUmVzcG9uc2USjQEKHExpc3RTY2VuYXJpb1NlbGVjdGFibGVIZXJvZXMSNS5oYWdpY29kZS5oZXJvLnYxLkxpc3RTY2VuYXJpb1NlbGVjdGFibGVIZXJvZXNSZXF1ZXN0GjYuaGFnaWNvZGUuaGVyby52MS5MaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVzcG9uc2USewoWU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlchIvLmhhZ2ljb2RlLmhlcm8udjEuU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlclJlcXVlc3QaMC5oYWdpY29kZS5oZXJvLnYxLlNhdmVIZXJvU2NlbmFyaW9Sb3N0ZXJSZXNwb25zZRKEAQoZTGlzdEhlcm9TY2VuYXJpb0Zhdm9yaXRlcxIyLmhhZ2ljb2RlLmhlcm8udjEuTGlzdEhlcm9TY2VuYXJpb0Zhdm9yaXRlc1JlcXVlc3QaMy5oYWdpY29kZS5oZXJvLnYxLkxpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXNwb25zZRJ+ChdHZXRIZXJvU2NlbmFyaW9GYXZvcml0ZRIwLmhhZ2ljb2RlLmhlcm8udjEuR2V0SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjEuaGFnaWNvZGUuaGVyby52MS5HZXRIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpDcmVhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuQ3JlYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5DcmVhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpSZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuUmVuYW1lSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5SZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpVcGRhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5VcGRhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpEZWxldGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuRGVsZXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5EZWxldGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEoQBChlBcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlEjIuaGFnaWNvZGUuaGVyby52MS5BcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBozLmhhZ2ljb2RlLmhlcm8udjEuQXBwbHlIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlQiaqAiNQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuSGVyby5WMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_hagicode_hero_v1_hero_settings]);
+export const file_hagicode_hero_v1_scenarios: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiBoYWdpY29kZS9oZXJvL3YxL3NjZW5hcmlvcy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSKyAgofSGVyb1NjZW5hcmlvRmF2b3JpdGVTbmFwc2hvdER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoBRJtChhzY2VuYXJpb19oZXJvX2lkc19ieV9rZXkYAiADKAsySy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlU25hcHNob3REdG8uU2NlbmFyaW9IZXJvSWRzQnlLZXlFbnRyeRIZChFmYWxsYmFja19oZXJvX2lkcxgDIAMoCRptChlTY2VuYXJpb0hlcm9JZHNCeUtleUVudHJ5EgsKA2tleRgBIAEoCRI/CgV2YWx1ZRgCIAEoCzIwLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVIZXJvSWRzRHRvOgI4ASIyCh5IZXJvU2NlbmFyaW9GYXZvcml0ZUhlcm9JZHNEdG8SEAoIaGVyb19pZHMYASADKAki6QEKF0hlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoBRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJDCghzbmFwc2hvdBgGIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVTbmFwc2hvdER0byLfAQoeSGVyb1NjZW5hcmlvRmF2b3JpdGVTdW1tYXJ5RHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDwoHdmVyc2lvbhgDIAEoBRIuCgpjcmVhdGVkX2F0GAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgp1cGRhdGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIVCg1zY2VuYXJpb19rZXlzGAYgAygJEhsKE2ZhbGxiYWNrX2hlcm9fY291bnQYByABKAUivgEKI0hlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvEmEKD3ZlcnNpb25zX2J5X2tleRgBIAMoCzJILmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVMaXZlVmVyc2lvbnNEdG8uVmVyc2lvbnNCeUtleUVudHJ5GjQKElZlcnNpb25zQnlLZXlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAU6AjgBIiIKIExpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXF1ZXN0ImUKIUxpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXNwb25zZRJACgZyZXN1bHQYASADKAsyMC5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlU3VtbWFyeUR0byIsCh5HZXRIZXJvU2NlbmFyaW9GYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkiXAofR2V0SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvIn8KIUNyZWF0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIMCgRuYW1lGAEgASgJEkwKDWV4cGVjdGVkX2xpdmUYAiABKAsyNS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvIl8KIkNyZWF0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USOQoGcmVzdWx0GAEgASgLMikuaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9GYXZvcml0ZUR0byJXCiFSZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAMgASgFIl8KIlJlbmFtZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USOQoGcmVzdWx0GAEgASgLMikuaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9GYXZvcml0ZUR0byKXAQohVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhgKEGV4cGVjdGVkX3ZlcnNpb24YAiABKAUSTAoNZXhwZWN0ZWRfbGl2ZRgDIAEoCzI1LmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVMaXZlVmVyc2lvbnNEdG8iXwoiVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlRHRvIkkKIURlbGV0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIKCgJpZBgBIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAIgASgFIjQKIkRlbGV0ZUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVzcG9uc2USDgoGcmVzdWx0GAEgASgIIpYBCiBBcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBIKCgJpZBgBIAEoCRIYChBleHBlY3RlZF92ZXJzaW9uGAIgASgFEkwKDWV4cGVjdGVkX2xpdmUYAyABKAsyNS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlTGl2ZVZlcnNpb25zRHRvImkKIUFwcGx5SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb0Zhdm9yaXRlQXBwbHlSZXN1bHREdG8iwgIKIkhlcm9TY2VuYXJpb0Zhdm9yaXRlQXBwbHlSZXN1bHREdG8SEwoLZmF2b3JpdGVfaWQYASABKAkSGAoQZmF2b3JpdGVfdmVyc2lvbhgCIAEoBRI6CglzY2VuYXJpb3MYAyADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0bxIfChdwcmVzZXJ2ZWRfc2NlbmFyaW9fa2V5cxgEIAMoCRI5CghmYWxsYmFjaxgFIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvUm9zdGVyRHRvElUKEnNraXBwZWRfcmVmZXJlbmNlcxgGIAMoCzI5LmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvRmF2b3JpdGVTa2lwcGVkUmVmZXJlbmNlRHRvInEKJ0hlcm9TY2VuYXJpb0Zhdm9yaXRlU2tpcHBlZFJlZmVyZW5jZUR0bxIUCgxzY2VuYXJpb19rZXkYASABKAkSFAoHaGVyb19pZBgCIAEoCUgAiAEBEg4KBnJlYXNvbhgDIAEoCUIKCghfaGVyb19pZCIaChhMaXN0SGVyb1NjZW5hcmlvc1JlcXVlc3QiVAoZTGlzdEhlcm9TY2VuYXJpb3NSZXNwb25zZRI3CgZyZXN1bHQYASADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0byIlCiNMaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVxdWVzdCJnCiRMaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVzcG9uc2USPwoGcmVzdWx0GAEgAygLMi8uaGFnaWNvZGUuaGVyby52MS5IZXJvU2NlbmFyaW9TZWxlY3RhYmxlSGVyb0R0byJuCh1TYXZlSGVyb1NjZW5hcmlvUm9zdGVyUmVxdWVzdBISCgpzY3JpcHRfa2V5GAEgASgJEjkKBGJvZHkYAiABKAsyKy5oYWdpY29kZS5oZXJvLnYxLlNhdmVIZXJvU2NlbmFyaW9Sb3N0ZXJEdG8iWQoeU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlclJlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NjZW5hcmlvUm9zdGVyRHRvIu0DChVQcm9tcHRJbWFnZVN1bW1hcnlEdG8SDgoGc3RhdHVzGAEgASgJEhAKA3VybBgCIAEoCUgAiAEBEhAKA2FsdBgDIAEoCUgBiAEBEhYKCXNpZ25hdHVyZRgEIAEoCUgCiAEBEi4KCnVwZGF0ZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhwKD3N0YWdlX3N0eWxlX2tleRgGIAEoCUgDiAEBEh4KEXN0YWdlX3N0eWxlX2xhYmVsGAcgASgJSASIAQESFgoJYXJ0X3N0eWxlGAggASgJSAWIAQESGQoMZGlzcGxheV9tb2RlGAkgASgJSAaIAQESHQoQcHJvbXB0X2RpcmVjdGlvbhgKIAEoCUgHiAEBEhMKBnNvdXJjZRgLIAEoCUgIiAEBEhoKDWVycm9yX21lc3NhZ2UYDCABKAlICYgBAUIGCgRfdXJsQgYKBF9hbHRCDAoKX3NpZ25hdHVyZUISChBfc3RhZ2Vfc3R5bGVfa2V5QhQKEl9zdGFnZV9zdHlsZV9sYWJlbEIMCgpfYXJ0X3N0eWxlQg8KDV9kaXNwbGF5X21vZGVCEwoRX3Byb21wdF9kaXJlY3Rpb25CCQoHX3NvdXJjZUIQCg5fZXJyb3JfbWVzc2FnZSK6CAoVSGVyb1NjZW5hcmlvUm9zdGVyRHRvEhIKCnNjcmlwdF9rZXkYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhgKC2Rlc2NyaXB0aW9uGAMgASgJSACIAQESEQoJZ3JvdXBfa2V5GAQgASgJEhIKCnNvcnRfb3JkZXIYBSABKAUSHQoQZGlzcGxheV9uYW1lX2tleRgGIAEoCUgBiAEBEhwKD2Rlc2NyaXB0aW9uX2tleRgHIAEoCUgCiAEBEhEKBGljb24YCCABKAlIA4gBARIjChZwcm9tcHRfc3RhZ2Vfc3R5bGVfa2V5GAkgASgJSASIAQESJQoYcHJvbXB0X3N0YWdlX3N0eWxlX2xhYmVsGAogASgJSAWIAQESHQoQcHJvbXB0X2FydF9zdHlsZRgLIAEoCUgGiAEBEiAKE3Byb21wdF9kaXNwbGF5X21vZGUYDCABKAlIB4gBARJFChRwcm9tcHRfaW1hZ2Vfc3VtbWFyeRgNIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuUHJvbXB0SW1hZ2VTdW1tYXJ5RHRvEigKG3NjZW5lX2JhY2tncm91bmRfaW1hZ2Vfc2xvdBgOIAEoBUgIiAEBElAKDWRpc3BsYXlfbmFtZXMYDyADKAsyOS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0by5EaXNwbGF5TmFtZXNFbnRyeRJPCgxkZXNjcmlwdGlvbnMYECADKAsyOS5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb1Jvc3RlckR0by5EZXNjcmlwdGlvbnNFbnRyeRIPCgd2ZXJzaW9uGBEgASgFEjgKB21lbWJlcnMYEiADKAsyJy5oYWdpY29kZS5oZXJvLnYxLkhlcm9TY2VuYXJpb01lbWJlckR0bxIMCgRraW5kGBMgASgJEhEKCWlzX2xvY2tlZBgUIAEoCBIYCgtsb2NrX3JlYXNvbhgVIAEoCUgJiAEBGjMKEURpc3BsYXlOYW1lc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaMwoRRGVzY3JpcHRpb25zRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIOCgxfZGVzY3JpcHRpb25CEwoRX2Rpc3BsYXlfbmFtZV9rZXlCEgoQX2Rlc2NyaXB0aW9uX2tleUIHCgVfaWNvbkIZChdfcHJvbXB0X3N0YWdlX3N0eWxlX2tleUIbChlfcHJvbXB0X3N0YWdlX3N0eWxlX2xhYmVsQhMKEV9wcm9tcHRfYXJ0X3N0eWxlQhYKFF9wcm9tcHRfZGlzcGxheV9tb2RlQh4KHF9zY2VuZV9iYWNrZ3JvdW5kX2ltYWdlX3Nsb3RCDgoMX2xvY2tfcmVhc29uIukBCh1IZXJvU2NlbmFyaW9TZWxlY3RhYmxlSGVyb0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEhEKBGljb24YAyABKAlIAIgBARIYCgtkZXNjcmlwdGlvbhgEIAEoCUgBiAEBEhUKDWV4ZWN1dG9yX3R5cGUYBSABKAkSEgoKaXNfZW5hYmxlZBgGIAEoCBITCgtpc19idWlsdF9pbhgHIAEoCBIUCgxpc19yZWFkX29ubHkYCCABKAgSEgoKc29ydF9vcmRlchgJIAEoBUIHCgVfaWNvbkIOCgxfZGVzY3JpcHRpb24iYQoZU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlckR0bxIQCghoZXJvX2lkcxgBIAMoCRIdChBleHBlY3RlZF92ZXJzaW9uGAIgASgFSACIAQFCEwoRX2V4cGVjdGVkX3ZlcnNpb24yxwoKFEhlcm9TY2VuYXJpb3NTZXJ2aWNlEmwKEUxpc3RIZXJvU2NlbmFyaW9zEiouaGFnaWNvZGUuaGVyby52MS5MaXN0SGVyb1NjZW5hcmlvc1JlcXVlc3QaKy5oYWdpY29kZS5oZXJvLnYxLkxpc3RIZXJvU2NlbmFyaW9zUmVzcG9uc2USjQEKHExpc3RTY2VuYXJpb1NlbGVjdGFibGVIZXJvZXMSNS5oYWdpY29kZS5oZXJvLnYxLkxpc3RTY2VuYXJpb1NlbGVjdGFibGVIZXJvZXNSZXF1ZXN0GjYuaGFnaWNvZGUuaGVyby52MS5MaXN0U2NlbmFyaW9TZWxlY3RhYmxlSGVyb2VzUmVzcG9uc2USewoWU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlchIvLmhhZ2ljb2RlLmhlcm8udjEuU2F2ZUhlcm9TY2VuYXJpb1Jvc3RlclJlcXVlc3QaMC5oYWdpY29kZS5oZXJvLnYxLlNhdmVIZXJvU2NlbmFyaW9Sb3N0ZXJSZXNwb25zZRKEAQoZTGlzdEhlcm9TY2VuYXJpb0Zhdm9yaXRlcxIyLmhhZ2ljb2RlLmhlcm8udjEuTGlzdEhlcm9TY2VuYXJpb0Zhdm9yaXRlc1JlcXVlc3QaMy5oYWdpY29kZS5oZXJvLnYxLkxpc3RIZXJvU2NlbmFyaW9GYXZvcml0ZXNSZXNwb25zZRJ+ChdHZXRIZXJvU2NlbmFyaW9GYXZvcml0ZRIwLmhhZ2ljb2RlLmhlcm8udjEuR2V0SGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjEuaGFnaWNvZGUuaGVyby52MS5HZXRIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpDcmVhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuQ3JlYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5DcmVhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpSZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuUmVuYW1lSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5SZW5hbWVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpVcGRhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuVXBkYXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5VcGRhdGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEocBChpEZWxldGVIZXJvU2NlbmFyaW9GYXZvcml0ZRIzLmhhZ2ljb2RlLmhlcm8udjEuRGVsZXRlSGVyb1NjZW5hcmlvRmF2b3JpdGVSZXF1ZXN0GjQuaGFnaWNvZGUuaGVyby52MS5EZWxldGVIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlEoQBChlBcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlEjIuaGFnaWNvZGUuaGVyby52MS5BcHBseUhlcm9TY2VuYXJpb0Zhdm9yaXRlUmVxdWVzdBozLmhhZ2ljb2RlLmhlcm8udjEuQXBwbHlIZXJvU2NlbmFyaW9GYXZvcml0ZVJlc3BvbnNlQiaqAiNQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuSGVyby5WMWIGcHJvdG8z",
+    [file_google_protobuf_timestamp, file_hagicode_hero_v1_hero_settings],
+  )
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteSnapshotDto
@@ -23,25 +27,24 @@ export type HeroScenarioFavoriteSnapshotDto = Message<"hagicode.hero.v1.HeroScen
   /**
    * @generated from field: int32 schema_version = 1;
    */
-  schemaVersion: number;
+  schemaVersion: number
 
   /**
    * @generated from field: map<string, hagicode.hero.v1.HeroScenarioFavoriteHeroIdsDto> scenario_hero_ids_by_key = 2;
    */
-  scenarioHeroIdsByKey: { [key: string]: HeroScenarioFavoriteHeroIdsDto };
+  scenarioHeroIdsByKey: { [key: string]: HeroScenarioFavoriteHeroIdsDto }
 
   /**
    * @generated from field: repeated string fallback_hero_ids = 3;
    */
-  fallbackHeroIds: string[];
-};
+  fallbackHeroIds: string[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteSnapshotDto.
  * Use `create(HeroScenarioFavoriteSnapshotDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteSnapshotDtoSchema: GenMessage<HeroScenarioFavoriteSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 0);
+export const HeroScenarioFavoriteSnapshotDtoSchema: GenMessage<HeroScenarioFavoriteSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 0)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteHeroIdsDto
@@ -50,15 +53,14 @@ export type HeroScenarioFavoriteHeroIdsDto = Message<"hagicode.hero.v1.HeroScena
   /**
    * @generated from field: repeated string hero_ids = 1;
    */
-  heroIds: string[];
-};
+  heroIds: string[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteHeroIdsDto.
  * Use `create(HeroScenarioFavoriteHeroIdsDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteHeroIdsDtoSchema: GenMessage<HeroScenarioFavoriteHeroIdsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 1);
+export const HeroScenarioFavoriteHeroIdsDtoSchema: GenMessage<HeroScenarioFavoriteHeroIdsDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 1)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteDto
@@ -67,40 +69,39 @@ export type HeroScenarioFavoriteDto = Message<"hagicode.hero.v1.HeroScenarioFavo
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: int32 version = 3;
    */
-  version: number;
+  version: number
 
   /**
    * @generated from field: google.protobuf.Timestamp created_at = 4;
    */
-  createdAt?: Timestamp | undefined;
+  createdAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at = 5;
    */
-  updatedAt?: Timestamp | undefined;
+  updatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteSnapshotDto snapshot = 6;
    */
-  snapshot?: HeroScenarioFavoriteSnapshotDto | undefined;
-};
+  snapshot?: HeroScenarioFavoriteSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteDto.
  * Use `create(HeroScenarioFavoriteDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteDtoSchema: GenMessage<HeroScenarioFavoriteDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 2);
+export const HeroScenarioFavoriteDtoSchema: GenMessage<HeroScenarioFavoriteDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 2)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteSummaryDto
@@ -109,45 +110,44 @@ export type HeroScenarioFavoriteSummaryDto = Message<"hagicode.hero.v1.HeroScena
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: int32 version = 3;
    */
-  version: number;
+  version: number
 
   /**
    * @generated from field: google.protobuf.Timestamp created_at = 4;
    */
-  createdAt?: Timestamp | undefined;
+  createdAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at = 5;
    */
-  updatedAt?: Timestamp | undefined;
+  updatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: repeated string scenario_keys = 6;
    */
-  scenarioKeys: string[];
+  scenarioKeys: string[]
 
   /**
    * @generated from field: int32 fallback_hero_count = 7;
    */
-  fallbackHeroCount: number;
-};
+  fallbackHeroCount: number
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteSummaryDto.
  * Use `create(HeroScenarioFavoriteSummaryDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteSummaryDtoSchema: GenMessage<HeroScenarioFavoriteSummaryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 3);
+export const HeroScenarioFavoriteSummaryDtoSchema: GenMessage<HeroScenarioFavoriteSummaryDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 3)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteLiveVersionsDto
@@ -156,28 +156,25 @@ export type HeroScenarioFavoriteLiveVersionsDto = Message<"hagicode.hero.v1.Hero
   /**
    * @generated from field: map<string, int32> versions_by_key = 1;
    */
-  versionsByKey: { [key: string]: number };
-};
+  versionsByKey: { [key: string]: number }
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteLiveVersionsDto.
  * Use `create(HeroScenarioFavoriteLiveVersionsDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteLiveVersionsDtoSchema: GenMessage<HeroScenarioFavoriteLiveVersionsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 4);
+export const HeroScenarioFavoriteLiveVersionsDtoSchema: GenMessage<HeroScenarioFavoriteLiveVersionsDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 4)
 
 /**
  * @generated from message hagicode.hero.v1.ListHeroScenarioFavoritesRequest
  */
-export type ListHeroScenarioFavoritesRequest = Message<"hagicode.hero.v1.ListHeroScenarioFavoritesRequest"> & {
-};
+export type ListHeroScenarioFavoritesRequest = Message<"hagicode.hero.v1.ListHeroScenarioFavoritesRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.ListHeroScenarioFavoritesRequest.
  * Use `create(ListHeroScenarioFavoritesRequestSchema)` to create a new message.
  */
-export const ListHeroScenarioFavoritesRequestSchema: GenMessage<ListHeroScenarioFavoritesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 5);
+export const ListHeroScenarioFavoritesRequestSchema: GenMessage<ListHeroScenarioFavoritesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 5)
 
 /**
  * @generated from message hagicode.hero.v1.ListHeroScenarioFavoritesResponse
@@ -186,15 +183,14 @@ export type ListHeroScenarioFavoritesResponse = Message<"hagicode.hero.v1.ListHe
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioFavoriteSummaryDto result = 1;
    */
-  result: HeroScenarioFavoriteSummaryDto[];
-};
+  result: HeroScenarioFavoriteSummaryDto[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.ListHeroScenarioFavoritesResponse.
  * Use `create(ListHeroScenarioFavoritesResponseSchema)` to create a new message.
  */
-export const ListHeroScenarioFavoritesResponseSchema: GenMessage<ListHeroScenarioFavoritesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 6);
+export const ListHeroScenarioFavoritesResponseSchema: GenMessage<ListHeroScenarioFavoritesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 6)
 
 /**
  * @generated from message hagicode.hero.v1.GetHeroScenarioFavoriteRequest
@@ -203,15 +199,14 @@ export type GetHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.GetHeroSc
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
-};
+  id: string
+}
 
 /**
  * Describes the message hagicode.hero.v1.GetHeroScenarioFavoriteRequest.
  * Use `create(GetHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const GetHeroScenarioFavoriteRequestSchema: GenMessage<GetHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 7);
+export const GetHeroScenarioFavoriteRequestSchema: GenMessage<GetHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 7)
 
 /**
  * @generated from message hagicode.hero.v1.GetHeroScenarioFavoriteResponse
@@ -220,15 +215,14 @@ export type GetHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.GetHeroS
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteDto result = 1;
    */
-  result?: HeroScenarioFavoriteDto | undefined;
-};
+  result?: HeroScenarioFavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GetHeroScenarioFavoriteResponse.
  * Use `create(GetHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const GetHeroScenarioFavoriteResponseSchema: GenMessage<GetHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 8);
+export const GetHeroScenarioFavoriteResponseSchema: GenMessage<GetHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 8)
 
 /**
  * @generated from message hagicode.hero.v1.CreateHeroScenarioFavoriteRequest
@@ -237,20 +231,19 @@ export type CreateHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.Create
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteLiveVersionsDto expected_live = 2;
    */
-  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined;
-};
+  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.CreateHeroScenarioFavoriteRequest.
  * Use `create(CreateHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const CreateHeroScenarioFavoriteRequestSchema: GenMessage<CreateHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 9);
+export const CreateHeroScenarioFavoriteRequestSchema: GenMessage<CreateHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 9)
 
 /**
  * @generated from message hagicode.hero.v1.CreateHeroScenarioFavoriteResponse
@@ -259,15 +252,14 @@ export type CreateHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.Creat
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteDto result = 1;
    */
-  result?: HeroScenarioFavoriteDto | undefined;
-};
+  result?: HeroScenarioFavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.CreateHeroScenarioFavoriteResponse.
  * Use `create(CreateHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const CreateHeroScenarioFavoriteResponseSchema: GenMessage<CreateHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 10);
+export const CreateHeroScenarioFavoriteResponseSchema: GenMessage<CreateHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 10)
 
 /**
  * @generated from message hagicode.hero.v1.RenameHeroScenarioFavoriteRequest
@@ -276,25 +268,24 @@ export type RenameHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.Rename
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: int32 expected_version = 3;
    */
-  expectedVersion: number;
-};
+  expectedVersion: number
+}
 
 /**
  * Describes the message hagicode.hero.v1.RenameHeroScenarioFavoriteRequest.
  * Use `create(RenameHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const RenameHeroScenarioFavoriteRequestSchema: GenMessage<RenameHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 11);
+export const RenameHeroScenarioFavoriteRequestSchema: GenMessage<RenameHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 11)
 
 /**
  * @generated from message hagicode.hero.v1.RenameHeroScenarioFavoriteResponse
@@ -303,15 +294,14 @@ export type RenameHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.Renam
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteDto result = 1;
    */
-  result?: HeroScenarioFavoriteDto | undefined;
-};
+  result?: HeroScenarioFavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.RenameHeroScenarioFavoriteResponse.
  * Use `create(RenameHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const RenameHeroScenarioFavoriteResponseSchema: GenMessage<RenameHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 12);
+export const RenameHeroScenarioFavoriteResponseSchema: GenMessage<RenameHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 12)
 
 /**
  * @generated from message hagicode.hero.v1.UpdateHeroScenarioFavoriteRequest
@@ -320,25 +310,24 @@ export type UpdateHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.Update
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: int32 expected_version = 2;
    */
-  expectedVersion: number;
+  expectedVersion: number
 
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteLiveVersionsDto expected_live = 3;
    */
-  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined;
-};
+  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.UpdateHeroScenarioFavoriteRequest.
  * Use `create(UpdateHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const UpdateHeroScenarioFavoriteRequestSchema: GenMessage<UpdateHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 13);
+export const UpdateHeroScenarioFavoriteRequestSchema: GenMessage<UpdateHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 13)
 
 /**
  * @generated from message hagicode.hero.v1.UpdateHeroScenarioFavoriteResponse
@@ -347,15 +336,14 @@ export type UpdateHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.Updat
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteDto result = 1;
    */
-  result?: HeroScenarioFavoriteDto | undefined;
-};
+  result?: HeroScenarioFavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.UpdateHeroScenarioFavoriteResponse.
  * Use `create(UpdateHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const UpdateHeroScenarioFavoriteResponseSchema: GenMessage<UpdateHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 14);
+export const UpdateHeroScenarioFavoriteResponseSchema: GenMessage<UpdateHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 14)
 
 /**
  * @generated from message hagicode.hero.v1.DeleteHeroScenarioFavoriteRequest
@@ -364,20 +352,19 @@ export type DeleteHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.Delete
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: int32 expected_version = 2;
    */
-  expectedVersion: number;
-};
+  expectedVersion: number
+}
 
 /**
  * Describes the message hagicode.hero.v1.DeleteHeroScenarioFavoriteRequest.
  * Use `create(DeleteHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const DeleteHeroScenarioFavoriteRequestSchema: GenMessage<DeleteHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 15);
+export const DeleteHeroScenarioFavoriteRequestSchema: GenMessage<DeleteHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 15)
 
 /**
  * @generated from message hagicode.hero.v1.DeleteHeroScenarioFavoriteResponse
@@ -386,15 +373,14 @@ export type DeleteHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.Delet
   /**
    * @generated from field: bool result = 1;
    */
-  result: boolean;
-};
+  result: boolean
+}
 
 /**
  * Describes the message hagicode.hero.v1.DeleteHeroScenarioFavoriteResponse.
  * Use `create(DeleteHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const DeleteHeroScenarioFavoriteResponseSchema: GenMessage<DeleteHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 16);
+export const DeleteHeroScenarioFavoriteResponseSchema: GenMessage<DeleteHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 16)
 
 /**
  * @generated from message hagicode.hero.v1.ApplyHeroScenarioFavoriteRequest
@@ -403,25 +389,24 @@ export type ApplyHeroScenarioFavoriteRequest = Message<"hagicode.hero.v1.ApplyHe
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: int32 expected_version = 2;
    */
-  expectedVersion: number;
+  expectedVersion: number
 
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteLiveVersionsDto expected_live = 3;
    */
-  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined;
-};
+  expectedLive?: HeroScenarioFavoriteLiveVersionsDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.ApplyHeroScenarioFavoriteRequest.
  * Use `create(ApplyHeroScenarioFavoriteRequestSchema)` to create a new message.
  */
-export const ApplyHeroScenarioFavoriteRequestSchema: GenMessage<ApplyHeroScenarioFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 17);
+export const ApplyHeroScenarioFavoriteRequestSchema: GenMessage<ApplyHeroScenarioFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 17)
 
 /**
  * @generated from message hagicode.hero.v1.ApplyHeroScenarioFavoriteResponse
@@ -430,15 +415,14 @@ export type ApplyHeroScenarioFavoriteResponse = Message<"hagicode.hero.v1.ApplyH
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioFavoriteApplyResultDto result = 1;
    */
-  result?: HeroScenarioFavoriteApplyResultDto | undefined;
-};
+  result?: HeroScenarioFavoriteApplyResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.ApplyHeroScenarioFavoriteResponse.
  * Use `create(ApplyHeroScenarioFavoriteResponseSchema)` to create a new message.
  */
-export const ApplyHeroScenarioFavoriteResponseSchema: GenMessage<ApplyHeroScenarioFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 18);
+export const ApplyHeroScenarioFavoriteResponseSchema: GenMessage<ApplyHeroScenarioFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 18)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteApplyResultDto
@@ -447,40 +431,39 @@ export type HeroScenarioFavoriteApplyResultDto = Message<"hagicode.hero.v1.HeroS
   /**
    * @generated from field: string favorite_id = 1;
    */
-  favoriteId: string;
+  favoriteId: string
 
   /**
    * @generated from field: int32 favorite_version = 2;
    */
-  favoriteVersion: number;
+  favoriteVersion: number
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioRosterDto scenarios = 3;
    */
-  scenarios: HeroScenarioRosterDto[];
+  scenarios: HeroScenarioRosterDto[]
 
   /**
    * @generated from field: repeated string preserved_scenario_keys = 4;
    */
-  preservedScenarioKeys: string[];
+  preservedScenarioKeys: string[]
 
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioRosterDto fallback = 5;
    */
-  fallback?: HeroScenarioRosterDto | undefined;
+  fallback?: HeroScenarioRosterDto | undefined
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioFavoriteSkippedReferenceDto skipped_references = 6;
    */
-  skippedReferences: HeroScenarioFavoriteSkippedReferenceDto[];
-};
+  skippedReferences: HeroScenarioFavoriteSkippedReferenceDto[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteApplyResultDto.
  * Use `create(HeroScenarioFavoriteApplyResultDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteApplyResultDtoSchema: GenMessage<HeroScenarioFavoriteApplyResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 19);
+export const HeroScenarioFavoriteApplyResultDtoSchema: GenMessage<HeroScenarioFavoriteApplyResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 19)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioFavoriteSkippedReferenceDto
@@ -489,38 +472,35 @@ export type HeroScenarioFavoriteSkippedReferenceDto = Message<"hagicode.hero.v1.
   /**
    * @generated from field: string scenario_key = 1;
    */
-  scenarioKey: string;
+  scenarioKey: string
 
   /**
    * @generated from field: optional string hero_id = 2;
    */
-  heroId?: string | undefined;
+  heroId?: string | undefined
 
   /**
    * @generated from field: string reason = 3;
    */
-  reason: string;
-};
+  reason: string
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioFavoriteSkippedReferenceDto.
  * Use `create(HeroScenarioFavoriteSkippedReferenceDtoSchema)` to create a new message.
  */
-export const HeroScenarioFavoriteSkippedReferenceDtoSchema: GenMessage<HeroScenarioFavoriteSkippedReferenceDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 20);
+export const HeroScenarioFavoriteSkippedReferenceDtoSchema: GenMessage<HeroScenarioFavoriteSkippedReferenceDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 20)
 
 /**
  * @generated from message hagicode.hero.v1.ListHeroScenariosRequest
  */
-export type ListHeroScenariosRequest = Message<"hagicode.hero.v1.ListHeroScenariosRequest"> & {
-};
+export type ListHeroScenariosRequest = Message<"hagicode.hero.v1.ListHeroScenariosRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.ListHeroScenariosRequest.
  * Use `create(ListHeroScenariosRequestSchema)` to create a new message.
  */
-export const ListHeroScenariosRequestSchema: GenMessage<ListHeroScenariosRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 21);
+export const ListHeroScenariosRequestSchema: GenMessage<ListHeroScenariosRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 21)
 
 /**
  * @generated from message hagicode.hero.v1.ListHeroScenariosResponse
@@ -529,28 +509,25 @@ export type ListHeroScenariosResponse = Message<"hagicode.hero.v1.ListHeroScenar
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioRosterDto result = 1;
    */
-  result: HeroScenarioRosterDto[];
-};
+  result: HeroScenarioRosterDto[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.ListHeroScenariosResponse.
  * Use `create(ListHeroScenariosResponseSchema)` to create a new message.
  */
-export const ListHeroScenariosResponseSchema: GenMessage<ListHeroScenariosResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 22);
+export const ListHeroScenariosResponseSchema: GenMessage<ListHeroScenariosResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 22)
 
 /**
  * @generated from message hagicode.hero.v1.ListScenarioSelectableHeroesRequest
  */
-export type ListScenarioSelectableHeroesRequest = Message<"hagicode.hero.v1.ListScenarioSelectableHeroesRequest"> & {
-};
+export type ListScenarioSelectableHeroesRequest = Message<"hagicode.hero.v1.ListScenarioSelectableHeroesRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.ListScenarioSelectableHeroesRequest.
  * Use `create(ListScenarioSelectableHeroesRequestSchema)` to create a new message.
  */
-export const ListScenarioSelectableHeroesRequestSchema: GenMessage<ListScenarioSelectableHeroesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 23);
+export const ListScenarioSelectableHeroesRequestSchema: GenMessage<ListScenarioSelectableHeroesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 23)
 
 /**
  * @generated from message hagicode.hero.v1.ListScenarioSelectableHeroesResponse
@@ -559,15 +536,14 @@ export type ListScenarioSelectableHeroesResponse = Message<"hagicode.hero.v1.Lis
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioSelectableHeroDto result = 1;
    */
-  result: HeroScenarioSelectableHeroDto[];
-};
+  result: HeroScenarioSelectableHeroDto[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.ListScenarioSelectableHeroesResponse.
  * Use `create(ListScenarioSelectableHeroesResponseSchema)` to create a new message.
  */
-export const ListScenarioSelectableHeroesResponseSchema: GenMessage<ListScenarioSelectableHeroesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 24);
+export const ListScenarioSelectableHeroesResponseSchema: GenMessage<ListScenarioSelectableHeroesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 24)
 
 /**
  * @generated from message hagicode.hero.v1.SaveHeroScenarioRosterRequest
@@ -576,20 +552,19 @@ export type SaveHeroScenarioRosterRequest = Message<"hagicode.hero.v1.SaveHeroSc
   /**
    * @generated from field: string script_key = 1;
    */
-  scriptKey: string;
+  scriptKey: string
 
   /**
    * @generated from field: hagicode.hero.v1.SaveHeroScenarioRosterDto body = 2;
    */
-  body?: SaveHeroScenarioRosterDto | undefined;
-};
+  body?: SaveHeroScenarioRosterDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.SaveHeroScenarioRosterRequest.
  * Use `create(SaveHeroScenarioRosterRequestSchema)` to create a new message.
  */
-export const SaveHeroScenarioRosterRequestSchema: GenMessage<SaveHeroScenarioRosterRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 25);
+export const SaveHeroScenarioRosterRequestSchema: GenMessage<SaveHeroScenarioRosterRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 25)
 
 /**
  * @generated from message hagicode.hero.v1.SaveHeroScenarioRosterResponse
@@ -598,15 +573,14 @@ export type SaveHeroScenarioRosterResponse = Message<"hagicode.hero.v1.SaveHeroS
   /**
    * @generated from field: hagicode.hero.v1.HeroScenarioRosterDto result = 1;
    */
-  result?: HeroScenarioRosterDto | undefined;
-};
+  result?: HeroScenarioRosterDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.SaveHeroScenarioRosterResponse.
  * Use `create(SaveHeroScenarioRosterResponseSchema)` to create a new message.
  */
-export const SaveHeroScenarioRosterResponseSchema: GenMessage<SaveHeroScenarioRosterResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 26);
+export const SaveHeroScenarioRosterResponseSchema: GenMessage<SaveHeroScenarioRosterResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 26)
 
 /**
  * @generated from message hagicode.hero.v1.PromptImageSummaryDto
@@ -615,70 +589,69 @@ export type PromptImageSummaryDto = Message<"hagicode.hero.v1.PromptImageSummary
   /**
    * @generated from field: string status = 1;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string url = 2;
    */
-  url?: string | undefined;
+  url?: string | undefined
 
   /**
    * @generated from field: optional string alt = 3;
    */
-  alt?: string | undefined;
+  alt?: string | undefined
 
   /**
    * @generated from field: optional string signature = 4;
    */
-  signature?: string | undefined;
+  signature?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at = 5;
    */
-  updatedAt?: Timestamp | undefined;
+  updatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: optional string stage_style_key = 6;
    */
-  stageStyleKey?: string | undefined;
+  stageStyleKey?: string | undefined
 
   /**
    * @generated from field: optional string stage_style_label = 7;
    */
-  stageStyleLabel?: string | undefined;
+  stageStyleLabel?: string | undefined
 
   /**
    * @generated from field: optional string art_style = 8;
    */
-  artStyle?: string | undefined;
+  artStyle?: string | undefined
 
   /**
    * @generated from field: optional string display_mode = 9;
    */
-  displayMode?: string | undefined;
+  displayMode?: string | undefined
 
   /**
    * @generated from field: optional string prompt_direction = 10;
    */
-  promptDirection?: string | undefined;
+  promptDirection?: string | undefined
 
   /**
    * @generated from field: optional string source = 11;
    */
-  source?: string | undefined;
+  source?: string | undefined
 
   /**
    * @generated from field: optional string error_message = 12;
    */
-  errorMessage?: string | undefined;
-};
+  errorMessage?: string | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.PromptImageSummaryDto.
  * Use `create(PromptImageSummaryDtoSchema)` to create a new message.
  */
-export const PromptImageSummaryDtoSchema: GenMessage<PromptImageSummaryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 27);
+export const PromptImageSummaryDtoSchema: GenMessage<PromptImageSummaryDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 27)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioRosterDto
@@ -687,115 +660,114 @@ export type HeroScenarioRosterDto = Message<"hagicode.hero.v1.HeroScenarioRoster
   /**
    * @generated from field: string script_key = 1;
    */
-  scriptKey: string;
+  scriptKey: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: string group_key = 4;
    */
-  groupKey: string;
+  groupKey: string
 
   /**
    * @generated from field: int32 sort_order = 5;
    */
-  sortOrder: number;
+  sortOrder: number
 
   /**
    * @generated from field: optional string display_name_key = 6;
    */
-  displayNameKey?: string | undefined;
+  displayNameKey?: string | undefined
 
   /**
    * @generated from field: optional string description_key = 7;
    */
-  descriptionKey?: string | undefined;
+  descriptionKey?: string | undefined
 
   /**
    * @generated from field: optional string icon = 8;
    */
-  icon?: string | undefined;
+  icon?: string | undefined
 
   /**
    * @generated from field: optional string prompt_stage_style_key = 9;
    */
-  promptStageStyleKey?: string | undefined;
+  promptStageStyleKey?: string | undefined
 
   /**
    * @generated from field: optional string prompt_stage_style_label = 10;
    */
-  promptStageStyleLabel?: string | undefined;
+  promptStageStyleLabel?: string | undefined
 
   /**
    * @generated from field: optional string prompt_art_style = 11;
    */
-  promptArtStyle?: string | undefined;
+  promptArtStyle?: string | undefined
 
   /**
    * @generated from field: optional string prompt_display_mode = 12;
    */
-  promptDisplayMode?: string | undefined;
+  promptDisplayMode?: string | undefined
 
   /**
    * @generated from field: hagicode.hero.v1.PromptImageSummaryDto prompt_image_summary = 13;
    */
-  promptImageSummary?: PromptImageSummaryDto | undefined;
+  promptImageSummary?: PromptImageSummaryDto | undefined
 
   /**
    * @generated from field: optional int32 scene_background_image_slot = 14;
    */
-  sceneBackgroundImageSlot?: number | undefined;
+  sceneBackgroundImageSlot?: number | undefined
 
   /**
    * @generated from field: map<string, string> display_names = 15;
    */
-  displayNames: { [key: string]: string };
+  displayNames: { [key: string]: string }
 
   /**
    * @generated from field: map<string, string> descriptions = 16;
    */
-  descriptions: { [key: string]: string };
+  descriptions: { [key: string]: string }
 
   /**
    * @generated from field: int32 version = 17;
    */
-  version: number;
+  version: number
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroScenarioMemberDto members = 18;
    */
-  members: HeroScenarioMemberDto[];
+  members: HeroScenarioMemberDto[]
 
   /**
    * @generated from field: string kind = 19;
    */
-  kind: string;
+  kind: string
 
   /**
    * @generated from field: bool is_locked = 20;
    */
-  isLocked: boolean;
+  isLocked: boolean
 
   /**
    * @generated from field: optional string lock_reason = 21;
    */
-  lockReason?: string | undefined;
-};
+  lockReason?: string | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioRosterDto.
  * Use `create(HeroScenarioRosterDtoSchema)` to create a new message.
  */
-export const HeroScenarioRosterDtoSchema: GenMessage<HeroScenarioRosterDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 28);
+export const HeroScenarioRosterDtoSchema: GenMessage<HeroScenarioRosterDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 28)
 
 /**
  * @generated from message hagicode.hero.v1.HeroScenarioSelectableHeroDto
@@ -804,55 +776,54 @@ export type HeroScenarioSelectableHeroDto = Message<"hagicode.hero.v1.HeroScenar
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string icon = 3;
    */
-  icon?: string | undefined;
+  icon?: string | undefined
 
   /**
    * @generated from field: optional string description = 4;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: string executor_type = 5;
    */
-  executorType: string;
+  executorType: string
 
   /**
    * @generated from field: bool is_enabled = 6;
    */
-  isEnabled: boolean;
+  isEnabled: boolean
 
   /**
    * @generated from field: bool is_built_in = 7;
    */
-  isBuiltIn: boolean;
+  isBuiltIn: boolean
 
   /**
    * @generated from field: bool is_read_only = 8;
    */
-  isReadOnly: boolean;
+  isReadOnly: boolean
 
   /**
    * @generated from field: int32 sort_order = 9;
    */
-  sortOrder: number;
-};
+  sortOrder: number
+}
 
 /**
  * Describes the message hagicode.hero.v1.HeroScenarioSelectableHeroDto.
  * Use `create(HeroScenarioSelectableHeroDtoSchema)` to create a new message.
  */
-export const HeroScenarioSelectableHeroDtoSchema: GenMessage<HeroScenarioSelectableHeroDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 29);
+export const HeroScenarioSelectableHeroDtoSchema: GenMessage<HeroScenarioSelectableHeroDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 29)
 
 /**
  * @generated from message hagicode.hero.v1.SaveHeroScenarioRosterDto
@@ -861,20 +832,19 @@ export type SaveHeroScenarioRosterDto = Message<"hagicode.hero.v1.SaveHeroScenar
   /**
    * @generated from field: repeated string hero_ids = 1;
    */
-  heroIds: string[];
+  heroIds: string[]
 
   /**
    * @generated from field: optional int32 expected_version = 2;
    */
-  expectedVersion?: number | undefined;
-};
+  expectedVersion?: number | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.SaveHeroScenarioRosterDto.
  * Use `create(SaveHeroScenarioRosterDtoSchema)` to create a new message.
  */
-export const SaveHeroScenarioRosterDtoSchema: GenMessage<SaveHeroScenarioRosterDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_scenarios, 30);
+export const SaveHeroScenarioRosterDtoSchema: GenMessage<SaveHeroScenarioRosterDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_scenarios, 30)
 
 /**
  * @generated from service hagicode.hero.v1.HeroScenariosService
@@ -884,82 +854,80 @@ export const HeroScenariosService: GenService<{
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.ListHeroScenarios
    */
   listHeroScenarios: {
-    methodKind: "unary";
-    input: typeof ListHeroScenariosRequestSchema;
-    output: typeof ListHeroScenariosResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListHeroScenariosRequestSchema
+    output: typeof ListHeroScenariosResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.ListScenarioSelectableHeroes
    */
   listScenarioSelectableHeroes: {
-    methodKind: "unary";
-    input: typeof ListScenarioSelectableHeroesRequestSchema;
-    output: typeof ListScenarioSelectableHeroesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListScenarioSelectableHeroesRequestSchema
+    output: typeof ListScenarioSelectableHeroesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.SaveHeroScenarioRoster
    */
   saveHeroScenarioRoster: {
-    methodKind: "unary";
-    input: typeof SaveHeroScenarioRosterRequestSchema;
-    output: typeof SaveHeroScenarioRosterResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SaveHeroScenarioRosterRequestSchema
+    output: typeof SaveHeroScenarioRosterResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.ListHeroScenarioFavorites
    */
   listHeroScenarioFavorites: {
-    methodKind: "unary";
-    input: typeof ListHeroScenarioFavoritesRequestSchema;
-    output: typeof ListHeroScenarioFavoritesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListHeroScenarioFavoritesRequestSchema
+    output: typeof ListHeroScenarioFavoritesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.GetHeroScenarioFavorite
    */
   getHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof GetHeroScenarioFavoriteRequestSchema;
-    output: typeof GetHeroScenarioFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetHeroScenarioFavoriteRequestSchema
+    output: typeof GetHeroScenarioFavoriteResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.CreateHeroScenarioFavorite
    */
   createHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof CreateHeroScenarioFavoriteRequestSchema;
-    output: typeof CreateHeroScenarioFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof CreateHeroScenarioFavoriteRequestSchema
+    output: typeof CreateHeroScenarioFavoriteResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.RenameHeroScenarioFavorite
    */
   renameHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof RenameHeroScenarioFavoriteRequestSchema;
-    output: typeof RenameHeroScenarioFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof RenameHeroScenarioFavoriteRequestSchema
+    output: typeof RenameHeroScenarioFavoriteResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.UpdateHeroScenarioFavorite
    */
   updateHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof UpdateHeroScenarioFavoriteRequestSchema;
-    output: typeof UpdateHeroScenarioFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof UpdateHeroScenarioFavoriteRequestSchema
+    output: typeof UpdateHeroScenarioFavoriteResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.DeleteHeroScenarioFavorite
    */
   deleteHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof DeleteHeroScenarioFavoriteRequestSchema;
-    output: typeof DeleteHeroScenarioFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof DeleteHeroScenarioFavoriteRequestSchema
+    output: typeof DeleteHeroScenarioFavoriteResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroScenariosService.ApplyHeroScenarioFavorite
    */
   applyHeroScenarioFavorite: {
-    methodKind: "unary";
-    input: typeof ApplyHeroScenarioFavoriteRequestSchema;
-    output: typeof ApplyHeroScenarioFavoriteResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_hero_v1_scenarios, 0);
-
+    methodKind: "unary"
+    input: typeof ApplyHeroScenarioFavoriteRequestSchema
+    output: typeof ApplyHeroScenarioFavoriteResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_hero_v1_scenarios, 0)

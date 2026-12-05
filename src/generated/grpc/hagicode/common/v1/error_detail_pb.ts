@@ -2,16 +2,20 @@
 // @generated from file hagicode/common/v1/error_detail.proto (package hagicode.common.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2";
-import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt";
-import type { JsonObject, Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc } from "@bufbuild/protobuf/codegenv2"
+import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt"
+import type { JsonObject, Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/common/v1/error_detail.proto.
  */
-export const file_hagicode_common_v1_error_detail: GenFile = /*@__PURE__*/
-  fileDesc("CiVoYWdpY29kZS9jb21tb24vdjEvZXJyb3JfZGV0YWlsLnByb3RvEhJoYWdpY29kZS5jb21tb24udjEiQgoLRXJyb3JEZXRhaWwSDAoEY29kZRgBIAEoCRIlCgRkYXRhGAIgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdEIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW1vbi5WMWIGcHJvdG8z", [file_google_protobuf_struct]);
+export const file_hagicode_common_v1_error_detail: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiVoYWdpY29kZS9jb21tb24vdjEvZXJyb3JfZGV0YWlsLnByb3RvEhJoYWdpY29kZS5jb21tb24udjEiQgoLRXJyb3JEZXRhaWwSDAoEY29kZRgBIAEoCRIlCgRkYXRhGAIgASgLMhcuZ29vZ2xlLnByb3RvYnVmLlN0cnVjdEIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW1vbi5WMWIGcHJvdG8z",
+    [file_google_protobuf_struct],
+  )
 
 /**
  * Carried in the status details of a failed call (google.rpc.Status.details), so a client can read the stable business
@@ -25,7 +29,7 @@ export type ErrorDetail = Message<"hagicode.common.v1.ErrorDetail"> & {
    *
    * @generated from field: string code = 1;
    */
-  code: string;
+  code: string
 
   /**
    * Structured values of the failure (validation field errors, the offending input), as the REST error body carried them.
@@ -33,13 +37,11 @@ export type ErrorDetail = Message<"hagicode.common.v1.ErrorDetail"> & {
    *
    * @generated from field: google.protobuf.Struct data = 2;
    */
-  data?: JsonObject | undefined;
-};
+  data?: JsonObject | undefined
+}
 
 /**
  * Describes the message hagicode.common.v1.ErrorDetail.
  * Use `create(ErrorDetailSchema)` to create a new message.
  */
-export const ErrorDetailSchema: GenMessage<ErrorDetail> = /*@__PURE__*/
-  messageDesc(file_hagicode_common_v1_error_detail, 0);
-
+export const ErrorDetailSchema: GenMessage<ErrorDetail> = /*@__PURE__*/ messageDesc(file_hagicode_common_v1_error_detail, 0)

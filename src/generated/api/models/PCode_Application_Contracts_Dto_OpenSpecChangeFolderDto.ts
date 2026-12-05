@@ -9,19 +9,18 @@ export type PCode_Application_Contracts_Dto_OpenSpecChangeFolderDto = {
   /**
    * The folder name (proposal name)
    */
-  name: string | null;
+  name: string | null
   /**
    * When the folder was created (derived from file system)
    */
-  createdAt?: string | null;
+  createdAt?: string | null
   /**
    * Whether this folder has been archived
    */
-  isArchived?: boolean;
+  isArchived?: boolean
   /**
    * The number of files in the folder (excluding subdirectories).
    * Null if the folder cannot be accessed.
    */
-  fileCount?: number | null;
-};
-
+  fileCount?: number | null
+}

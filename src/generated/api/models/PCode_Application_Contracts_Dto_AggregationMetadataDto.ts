@@ -9,22 +9,21 @@ export type PCode_Application_Contracts_Dto_AggregationMetadataDto = {
   /**
    * Timestamp when the aggregation was performed
    */
-  timestamp?: string;
+  timestamp?: string
   /**
    * Total number of projects
    */
-  totalProjects?: number;
+  totalProjects?: number
   /**
    * Total number of repositories across all projects
    */
-  totalRepositories?: number;
+  totalRepositories?: number
   /**
    * Number of projects that failed to load
    */
-  failedProjects?: number;
+  failedProjects?: number
   /**
    * Whether the response contains partial data due to failures
    */
-  hasFailures?: boolean;
-};
-
+  hasFailures?: boolean
+}

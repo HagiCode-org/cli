@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_VoiceReminderPluginDiagnosticDto = {
-  code?: string | null;
-  message?: string | null;
-};
-
+  code?: string | null
+  message?: string | null
+}

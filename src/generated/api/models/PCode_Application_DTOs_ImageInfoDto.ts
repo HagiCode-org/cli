@@ -3,12 +3,11 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_DTOs_ImageInfoDto = {
-  imageId?: string | null;
-  sessionId?: string | null;
-  fileName?: string | null;
-  fileSize?: number;
-  contentType?: string | null;
-  previewUrl?: string | null;
-  uploadedAt?: string;
-};
-
+  imageId?: string | null
+  sessionId?: string | null
+  fileName?: string | null
+  fileSize?: number
+  contentType?: string | null
+  previewUrl?: string | null
+  uploadedAt?: string
+}

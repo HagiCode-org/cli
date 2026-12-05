@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_DeleteTrustedSkillProviderRequestDto = {
-  providerId?: string | null;
-};
-
+  providerId?: string | null
+}

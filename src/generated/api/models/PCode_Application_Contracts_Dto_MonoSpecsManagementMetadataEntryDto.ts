@@ -6,8 +6,7 @@
  * One metadata entry as edited in the management document. ValueKind is string, boolean, number or raw.
  */
 export type PCode_Application_Contracts_Dto_MonoSpecsManagementMetadataEntryDto = {
-  key?: string | null;
-  value?: string | null;
-  valueKind?: string | null;
-};
-
+  key?: string | null
+  value?: string | null
+  valueKind?: string | null
+}

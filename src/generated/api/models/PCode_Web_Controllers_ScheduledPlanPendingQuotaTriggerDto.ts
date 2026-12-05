@@ -9,9 +9,9 @@ export type PCode_Web_Controllers_ScheduledPlanPendingQuotaTriggerDto = {
   /**
    * When the trigger was raised (ISO-8601 instant).
    */
-  raisedAt?: string | null;
+  raisedAt?: string | null
   /**
    * The quota reset the trigger belongs to (ISO-8601 instant).
    */
-  windowResetAt?: string | null;
-};
+  windowResetAt?: string | null
+}

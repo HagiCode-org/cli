@@ -2,28 +2,29 @@
 // @generated from file hagicode/community/v1/docs_presets.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/docs_presets.proto.
  */
-export const file_hagicode_community_v1_docs_presets: GenFile = /*@__PURE__*/
-  fileDesc("CihoYWdpY29kZS9jb21tdW5pdHkvdjEvZG9jc19wcmVzZXRzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiGwoZR2V0RG9jc1ByZXNldEluZGV4UmVxdWVzdCJfChpHZXREb2NzUHJlc2V0SW5kZXhSZXNwb25zZRJBCgZyZXN1bHQYASABKAsyMS5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1ByZXNldEluZGV4UmVzcG9uc2VEdG8iTwocR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVxdWVzdBITCgtwcmVzZXRfdHlwZRgBIAEoCRIaChJwcm92aWRlcl9maWxlX25hbWUYAiABKAkiZQodR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcm92aWRlclByZXNldFJlc3BvbnNlRHRvIq0BCh9Eb2NzUHJlc2V0UHJvdmlkZXJJbmRleEVudHJ5RHRvEhEKBHBhdGgYASABKAlIAIgBARIRCgRuYW1lGAIgASgJSAGIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAogBARIYCgtyZWNvbW1lbmRlZBgEIAEoCEgDiAEBQgcKBV9wYXRoQgcKBV9uYW1lQg4KDF9kZXNjcmlwdGlvbkIOCgxfcmVjb21tZW5kZWQimQIKFkRvY3NQcmVzZXRUeXBlRW50cnlEdG8SEQoEcGF0aBgBIAEoCUgAiAEBEhgKC2Rlc2NyaXB0aW9uGAIgASgJSAGIAQESTwoJcHJvdmlkZXJzGAMgAygLMjwuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRUeXBlRW50cnlEdG8uUHJvdmlkZXJzRW50cnkaaAoOUHJvdmlkZXJzRW50cnkSCwoDa2V5GAEgASgJEkUKBXZhbHVlGAIgASgLMjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRQcm92aWRlckluZGV4RW50cnlEdG86AjgBQgcKBV9wYXRoQg4KDF9kZXNjcmlwdGlvbiKUAgoaRG9jc1ByZXNldEluZGV4UmVzcG9uc2VEdG8SFAoHdmVyc2lvbhgBIAEoCUgAiAEBEhkKDGxhc3RfdXBkYXRlZBgCIAEoCUgBiAEBEksKBXR5cGVzGAMgAygLMjwuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRJbmRleFJlc3BvbnNlRHRvLlR5cGVzRW50cnkaWwoKVHlwZXNFbnRyeRILCgNrZXkYASABKAkSPAoFdmFsdWUYAiABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1ByZXNldFR5cGVFbnRyeUR0bzoCOAFCCgoIX3ZlcnNpb25CDwoNX2xhc3RfdXBkYXRlZCKOAgoYRG9jc1Byb3ZpZGVyUHJvbW90aW9uRHRvEhQKB2VuYWJsZWQYASABKAhIAIgBARISCgV0aXRsZRgCIAEoCUgBiAEBEhgKC2Rlc2NyaXB0aW9uGAMgASgJSAKIAQESFgoJY3RhX2xhYmVsGAQgASgJSAOIAQESFAoHY3RhX3VybBgFIAEoCUgEiAEBEhUKCHByaW9yaXR5GAYgASgFSAWIAQESEgoFYmFkZ2UYByABKAlIBogBAUIKCghfZW5hYmxlZEIICgZfdGl0bGVCDgoMX2Rlc2NyaXB0aW9uQgwKCl9jdGFfbGFiZWxCCgoIX2N0YV91cmxCCwoJX3ByaW9yaXR5QggKBl9iYWRnZSL/AQodRG9jc1Byb3ZpZGVyUHJlc2V0UmVzcG9uc2VEdG8SGAoLcHJvdmlkZXJfaWQYASABKAlIAIgBARIRCgRuYW1lGAIgASgJSAGIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAogBARIZCgxyZWZlcnJhbF91cmwYBCABKAlIA4gBARJCCglwcm9tb3Rpb24YBSABKAsyLy5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1Byb3ZpZGVyUHJvbW90aW9uRHRvQg4KDF9wcm92aWRlcl9pZEIHCgVfbmFtZUIOCgxfZGVzY3JpcHRpb25CDwoNX3JlZmVycmFsX3VybDKUAgoSRG9jc1ByZXNldHNTZXJ2aWNlEnkKEkdldERvY3NQcmVzZXRJbmRleBIwLmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXREb2NzUHJlc2V0SW5kZXhSZXF1ZXN0GjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldERvY3NQcmVzZXRJbmRleFJlc3BvbnNlEoIBChVHZXREb2NzUHJvdmlkZXJQcmVzZXQSMy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVxdWVzdBo0LmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXREb2NzUHJvdmlkZXJQcmVzZXRSZXNwb25zZUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z");
+export const file_hagicode_community_v1_docs_presets: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CihoYWdpY29kZS9jb21tdW5pdHkvdjEvZG9jc19wcmVzZXRzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiGwoZR2V0RG9jc1ByZXNldEluZGV4UmVxdWVzdCJfChpHZXREb2NzUHJlc2V0SW5kZXhSZXNwb25zZRJBCgZyZXN1bHQYASABKAsyMS5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1ByZXNldEluZGV4UmVzcG9uc2VEdG8iTwocR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVxdWVzdBITCgtwcmVzZXRfdHlwZRgBIAEoCRIaChJwcm92aWRlcl9maWxlX25hbWUYAiABKAkiZQodR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcm92aWRlclByZXNldFJlc3BvbnNlRHRvIq0BCh9Eb2NzUHJlc2V0UHJvdmlkZXJJbmRleEVudHJ5RHRvEhEKBHBhdGgYASABKAlIAIgBARIRCgRuYW1lGAIgASgJSAGIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAogBARIYCgtyZWNvbW1lbmRlZBgEIAEoCEgDiAEBQgcKBV9wYXRoQgcKBV9uYW1lQg4KDF9kZXNjcmlwdGlvbkIOCgxfcmVjb21tZW5kZWQimQIKFkRvY3NQcmVzZXRUeXBlRW50cnlEdG8SEQoEcGF0aBgBIAEoCUgAiAEBEhgKC2Rlc2NyaXB0aW9uGAIgASgJSAGIAQESTwoJcHJvdmlkZXJzGAMgAygLMjwuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRUeXBlRW50cnlEdG8uUHJvdmlkZXJzRW50cnkaaAoOUHJvdmlkZXJzRW50cnkSCwoDa2V5GAEgASgJEkUKBXZhbHVlGAIgASgLMjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRQcm92aWRlckluZGV4RW50cnlEdG86AjgBQgcKBV9wYXRoQg4KDF9kZXNjcmlwdGlvbiKUAgoaRG9jc1ByZXNldEluZGV4UmVzcG9uc2VEdG8SFAoHdmVyc2lvbhgBIAEoCUgAiAEBEhkKDGxhc3RfdXBkYXRlZBgCIAEoCUgBiAEBEksKBXR5cGVzGAMgAygLMjwuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkRvY3NQcmVzZXRJbmRleFJlc3BvbnNlRHRvLlR5cGVzRW50cnkaWwoKVHlwZXNFbnRyeRILCgNrZXkYASABKAkSPAoFdmFsdWUYAiABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1ByZXNldFR5cGVFbnRyeUR0bzoCOAFCCgoIX3ZlcnNpb25CDwoNX2xhc3RfdXBkYXRlZCKOAgoYRG9jc1Byb3ZpZGVyUHJvbW90aW9uRHRvEhQKB2VuYWJsZWQYASABKAhIAIgBARISCgV0aXRsZRgCIAEoCUgBiAEBEhgKC2Rlc2NyaXB0aW9uGAMgASgJSAKIAQESFgoJY3RhX2xhYmVsGAQgASgJSAOIAQESFAoHY3RhX3VybBgFIAEoCUgEiAEBEhUKCHByaW9yaXR5GAYgASgFSAWIAQESEgoFYmFkZ2UYByABKAlIBogBAUIKCghfZW5hYmxlZEIICgZfdGl0bGVCDgoMX2Rlc2NyaXB0aW9uQgwKCl9jdGFfbGFiZWxCCgoIX2N0YV91cmxCCwoJX3ByaW9yaXR5QggKBl9iYWRnZSL/AQodRG9jc1Byb3ZpZGVyUHJlc2V0UmVzcG9uc2VEdG8SGAoLcHJvdmlkZXJfaWQYASABKAlIAIgBARIRCgRuYW1lGAIgASgJSAGIAQESGAoLZGVzY3JpcHRpb24YAyABKAlIAogBARIZCgxyZWZlcnJhbF91cmwYBCABKAlIA4gBARJCCglwcm9tb3Rpb24YBSABKAsyLy5oYWdpY29kZS5jb21tdW5pdHkudjEuRG9jc1Byb3ZpZGVyUHJvbW90aW9uRHRvQg4KDF9wcm92aWRlcl9pZEIHCgVfbmFtZUIOCgxfZGVzY3JpcHRpb25CDwoNX3JlZmVycmFsX3VybDKUAgoSRG9jc1ByZXNldHNTZXJ2aWNlEnkKEkdldERvY3NQcmVzZXRJbmRleBIwLmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXREb2NzUHJlc2V0SW5kZXhSZXF1ZXN0GjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldERvY3NQcmVzZXRJbmRleFJlc3BvbnNlEoIBChVHZXREb2NzUHJvdmlkZXJQcmVzZXQSMy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0RG9jc1Byb3ZpZGVyUHJlc2V0UmVxdWVzdBo0LmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXREb2NzUHJvdmlkZXJQcmVzZXRSZXNwb25zZUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z",
+  )
 
 /**
  * @generated from message hagicode.community.v1.GetDocsPresetIndexRequest
  */
-export type GetDocsPresetIndexRequest = Message<"hagicode.community.v1.GetDocsPresetIndexRequest"> & {
-};
+export type GetDocsPresetIndexRequest = Message<"hagicode.community.v1.GetDocsPresetIndexRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.GetDocsPresetIndexRequest.
  * Use `create(GetDocsPresetIndexRequestSchema)` to create a new message.
  */
-export const GetDocsPresetIndexRequestSchema: GenMessage<GetDocsPresetIndexRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 0);
+export const GetDocsPresetIndexRequestSchema: GenMessage<GetDocsPresetIndexRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 0)
 
 /**
  * @generated from message hagicode.community.v1.GetDocsPresetIndexResponse
@@ -32,15 +33,14 @@ export type GetDocsPresetIndexResponse = Message<"hagicode.community.v1.GetDocsP
   /**
    * @generated from field: hagicode.community.v1.DocsPresetIndexResponseDto result = 1;
    */
-  result?: DocsPresetIndexResponseDto | undefined;
-};
+  result?: DocsPresetIndexResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetDocsPresetIndexResponse.
  * Use `create(GetDocsPresetIndexResponseSchema)` to create a new message.
  */
-export const GetDocsPresetIndexResponseSchema: GenMessage<GetDocsPresetIndexResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 1);
+export const GetDocsPresetIndexResponseSchema: GenMessage<GetDocsPresetIndexResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 1)
 
 /**
  * @generated from message hagicode.community.v1.GetDocsProviderPresetRequest
@@ -49,20 +49,19 @@ export type GetDocsProviderPresetRequest = Message<"hagicode.community.v1.GetDoc
   /**
    * @generated from field: string preset_type = 1;
    */
-  presetType: string;
+  presetType: string
 
   /**
    * @generated from field: string provider_file_name = 2;
    */
-  providerFileName: string;
-};
+  providerFileName: string
+}
 
 /**
  * Describes the message hagicode.community.v1.GetDocsProviderPresetRequest.
  * Use `create(GetDocsProviderPresetRequestSchema)` to create a new message.
  */
-export const GetDocsProviderPresetRequestSchema: GenMessage<GetDocsProviderPresetRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 2);
+export const GetDocsProviderPresetRequestSchema: GenMessage<GetDocsProviderPresetRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 2)
 
 /**
  * @generated from message hagicode.community.v1.GetDocsProviderPresetResponse
@@ -71,15 +70,14 @@ export type GetDocsProviderPresetResponse = Message<"hagicode.community.v1.GetDo
   /**
    * @generated from field: hagicode.community.v1.DocsProviderPresetResponseDto result = 1;
    */
-  result?: DocsProviderPresetResponseDto | undefined;
-};
+  result?: DocsProviderPresetResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetDocsProviderPresetResponse.
  * Use `create(GetDocsProviderPresetResponseSchema)` to create a new message.
  */
-export const GetDocsProviderPresetResponseSchema: GenMessage<GetDocsProviderPresetResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 3);
+export const GetDocsProviderPresetResponseSchema: GenMessage<GetDocsProviderPresetResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 3)
 
 /**
  * @generated from message hagicode.community.v1.DocsPresetProviderIndexEntryDto
@@ -88,30 +86,29 @@ export type DocsPresetProviderIndexEntryDto = Message<"hagicode.community.v1.Doc
   /**
    * @generated from field: optional string path = 1;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: optional string name = 2;
    */
-  name?: string | undefined;
+  name?: string | undefined
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: optional bool recommended = 4;
    */
-  recommended?: boolean | undefined;
-};
+  recommended?: boolean | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.DocsPresetProviderIndexEntryDto.
  * Use `create(DocsPresetProviderIndexEntryDtoSchema)` to create a new message.
  */
-export const DocsPresetProviderIndexEntryDtoSchema: GenMessage<DocsPresetProviderIndexEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 4);
+export const DocsPresetProviderIndexEntryDtoSchema: GenMessage<DocsPresetProviderIndexEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 4)
 
 /**
  * @generated from message hagicode.community.v1.DocsPresetTypeEntryDto
@@ -120,25 +117,24 @@ export type DocsPresetTypeEntryDto = Message<"hagicode.community.v1.DocsPresetTy
   /**
    * @generated from field: optional string path = 1;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: optional string description = 2;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: map<string, hagicode.community.v1.DocsPresetProviderIndexEntryDto> providers = 3;
    */
-  providers: { [key: string]: DocsPresetProviderIndexEntryDto };
-};
+  providers: { [key: string]: DocsPresetProviderIndexEntryDto }
+}
 
 /**
  * Describes the message hagicode.community.v1.DocsPresetTypeEntryDto.
  * Use `create(DocsPresetTypeEntryDtoSchema)` to create a new message.
  */
-export const DocsPresetTypeEntryDtoSchema: GenMessage<DocsPresetTypeEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 5);
+export const DocsPresetTypeEntryDtoSchema: GenMessage<DocsPresetTypeEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 5)
 
 /**
  * @generated from message hagicode.community.v1.DocsPresetIndexResponseDto
@@ -147,25 +143,24 @@ export type DocsPresetIndexResponseDto = Message<"hagicode.community.v1.DocsPres
   /**
    * @generated from field: optional string version = 1;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: optional string last_updated = 2;
    */
-  lastUpdated?: string | undefined;
+  lastUpdated?: string | undefined
 
   /**
    * @generated from field: map<string, hagicode.community.v1.DocsPresetTypeEntryDto> types = 3;
    */
-  types: { [key: string]: DocsPresetTypeEntryDto };
-};
+  types: { [key: string]: DocsPresetTypeEntryDto }
+}
 
 /**
  * Describes the message hagicode.community.v1.DocsPresetIndexResponseDto.
  * Use `create(DocsPresetIndexResponseDtoSchema)` to create a new message.
  */
-export const DocsPresetIndexResponseDtoSchema: GenMessage<DocsPresetIndexResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 6);
+export const DocsPresetIndexResponseDtoSchema: GenMessage<DocsPresetIndexResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 6)
 
 /**
  * @generated from message hagicode.community.v1.DocsProviderPromotionDto
@@ -174,45 +169,44 @@ export type DocsProviderPromotionDto = Message<"hagicode.community.v1.DocsProvid
   /**
    * @generated from field: optional bool enabled = 1;
    */
-  enabled?: boolean | undefined;
+  enabled?: boolean | undefined
 
   /**
    * @generated from field: optional string title = 2;
    */
-  title?: string | undefined;
+  title?: string | undefined
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: optional string cta_label = 4;
    */
-  ctaLabel?: string | undefined;
+  ctaLabel?: string | undefined
 
   /**
    * @generated from field: optional string cta_url = 5;
    */
-  ctaUrl?: string | undefined;
+  ctaUrl?: string | undefined
 
   /**
    * @generated from field: optional int32 priority = 6;
    */
-  priority?: number | undefined;
+  priority?: number | undefined
 
   /**
    * @generated from field: optional string badge = 7;
    */
-  badge?: string | undefined;
-};
+  badge?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.DocsProviderPromotionDto.
  * Use `create(DocsProviderPromotionDtoSchema)` to create a new message.
  */
-export const DocsProviderPromotionDtoSchema: GenMessage<DocsProviderPromotionDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 7);
+export const DocsProviderPromotionDtoSchema: GenMessage<DocsProviderPromotionDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 7)
 
 /**
  * @generated from message hagicode.community.v1.DocsProviderPresetResponseDto
@@ -221,35 +215,34 @@ export type DocsProviderPresetResponseDto = Message<"hagicode.community.v1.DocsP
   /**
    * @generated from field: optional string provider_id = 1;
    */
-  providerId?: string | undefined;
+  providerId?: string | undefined
 
   /**
    * @generated from field: optional string name = 2;
    */
-  name?: string | undefined;
+  name?: string | undefined
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: optional string referral_url = 4;
    */
-  referralUrl?: string | undefined;
+  referralUrl?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.DocsProviderPromotionDto promotion = 5;
    */
-  promotion?: DocsProviderPromotionDto | undefined;
-};
+  promotion?: DocsProviderPromotionDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.DocsProviderPresetResponseDto.
  * Use `create(DocsProviderPresetResponseDtoSchema)` to create a new message.
  */
-export const DocsProviderPresetResponseDtoSchema: GenMessage<DocsProviderPresetResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_docs_presets, 8);
+export const DocsProviderPresetResponseDtoSchema: GenMessage<DocsProviderPresetResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_docs_presets, 8)
 
 /**
  * @generated from service hagicode.community.v1.DocsPresetsService
@@ -259,18 +252,16 @@ export const DocsPresetsService: GenService<{
    * @generated from rpc hagicode.community.v1.DocsPresetsService.GetDocsPresetIndex
    */
   getDocsPresetIndex: {
-    methodKind: "unary";
-    input: typeof GetDocsPresetIndexRequestSchema;
-    output: typeof GetDocsPresetIndexResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetDocsPresetIndexRequestSchema
+    output: typeof GetDocsPresetIndexResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.DocsPresetsService.GetDocsProviderPreset
    */
   getDocsProviderPreset: {
-    methodKind: "unary";
-    input: typeof GetDocsProviderPresetRequestSchema;
-    output: typeof GetDocsProviderPresetResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_docs_presets, 0);
-
+    methodKind: "unary"
+    input: typeof GetDocsProviderPresetRequestSchema
+    output: typeof GetDocsProviderPresetResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_docs_presets, 0)

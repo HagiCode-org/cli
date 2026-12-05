@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_WorkspaceDeletionResponseDto = {
   /**
    * Success message
    */
-  message: string;
+  message: string
   /**
    * The path of the worktree that was deleted
    */
-  worktreePath: string;
-};
-
+  worktreePath: string
+}

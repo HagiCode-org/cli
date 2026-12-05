@@ -2,17 +2,21 @@
 // @generated from file hagicode/config/v1/favorites.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { JsonObject, Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { JsonObject, Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/favorites.proto.
  */
-export const file_hagicode_config_v1_favorites: GenFile = /*@__PURE__*/
-  fileDesc("CiJoYWdpY29kZS9jb25maWcvdjEvZmF2b3JpdGVzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiUgoUTGlzdEZhdm9yaXRlc1JlcXVlc3QSEgoKY2F0YWxvZ19pZBgBIAEoCRIXCgpzZXNzaW9uX2lkGAIgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiVAoVTGlzdEZhdm9yaXRlc1Jlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLmNvbmZpZy52MS5GYXZvcml0ZUxpc3RSZXNwb25zZUR0byJcChJHZXRGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiRgoTR2V0RmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iUwoVQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0EjoKBGJvZHkYASABKAsyLC5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0RHRvIkkKFkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUuY29uZmlnLnYxLkZhdm9yaXRlRHRvIpsBChVVcGRhdGVGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQESOgoEYm9keRgEIAEoCzIsLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZVJlcXVlc3REdG9CDQoLX3Nlc3Npb25faWQiSQoWVXBkYXRlRmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iXwoVRGVsZXRlRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhIKCmNhdGFsb2dfaWQYAiABKAkSFwoKc2Vzc2lvbl9pZBgDIAEoCUgAiAEBQg0KC19zZXNzaW9uX2lkIhgKFkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2Ui7QEKC0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEgoKY2F0YWxvZ19pZBgDIAEoCRIXCgpzZXNzaW9uX2lkGAQgASgJSACIAQESLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKAoHcGF5bG9hZBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCDQoLX3Nlc3Npb25faWQiSQoXRmF2b3JpdGVMaXN0UmVzcG9uc2VEdG8SLgoFaXRlbXMYASADKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8ijgEKGENyZWF0ZUZhdm9yaXRlUmVxdWVzdER0bxISCgpjYXRhbG9nX2lkGAEgASgJEhcKCnNlc3Npb25faWQYAiABKAlIAIgBARIMCgRuYW1lGAMgASgJEigKB3BheWxvYWQYBCABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0Qg0KC19zZXNzaW9uX2lkImAKGFVwZGF0ZUZhdm9yaXRlUmVxdWVzdER0bxIRCgRuYW1lGAEgASgJSACIAQESKAoHcGF5bG9hZBgCIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCBwoFX25hbWUykwQKEEZhdm9yaXRlc1NlcnZpY2USZAoNTGlzdEZhdm9yaXRlcxIoLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVxdWVzdBopLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVzcG9uc2USXgoLR2V0RmF2b3JpdGUSJi5oYWdpY29kZS5jb25maWcudjEuR2V0RmF2b3JpdGVSZXF1ZXN0GicuaGFnaWNvZGUuY29uZmlnLnYxLkdldEZhdm9yaXRlUmVzcG9uc2USZwoOQ3JlYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USZwoOVXBkYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZUZhdm9yaXRlUmVzcG9uc2USZwoORGVsZXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuRGVsZXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
+export const file_hagicode_config_v1_favorites: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiJoYWdpY29kZS9jb25maWcvdjEvZmF2b3JpdGVzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiUgoUTGlzdEZhdm9yaXRlc1JlcXVlc3QSEgoKY2F0YWxvZ19pZBgBIAEoCRIXCgpzZXNzaW9uX2lkGAIgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiVAoVTGlzdEZhdm9yaXRlc1Jlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLmNvbmZpZy52MS5GYXZvcml0ZUxpc3RSZXNwb25zZUR0byJcChJHZXRGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiRgoTR2V0RmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iUwoVQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0EjoKBGJvZHkYASABKAsyLC5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0RHRvIkkKFkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUuY29uZmlnLnYxLkZhdm9yaXRlRHRvIpsBChVVcGRhdGVGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQESOgoEYm9keRgEIAEoCzIsLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZVJlcXVlc3REdG9CDQoLX3Nlc3Npb25faWQiSQoWVXBkYXRlRmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iXwoVRGVsZXRlRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhIKCmNhdGFsb2dfaWQYAiABKAkSFwoKc2Vzc2lvbl9pZBgDIAEoCUgAiAEBQg0KC19zZXNzaW9uX2lkIhgKFkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2Ui7QEKC0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEgoKY2F0YWxvZ19pZBgDIAEoCRIXCgpzZXNzaW9uX2lkGAQgASgJSACIAQESLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKAoHcGF5bG9hZBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCDQoLX3Nlc3Npb25faWQiSQoXRmF2b3JpdGVMaXN0UmVzcG9uc2VEdG8SLgoFaXRlbXMYASADKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8ijgEKGENyZWF0ZUZhdm9yaXRlUmVxdWVzdER0bxISCgpjYXRhbG9nX2lkGAEgASgJEhcKCnNlc3Npb25faWQYAiABKAlIAIgBARIMCgRuYW1lGAMgASgJEigKB3BheWxvYWQYBCABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0Qg0KC19zZXNzaW9uX2lkImAKGFVwZGF0ZUZhdm9yaXRlUmVxdWVzdER0bxIRCgRuYW1lGAEgASgJSACIAQESKAoHcGF5bG9hZBgCIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCBwoFX25hbWUykwQKEEZhdm9yaXRlc1NlcnZpY2USZAoNTGlzdEZhdm9yaXRlcxIoLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVxdWVzdBopLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVzcG9uc2USXgoLR2V0RmF2b3JpdGUSJi5oYWdpY29kZS5jb25maWcudjEuR2V0RmF2b3JpdGVSZXF1ZXN0GicuaGFnaWNvZGUuY29uZmlnLnYxLkdldEZhdm9yaXRlUmVzcG9uc2USZwoOQ3JlYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USZwoOVXBkYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZUZhdm9yaXRlUmVzcG9uc2USZwoORGVsZXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuRGVsZXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw",
+    [file_google_protobuf_struct, file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.config.v1.ListFavoritesRequest
@@ -21,20 +25,19 @@ export type ListFavoritesRequest = Message<"hagicode.config.v1.ListFavoritesRequ
   /**
    * @generated from field: string catalog_id = 1;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 2;
    */
-  sessionId?: string | undefined;
-};
+  sessionId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.ListFavoritesRequest.
  * Use `create(ListFavoritesRequestSchema)` to create a new message.
  */
-export const ListFavoritesRequestSchema: GenMessage<ListFavoritesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 0);
+export const ListFavoritesRequestSchema: GenMessage<ListFavoritesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 0)
 
 /**
  * @generated from message hagicode.config.v1.ListFavoritesResponse
@@ -43,15 +46,14 @@ export type ListFavoritesResponse = Message<"hagicode.config.v1.ListFavoritesRes
   /**
    * @generated from field: hagicode.config.v1.FavoriteListResponseDto result = 1;
    */
-  result?: FavoriteListResponseDto | undefined;
-};
+  result?: FavoriteListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.ListFavoritesResponse.
  * Use `create(ListFavoritesResponseSchema)` to create a new message.
  */
-export const ListFavoritesResponseSchema: GenMessage<ListFavoritesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 1);
+export const ListFavoritesResponseSchema: GenMessage<ListFavoritesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 1)
 
 /**
  * @generated from message hagicode.config.v1.GetFavoriteRequest
@@ -60,25 +62,24 @@ export type GetFavoriteRequest = Message<"hagicode.config.v1.GetFavoriteRequest"
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string catalog_id = 2;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 3;
    */
-  sessionId?: string | undefined;
-};
+  sessionId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetFavoriteRequest.
  * Use `create(GetFavoriteRequestSchema)` to create a new message.
  */
-export const GetFavoriteRequestSchema: GenMessage<GetFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 2);
+export const GetFavoriteRequestSchema: GenMessage<GetFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 2)
 
 /**
  * @generated from message hagicode.config.v1.GetFavoriteResponse
@@ -87,15 +88,14 @@ export type GetFavoriteResponse = Message<"hagicode.config.v1.GetFavoriteRespons
   /**
    * @generated from field: hagicode.config.v1.FavoriteDto result = 1;
    */
-  result?: FavoriteDto | undefined;
-};
+  result?: FavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetFavoriteResponse.
  * Use `create(GetFavoriteResponseSchema)` to create a new message.
  */
-export const GetFavoriteResponseSchema: GenMessage<GetFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 3);
+export const GetFavoriteResponseSchema: GenMessage<GetFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 3)
 
 /**
  * @generated from message hagicode.config.v1.CreateFavoriteRequest
@@ -104,15 +104,14 @@ export type CreateFavoriteRequest = Message<"hagicode.config.v1.CreateFavoriteRe
   /**
    * @generated from field: hagicode.config.v1.CreateFavoriteRequestDto body = 1;
    */
-  body?: CreateFavoriteRequestDto | undefined;
-};
+  body?: CreateFavoriteRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.CreateFavoriteRequest.
  * Use `create(CreateFavoriteRequestSchema)` to create a new message.
  */
-export const CreateFavoriteRequestSchema: GenMessage<CreateFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 4);
+export const CreateFavoriteRequestSchema: GenMessage<CreateFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 4)
 
 /**
  * @generated from message hagicode.config.v1.CreateFavoriteResponse
@@ -121,15 +120,14 @@ export type CreateFavoriteResponse = Message<"hagicode.config.v1.CreateFavoriteR
   /**
    * @generated from field: hagicode.config.v1.FavoriteDto result = 1;
    */
-  result?: FavoriteDto | undefined;
-};
+  result?: FavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.CreateFavoriteResponse.
  * Use `create(CreateFavoriteResponseSchema)` to create a new message.
  */
-export const CreateFavoriteResponseSchema: GenMessage<CreateFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 5);
+export const CreateFavoriteResponseSchema: GenMessage<CreateFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 5)
 
 /**
  * @generated from message hagicode.config.v1.UpdateFavoriteRequest
@@ -138,30 +136,29 @@ export type UpdateFavoriteRequest = Message<"hagicode.config.v1.UpdateFavoriteRe
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string catalog_id = 2;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 3;
    */
-  sessionId?: string | undefined;
+  sessionId?: string | undefined
 
   /**
    * @generated from field: hagicode.config.v1.UpdateFavoriteRequestDto body = 4;
    */
-  body?: UpdateFavoriteRequestDto | undefined;
-};
+  body?: UpdateFavoriteRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdateFavoriteRequest.
  * Use `create(UpdateFavoriteRequestSchema)` to create a new message.
  */
-export const UpdateFavoriteRequestSchema: GenMessage<UpdateFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 6);
+export const UpdateFavoriteRequestSchema: GenMessage<UpdateFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 6)
 
 /**
  * @generated from message hagicode.config.v1.UpdateFavoriteResponse
@@ -170,15 +167,14 @@ export type UpdateFavoriteResponse = Message<"hagicode.config.v1.UpdateFavoriteR
   /**
    * @generated from field: hagicode.config.v1.FavoriteDto result = 1;
    */
-  result?: FavoriteDto | undefined;
-};
+  result?: FavoriteDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdateFavoriteResponse.
  * Use `create(UpdateFavoriteResponseSchema)` to create a new message.
  */
-export const UpdateFavoriteResponseSchema: GenMessage<UpdateFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 7);
+export const UpdateFavoriteResponseSchema: GenMessage<UpdateFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 7)
 
 /**
  * @generated from message hagicode.config.v1.DeleteFavoriteRequest
@@ -187,38 +183,35 @@ export type DeleteFavoriteRequest = Message<"hagicode.config.v1.DeleteFavoriteRe
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string catalog_id = 2;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 3;
    */
-  sessionId?: string | undefined;
-};
+  sessionId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.DeleteFavoriteRequest.
  * Use `create(DeleteFavoriteRequestSchema)` to create a new message.
  */
-export const DeleteFavoriteRequestSchema: GenMessage<DeleteFavoriteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 8);
+export const DeleteFavoriteRequestSchema: GenMessage<DeleteFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 8)
 
 /**
  * @generated from message hagicode.config.v1.DeleteFavoriteResponse
  */
-export type DeleteFavoriteResponse = Message<"hagicode.config.v1.DeleteFavoriteResponse"> & {
-};
+export type DeleteFavoriteResponse = Message<"hagicode.config.v1.DeleteFavoriteResponse"> & {}
 
 /**
  * Describes the message hagicode.config.v1.DeleteFavoriteResponse.
  * Use `create(DeleteFavoriteResponseSchema)` to create a new message.
  */
-export const DeleteFavoriteResponseSchema: GenMessage<DeleteFavoriteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 9);
+export const DeleteFavoriteResponseSchema: GenMessage<DeleteFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 9)
 
 /**
  * @generated from message hagicode.config.v1.FavoriteDto
@@ -227,45 +220,44 @@ export type FavoriteDto = Message<"hagicode.config.v1.FavoriteDto"> & {
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string catalog_id = 3;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 4;
    */
-  sessionId?: string | undefined;
+  sessionId?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp created_at = 5;
    */
-  createdAt?: Timestamp | undefined;
+  createdAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at = 6;
    */
-  updatedAt?: Timestamp | undefined;
+  updatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Struct payload = 7;
    */
-  payload?: JsonObject | undefined;
-};
+  payload?: JsonObject | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.FavoriteDto.
  * Use `create(FavoriteDtoSchema)` to create a new message.
  */
-export const FavoriteDtoSchema: GenMessage<FavoriteDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 10);
+export const FavoriteDtoSchema: GenMessage<FavoriteDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 10)
 
 /**
  * @generated from message hagicode.config.v1.FavoriteListResponseDto
@@ -274,15 +266,14 @@ export type FavoriteListResponseDto = Message<"hagicode.config.v1.FavoriteListRe
   /**
    * @generated from field: repeated hagicode.config.v1.FavoriteDto items = 1;
    */
-  items: FavoriteDto[];
-};
+  items: FavoriteDto[]
+}
 
 /**
  * Describes the message hagicode.config.v1.FavoriteListResponseDto.
  * Use `create(FavoriteListResponseDtoSchema)` to create a new message.
  */
-export const FavoriteListResponseDtoSchema: GenMessage<FavoriteListResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 11);
+export const FavoriteListResponseDtoSchema: GenMessage<FavoriteListResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 11)
 
 /**
  * @generated from message hagicode.config.v1.CreateFavoriteRequestDto
@@ -291,30 +282,29 @@ export type CreateFavoriteRequestDto = Message<"hagicode.config.v1.CreateFavorit
   /**
    * @generated from field: string catalog_id = 1;
    */
-  catalogId: string;
+  catalogId: string
 
   /**
    * @generated from field: optional string session_id = 2;
    */
-  sessionId?: string | undefined;
+  sessionId?: string | undefined
 
   /**
    * @generated from field: string name = 3;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: google.protobuf.Struct payload = 4;
    */
-  payload?: JsonObject | undefined;
-};
+  payload?: JsonObject | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.CreateFavoriteRequestDto.
  * Use `create(CreateFavoriteRequestDtoSchema)` to create a new message.
  */
-export const CreateFavoriteRequestDtoSchema: GenMessage<CreateFavoriteRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 12);
+export const CreateFavoriteRequestDtoSchema: GenMessage<CreateFavoriteRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 12)
 
 /**
  * @generated from message hagicode.config.v1.UpdateFavoriteRequestDto
@@ -323,20 +313,19 @@ export type UpdateFavoriteRequestDto = Message<"hagicode.config.v1.UpdateFavorit
   /**
    * @generated from field: optional string name = 1;
    */
-  name?: string | undefined;
+  name?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Struct payload = 2;
    */
-  payload?: JsonObject | undefined;
-};
+  payload?: JsonObject | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdateFavoriteRequestDto.
  * Use `create(UpdateFavoriteRequestDtoSchema)` to create a new message.
  */
-export const UpdateFavoriteRequestDtoSchema: GenMessage<UpdateFavoriteRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_favorites, 13);
+export const UpdateFavoriteRequestDtoSchema: GenMessage<UpdateFavoriteRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_favorites, 13)
 
 /**
  * @generated from service hagicode.config.v1.FavoritesService
@@ -348,50 +337,48 @@ export const FavoritesService: GenService<{
    * @generated from rpc hagicode.config.v1.FavoritesService.ListFavorites
    */
   listFavorites: {
-    methodKind: "unary";
-    input: typeof ListFavoritesRequestSchema;
-    output: typeof ListFavoritesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListFavoritesRequestSchema
+    output: typeof ListFavoritesResponseSchema
+  }
   /**
    * One favorite. NotFound when it does not exist.
    *
    * @generated from rpc hagicode.config.v1.FavoritesService.GetFavorite
    */
   getFavorite: {
-    methodKind: "unary";
-    input: typeof GetFavoriteRequestSchema;
-    output: typeof GetFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetFavoriteRequestSchema
+    output: typeof GetFavoriteResponseSchema
+  }
   /**
    * Creates a favorite. ResourceExhausted when the payload is too large.
    *
    * @generated from rpc hagicode.config.v1.FavoritesService.CreateFavorite
    */
   createFavorite: {
-    methodKind: "unary";
-    input: typeof CreateFavoriteRequestSchema;
-    output: typeof CreateFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof CreateFavoriteRequestSchema
+    output: typeof CreateFavoriteResponseSchema
+  }
   /**
    * Updates a favorite.
    *
    * @generated from rpc hagicode.config.v1.FavoritesService.UpdateFavorite
    */
   updateFavorite: {
-    methodKind: "unary";
-    input: typeof UpdateFavoriteRequestSchema;
-    output: typeof UpdateFavoriteResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof UpdateFavoriteRequestSchema
+    output: typeof UpdateFavoriteResponseSchema
+  }
   /**
    * Deletes a favorite. NotFound when it does not exist.
    *
    * @generated from rpc hagicode.config.v1.FavoritesService.DeleteFavorite
    */
   deleteFavorite: {
-    methodKind: "unary";
-    input: typeof DeleteFavoriteRequestSchema;
-    output: typeof DeleteFavoriteResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_favorites, 0);
-
+    methodKind: "unary"
+    input: typeof DeleteFavoriteRequestSchema
+    output: typeof DeleteFavoriteResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_favorites, 0)

@@ -2,32 +2,34 @@
 // @generated from file hagicode/project/v1/vault.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { VaultItemDto, VaultListResponseDto } from "./project_pb";
-import { file_hagicode_project_v1_project } from "./project_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { VaultItemDto, VaultListResponseDto } from "./project_pb"
+import { file_hagicode_project_v1_project } from "./project_pb"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/vault.proto.
  */
-export const file_hagicode_project_v1_vault: GenFile = /*@__PURE__*/
-  fileDesc("Ch9oYWdpY29kZS9wcm9qZWN0L3YxL3ZhdWx0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIhMKEUxpc3RWYXVsdHNSZXF1ZXN0Ik8KEkxpc3RWYXVsdHNSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0TGlzdFJlc3BvbnNlRHRvIk4KEkNyZWF0ZVZhdWx0UmVxdWVzdBI4CgRib2R5GAEgASgLMiouaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3REdG8iSAoTQ3JlYXRlVmF1bHRSZXNwb25zZRIxCgZyZXN1bHQYASABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0SXRlbUR0byJaChJVcGRhdGVWYXVsdFJlcXVlc3QSCgoCaWQYASABKAkSOAoEYm9keRgCIAEoCzIqLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXF1ZXN0RHRvIkgKE1VwZGF0ZVZhdWx0UmVzcG9uc2USMQoGcmVzdWx0GAEgASgLMiEuaGFnaWNvZGUucHJvamVjdC52MS5WYXVsdEl0ZW1EdG8iPAoSRGVsZXRlVmF1bHRSZXF1ZXN0EgoKAmlkGAEgASgJEhoKEmRlbGV0ZV9sb2NhbF9maWxlcxgCIAEoCCJSChNEZWxldGVWYXVsdFJlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXNwb25zZUR0byI+ChRHZXRWYXVsdEZpbGVzUmVxdWVzdBIKCgJpZBgBIAEoCRIRCgRwYXRoGAIgASgJSACIAQFCBwoFX3BhdGgiVgoVR2V0VmF1bHRGaWxlc1Jlc3BvbnNlEj0KBnJlc3VsdBgBIAEoCzItLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlTGlzdFJlc3BvbnNlRHRvIjYKGkdldFZhdWx0RmlsZVByZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEgwKBHBhdGgYAiABKAkiXwobR2V0VmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlEkAKBnJlc3VsdBgBIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlRHRvImwKFUNyZWF0ZVZhdWx0UmVxdWVzdER0bxIMCgRuYW1lGAEgASgJEgwKBHR5cGUYAiABKAkSFQoNcGh5c2ljYWxfcGF0aBgDIAEoCRIUCgdnaXRfdXJsGAQgASgJSACIAQFCCgoIX2dpdF91cmwibAoVVXBkYXRlVmF1bHRSZXF1ZXN0RHRvEgwKBG5hbWUYASABKAkSDAoEdHlwZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhQKB2dpdF91cmwYBCABKAlIAIgBAUIKCghfZ2l0X3VybCKdAQoWRGVsZXRlVmF1bHRSZXNwb25zZUR0bxIKCgJpZBgBIAEoCRIPCgdkZWxldGVkGAIgASgIEiQKHGRlbGV0ZV9sb2NhbF9maWxlc19yZXF1ZXN0ZWQYAyABKAgSIwobbG9jYWxfZmlsZXNfZGVsZXRpb25fc3RhdHVzGAQgASgJEhsKE2xvY2FsX2ZpbGVzX2RlbGV0ZWQYBSABKAgizAEKEVZhdWx0RmlsZUVudHJ5RHRvEhUKDXJlbGF0aXZlX3BhdGgYASABKAkSEQoJZmlsZV9uYW1lGAIgASgJEhQKDGlzX2RpcmVjdG9yeRgDIAEoCBIRCglleHRlbnNpb24YBCABKAkSEgoKc2l6ZV9ieXRlcxgFIAEoAxI1ChFsYXN0X21vZGlmaWVkX3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoRcHJldmlld19zdXBwb3J0ZWQYByABKAgimAIKGFZhdWx0RmlsZUxpc3RSZXNwb25zZUR0bxIQCgh2YXVsdF9pZBgBIAEoCRISCgp2YXVsdF9uYW1lGAIgASgJEhUKDXBoeXNpY2FsX3BhdGgYAyABKAkSDgoGc3RhdHVzGAQgASgJEhcKCmVycm9yX2NvZGUYBSABKAlIAIgBARIUCgdtZXNzYWdlGAYgASgJSAGIAQESFAoMaXNfdHJ1bmNhdGVkGAcgASgIEhgKEHRvdGFsX2ZpbGVfY291bnQYCCABKAUSNQoFaXRlbXMYCSADKAsyJi5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0RmlsZUVudHJ5RHRvQg0KC19lcnJvcl9jb2RlQgoKCF9tZXNzYWdlIpQDChtWYXVsdEZpbGVQcmV2aWV3UmVzcG9uc2VEdG8SEAoIdmF1bHRfaWQYASABKAkSEgoKdmF1bHRfbmFtZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhUKDXJlbGF0aXZlX3BhdGgYBCABKAkSEQoJZmlsZV9uYW1lGAUgASgJEhEKCWV4dGVuc2lvbhgGIAEoCRISCgpzaXplX2J5dGVzGAcgASgDEjUKEWxhc3RfbW9kaWZpZWRfdXRjGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzdGF0dXMYCSABKAkSFwoKZXJyb3JfY29kZRgKIAEoCUgAiAEBEhQKB21lc3NhZ2UYCyABKAlIAYgBARIZChFwcmV2aWV3X3N1cHBvcnRlZBgMIAEoCBIZChFjb250ZW50X3RydW5jYXRlZBgNIAEoCBIUCgdjb250ZW50GA4gASgJSAKIAQFCDQoLX2Vycm9yX2NvZGVCCgoIX21lc3NhZ2VCCgoIX2NvbnRlbnQy9QQKDFZhdWx0U2VydmljZRJdCgpMaXN0VmF1bHRzEiYuaGFnaWNvZGUucHJvamVjdC52MS5MaXN0VmF1bHRzUmVxdWVzdBonLmhhZ2ljb2RlLnByb2plY3QudjEuTGlzdFZhdWx0c1Jlc3BvbnNlEmAKC0NyZWF0ZVZhdWx0EicuaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3QaKC5oYWdpY29kZS5wcm9qZWN0LnYxLkNyZWF0ZVZhdWx0UmVzcG9uc2USYAoLVXBkYXRlVmF1bHQSJy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0UmVxdWVzdBooLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXNwb25zZRJgCgtEZWxldGVWYXVsdBInLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5EZWxldGVWYXVsdFJlc3BvbnNlEmYKDUdldFZhdWx0RmlsZXMSKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZXNSZXF1ZXN0GiouaGFnaWNvZGUucHJvamVjdC52MS5HZXRWYXVsdEZpbGVzUmVzcG9uc2USeAoTR2V0VmF1bHRGaWxlUHJldmlldxIvLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0VmF1bHRGaWxlUHJldmlld1JlcXVlc3QaMC5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZVByZXZpZXdSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_hagicode_project_v1_project]);
+export const file_hagicode_project_v1_vault: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ch9oYWdpY29kZS9wcm9qZWN0L3YxL3ZhdWx0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIhMKEUxpc3RWYXVsdHNSZXF1ZXN0Ik8KEkxpc3RWYXVsdHNSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0TGlzdFJlc3BvbnNlRHRvIk4KEkNyZWF0ZVZhdWx0UmVxdWVzdBI4CgRib2R5GAEgASgLMiouaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3REdG8iSAoTQ3JlYXRlVmF1bHRSZXNwb25zZRIxCgZyZXN1bHQYASABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0SXRlbUR0byJaChJVcGRhdGVWYXVsdFJlcXVlc3QSCgoCaWQYASABKAkSOAoEYm9keRgCIAEoCzIqLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXF1ZXN0RHRvIkgKE1VwZGF0ZVZhdWx0UmVzcG9uc2USMQoGcmVzdWx0GAEgASgLMiEuaGFnaWNvZGUucHJvamVjdC52MS5WYXVsdEl0ZW1EdG8iPAoSRGVsZXRlVmF1bHRSZXF1ZXN0EgoKAmlkGAEgASgJEhoKEmRlbGV0ZV9sb2NhbF9maWxlcxgCIAEoCCJSChNEZWxldGVWYXVsdFJlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXNwb25zZUR0byI+ChRHZXRWYXVsdEZpbGVzUmVxdWVzdBIKCgJpZBgBIAEoCRIRCgRwYXRoGAIgASgJSACIAQFCBwoFX3BhdGgiVgoVR2V0VmF1bHRGaWxlc1Jlc3BvbnNlEj0KBnJlc3VsdBgBIAEoCzItLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlTGlzdFJlc3BvbnNlRHRvIjYKGkdldFZhdWx0RmlsZVByZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEgwKBHBhdGgYAiABKAkiXwobR2V0VmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlEkAKBnJlc3VsdBgBIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlRHRvImwKFUNyZWF0ZVZhdWx0UmVxdWVzdER0bxIMCgRuYW1lGAEgASgJEgwKBHR5cGUYAiABKAkSFQoNcGh5c2ljYWxfcGF0aBgDIAEoCRIUCgdnaXRfdXJsGAQgASgJSACIAQFCCgoIX2dpdF91cmwibAoVVXBkYXRlVmF1bHRSZXF1ZXN0RHRvEgwKBG5hbWUYASABKAkSDAoEdHlwZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhQKB2dpdF91cmwYBCABKAlIAIgBAUIKCghfZ2l0X3VybCKdAQoWRGVsZXRlVmF1bHRSZXNwb25zZUR0bxIKCgJpZBgBIAEoCRIPCgdkZWxldGVkGAIgASgIEiQKHGRlbGV0ZV9sb2NhbF9maWxlc19yZXF1ZXN0ZWQYAyABKAgSIwobbG9jYWxfZmlsZXNfZGVsZXRpb25fc3RhdHVzGAQgASgJEhsKE2xvY2FsX2ZpbGVzX2RlbGV0ZWQYBSABKAgizAEKEVZhdWx0RmlsZUVudHJ5RHRvEhUKDXJlbGF0aXZlX3BhdGgYASABKAkSEQoJZmlsZV9uYW1lGAIgASgJEhQKDGlzX2RpcmVjdG9yeRgDIAEoCBIRCglleHRlbnNpb24YBCABKAkSEgoKc2l6ZV9ieXRlcxgFIAEoAxI1ChFsYXN0X21vZGlmaWVkX3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoRcHJldmlld19zdXBwb3J0ZWQYByABKAgimAIKGFZhdWx0RmlsZUxpc3RSZXNwb25zZUR0bxIQCgh2YXVsdF9pZBgBIAEoCRISCgp2YXVsdF9uYW1lGAIgASgJEhUKDXBoeXNpY2FsX3BhdGgYAyABKAkSDgoGc3RhdHVzGAQgASgJEhcKCmVycm9yX2NvZGUYBSABKAlIAIgBARIUCgdtZXNzYWdlGAYgASgJSAGIAQESFAoMaXNfdHJ1bmNhdGVkGAcgASgIEhgKEHRvdGFsX2ZpbGVfY291bnQYCCABKAUSNQoFaXRlbXMYCSADKAsyJi5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0RmlsZUVudHJ5RHRvQg0KC19lcnJvcl9jb2RlQgoKCF9tZXNzYWdlIpQDChtWYXVsdEZpbGVQcmV2aWV3UmVzcG9uc2VEdG8SEAoIdmF1bHRfaWQYASABKAkSEgoKdmF1bHRfbmFtZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhUKDXJlbGF0aXZlX3BhdGgYBCABKAkSEQoJZmlsZV9uYW1lGAUgASgJEhEKCWV4dGVuc2lvbhgGIAEoCRISCgpzaXplX2J5dGVzGAcgASgDEjUKEWxhc3RfbW9kaWZpZWRfdXRjGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzdGF0dXMYCSABKAkSFwoKZXJyb3JfY29kZRgKIAEoCUgAiAEBEhQKB21lc3NhZ2UYCyABKAlIAYgBARIZChFwcmV2aWV3X3N1cHBvcnRlZBgMIAEoCBIZChFjb250ZW50X3RydW5jYXRlZBgNIAEoCBIUCgdjb250ZW50GA4gASgJSAKIAQFCDQoLX2Vycm9yX2NvZGVCCgoIX21lc3NhZ2VCCgoIX2NvbnRlbnQy9QQKDFZhdWx0U2VydmljZRJdCgpMaXN0VmF1bHRzEiYuaGFnaWNvZGUucHJvamVjdC52MS5MaXN0VmF1bHRzUmVxdWVzdBonLmhhZ2ljb2RlLnByb2plY3QudjEuTGlzdFZhdWx0c1Jlc3BvbnNlEmAKC0NyZWF0ZVZhdWx0EicuaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3QaKC5oYWdpY29kZS5wcm9qZWN0LnYxLkNyZWF0ZVZhdWx0UmVzcG9uc2USYAoLVXBkYXRlVmF1bHQSJy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0UmVxdWVzdBooLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXNwb25zZRJgCgtEZWxldGVWYXVsdBInLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5EZWxldGVWYXVsdFJlc3BvbnNlEmYKDUdldFZhdWx0RmlsZXMSKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZXNSZXF1ZXN0GiouaGFnaWNvZGUucHJvamVjdC52MS5HZXRWYXVsdEZpbGVzUmVzcG9uc2USeAoTR2V0VmF1bHRGaWxlUHJldmlldxIvLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0VmF1bHRGaWxlUHJldmlld1JlcXVlc3QaMC5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZVByZXZpZXdSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp, file_hagicode_project_v1_project],
+  )
 
 /**
  * @generated from message hagicode.project.v1.ListVaultsRequest
  */
-export type ListVaultsRequest = Message<"hagicode.project.v1.ListVaultsRequest"> & {
-};
+export type ListVaultsRequest = Message<"hagicode.project.v1.ListVaultsRequest"> & {}
 
 /**
  * Describes the message hagicode.project.v1.ListVaultsRequest.
  * Use `create(ListVaultsRequestSchema)` to create a new message.
  */
-export const ListVaultsRequestSchema: GenMessage<ListVaultsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 0);
+export const ListVaultsRequestSchema: GenMessage<ListVaultsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 0)
 
 /**
  * @generated from message hagicode.project.v1.ListVaultsResponse
@@ -36,15 +38,14 @@ export type ListVaultsResponse = Message<"hagicode.project.v1.ListVaultsResponse
   /**
    * @generated from field: hagicode.project.v1.VaultListResponseDto result = 1;
    */
-  result?: VaultListResponseDto | undefined;
-};
+  result?: VaultListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.ListVaultsResponse.
  * Use `create(ListVaultsResponseSchema)` to create a new message.
  */
-export const ListVaultsResponseSchema: GenMessage<ListVaultsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 1);
+export const ListVaultsResponseSchema: GenMessage<ListVaultsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 1)
 
 /**
  * @generated from message hagicode.project.v1.CreateVaultRequest
@@ -53,15 +54,14 @@ export type CreateVaultRequest = Message<"hagicode.project.v1.CreateVaultRequest
   /**
    * @generated from field: hagicode.project.v1.CreateVaultRequestDto body = 1;
    */
-  body?: CreateVaultRequestDto | undefined;
-};
+  body?: CreateVaultRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.CreateVaultRequest.
  * Use `create(CreateVaultRequestSchema)` to create a new message.
  */
-export const CreateVaultRequestSchema: GenMessage<CreateVaultRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 2);
+export const CreateVaultRequestSchema: GenMessage<CreateVaultRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 2)
 
 /**
  * @generated from message hagicode.project.v1.CreateVaultResponse
@@ -70,15 +70,14 @@ export type CreateVaultResponse = Message<"hagicode.project.v1.CreateVaultRespon
   /**
    * @generated from field: hagicode.project.v1.VaultItemDto result = 1;
    */
-  result?: VaultItemDto | undefined;
-};
+  result?: VaultItemDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.CreateVaultResponse.
  * Use `create(CreateVaultResponseSchema)` to create a new message.
  */
-export const CreateVaultResponseSchema: GenMessage<CreateVaultResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 3);
+export const CreateVaultResponseSchema: GenMessage<CreateVaultResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 3)
 
 /**
  * @generated from message hagicode.project.v1.UpdateVaultRequest
@@ -87,20 +86,19 @@ export type UpdateVaultRequest = Message<"hagicode.project.v1.UpdateVaultRequest
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: hagicode.project.v1.UpdateVaultRequestDto body = 2;
    */
-  body?: UpdateVaultRequestDto | undefined;
-};
+  body?: UpdateVaultRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.UpdateVaultRequest.
  * Use `create(UpdateVaultRequestSchema)` to create a new message.
  */
-export const UpdateVaultRequestSchema: GenMessage<UpdateVaultRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 4);
+export const UpdateVaultRequestSchema: GenMessage<UpdateVaultRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 4)
 
 /**
  * @generated from message hagicode.project.v1.UpdateVaultResponse
@@ -109,15 +107,14 @@ export type UpdateVaultResponse = Message<"hagicode.project.v1.UpdateVaultRespon
   /**
    * @generated from field: hagicode.project.v1.VaultItemDto result = 1;
    */
-  result?: VaultItemDto | undefined;
-};
+  result?: VaultItemDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.UpdateVaultResponse.
  * Use `create(UpdateVaultResponseSchema)` to create a new message.
  */
-export const UpdateVaultResponseSchema: GenMessage<UpdateVaultResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 5);
+export const UpdateVaultResponseSchema: GenMessage<UpdateVaultResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 5)
 
 /**
  * @generated from message hagicode.project.v1.DeleteVaultRequest
@@ -126,20 +123,19 @@ export type DeleteVaultRequest = Message<"hagicode.project.v1.DeleteVaultRequest
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: bool delete_local_files = 2;
    */
-  deleteLocalFiles: boolean;
-};
+  deleteLocalFiles: boolean
+}
 
 /**
  * Describes the message hagicode.project.v1.DeleteVaultRequest.
  * Use `create(DeleteVaultRequestSchema)` to create a new message.
  */
-export const DeleteVaultRequestSchema: GenMessage<DeleteVaultRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 6);
+export const DeleteVaultRequestSchema: GenMessage<DeleteVaultRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 6)
 
 /**
  * @generated from message hagicode.project.v1.DeleteVaultResponse
@@ -148,15 +144,14 @@ export type DeleteVaultResponse = Message<"hagicode.project.v1.DeleteVaultRespon
   /**
    * @generated from field: hagicode.project.v1.DeleteVaultResponseDto result = 1;
    */
-  result?: DeleteVaultResponseDto | undefined;
-};
+  result?: DeleteVaultResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.DeleteVaultResponse.
  * Use `create(DeleteVaultResponseSchema)` to create a new message.
  */
-export const DeleteVaultResponseSchema: GenMessage<DeleteVaultResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 7);
+export const DeleteVaultResponseSchema: GenMessage<DeleteVaultResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 7)
 
 /**
  * @generated from message hagicode.project.v1.GetVaultFilesRequest
@@ -165,20 +160,19 @@ export type GetVaultFilesRequest = Message<"hagicode.project.v1.GetVaultFilesReq
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: optional string path = 2;
    */
-  path?: string | undefined;
-};
+  path?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetVaultFilesRequest.
  * Use `create(GetVaultFilesRequestSchema)` to create a new message.
  */
-export const GetVaultFilesRequestSchema: GenMessage<GetVaultFilesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 8);
+export const GetVaultFilesRequestSchema: GenMessage<GetVaultFilesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 8)
 
 /**
  * @generated from message hagicode.project.v1.GetVaultFilesResponse
@@ -187,15 +181,14 @@ export type GetVaultFilesResponse = Message<"hagicode.project.v1.GetVaultFilesRe
   /**
    * @generated from field: hagicode.project.v1.VaultFileListResponseDto result = 1;
    */
-  result?: VaultFileListResponseDto | undefined;
-};
+  result?: VaultFileListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetVaultFilesResponse.
  * Use `create(GetVaultFilesResponseSchema)` to create a new message.
  */
-export const GetVaultFilesResponseSchema: GenMessage<GetVaultFilesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 9);
+export const GetVaultFilesResponseSchema: GenMessage<GetVaultFilesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 9)
 
 /**
  * @generated from message hagicode.project.v1.GetVaultFilePreviewRequest
@@ -204,20 +197,19 @@ export type GetVaultFilePreviewRequest = Message<"hagicode.project.v1.GetVaultFi
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string path = 2;
    */
-  path: string;
-};
+  path: string
+}
 
 /**
  * Describes the message hagicode.project.v1.GetVaultFilePreviewRequest.
  * Use `create(GetVaultFilePreviewRequestSchema)` to create a new message.
  */
-export const GetVaultFilePreviewRequestSchema: GenMessage<GetVaultFilePreviewRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 10);
+export const GetVaultFilePreviewRequestSchema: GenMessage<GetVaultFilePreviewRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 10)
 
 /**
  * @generated from message hagicode.project.v1.GetVaultFilePreviewResponse
@@ -226,15 +218,14 @@ export type GetVaultFilePreviewResponse = Message<"hagicode.project.v1.GetVaultF
   /**
    * @generated from field: hagicode.project.v1.VaultFilePreviewResponseDto result = 1;
    */
-  result?: VaultFilePreviewResponseDto | undefined;
-};
+  result?: VaultFilePreviewResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetVaultFilePreviewResponse.
  * Use `create(GetVaultFilePreviewResponseSchema)` to create a new message.
  */
-export const GetVaultFilePreviewResponseSchema: GenMessage<GetVaultFilePreviewResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 11);
+export const GetVaultFilePreviewResponseSchema: GenMessage<GetVaultFilePreviewResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 11)
 
 /**
  * @generated from message hagicode.project.v1.CreateVaultRequestDto
@@ -243,30 +234,29 @@ export type CreateVaultRequestDto = Message<"hagicode.project.v1.CreateVaultRequ
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string type = 2;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: string physical_path = 3;
    */
-  physicalPath: string;
+  physicalPath: string
 
   /**
    * @generated from field: optional string git_url = 4;
    */
-  gitUrl?: string | undefined;
-};
+  gitUrl?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.CreateVaultRequestDto.
  * Use `create(CreateVaultRequestDtoSchema)` to create a new message.
  */
-export const CreateVaultRequestDtoSchema: GenMessage<CreateVaultRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 12);
+export const CreateVaultRequestDtoSchema: GenMessage<CreateVaultRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 12)
 
 /**
  * @generated from message hagicode.project.v1.UpdateVaultRequestDto
@@ -275,30 +265,29 @@ export type UpdateVaultRequestDto = Message<"hagicode.project.v1.UpdateVaultRequ
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string type = 2;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: string physical_path = 3;
    */
-  physicalPath: string;
+  physicalPath: string
 
   /**
    * @generated from field: optional string git_url = 4;
    */
-  gitUrl?: string | undefined;
-};
+  gitUrl?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.UpdateVaultRequestDto.
  * Use `create(UpdateVaultRequestDtoSchema)` to create a new message.
  */
-export const UpdateVaultRequestDtoSchema: GenMessage<UpdateVaultRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 13);
+export const UpdateVaultRequestDtoSchema: GenMessage<UpdateVaultRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 13)
 
 /**
  * @generated from message hagicode.project.v1.DeleteVaultResponseDto
@@ -307,35 +296,34 @@ export type DeleteVaultResponseDto = Message<"hagicode.project.v1.DeleteVaultRes
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: bool deleted = 2;
    */
-  deleted: boolean;
+  deleted: boolean
 
   /**
    * @generated from field: bool delete_local_files_requested = 3;
    */
-  deleteLocalFilesRequested: boolean;
+  deleteLocalFilesRequested: boolean
 
   /**
    * @generated from field: string local_files_deletion_status = 4;
    */
-  localFilesDeletionStatus: string;
+  localFilesDeletionStatus: string
 
   /**
    * @generated from field: bool local_files_deleted = 5;
    */
-  localFilesDeleted: boolean;
-};
+  localFilesDeleted: boolean
+}
 
 /**
  * Describes the message hagicode.project.v1.DeleteVaultResponseDto.
  * Use `create(DeleteVaultResponseDtoSchema)` to create a new message.
  */
-export const DeleteVaultResponseDtoSchema: GenMessage<DeleteVaultResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 14);
+export const DeleteVaultResponseDtoSchema: GenMessage<DeleteVaultResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 14)
 
 /**
  * @generated from message hagicode.project.v1.VaultFileEntryDto
@@ -344,45 +332,44 @@ export type VaultFileEntryDto = Message<"hagicode.project.v1.VaultFileEntryDto">
   /**
    * @generated from field: string relative_path = 1;
    */
-  relativePath: string;
+  relativePath: string
 
   /**
    * @generated from field: string file_name = 2;
    */
-  fileName: string;
+  fileName: string
 
   /**
    * @generated from field: bool is_directory = 3;
    */
-  isDirectory: boolean;
+  isDirectory: boolean
 
   /**
    * @generated from field: string extension = 4;
    */
-  extension: string;
+  extension: string
 
   /**
    * @generated from field: int64 size_bytes = 5;
    */
-  sizeBytes: bigint;
+  sizeBytes: bigint
 
   /**
    * @generated from field: google.protobuf.Timestamp last_modified_utc = 6;
    */
-  lastModifiedUtc?: Timestamp | undefined;
+  lastModifiedUtc?: Timestamp | undefined
 
   /**
    * @generated from field: bool preview_supported = 7;
    */
-  previewSupported: boolean;
-};
+  previewSupported: boolean
+}
 
 /**
  * Describes the message hagicode.project.v1.VaultFileEntryDto.
  * Use `create(VaultFileEntryDtoSchema)` to create a new message.
  */
-export const VaultFileEntryDtoSchema: GenMessage<VaultFileEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 15);
+export const VaultFileEntryDtoSchema: GenMessage<VaultFileEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 15)
 
 /**
  * @generated from message hagicode.project.v1.VaultFileListResponseDto
@@ -391,55 +378,54 @@ export type VaultFileListResponseDto = Message<"hagicode.project.v1.VaultFileLis
   /**
    * @generated from field: string vault_id = 1;
    */
-  vaultId: string;
+  vaultId: string
 
   /**
    * @generated from field: string vault_name = 2;
    */
-  vaultName: string;
+  vaultName: string
 
   /**
    * @generated from field: string physical_path = 3;
    */
-  physicalPath: string;
+  physicalPath: string
 
   /**
    * @generated from field: string status = 4;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string error_code = 5;
    */
-  errorCode?: string | undefined;
+  errorCode?: string | undefined
 
   /**
    * @generated from field: optional string message = 6;
    */
-  message?: string | undefined;
+  message?: string | undefined
 
   /**
    * @generated from field: bool is_truncated = 7;
    */
-  isTruncated: boolean;
+  isTruncated: boolean
 
   /**
    * @generated from field: int32 total_file_count = 8;
    */
-  totalFileCount: number;
+  totalFileCount: number
 
   /**
    * @generated from field: repeated hagicode.project.v1.VaultFileEntryDto items = 9;
    */
-  items: VaultFileEntryDto[];
-};
+  items: VaultFileEntryDto[]
+}
 
 /**
  * Describes the message hagicode.project.v1.VaultFileListResponseDto.
  * Use `create(VaultFileListResponseDtoSchema)` to create a new message.
  */
-export const VaultFileListResponseDtoSchema: GenMessage<VaultFileListResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 16);
+export const VaultFileListResponseDtoSchema: GenMessage<VaultFileListResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 16)
 
 /**
  * @generated from message hagicode.project.v1.VaultFilePreviewResponseDto
@@ -448,80 +434,79 @@ export type VaultFilePreviewResponseDto = Message<"hagicode.project.v1.VaultFile
   /**
    * @generated from field: string vault_id = 1;
    */
-  vaultId: string;
+  vaultId: string
 
   /**
    * @generated from field: string vault_name = 2;
    */
-  vaultName: string;
+  vaultName: string
 
   /**
    * @generated from field: string physical_path = 3;
    */
-  physicalPath: string;
+  physicalPath: string
 
   /**
    * @generated from field: string relative_path = 4;
    */
-  relativePath: string;
+  relativePath: string
 
   /**
    * @generated from field: string file_name = 5;
    */
-  fileName: string;
+  fileName: string
 
   /**
    * @generated from field: string extension = 6;
    */
-  extension: string;
+  extension: string
 
   /**
    * @generated from field: int64 size_bytes = 7;
    */
-  sizeBytes: bigint;
+  sizeBytes: bigint
 
   /**
    * @generated from field: google.protobuf.Timestamp last_modified_utc = 8;
    */
-  lastModifiedUtc?: Timestamp | undefined;
+  lastModifiedUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string status = 9;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string error_code = 10;
    */
-  errorCode?: string | undefined;
+  errorCode?: string | undefined
 
   /**
    * @generated from field: optional string message = 11;
    */
-  message?: string | undefined;
+  message?: string | undefined
 
   /**
    * @generated from field: bool preview_supported = 12;
    */
-  previewSupported: boolean;
+  previewSupported: boolean
 
   /**
    * @generated from field: bool content_truncated = 13;
    */
-  contentTruncated: boolean;
+  contentTruncated: boolean
 
   /**
    * @generated from field: optional string content = 14;
    */
-  content?: string | undefined;
-};
+  content?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.VaultFilePreviewResponseDto.
  * Use `create(VaultFilePreviewResponseDtoSchema)` to create a new message.
  */
-export const VaultFilePreviewResponseDtoSchema: GenMessage<VaultFilePreviewResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_vault, 17);
+export const VaultFilePreviewResponseDtoSchema: GenMessage<VaultFilePreviewResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_vault, 17)
 
 /**
  * @generated from service hagicode.project.v1.VaultService
@@ -531,50 +516,48 @@ export const VaultService: GenService<{
    * @generated from rpc hagicode.project.v1.VaultService.ListVaults
    */
   listVaults: {
-    methodKind: "unary";
-    input: typeof ListVaultsRequestSchema;
-    output: typeof ListVaultsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListVaultsRequestSchema
+    output: typeof ListVaultsResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.VaultService.CreateVault
    */
   createVault: {
-    methodKind: "unary";
-    input: typeof CreateVaultRequestSchema;
-    output: typeof CreateVaultResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof CreateVaultRequestSchema
+    output: typeof CreateVaultResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.VaultService.UpdateVault
    */
   updateVault: {
-    methodKind: "unary";
-    input: typeof UpdateVaultRequestSchema;
-    output: typeof UpdateVaultResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof UpdateVaultRequestSchema
+    output: typeof UpdateVaultResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.VaultService.DeleteVault
    */
   deleteVault: {
-    methodKind: "unary";
-    input: typeof DeleteVaultRequestSchema;
-    output: typeof DeleteVaultResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof DeleteVaultRequestSchema
+    output: typeof DeleteVaultResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.VaultService.GetVaultFiles
    */
   getVaultFiles: {
-    methodKind: "unary";
-    input: typeof GetVaultFilesRequestSchema;
-    output: typeof GetVaultFilesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetVaultFilesRequestSchema
+    output: typeof GetVaultFilesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.VaultService.GetVaultFilePreview
    */
   getVaultFilePreview: {
-    methodKind: "unary";
-    input: typeof GetVaultFilePreviewRequestSchema;
-    output: typeof GetVaultFilePreviewResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_vault, 0);
-
+    methodKind: "unary"
+    input: typeof GetVaultFilePreviewRequestSchema
+    output: typeof GetVaultFilePreviewResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_vault, 0)

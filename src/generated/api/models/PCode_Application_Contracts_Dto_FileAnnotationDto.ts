@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Application_Contracts_Dto_BlockAnnotationDto } from './PCode_Application_Contracts_Dto_BlockAnnotationDto';
+import type { PCode_Application_Contracts_Dto_BlockAnnotationDto } from "./PCode_Application_Contracts_Dto_BlockAnnotationDto"
 /**
  * Annotations for a single file
  */
@@ -10,18 +10,17 @@ export type PCode_Application_Contracts_Dto_FileAnnotationDto = {
   /**
    * File name (e.g., "proposal.md")
    */
-  fileName: string;
+  fileName: string
   /**
    * Full file path relative to openspec directory
    */
-  filePath: string;
+  filePath: string
   /**
    * Block-specific annotations (unified for text, code, diagrams)
    */
-  blockAnnotations?: Array<PCode_Application_Contracts_Dto_BlockAnnotationDto> | null;
+  blockAnnotations?: Array<PCode_Application_Contracts_Dto_BlockAnnotationDto> | null
   /**
    * File-level annotation text
    */
-  fileAnnotation?: string | null;
-};
-
+  fileAnnotation?: string | null
+}

@@ -9,18 +9,17 @@ export type PCode_Application_Contracts_Dto_VersionAssetDto = {
   /**
    * File name (e.g., "hagicode-2.1.0-linux-x64.zip")
    */
-  name?: string | null;
+  name?: string | null
   /**
    * Relative path to the asset file (e.g., "2.1.0/hagicode-2.1.0-linux-x64.zip")
    */
-  path?: string | null;
+  path?: string | null
   /**
    * File size in bytes
    */
-  size?: number;
+  size?: number
   /**
    * Last modified timestamp in ISO 8601 format
    */
-  lastModified?: string | null;
-};
-
+  lastModified?: string | null
+}

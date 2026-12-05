@@ -9,5 +9,5 @@ export type PCode_Application_Contracts_Dto_SessionSteerRequestDto = {
   /**
    * Message content to insert into the running turn
    */
-  content: string;
-};
+  content: string
+}

@@ -2,19 +2,23 @@
 // @generated from file hagicode/community/v1/hagitask_gallery.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { CommunityPresetInstallationDto, PresetTaskPluginDiagnosticDto } from "./community_presets_pb";
-import { file_hagicode_community_v1_community_presets } from "./community_presets_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { CommunityPresetInstallationDto, PresetTaskPluginDiagnosticDto } from "./community_presets_pb"
+import { file_hagicode_community_v1_community_presets } from "./community_presets_pb"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/hagitask_gallery.proto.
  */
-export const file_hagicode_community_v1_hagitask_gallery: GenFile = /*@__PURE__*/
-  fileDesc("CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfZ2FsbGVyeS5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIjIKH0dldENvbW11bml0eUdhbGxlcnlJbmRleFJlcXVlc3QSDwoHcmVmcmVzaBgBIAEoCCJrCiBHZXRDb21tdW5pdHlHYWxsZXJ5SW5kZXhSZXNwb25zZRJHCgZyZXN1bHQYASABKAsyNy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUluZGV4UmVzcG9uc2VEdG8iMwogR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlcXVlc3QSDwoHdGFza19pZBgBIAEoCSJtCiFHZXRDb21tdW5pdHlHYWxsZXJ5RGV0YWlsUmVzcG9uc2USSAoGcmVzdWx0GAEgASgLMjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlEZXRhaWxSZXNwb25zZUR0byI1CiJJbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2tSZXF1ZXN0Eg8KB3Rhc2tfaWQYASABKAkicAojSW5zdGFsbENvbW11bml0eUdhbGxlcnlUYXNrUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlJbnN0YWxsUmVzcG9uc2VEdG8iNQoiVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrUmVxdWVzdBIPCgd0YXNrX2lkGAEgASgJInAKI1VwZ3JhZGVDb21tdW5pdHlHYWxsZXJ5VGFza1Jlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VXBncmFkZVJlc3BvbnNlRHRvImEKIUNvbW11bml0eUdhbGxlcnlDbGlSZXF1aXJlbWVudER0bxIMCgRuYW1lGAEgASgJEhQKB2NvbW1hbmQYAiABKAlIAIgBARIMCgRhcmdzGAMgAygJQgoKCF9jb21tYW5kIpcBCiBDb21tdW5pdHlHYWxsZXJ5Q29tcGF0aWJpbGl0eUR0bxISCgVhZ2VudBgBIAEoCUgAiAEBEg4KBnNraWxscxgCIAMoCRJFCgNjbGkYAyADKAsyOC5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUNsaVJlcXVpcmVtZW50RHRvQggKBl9hZ2VudCKcAQokQ29tbXVuaXR5R2FsbGVyeUluc3RhbGxhdGlvblN0YXRlRHRvEhEKCWluc3RhbGxlZBgBIAEoCBIPCgdlbmFibGVkGAIgASgIEh4KEWluc3RhbGxlZF92ZXJzaW9uGAMgASgJSACIAQESEQoEaWNvbhgEIAEoCUgBiAEBQhQKEl9pbnN0YWxsZWRfdmVyc2lvbkIHCgVfaWNvbiJBChxDb21tdW5pdHlHYWxsZXJ5SW50ZWdyaXR5RHRvEhEKCWFsZ29yaXRobRgBIAEoCRIOCgZzaGEyNTYYAiABKAkiqgUKF0NvbW11bml0eUdhbGxlcnlUYXNrRHRvEg8KB3Rhc2tfaWQYASABKAkSRgoEbmFtZRgCIAMoCzI4LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0R0by5OYW1lRW50cnkSTAoHc3VtbWFyeRgDIAMoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0R0by5TdW1tYXJ5RW50cnkSEAoIY2F0ZWdvcnkYBCABKAkSDAoEdGFncxgFIAMoCRIRCglwdWJsaXNoZXIYBiABKAkSDgoGc291cmNlGAcgASgJEg8KB3ZlcnNpb24YCCABKAkSMAoMcHVibGlzaGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJOCg1jb21wYXRpYmlsaXR5GAogASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlDb21wYXRpYmlsaXR5RHRvEkYKCWludGVncml0eRgLIAEoCzIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW50ZWdyaXR5RHRvElEKDGluc3RhbGxhdGlvbhgMIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW5zdGFsbGF0aW9uU3RhdGVEdG8SEQoEaWNvbhgNIAEoCUgAiAEBGisKCU5hbWVFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBGi4KDFN1bW1hcnlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgcKBV9pY29uItoDCiBDb21tdW5pdHlHYWxsZXJ5SW5kZXhSZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoOc2NoZW1hX3ZlcnNpb24YAiABKAUSMAoMZ2VuZXJhdGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxyZXRyaWV2ZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YWxlGAUgASgIEhYKCXB1Ymxpc2hlchgGIAEoCUgAiAEBEhMKBnNvdXJjZRgHIAEoCUgBiAEBEj0KBXRhc2tzGAggAygLMi4uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRHRvEhIKBWVycm9yGAkgASgJSAKIAQESGQoMZXJyb3JfcmVhc29uGAogASgJSAOIAQESSQoLZGlhZ25vc3RpY3MYCyADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CDAoKX3B1Ymxpc2hlckIJCgdfc291cmNlQggKBl9lcnJvckIPCg1fZXJyb3JfcmVhc29uIkIKJENvbW11bml0eUdhbGxlcnlEb2N1bWVudGF0aW9uTGlua0R0bxINCgVsYWJlbBgBIAEoCRILCgN1cmwYAiABKAki/wEKIENvbW11bml0eUdhbGxlcnlEb2N1bWVudGF0aW9uRHRvEloKCnN0b3JlX3BhZ2UYASADKAsyRi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeURvY3VtZW50YXRpb25EdG8uU3RvcmVQYWdlRW50cnkSTQoIZXh0ZXJuYWwYAiADKAsyOy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeURvY3VtZW50YXRpb25MaW5rRHRvGjAKDlN0b3JlUGFnZUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEibAofQ29tbXVuaXR5R2FsbGVyeUxvY2FsaXphdGlvbkR0bxIbCg5kZWZhdWx0X2xvY2FsZRgBIAEoCUgAiAEBEhkKEXN1cHBvcnRlZF9sb2NhbGVzGAIgAygJQhEKD19kZWZhdWx0X2xvY2FsZSKCAQoaQ29tbXVuaXR5R2FsbGVyeVBhY2thZ2VEdG8SEgoKbWVkaWFfdHlwZRgBIAEoCRIRCgRzaXplGAIgASgDSACIAQESDgoGc2hhMjU2GAMgASgJEhYKCWFsZ29yaXRobRgEIAEoCUgBiAEBQgcKBV9zaXplQgwKCl9hbGdvcml0aG0ibAoeQ29tbXVuaXR5R2FsbGVyeVJlcXVpcmVtZW50RHRvEgwKBHR5cGUYASABKAkSDAoEbmFtZRgCIAEoCRIUCgdjb21tYW5kGAMgASgJSACIAQESDAoEYXJncxgEIAMoCUIKCghfY29tbWFuZCLPAQocQ29tbXVuaXR5R2FsbGVyeVJlc291cmNlc0R0bxIVCghtYW5pZmVzdBgBIAEoCUgAiAEBEhQKB2JhY2tlbmQYAiABKAlIAYgBARIVCghmcm9udGVuZBgDIAEoCUgCiAEBEhQKB3Byb21wdHMYBCABKAlIA4gBARIPCgdsb2NhbGVzGAUgAygJEhIKCnN0b3JlX3BhZ2UYBiADKAlCCwoJX21hbmlmZXN0QgoKCF9iYWNrZW5kQgsKCV9mcm9udGVuZEIKCghfcHJvbXB0cyKoCAodQ29tbXVuaXR5R2FsbGVyeVRhc2tEZXRhaWxEdG8SDwoHdGFza19pZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgJEhEKCXB1Ymxpc2hlchgDIAEoCRIOCgZzb3VyY2UYBCABKAkSMAoMcHVibGlzaGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJMCgRuYW1lGAYgAygLMj4uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRGV0YWlsRHRvLk5hbWVFbnRyeRJSCgdzdW1tYXJ5GAcgAygLMkEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRGV0YWlsRHRvLlN1bW1hcnlFbnRyeRJaCgtkZXNjcmlwdGlvbhgIIAMoCzJFLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0RldGFpbER0by5EZXNjcmlwdGlvbkVudHJ5EhAKCGNhdGVnb3J5GAkgASgJEgwKBHRhZ3MYCiADKAkSTgoNY29tcGF0aWJpbGl0eRgLIAEoCzI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5Q29tcGF0aWJpbGl0eUR0bxJLCgxyZXF1aXJlbWVudHMYDCADKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVJlcXVpcmVtZW50RHRvEkYKCXJlc291cmNlcxgNIAEoCzIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5UmVzb3VyY2VzRHRvEkIKB3BhY2thZ2UYDiABKAsyMS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVBhY2thZ2VEdG8STgoNZG9jdW1lbnRhdGlvbhgPIAEoCzI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5RG9jdW1lbnRhdGlvbkR0bxJMCgxsb2NhbGl6YXRpb24YECABKAsyNi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUxvY2FsaXphdGlvbkR0bxIRCgRpY29uGBEgASgJSACIAQEaKwoJTmFtZUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaLgoMU3VtbWFyeUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaMgoQRGVzY3JpcHRpb25FbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgcKBV9pY29uIoYDCiFDb21tdW5pdHlHYWxsZXJ5RGV0YWlsUmVzcG9uc2VEdG8SEQoJc3VjY2VlZGVkGAEgASgIEhQKB3Rhc2tfaWQYAiABKAlIAIgBARJECgZkZXRhaWwYAyABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVRhc2tEZXRhaWxEdG8SUQoMaW5zdGFsbGF0aW9uGAQgASgLMjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlJbnN0YWxsYXRpb25TdGF0ZUR0bxISCgVlcnJvchgFIAEoCUgBiAEBEhkKDGVycm9yX3JlYXNvbhgGIAEoCUgCiAEBEkkKC2RpYWdub3N0aWNzGAcgAygLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvQgoKCF90YXNrX2lkQggKBl9lcnJvckIPCg1fZXJyb3JfcmVhc29uIpQDCiJDb21tdW5pdHlHYWxsZXJ5SW5zdGFsbFJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIUCgd0YXNrX2lkGAIgASgJSACIAQESSwoMaW5zdGFsbGF0aW9uGAMgASgLMjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eVByZXNldEluc3RhbGxhdGlvbkR0bxJXChJpbnN0YWxsYXRpb25fc3RhdGUYBCABKAsyOy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUluc3RhbGxhdGlvblN0YXRlRHRvEhIKBWVycm9yGAUgASgJSAGIAQESGQoMZXJyb3JfcmVhc29uGAYgASgJSAKIAQESSQoLZGlhZ25vc3RpY3MYByADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CCgoIX3Rhc2tfaWRCCAoGX2Vycm9yQg8KDV9lcnJvcl9yZWFzb24ilAMKIkNvbW11bml0eUdhbGxlcnlVcGdyYWRlUmVzcG9uc2VEdG8SEQoJc3VjY2VlZGVkGAEgASgIEhQKB3Rhc2tfaWQYAiABKAlIAIgBARJLCgxpbnN0YWxsYXRpb24YAyABKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0SW5zdGFsbGF0aW9uRHRvElcKEmluc3RhbGxhdGlvbl9zdGF0ZRgEIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW5zdGFsbGF0aW9uU3RhdGVEdG8SEgoFZXJyb3IYBSABKAlIAYgBARIZCgxlcnJvcl9yZWFzb24YBiABKAlIAogBARJJCgtkaWFnbm9zdGljcxgHIAMoCzI0LmhhZ2ljb2RlLmNvbW11bml0eS52MS5QcmVzZXRUYXNrUGx1Z2luRGlhZ25vc3RpY0R0b0IKCghfdGFza19pZEIICgZfZXJyb3JCDwoNX2Vycm9yX3JlYXNvbjLuBAofSGFnaVRhc2tDb21tdW5pdHlHYWxsZXJ5U2VydmljZRKLAQoYR2V0Q29tbXVuaXR5R2FsbGVyeUluZGV4EjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldENvbW11bml0eUdhbGxlcnlJbmRleFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeUluZGV4UmVzcG9uc2USjgEKGUdldENvbW11bml0eUdhbGxlcnlEZXRhaWwSNy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlcXVlc3QaOC5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlc3BvbnNlEpQBChtJbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2sSOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eUdhbGxlcnlUYXNrUmVxdWVzdBo6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5JbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2tSZXNwb25zZRKUAQobVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrEjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZ3JhZGVDb21tdW5pdHlHYWxsZXJ5VGFza1JlcXVlc3QaOi5oYWdpY29kZS5jb21tdW5pdHkudjEuVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrUmVzcG9uc2VCK6oCKFBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db21tdW5pdHkuVjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_hagicode_community_v1_community_presets]);
+export const file_hagicode_community_v1_hagitask_gallery: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfZ2FsbGVyeS5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIjIKH0dldENvbW11bml0eUdhbGxlcnlJbmRleFJlcXVlc3QSDwoHcmVmcmVzaBgBIAEoCCJrCiBHZXRDb21tdW5pdHlHYWxsZXJ5SW5kZXhSZXNwb25zZRJHCgZyZXN1bHQYASABKAsyNy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUluZGV4UmVzcG9uc2VEdG8iMwogR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlcXVlc3QSDwoHdGFza19pZBgBIAEoCSJtCiFHZXRDb21tdW5pdHlHYWxsZXJ5RGV0YWlsUmVzcG9uc2USSAoGcmVzdWx0GAEgASgLMjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlEZXRhaWxSZXNwb25zZUR0byI1CiJJbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2tSZXF1ZXN0Eg8KB3Rhc2tfaWQYASABKAkicAojSW5zdGFsbENvbW11bml0eUdhbGxlcnlUYXNrUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlJbnN0YWxsUmVzcG9uc2VEdG8iNQoiVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrUmVxdWVzdBIPCgd0YXNrX2lkGAEgASgJInAKI1VwZ3JhZGVDb21tdW5pdHlHYWxsZXJ5VGFza1Jlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VXBncmFkZVJlc3BvbnNlRHRvImEKIUNvbW11bml0eUdhbGxlcnlDbGlSZXF1aXJlbWVudER0bxIMCgRuYW1lGAEgASgJEhQKB2NvbW1hbmQYAiABKAlIAIgBARIMCgRhcmdzGAMgAygJQgoKCF9jb21tYW5kIpcBCiBDb21tdW5pdHlHYWxsZXJ5Q29tcGF0aWJpbGl0eUR0bxISCgVhZ2VudBgBIAEoCUgAiAEBEg4KBnNraWxscxgCIAMoCRJFCgNjbGkYAyADKAsyOC5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUNsaVJlcXVpcmVtZW50RHRvQggKBl9hZ2VudCKcAQokQ29tbXVuaXR5R2FsbGVyeUluc3RhbGxhdGlvblN0YXRlRHRvEhEKCWluc3RhbGxlZBgBIAEoCBIPCgdlbmFibGVkGAIgASgIEh4KEWluc3RhbGxlZF92ZXJzaW9uGAMgASgJSACIAQESEQoEaWNvbhgEIAEoCUgBiAEBQhQKEl9pbnN0YWxsZWRfdmVyc2lvbkIHCgVfaWNvbiJBChxDb21tdW5pdHlHYWxsZXJ5SW50ZWdyaXR5RHRvEhEKCWFsZ29yaXRobRgBIAEoCRIOCgZzaGEyNTYYAiABKAkiqgUKF0NvbW11bml0eUdhbGxlcnlUYXNrRHRvEg8KB3Rhc2tfaWQYASABKAkSRgoEbmFtZRgCIAMoCzI4LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0R0by5OYW1lRW50cnkSTAoHc3VtbWFyeRgDIAMoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0R0by5TdW1tYXJ5RW50cnkSEAoIY2F0ZWdvcnkYBCABKAkSDAoEdGFncxgFIAMoCRIRCglwdWJsaXNoZXIYBiABKAkSDgoGc291cmNlGAcgASgJEg8KB3ZlcnNpb24YCCABKAkSMAoMcHVibGlzaGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJOCg1jb21wYXRpYmlsaXR5GAogASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlDb21wYXRpYmlsaXR5RHRvEkYKCWludGVncml0eRgLIAEoCzIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW50ZWdyaXR5RHRvElEKDGluc3RhbGxhdGlvbhgMIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW5zdGFsbGF0aW9uU3RhdGVEdG8SEQoEaWNvbhgNIAEoCUgAiAEBGisKCU5hbWVFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBGi4KDFN1bW1hcnlFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgcKBV9pY29uItoDCiBDb21tdW5pdHlHYWxsZXJ5SW5kZXhSZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoOc2NoZW1hX3ZlcnNpb24YAiABKAUSMAoMZ2VuZXJhdGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxyZXRyaWV2ZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEg0KBXN0YWxlGAUgASgIEhYKCXB1Ymxpc2hlchgGIAEoCUgAiAEBEhMKBnNvdXJjZRgHIAEoCUgBiAEBEj0KBXRhc2tzGAggAygLMi4uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRHRvEhIKBWVycm9yGAkgASgJSAKIAQESGQoMZXJyb3JfcmVhc29uGAogASgJSAOIAQESSQoLZGlhZ25vc3RpY3MYCyADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CDAoKX3B1Ymxpc2hlckIJCgdfc291cmNlQggKBl9lcnJvckIPCg1fZXJyb3JfcmVhc29uIkIKJENvbW11bml0eUdhbGxlcnlEb2N1bWVudGF0aW9uTGlua0R0bxINCgVsYWJlbBgBIAEoCRILCgN1cmwYAiABKAki/wEKIENvbW11bml0eUdhbGxlcnlEb2N1bWVudGF0aW9uRHRvEloKCnN0b3JlX3BhZ2UYASADKAsyRi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeURvY3VtZW50YXRpb25EdG8uU3RvcmVQYWdlRW50cnkSTQoIZXh0ZXJuYWwYAiADKAsyOy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeURvY3VtZW50YXRpb25MaW5rRHRvGjAKDlN0b3JlUGFnZUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEibAofQ29tbXVuaXR5R2FsbGVyeUxvY2FsaXphdGlvbkR0bxIbCg5kZWZhdWx0X2xvY2FsZRgBIAEoCUgAiAEBEhkKEXN1cHBvcnRlZF9sb2NhbGVzGAIgAygJQhEKD19kZWZhdWx0X2xvY2FsZSKCAQoaQ29tbXVuaXR5R2FsbGVyeVBhY2thZ2VEdG8SEgoKbWVkaWFfdHlwZRgBIAEoCRIRCgRzaXplGAIgASgDSACIAQESDgoGc2hhMjU2GAMgASgJEhYKCWFsZ29yaXRobRgEIAEoCUgBiAEBQgcKBV9zaXplQgwKCl9hbGdvcml0aG0ibAoeQ29tbXVuaXR5R2FsbGVyeVJlcXVpcmVtZW50RHRvEgwKBHR5cGUYASABKAkSDAoEbmFtZRgCIAEoCRIUCgdjb21tYW5kGAMgASgJSACIAQESDAoEYXJncxgEIAMoCUIKCghfY29tbWFuZCLPAQocQ29tbXVuaXR5R2FsbGVyeVJlc291cmNlc0R0bxIVCghtYW5pZmVzdBgBIAEoCUgAiAEBEhQKB2JhY2tlbmQYAiABKAlIAYgBARIVCghmcm9udGVuZBgDIAEoCUgCiAEBEhQKB3Byb21wdHMYBCABKAlIA4gBARIPCgdsb2NhbGVzGAUgAygJEhIKCnN0b3JlX3BhZ2UYBiADKAlCCwoJX21hbmlmZXN0QgoKCF9iYWNrZW5kQgsKCV9mcm9udGVuZEIKCghfcHJvbXB0cyKoCAodQ29tbXVuaXR5R2FsbGVyeVRhc2tEZXRhaWxEdG8SDwoHdGFza19pZBgBIAEoCRIPCgd2ZXJzaW9uGAIgASgJEhEKCXB1Ymxpc2hlchgDIAEoCRIOCgZzb3VyY2UYBCABKAkSMAoMcHVibGlzaGVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJMCgRuYW1lGAYgAygLMj4uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRGV0YWlsRHRvLk5hbWVFbnRyeRJSCgdzdW1tYXJ5GAcgAygLMkEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlUYXNrRGV0YWlsRHRvLlN1bW1hcnlFbnRyeRJaCgtkZXNjcmlwdGlvbhgIIAMoCzJFLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5VGFza0RldGFpbER0by5EZXNjcmlwdGlvbkVudHJ5EhAKCGNhdGVnb3J5GAkgASgJEgwKBHRhZ3MYCiADKAkSTgoNY29tcGF0aWJpbGl0eRgLIAEoCzI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5Q29tcGF0aWJpbGl0eUR0bxJLCgxyZXF1aXJlbWVudHMYDCADKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVJlcXVpcmVtZW50RHRvEkYKCXJlc291cmNlcxgNIAEoCzIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5UmVzb3VyY2VzRHRvEkIKB3BhY2thZ2UYDiABKAsyMS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVBhY2thZ2VEdG8STgoNZG9jdW1lbnRhdGlvbhgPIAEoCzI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5RG9jdW1lbnRhdGlvbkR0bxJMCgxsb2NhbGl6YXRpb24YECABKAsyNi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUxvY2FsaXphdGlvbkR0bxIRCgRpY29uGBEgASgJSACIAQEaKwoJTmFtZUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaLgoMU3VtbWFyeUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAEaMgoQRGVzY3JpcHRpb25FbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgcKBV9pY29uIoYDCiFDb21tdW5pdHlHYWxsZXJ5RGV0YWlsUmVzcG9uc2VEdG8SEQoJc3VjY2VlZGVkGAEgASgIEhQKB3Rhc2tfaWQYAiABKAlIAIgBARJECgZkZXRhaWwYAyABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeVRhc2tEZXRhaWxEdG8SUQoMaW5zdGFsbGF0aW9uGAQgASgLMjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eUdhbGxlcnlJbnN0YWxsYXRpb25TdGF0ZUR0bxISCgVlcnJvchgFIAEoCUgBiAEBEhkKDGVycm9yX3JlYXNvbhgGIAEoCUgCiAEBEkkKC2RpYWdub3N0aWNzGAcgAygLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvQgoKCF90YXNrX2lkQggKBl9lcnJvckIPCg1fZXJyb3JfcmVhc29uIpQDCiJDb21tdW5pdHlHYWxsZXJ5SW5zdGFsbFJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIUCgd0YXNrX2lkGAIgASgJSACIAQESSwoMaW5zdGFsbGF0aW9uGAMgASgLMjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eVByZXNldEluc3RhbGxhdGlvbkR0bxJXChJpbnN0YWxsYXRpb25fc3RhdGUYBCABKAsyOy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5R2FsbGVyeUluc3RhbGxhdGlvblN0YXRlRHRvEhIKBWVycm9yGAUgASgJSAGIAQESGQoMZXJyb3JfcmVhc29uGAYgASgJSAKIAQESSQoLZGlhZ25vc3RpY3MYByADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CCgoIX3Rhc2tfaWRCCAoGX2Vycm9yQg8KDV9lcnJvcl9yZWFzb24ilAMKIkNvbW11bml0eUdhbGxlcnlVcGdyYWRlUmVzcG9uc2VEdG8SEQoJc3VjY2VlZGVkGAEgASgIEhQKB3Rhc2tfaWQYAiABKAlIAIgBARJLCgxpbnN0YWxsYXRpb24YAyABKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0SW5zdGFsbGF0aW9uRHRvElcKEmluc3RhbGxhdGlvbl9zdGF0ZRgEIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlHYWxsZXJ5SW5zdGFsbGF0aW9uU3RhdGVEdG8SEgoFZXJyb3IYBSABKAlIAYgBARIZCgxlcnJvcl9yZWFzb24YBiABKAlIAogBARJJCgtkaWFnbm9zdGljcxgHIAMoCzI0LmhhZ2ljb2RlLmNvbW11bml0eS52MS5QcmVzZXRUYXNrUGx1Z2luRGlhZ25vc3RpY0R0b0IKCghfdGFza19pZEIICgZfZXJyb3JCDwoNX2Vycm9yX3JlYXNvbjLuBAofSGFnaVRhc2tDb21tdW5pdHlHYWxsZXJ5U2VydmljZRKLAQoYR2V0Q29tbXVuaXR5R2FsbGVyeUluZGV4EjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldENvbW11bml0eUdhbGxlcnlJbmRleFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeUluZGV4UmVzcG9uc2USjgEKGUdldENvbW11bml0eUdhbGxlcnlEZXRhaWwSNy5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlcXVlc3QaOC5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0Q29tbXVuaXR5R2FsbGVyeURldGFpbFJlc3BvbnNlEpQBChtJbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2sSOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eUdhbGxlcnlUYXNrUmVxdWVzdBo6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5JbnN0YWxsQ29tbXVuaXR5R2FsbGVyeVRhc2tSZXNwb25zZRKUAQobVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrEjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZ3JhZGVDb21tdW5pdHlHYWxsZXJ5VGFza1JlcXVlc3QaOi5oYWdpY29kZS5jb21tdW5pdHkudjEuVXBncmFkZUNvbW11bml0eUdhbGxlcnlUYXNrUmVzcG9uc2VCK6oCKFBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db21tdW5pdHkuVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp, file_hagicode_community_v1_community_presets],
+  )
 
 /**
  * @generated from message hagicode.community.v1.GetCommunityGalleryIndexRequest
@@ -23,15 +27,14 @@ export type GetCommunityGalleryIndexRequest = Message<"hagicode.community.v1.Get
   /**
    * @generated from field: bool refresh = 1;
    */
-  refresh: boolean;
-};
+  refresh: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.GetCommunityGalleryIndexRequest.
  * Use `create(GetCommunityGalleryIndexRequestSchema)` to create a new message.
  */
-export const GetCommunityGalleryIndexRequestSchema: GenMessage<GetCommunityGalleryIndexRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 0);
+export const GetCommunityGalleryIndexRequestSchema: GenMessage<GetCommunityGalleryIndexRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 0)
 
 /**
  * @generated from message hagicode.community.v1.GetCommunityGalleryIndexResponse
@@ -40,15 +43,14 @@ export type GetCommunityGalleryIndexResponse = Message<"hagicode.community.v1.Ge
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryIndexResponseDto result = 1;
    */
-  result?: CommunityGalleryIndexResponseDto | undefined;
-};
+  result?: CommunityGalleryIndexResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetCommunityGalleryIndexResponse.
  * Use `create(GetCommunityGalleryIndexResponseSchema)` to create a new message.
  */
-export const GetCommunityGalleryIndexResponseSchema: GenMessage<GetCommunityGalleryIndexResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 1);
+export const GetCommunityGalleryIndexResponseSchema: GenMessage<GetCommunityGalleryIndexResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 1)
 
 /**
  * @generated from message hagicode.community.v1.GetCommunityGalleryDetailRequest
@@ -57,15 +59,14 @@ export type GetCommunityGalleryDetailRequest = Message<"hagicode.community.v1.Ge
   /**
    * @generated from field: string task_id = 1;
    */
-  taskId: string;
-};
+  taskId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.GetCommunityGalleryDetailRequest.
  * Use `create(GetCommunityGalleryDetailRequestSchema)` to create a new message.
  */
-export const GetCommunityGalleryDetailRequestSchema: GenMessage<GetCommunityGalleryDetailRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 2);
+export const GetCommunityGalleryDetailRequestSchema: GenMessage<GetCommunityGalleryDetailRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 2)
 
 /**
  * @generated from message hagicode.community.v1.GetCommunityGalleryDetailResponse
@@ -74,15 +75,14 @@ export type GetCommunityGalleryDetailResponse = Message<"hagicode.community.v1.G
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryDetailResponseDto result = 1;
    */
-  result?: CommunityGalleryDetailResponseDto | undefined;
-};
+  result?: CommunityGalleryDetailResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetCommunityGalleryDetailResponse.
  * Use `create(GetCommunityGalleryDetailResponseSchema)` to create a new message.
  */
-export const GetCommunityGalleryDetailResponseSchema: GenMessage<GetCommunityGalleryDetailResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 3);
+export const GetCommunityGalleryDetailResponseSchema: GenMessage<GetCommunityGalleryDetailResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 3)
 
 /**
  * @generated from message hagicode.community.v1.InstallCommunityGalleryTaskRequest
@@ -91,15 +91,14 @@ export type InstallCommunityGalleryTaskRequest = Message<"hagicode.community.v1.
   /**
    * @generated from field: string task_id = 1;
    */
-  taskId: string;
-};
+  taskId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.InstallCommunityGalleryTaskRequest.
  * Use `create(InstallCommunityGalleryTaskRequestSchema)` to create a new message.
  */
-export const InstallCommunityGalleryTaskRequestSchema: GenMessage<InstallCommunityGalleryTaskRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 4);
+export const InstallCommunityGalleryTaskRequestSchema: GenMessage<InstallCommunityGalleryTaskRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 4)
 
 /**
  * @generated from message hagicode.community.v1.InstallCommunityGalleryTaskResponse
@@ -108,15 +107,14 @@ export type InstallCommunityGalleryTaskResponse = Message<"hagicode.community.v1
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryInstallResponseDto result = 1;
    */
-  result?: CommunityGalleryInstallResponseDto | undefined;
-};
+  result?: CommunityGalleryInstallResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.InstallCommunityGalleryTaskResponse.
  * Use `create(InstallCommunityGalleryTaskResponseSchema)` to create a new message.
  */
-export const InstallCommunityGalleryTaskResponseSchema: GenMessage<InstallCommunityGalleryTaskResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 5);
+export const InstallCommunityGalleryTaskResponseSchema: GenMessage<InstallCommunityGalleryTaskResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 5)
 
 /**
  * @generated from message hagicode.community.v1.UpgradeCommunityGalleryTaskRequest
@@ -125,15 +123,14 @@ export type UpgradeCommunityGalleryTaskRequest = Message<"hagicode.community.v1.
   /**
    * @generated from field: string task_id = 1;
    */
-  taskId: string;
-};
+  taskId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.UpgradeCommunityGalleryTaskRequest.
  * Use `create(UpgradeCommunityGalleryTaskRequestSchema)` to create a new message.
  */
-export const UpgradeCommunityGalleryTaskRequestSchema: GenMessage<UpgradeCommunityGalleryTaskRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 6);
+export const UpgradeCommunityGalleryTaskRequestSchema: GenMessage<UpgradeCommunityGalleryTaskRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 6)
 
 /**
  * @generated from message hagicode.community.v1.UpgradeCommunityGalleryTaskResponse
@@ -142,15 +139,14 @@ export type UpgradeCommunityGalleryTaskResponse = Message<"hagicode.community.v1
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryUpgradeResponseDto result = 1;
    */
-  result?: CommunityGalleryUpgradeResponseDto | undefined;
-};
+  result?: CommunityGalleryUpgradeResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.UpgradeCommunityGalleryTaskResponse.
  * Use `create(UpgradeCommunityGalleryTaskResponseSchema)` to create a new message.
  */
-export const UpgradeCommunityGalleryTaskResponseSchema: GenMessage<UpgradeCommunityGalleryTaskResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 7);
+export const UpgradeCommunityGalleryTaskResponseSchema: GenMessage<UpgradeCommunityGalleryTaskResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 7)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryCliRequirementDto
@@ -159,25 +155,24 @@ export type CommunityGalleryCliRequirementDto = Message<"hagicode.community.v1.C
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string command = 2;
    */
-  command?: string | undefined;
+  command?: string | undefined
 
   /**
    * @generated from field: repeated string args = 3;
    */
-  args: string[];
-};
+  args: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryCliRequirementDto.
  * Use `create(CommunityGalleryCliRequirementDtoSchema)` to create a new message.
  */
-export const CommunityGalleryCliRequirementDtoSchema: GenMessage<CommunityGalleryCliRequirementDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 8);
+export const CommunityGalleryCliRequirementDtoSchema: GenMessage<CommunityGalleryCliRequirementDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 8)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryCompatibilityDto
@@ -186,25 +181,24 @@ export type CommunityGalleryCompatibilityDto = Message<"hagicode.community.v1.Co
   /**
    * @generated from field: optional string agent = 1;
    */
-  agent?: string | undefined;
+  agent?: string | undefined
 
   /**
    * @generated from field: repeated string skills = 2;
    */
-  skills: string[];
+  skills: string[]
 
   /**
    * @generated from field: repeated hagicode.community.v1.CommunityGalleryCliRequirementDto cli = 3;
    */
-  cli: CommunityGalleryCliRequirementDto[];
-};
+  cli: CommunityGalleryCliRequirementDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryCompatibilityDto.
  * Use `create(CommunityGalleryCompatibilityDtoSchema)` to create a new message.
  */
-export const CommunityGalleryCompatibilityDtoSchema: GenMessage<CommunityGalleryCompatibilityDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 9);
+export const CommunityGalleryCompatibilityDtoSchema: GenMessage<CommunityGalleryCompatibilityDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 9)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryInstallationStateDto
@@ -213,30 +207,29 @@ export type CommunityGalleryInstallationStateDto = Message<"hagicode.community.v
   /**
    * @generated from field: bool installed = 1;
    */
-  installed: boolean;
+  installed: boolean
 
   /**
    * @generated from field: bool enabled = 2;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: optional string installed_version = 3;
    */
-  installedVersion?: string | undefined;
+  installedVersion?: string | undefined
 
   /**
    * @generated from field: optional string icon = 4;
    */
-  icon?: string | undefined;
-};
+  icon?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryInstallationStateDto.
  * Use `create(CommunityGalleryInstallationStateDtoSchema)` to create a new message.
  */
-export const CommunityGalleryInstallationStateDtoSchema: GenMessage<CommunityGalleryInstallationStateDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 10);
+export const CommunityGalleryInstallationStateDtoSchema: GenMessage<CommunityGalleryInstallationStateDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 10)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryIntegrityDto
@@ -245,20 +238,19 @@ export type CommunityGalleryIntegrityDto = Message<"hagicode.community.v1.Commun
   /**
    * @generated from field: string algorithm = 1;
    */
-  algorithm: string;
+  algorithm: string
 
   /**
    * @generated from field: string sha256 = 2;
    */
-  sha256: string;
-};
+  sha256: string
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryIntegrityDto.
  * Use `create(CommunityGalleryIntegrityDtoSchema)` to create a new message.
  */
-export const CommunityGalleryIntegrityDtoSchema: GenMessage<CommunityGalleryIntegrityDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 11);
+export const CommunityGalleryIntegrityDtoSchema: GenMessage<CommunityGalleryIntegrityDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 11)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryTaskDto
@@ -267,75 +259,74 @@ export type CommunityGalleryTaskDto = Message<"hagicode.community.v1.CommunityGa
   /**
    * @generated from field: string task_id = 1;
    */
-  taskId: string;
+  taskId: string
 
   /**
    * @generated from field: map<string, string> name = 2;
    */
-  name: { [key: string]: string };
+  name: { [key: string]: string }
 
   /**
    * @generated from field: map<string, string> summary = 3;
    */
-  summary: { [key: string]: string };
+  summary: { [key: string]: string }
 
   /**
    * @generated from field: string category = 4;
    */
-  category: string;
+  category: string
 
   /**
    * @generated from field: repeated string tags = 5;
    */
-  tags: string[];
+  tags: string[]
 
   /**
    * @generated from field: string publisher = 6;
    */
-  publisher: string;
+  publisher: string
 
   /**
    * @generated from field: string source = 7;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string version = 8;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: google.protobuf.Timestamp published_at = 9;
    */
-  publishedAt?: Timestamp | undefined;
+  publishedAt?: Timestamp | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryCompatibilityDto compatibility = 10;
    */
-  compatibility?: CommunityGalleryCompatibilityDto | undefined;
+  compatibility?: CommunityGalleryCompatibilityDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryIntegrityDto integrity = 11;
    */
-  integrity?: CommunityGalleryIntegrityDto | undefined;
+  integrity?: CommunityGalleryIntegrityDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryInstallationStateDto installation = 12;
    */
-  installation?: CommunityGalleryInstallationStateDto | undefined;
+  installation?: CommunityGalleryInstallationStateDto | undefined
 
   /**
    * @generated from field: optional string icon = 13;
    */
-  icon?: string | undefined;
-};
+  icon?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryTaskDto.
  * Use `create(CommunityGalleryTaskDtoSchema)` to create a new message.
  */
-export const CommunityGalleryTaskDtoSchema: GenMessage<CommunityGalleryTaskDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 12);
+export const CommunityGalleryTaskDtoSchema: GenMessage<CommunityGalleryTaskDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 12)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryIndexResponseDto
@@ -344,65 +335,64 @@ export type CommunityGalleryIndexResponseDto = Message<"hagicode.community.v1.Co
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: int32 schema_version = 2;
    */
-  schemaVersion: number;
+  schemaVersion: number
 
   /**
    * @generated from field: google.protobuf.Timestamp generated_at = 3;
    */
-  generatedAt?: Timestamp | undefined;
+  generatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp retrieved_at = 4;
    */
-  retrievedAt?: Timestamp | undefined;
+  retrievedAt?: Timestamp | undefined
 
   /**
    * @generated from field: bool stale = 5;
    */
-  stale: boolean;
+  stale: boolean
 
   /**
    * @generated from field: optional string publisher = 6;
    */
-  publisher?: string | undefined;
+  publisher?: string | undefined
 
   /**
    * @generated from field: optional string source = 7;
    */
-  source?: string | undefined;
+  source?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.CommunityGalleryTaskDto tasks = 8;
    */
-  tasks: CommunityGalleryTaskDto[];
+  tasks: CommunityGalleryTaskDto[]
 
   /**
    * @generated from field: optional string error = 9;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: optional string error_reason = 10;
    */
-  errorReason?: string | undefined;
+  errorReason?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 11;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryIndexResponseDto.
  * Use `create(CommunityGalleryIndexResponseDtoSchema)` to create a new message.
  */
-export const CommunityGalleryIndexResponseDtoSchema: GenMessage<CommunityGalleryIndexResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 13);
+export const CommunityGalleryIndexResponseDtoSchema: GenMessage<CommunityGalleryIndexResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 13)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryDocumentationLinkDto
@@ -411,20 +401,19 @@ export type CommunityGalleryDocumentationLinkDto = Message<"hagicode.community.v
   /**
    * @generated from field: string label = 1;
    */
-  label: string;
+  label: string
 
   /**
    * @generated from field: string url = 2;
    */
-  url: string;
-};
+  url: string
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryDocumentationLinkDto.
  * Use `create(CommunityGalleryDocumentationLinkDtoSchema)` to create a new message.
  */
-export const CommunityGalleryDocumentationLinkDtoSchema: GenMessage<CommunityGalleryDocumentationLinkDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 14);
+export const CommunityGalleryDocumentationLinkDtoSchema: GenMessage<CommunityGalleryDocumentationLinkDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 14)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryDocumentationDto
@@ -433,20 +422,19 @@ export type CommunityGalleryDocumentationDto = Message<"hagicode.community.v1.Co
   /**
    * @generated from field: map<string, string> store_page = 1;
    */
-  storePage: { [key: string]: string };
+  storePage: { [key: string]: string }
 
   /**
    * @generated from field: repeated hagicode.community.v1.CommunityGalleryDocumentationLinkDto external = 2;
    */
-  external: CommunityGalleryDocumentationLinkDto[];
-};
+  external: CommunityGalleryDocumentationLinkDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryDocumentationDto.
  * Use `create(CommunityGalleryDocumentationDtoSchema)` to create a new message.
  */
-export const CommunityGalleryDocumentationDtoSchema: GenMessage<CommunityGalleryDocumentationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 15);
+export const CommunityGalleryDocumentationDtoSchema: GenMessage<CommunityGalleryDocumentationDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 15)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryLocalizationDto
@@ -455,20 +443,19 @@ export type CommunityGalleryLocalizationDto = Message<"hagicode.community.v1.Com
   /**
    * @generated from field: optional string default_locale = 1;
    */
-  defaultLocale?: string | undefined;
+  defaultLocale?: string | undefined
 
   /**
    * @generated from field: repeated string supported_locales = 2;
    */
-  supportedLocales: string[];
-};
+  supportedLocales: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryLocalizationDto.
  * Use `create(CommunityGalleryLocalizationDtoSchema)` to create a new message.
  */
-export const CommunityGalleryLocalizationDtoSchema: GenMessage<CommunityGalleryLocalizationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 16);
+export const CommunityGalleryLocalizationDtoSchema: GenMessage<CommunityGalleryLocalizationDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 16)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryPackageDto
@@ -477,30 +464,29 @@ export type CommunityGalleryPackageDto = Message<"hagicode.community.v1.Communit
   /**
    * @generated from field: string media_type = 1;
    */
-  mediaType: string;
+  mediaType: string
 
   /**
    * @generated from field: optional int64 size = 2;
    */
-  size?: bigint | undefined;
+  size?: bigint | undefined
 
   /**
    * @generated from field: string sha256 = 3;
    */
-  sha256: string;
+  sha256: string
 
   /**
    * @generated from field: optional string algorithm = 4;
    */
-  algorithm?: string | undefined;
-};
+  algorithm?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryPackageDto.
  * Use `create(CommunityGalleryPackageDtoSchema)` to create a new message.
  */
-export const CommunityGalleryPackageDtoSchema: GenMessage<CommunityGalleryPackageDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 17);
+export const CommunityGalleryPackageDtoSchema: GenMessage<CommunityGalleryPackageDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 17)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryRequirementDto
@@ -509,30 +495,29 @@ export type CommunityGalleryRequirementDto = Message<"hagicode.community.v1.Comm
   /**
    * @generated from field: string type = 1;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string command = 3;
    */
-  command?: string | undefined;
+  command?: string | undefined
 
   /**
    * @generated from field: repeated string args = 4;
    */
-  args: string[];
-};
+  args: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryRequirementDto.
  * Use `create(CommunityGalleryRequirementDtoSchema)` to create a new message.
  */
-export const CommunityGalleryRequirementDtoSchema: GenMessage<CommunityGalleryRequirementDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 18);
+export const CommunityGalleryRequirementDtoSchema: GenMessage<CommunityGalleryRequirementDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 18)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryResourcesDto
@@ -541,40 +526,39 @@ export type CommunityGalleryResourcesDto = Message<"hagicode.community.v1.Commun
   /**
    * @generated from field: optional string manifest = 1;
    */
-  manifest?: string | undefined;
+  manifest?: string | undefined
 
   /**
    * @generated from field: optional string backend = 2;
    */
-  backend?: string | undefined;
+  backend?: string | undefined
 
   /**
    * @generated from field: optional string frontend = 3;
    */
-  frontend?: string | undefined;
+  frontend?: string | undefined
 
   /**
    * @generated from field: optional string prompts = 4;
    */
-  prompts?: string | undefined;
+  prompts?: string | undefined
 
   /**
    * @generated from field: repeated string locales = 5;
    */
-  locales: string[];
+  locales: string[]
 
   /**
    * @generated from field: repeated string store_page = 6;
    */
-  storePage: string[];
-};
+  storePage: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryResourcesDto.
  * Use `create(CommunityGalleryResourcesDtoSchema)` to create a new message.
  */
-export const CommunityGalleryResourcesDtoSchema: GenMessage<CommunityGalleryResourcesDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 19);
+export const CommunityGalleryResourcesDtoSchema: GenMessage<CommunityGalleryResourcesDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 19)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryTaskDetailDto
@@ -583,95 +567,94 @@ export type CommunityGalleryTaskDetailDto = Message<"hagicode.community.v1.Commu
   /**
    * @generated from field: string task_id = 1;
    */
-  taskId: string;
+  taskId: string
 
   /**
    * @generated from field: string version = 2;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: string publisher = 3;
    */
-  publisher: string;
+  publisher: string
 
   /**
    * @generated from field: string source = 4;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: google.protobuf.Timestamp published_at = 5;
    */
-  publishedAt?: Timestamp | undefined;
+  publishedAt?: Timestamp | undefined
 
   /**
    * @generated from field: map<string, string> name = 6;
    */
-  name: { [key: string]: string };
+  name: { [key: string]: string }
 
   /**
    * @generated from field: map<string, string> summary = 7;
    */
-  summary: { [key: string]: string };
+  summary: { [key: string]: string }
 
   /**
    * @generated from field: map<string, string> description = 8;
    */
-  description: { [key: string]: string };
+  description: { [key: string]: string }
 
   /**
    * @generated from field: string category = 9;
    */
-  category: string;
+  category: string
 
   /**
    * @generated from field: repeated string tags = 10;
    */
-  tags: string[];
+  tags: string[]
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryCompatibilityDto compatibility = 11;
    */
-  compatibility?: CommunityGalleryCompatibilityDto | undefined;
+  compatibility?: CommunityGalleryCompatibilityDto | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.CommunityGalleryRequirementDto requirements = 12;
    */
-  requirements: CommunityGalleryRequirementDto[];
+  requirements: CommunityGalleryRequirementDto[]
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryResourcesDto resources = 13;
    */
-  resources?: CommunityGalleryResourcesDto | undefined;
+  resources?: CommunityGalleryResourcesDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryPackageDto package = 14;
    */
-  package?: CommunityGalleryPackageDto | undefined;
+  package?: CommunityGalleryPackageDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryDocumentationDto documentation = 15;
    */
-  documentation?: CommunityGalleryDocumentationDto | undefined;
+  documentation?: CommunityGalleryDocumentationDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryLocalizationDto localization = 16;
    */
-  localization?: CommunityGalleryLocalizationDto | undefined;
+  localization?: CommunityGalleryLocalizationDto | undefined
 
   /**
    * @generated from field: optional string icon = 17;
    */
-  icon?: string | undefined;
-};
+  icon?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryTaskDetailDto.
  * Use `create(CommunityGalleryTaskDetailDtoSchema)` to create a new message.
  */
-export const CommunityGalleryTaskDetailDtoSchema: GenMessage<CommunityGalleryTaskDetailDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 20);
+export const CommunityGalleryTaskDetailDtoSchema: GenMessage<CommunityGalleryTaskDetailDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 20)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryDetailResponseDto
@@ -680,45 +663,44 @@ export type CommunityGalleryDetailResponseDto = Message<"hagicode.community.v1.C
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string task_id = 2;
    */
-  taskId?: string | undefined;
+  taskId?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryTaskDetailDto detail = 3;
    */
-  detail?: CommunityGalleryTaskDetailDto | undefined;
+  detail?: CommunityGalleryTaskDetailDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryInstallationStateDto installation = 4;
    */
-  installation?: CommunityGalleryInstallationStateDto | undefined;
+  installation?: CommunityGalleryInstallationStateDto | undefined
 
   /**
    * @generated from field: optional string error = 5;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: optional string error_reason = 6;
    */
-  errorReason?: string | undefined;
+  errorReason?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 7;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryDetailResponseDto.
  * Use `create(CommunityGalleryDetailResponseDtoSchema)` to create a new message.
  */
-export const CommunityGalleryDetailResponseDtoSchema: GenMessage<CommunityGalleryDetailResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 21);
+export const CommunityGalleryDetailResponseDtoSchema: GenMessage<CommunityGalleryDetailResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 21)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryInstallResponseDto
@@ -727,45 +709,44 @@ export type CommunityGalleryInstallResponseDto = Message<"hagicode.community.v1.
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string task_id = 2;
    */
-  taskId?: string | undefined;
+  taskId?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetInstallationDto installation = 3;
    */
-  installation?: CommunityPresetInstallationDto | undefined;
+  installation?: CommunityPresetInstallationDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryInstallationStateDto installation_state = 4;
    */
-  installationState?: CommunityGalleryInstallationStateDto | undefined;
+  installationState?: CommunityGalleryInstallationStateDto | undefined
 
   /**
    * @generated from field: optional string error = 5;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: optional string error_reason = 6;
    */
-  errorReason?: string | undefined;
+  errorReason?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 7;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryInstallResponseDto.
  * Use `create(CommunityGalleryInstallResponseDtoSchema)` to create a new message.
  */
-export const CommunityGalleryInstallResponseDtoSchema: GenMessage<CommunityGalleryInstallResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 22);
+export const CommunityGalleryInstallResponseDtoSchema: GenMessage<CommunityGalleryInstallResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 22)
 
 /**
  * @generated from message hagicode.community.v1.CommunityGalleryUpgradeResponseDto
@@ -774,45 +755,44 @@ export type CommunityGalleryUpgradeResponseDto = Message<"hagicode.community.v1.
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string task_id = 2;
    */
-  taskId?: string | undefined;
+  taskId?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetInstallationDto installation = 3;
    */
-  installation?: CommunityPresetInstallationDto | undefined;
+  installation?: CommunityPresetInstallationDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityGalleryInstallationStateDto installation_state = 4;
    */
-  installationState?: CommunityGalleryInstallationStateDto | undefined;
+  installationState?: CommunityGalleryInstallationStateDto | undefined
 
   /**
    * @generated from field: optional string error = 5;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: optional string error_reason = 6;
    */
-  errorReason?: string | undefined;
+  errorReason?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 7;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityGalleryUpgradeResponseDto.
  * Use `create(CommunityGalleryUpgradeResponseDtoSchema)` to create a new message.
  */
-export const CommunityGalleryUpgradeResponseDtoSchema: GenMessage<CommunityGalleryUpgradeResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_gallery, 23);
+export const CommunityGalleryUpgradeResponseDtoSchema: GenMessage<CommunityGalleryUpgradeResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_gallery, 23)
 
 /**
  * @generated from service hagicode.community.v1.HagiTaskCommunityGalleryService
@@ -822,34 +802,32 @@ export const HagiTaskCommunityGalleryService: GenService<{
    * @generated from rpc hagicode.community.v1.HagiTaskCommunityGalleryService.GetCommunityGalleryIndex
    */
   getCommunityGalleryIndex: {
-    methodKind: "unary";
-    input: typeof GetCommunityGalleryIndexRequestSchema;
-    output: typeof GetCommunityGalleryIndexResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetCommunityGalleryIndexRequestSchema
+    output: typeof GetCommunityGalleryIndexResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskCommunityGalleryService.GetCommunityGalleryDetail
    */
   getCommunityGalleryDetail: {
-    methodKind: "unary";
-    input: typeof GetCommunityGalleryDetailRequestSchema;
-    output: typeof GetCommunityGalleryDetailResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetCommunityGalleryDetailRequestSchema
+    output: typeof GetCommunityGalleryDetailResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskCommunityGalleryService.InstallCommunityGalleryTask
    */
   installCommunityGalleryTask: {
-    methodKind: "unary";
-    input: typeof InstallCommunityGalleryTaskRequestSchema;
-    output: typeof InstallCommunityGalleryTaskResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof InstallCommunityGalleryTaskRequestSchema
+    output: typeof InstallCommunityGalleryTaskResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskCommunityGalleryService.UpgradeCommunityGalleryTask
    */
   upgradeCommunityGalleryTask: {
-    methodKind: "unary";
-    input: typeof UpgradeCommunityGalleryTaskRequestSchema;
-    output: typeof UpgradeCommunityGalleryTaskResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_hagitask_gallery, 0);
-
+    methodKind: "unary"
+    input: typeof UpgradeCommunityGalleryTaskRequestSchema
+    output: typeof UpgradeCommunityGalleryTaskResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_hagitask_gallery, 0)

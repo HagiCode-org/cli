@@ -6,7 +6,7 @@
  * Health status enumeration
  */
 export enum PCode_Application_Contracts_Dto_HealthStatus {
-  HEALTHY = 'Healthy',
-  UNHEALTHY = 'Unhealthy',
-  CHECKING = 'Checking',
+  HEALTHY = "Healthy",
+  UNHEALTHY = "Unhealthy",
+  CHECKING = "Checking",
 }

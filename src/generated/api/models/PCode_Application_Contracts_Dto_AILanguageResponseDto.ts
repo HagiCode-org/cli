@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_AILanguageResponseDto = {
   /**
    * The current or updated AI language preference.
    */
-  language?: string | null;
+  language?: string | null
   /**
    * Success indicator.
    */
-  success?: boolean;
-};
-
+  success?: boolean
+}

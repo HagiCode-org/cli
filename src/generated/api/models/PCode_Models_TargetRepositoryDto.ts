@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_TargetRepositoryDto = {
-  path?: string | null;
-  name?: string | null;
-  displayName?: string | null;
-  accessType?: string | null;
-};
-
+  path?: string | null
+  name?: string | null
+  displayName?: string | null
+  accessType?: string | null
+}

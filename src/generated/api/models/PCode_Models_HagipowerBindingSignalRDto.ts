@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_HagipowerBindingSignalRDto = {
-  heroId: string;
-  heroName: string;
-  heroIcon?: string | null;
-  balance: number;
-};
-
+  heroId: string
+  heroName: string
+  heroIcon?: string | null
+  balance: number
+}

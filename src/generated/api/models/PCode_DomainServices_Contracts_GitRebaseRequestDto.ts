@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_DomainServices_Contracts_GitRebaseRequestDto = {
-  currentBranch?: string | null;
-  expectedTargetBranch?: string | null;
-};
-
+  currentBranch?: string | null
+  expectedTargetBranch?: string | null
+}

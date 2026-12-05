@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum PCode_Models_MessageType {
-  USER = 'User',
-  ASSISTANT = 'Assistant',
-  SYSTEM = 'System',
+  USER = "User",
+  ASSISTANT = "Assistant",
+  SYSTEM = "System",
 }

@@ -3,11 +3,10 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_SecondaryProfessionCatalogStatusDto = {
-  source?: string | null;
-  version?: string | null;
-  publishedAt?: string | null;
-  loadedAt?: string;
-  isStale?: boolean;
-  lastError?: string | null;
-};
-
+  source?: string | null
+  version?: string | null
+  publishedAt?: string | null
+  loadedAt?: string
+  isStale?: boolean
+  lastError?: string | null
+}

@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum PCode_ClaudeHelper_Prompts_Configuration_PromptSource {
-  DEFAULT = 'Default',
-  OVERRIDE = 'Override',
+  DEFAULT = "Default",
+  OVERRIDE = "Override",
 }

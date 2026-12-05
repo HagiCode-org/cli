@@ -2,23 +2,22 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Application_Contracts_Dto_HagipowerBindingDto } from './PCode_Application_Contracts_Dto_HagipowerBindingDto';
+import type { PCode_Application_Contracts_Dto_HagipowerBindingDto } from "./PCode_Application_Contracts_Dto_HagipowerBindingDto"
 export type PCode_Application_Contracts_Dto_HagipowerStatusDto = {
   /**
    * Post-allocation public-pool HagiPower currently available to the system.
    */
-  publicBalance?: number;
+  publicBalance?: number
   /**
    * Sum of the current public pool and all current post-allocation hero-bound balances.
    */
-  totalBalance?: number;
+  totalBalance?: number
   /**
    * Timestamp of the latest successful HagiPower balance mutation.
    */
-  updatedAtUtc?: string | null;
+  updatedAtUtc?: string | null
   /**
    * Current post-allocation hero-bound balances. Values are not backfilled if the allocation ratio changes later.
    */
-  bindings?: Array<PCode_Application_Contracts_Dto_HagipowerBindingDto> | null;
-};
-
+  bindings?: Array<PCode_Application_Contracts_Dto_HagipowerBindingDto> | null
+}

@@ -9,18 +9,18 @@ import type {
   ScrumResponsibleDto,
   ScrumSprintDetailDto,
   ScrumSprintDto,
-} from '../../src/runtime/scrumMapping';
+} from "../../src/runtime/scrumMapping"
 
 /** A Scrum item in the DTO shape the facade returns; every field is set so tests cannot pass by accident. */
 export function createScrumItem(id: string, overrides: Partial<ScrumItemDto> = {}): ScrumItemDto {
   return {
     id,
-    type: 'story',
+    type: "story",
     title: `Item ${id}`,
-    description: '',
+    description: "",
     initiativeId: null,
-    rank: 'a1',
-    status: 'todo',
+    rank: "a1",
+    status: "todo",
     closeReason: null,
     closeNote: null,
     resolution: null,
@@ -45,31 +45,31 @@ export function createScrumItem(id: string, overrides: Partial<ScrumItemDto> = {
     blockedSince: null,
     revision: 1,
     ...overrides,
-  };
+  }
 }
 
 export function createScrumResponsible(kind: string, id: string, via: { kind: string; id: string } | null = null): ScrumResponsibleDto {
-  return { kind, id, via };
+  return { kind, id, via }
 }
 
 export function createScrumSprint(overrides: Partial<ScrumSprintDto> = {}): ScrumSprintDto {
   return {
-    id: '01HSPRINT000000000000000003',
+    id: "01HSPRINT000000000000000003",
     number: 3,
-    goal: 'voice input works',
-    start: '2026-11-24',
-    end: '2026-11-30',
-    status: 'active',
+    goal: "voice input works",
+    start: "2026-11-24",
+    end: "2026-11-30",
+    status: "active",
     wipLimit: null,
     committed: [],
     reportPath: null,
-    startedAt: '2026-11-24T08:00:00Z',
+    startedAt: "2026-11-24T08:00:00Z",
     closedAt: null,
     archived: false,
     archivedAt: null,
     revision: 2,
     ...overrides,
-  };
+  }
 }
 
 export function createScrumSprintDetail(overrides: Partial<ScrumSprintDetailDto> = {}): ScrumSprintDetailDto {
@@ -86,32 +86,32 @@ export function createScrumSprintDetail(overrides: Partial<ScrumSprintDetailDto>
     closeSummary: null,
     reportMarkdown: null,
     ...overrides,
-  };
+  }
 }
 
 export function createScrumItemDetail(item: ScrumItemDto, overrides: Partial<ScrumItemDetailDto> = {}): ScrumItemDetailDto {
-  return { item, viaState: null, orphaned: false, ...overrides };
+  return { item, viaState: null, orphaned: false, ...overrides }
 }
 
 export function createScrumEvent(overrides: Partial<ScrumEventDto> = {}): ScrumEventDto {
   return {
-    ts: '2026-11-30T09:00:00Z',
-    actor: { kind: 'agent', id: 'claude', session: 's-8f2c' },
-    action: 'item.claim',
-    target: { kind: 'item', id: '01HITEM00000000000000000001' },
+    ts: "2026-11-30T09:00:00Z",
+    actor: { kind: "agent", id: "claude", session: "s-8f2c" },
+    action: "item.claim",
+    target: { kind: "item", id: "01HITEM00000000000000000001" },
     before: null,
     after: null,
     reason: null,
     ...overrides,
-  };
+  }
 }
 
 export function createScrumCheckReport(overrides: Partial<ScrumCheckReportDto> = {}): ScrumCheckReportDto {
-  return { ok: true, findings: [], hints: [], ...overrides };
+  return { ok: true, findings: [], hints: [], ...overrides }
 }
 
 function section(entries: ScrumBriefEntryDto[], more = 0): ScrumBriefSectionDto {
-  return { entries, more };
+  return { entries, more }
 }
 
 export function createScrumBrief(overrides: Partial<ScrumBriefDto> = {}): ScrumBriefDto {
@@ -123,14 +123,9 @@ export function createScrumBrief(overrides: Partial<ScrumBriefDto> = {}): ScrumB
     orphanCount: 0,
     triageCount: 0,
     ...overrides,
-  };
+  }
 }
 
-export function briefEntry(
-  item: ScrumItemDto,
-  reason: string | null = null,
-  viaState: string | null = null,
-  detail: string | null = null,
-): ScrumBriefEntryDto {
-  return { item, reason, viaState, detail };
+export function briefEntry(item: ScrumItemDto, reason: string | null = null, viaState: string | null = null, detail: string | null = null): ScrumBriefEntryDto {
+  return { item, reason, viaState, detail }
 }

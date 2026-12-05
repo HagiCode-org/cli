@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_DomainServices_GitFileStatusDto = {
-  path?: string | null;
-  status?: string | null;
-  staged?: boolean;
-  oldPath?: string | null;
-  lastModifiedTime?: string;
-};
-
+  path?: string | null
+  status?: string | null
+  staged?: boolean
+  oldPath?: string | null
+  lastModifiedTime?: string
+}

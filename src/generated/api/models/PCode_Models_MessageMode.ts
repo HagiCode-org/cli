@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum PCode_Models_MessageMode {
-  READONLY = 'Readonly',
-  EDIT = 'Edit',
+  READONLY = "Readonly",
+  EDIT = "Edit",
 }

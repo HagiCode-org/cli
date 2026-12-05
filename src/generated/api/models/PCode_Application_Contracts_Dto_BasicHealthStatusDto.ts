@@ -9,18 +9,17 @@ export type PCode_Application_Contracts_Dto_BasicHealthStatusDto = {
   /**
    * Health status: "healthy" or "unhealthy"
    */
-  status?: string | null;
+  status?: string | null
   /**
    * UTC timestamp of when the health check was performed
    */
-  timestamp?: string;
+  timestamp?: string
   /**
    * Service name identifier
    */
-  service?: string | null;
+  service?: string | null
   /**
    * Error message if status is "unhealthy". Null when healthy.
    */
-  error?: string | null;
-};
-
+  error?: string | null
+}

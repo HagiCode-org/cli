@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_AdventurePlaylistStepScheduleDto = {
-  stepIndex?: number;
-  offsetSeconds?: number;
-};
-
+  stepIndex?: number
+  offsetSeconds?: number
+}

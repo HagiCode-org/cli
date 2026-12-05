@@ -6,6 +6,5 @@
  * Error body of the preset-task schema endpoints.
  */
 export type PCode_Web_Controllers_PresetTaskErrorResponseDto = {
-  error?: string | null;
-};
-
+  error?: string | null
+}

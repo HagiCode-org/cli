@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_PresetTaskCommandGroupDto = {
-  id?: string | null;
-  title?: string | null;
-};
-
+  id?: string | null
+  title?: string | null
+}

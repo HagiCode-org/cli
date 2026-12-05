@@ -1,57 +1,55 @@
-import { Option } from 'commander';
-import { Code, ConnectError } from '@connectrpc/connect';
-import type { SteerView } from '../formatters/session';
-import type { PCode_Models_AIProviderType } from '../generated/api/models/PCode_Models_AIProviderType';
-import type { PCode_Models_MessageMode } from '../generated/api/models/PCode_Models_MessageMode';
-import { normalizeRuntimeValue, readConfigFileSteer } from './apiRuntime';
-import { CliUsageError } from './errors';
-import type { HagiApi } from './hagiApi';
+import { Option } from "commander"
+import { Code, ConnectError } from "@connectrpc/connect"
+import type { SteerView } from "../formatters/session"
+import type { PCode_Models_AIProviderType } from "../generated/api/models/PCode_Models_AIProviderType"
+import type { PCode_Models_MessageMode } from "../generated/api/models/PCode_Models_MessageMode"
+import { normalizeRuntimeValue, readConfigFileSteer } from "./apiRuntime"
+import { CliUsageError } from "./errors"
+import type { HagiApi } from "./hagiApi"
 
 /** Reason recorded when an implicit Steer meets a backend that does not implement `SteerSession`. */
-export const STEER_UNSUPPORTED_REASON = 'the backend does not support Steer';
+export const STEER_UNSUPPORTED_REASON = "the backend does not support Steer"
 
 /** Environment variable that turns Steer on or off for every send in this environment. */
-export const STEER_ENV_VAR = 'HAGI_SEND_STEER';
+export const STEER_ENV_VAR = "HAGI_SEND_STEER"
 
 /** `--steer`: requests Steer for this send. Register it before `--no-steer` so an unset flag stays `undefined`. */
 export function steerOption(): Option {
-  return new Option('--steer', 'Deliver the message to the running task as a Steer. Overrides HAGI_SEND_STEER and the config file.');
+  return new Option("--steer", "Deliver the message to the running task as a Steer. Overrides HAGI_SEND_STEER and the config file.")
 }
 
 /** `--no-steer`: sends a normal message, even when HAGI_SEND_STEER or the config file asks for Steer. */
 export function noSteerOption(): Option {
-  return new Option('--no-steer', 'Send a normal message, even when HAGI_SEND_STEER or the config file asks for Steer.');
+  return new Option("--no-steer", "Send a normal message, even when HAGI_SEND_STEER or the config file asks for Steer.")
 }
 
-export type SteerSource = 'flag' | 'env' | 'config' | 'default';
+export type SteerSource = "flag" | "env" | "config" | "default"
 
 export type SteerSetting = {
-  requested: boolean;
-  source: SteerSource;
-};
+  requested: boolean
+  source: SteerSource
+}
 
-const TRUE_VALUES = new Set(['1', 'true', 'yes', 'on']);
-const FALSE_VALUES = new Set(['0', 'false', 'no', 'off']);
+const TRUE_VALUES = new Set(["1", "true", "yes", "on"])
+const FALSE_VALUES = new Set(["0", "false", "no", "off"])
 
 /** Reads `HAGI_SEND_STEER`. A blank value counts as not set. Any other unrecognized value is a usage error. */
 function readEnvSteer(env: NodeJS.ProcessEnv): boolean | undefined {
-  const raw = normalizeRuntimeValue(env[STEER_ENV_VAR]);
+  const raw = normalizeRuntimeValue(env[STEER_ENV_VAR])
   if (raw === undefined) {
-    return undefined;
+    return undefined
   }
 
-  const value = raw.toLowerCase();
+  const value = raw.toLowerCase()
   if (TRUE_VALUES.has(value)) {
-    return true;
+    return true
   }
 
   if (FALSE_VALUES.has(value)) {
-    return false;
+    return false
   }
 
-  throw new CliUsageError(
-    `${STEER_ENV_VAR} has an unrecognized value "${raw}". Accepted values: 1, true, yes, on (Steer) or 0, false, no, off (no Steer).`,
-  );
+  throw new CliUsageError(`${STEER_ENV_VAR} has an unrecognized value "${raw}". Accepted values: 1, true, yes, on (Steer) or 0, false, no, off (no Steer).`)
 }
 
 /**
@@ -61,37 +59,37 @@ function readEnvSteer(env: NodeJS.ProcessEnv): boolean | undefined {
  */
 export function resolveSteerSetting({ flag, env }: { flag?: boolean; env: NodeJS.ProcessEnv }): SteerSetting {
   if (flag !== undefined) {
-    return { requested: flag, source: 'flag' };
+    return { requested: flag, source: "flag" }
   }
 
-  const fromEnv = readEnvSteer(env);
+  const fromEnv = readEnvSteer(env)
   if (fromEnv !== undefined) {
-    return { requested: fromEnv, source: 'env' };
+    return { requested: fromEnv, source: "env" }
   }
 
-  const fromConfig = readConfigFileSteer(env);
+  const fromConfig = readConfigFileSteer(env)
   if (fromConfig !== undefined) {
-    return { requested: fromConfig, source: 'config' };
+    return { requested: fromConfig, source: "config" }
   }
 
-  return { requested: false, source: 'default' };
+  return { requested: false, source: "default" }
 }
 
 export type SendSessionMessageInput = {
-  context: { api: HagiApi; env: NodeJS.ProcessEnv };
-  sessionId: string;
-  content: string;
-  mode?: PCode_Models_MessageMode;
-  executorType?: PCode_Models_AIProviderType;
+  context: { api: HagiApi; env: NodeJS.ProcessEnv }
+  sessionId: string
+  content: string
+  mode?: PCode_Models_MessageMode
+  executorType?: PCode_Models_AIProviderType
   /** The `--steer` (true) or `--no-steer` (false) option, or undefined when neither was passed. */
-  steerFlag?: boolean;
-};
+  steerFlag?: boolean
+}
 
 export type SendSessionMessageResult = {
   /** The `message` of the output: the backend's text for a normal send, `Steered` or `Queued` for a Steer. */
-  message: string;
-  steer: SteerView;
-};
+  message: string
+  steer: SteerView
+}
 
 /**
  * The one send path of `chat send`, `proposal send`, and `hagitask send`. Decides before any call whether the message goes
@@ -103,11 +101,11 @@ export type SendSessionMessageResult = {
  *   backend does not implement (`Unimplemented`) falls back to a normal send. An explicit Steer rethrows every error.
  */
 export async function sendSessionMessage(input: SendSessionMessageInput): Promise<SendSessionMessageResult> {
-  const { context, sessionId, content, mode, executorType, steerFlag } = input;
-  const setting = resolveSteerSetting({ flag: steerFlag, env: context.env });
+  const { context, sessionId, content, mode, executorType, steerFlag } = input
+  const setting = resolveSteerSetting({ flag: steerFlag, env: context.env })
 
   const sendNormal = async (reason?: string): Promise<SendSessionMessageResult> => {
-    const response = await context.api.sendMessage(sessionId, { content, mode, executorType });
+    const response = await context.api.sendMessage(sessionId, { content, mode, executorType })
     return {
       message: response.message,
       steer: {
@@ -116,30 +114,27 @@ export async function sendSessionMessage(input: SendSessionMessageInput): Promis
         effective: false,
         ...(setting.requested && reason !== undefined ? { reason } : {}),
       },
-    };
-  };
-
-  if (!setting.requested) {
-    return sendNormal();
+    }
   }
 
-  const conflicting = [
-    ...(mode !== undefined ? ['--mode'] : []),
-    ...(executorType !== undefined ? ['--executor-type'] : []),
-  ];
+  if (!setting.requested) {
+    return sendNormal()
+  }
+
+  const conflicting = [...(mode !== undefined ? ["--mode"] : []), ...(executorType !== undefined ? ["--executor-type"] : [])]
   if (conflicting.length > 0) {
-    if (setting.source === 'flag') {
-      throw new CliUsageError(`--steer cannot be combined with ${conflicting.join(' or ')}.`);
+    if (setting.source === "flag") {
+      throw new CliUsageError(`--steer cannot be combined with ${conflicting.join(" or ")}.`)
     }
 
-    return sendNormal(`${conflicting.join(' or ')} cannot be combined with Steer`);
+    return sendNormal(`${conflicting.join(" or ")} cannot be combined with Steer`)
   }
 
   try {
-    const response = await context.api.steerSession(sessionId, { content });
-    const outcome = response.outcome === 'steered' ? 'steered' : 'queued';
+    const response = await context.api.steerSession(sessionId, { content })
+    const outcome = response.outcome === "steered" ? "steered" : "queued"
     return {
-      message: outcome === 'steered' ? 'Steered' : 'Queued',
+      message: outcome === "steered" ? "Steered" : "Queued",
       steer: {
         requested: true,
         source: setting.source,
@@ -147,12 +142,12 @@ export async function sendSessionMessage(input: SendSessionMessageInput): Promis
         outcome,
         ...(response.messageId !== undefined ? { messageId: response.messageId } : {}),
       },
-    };
+    }
   } catch (error) {
-    if (setting.source !== 'flag' && error instanceof ConnectError && error.code === Code.Unimplemented) {
-      return sendNormal(STEER_UNSUPPORTED_REASON);
+    if (setting.source !== "flag" && error instanceof ConnectError && error.code === Code.Unimplemented) {
+      return sendNormal(STEER_UNSUPPORTED_REASON)
     }
 
-    throw error;
+    throw error
   }
 }

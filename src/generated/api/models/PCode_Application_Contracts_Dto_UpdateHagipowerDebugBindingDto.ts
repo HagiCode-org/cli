@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_UpdateHagipowerDebugBindingDto = {
-  heroId?: string | null;
-  balance?: number;
-};
-
+  heroId?: string | null
+  balance?: number
+}

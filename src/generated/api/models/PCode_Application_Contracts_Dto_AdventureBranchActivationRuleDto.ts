@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_AdventureBranchActivationRuleDto = {
-  sceneIds?: Array<string> | null;
-};
-
+  sceneIds?: Array<string> | null
+}

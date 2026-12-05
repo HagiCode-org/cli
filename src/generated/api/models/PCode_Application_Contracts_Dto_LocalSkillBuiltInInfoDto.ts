@@ -9,18 +9,17 @@ export type PCode_Application_Contracts_Dto_LocalSkillBuiltInInfoDto = {
   /**
    * Whether the skill is enabled. A built-in skill without a stored choice is enabled.
    */
-  enabled?: boolean;
-  version?: string | null;
+  enabled?: boolean
+  version?: string | null
   /**
    * Lock source type, for example `github` or `local`.
    */
-  source?: string | null;
-  repository?: string | null;
-  ref?: string | null;
+  source?: string | null
+  repository?: string | null
+  ref?: string | null
   /**
    * Folder path of the skill inside its source repository.
    */
-  path?: string | null;
-  contentHash?: string | null;
-};
-
+  path?: string | null
+  contentHash?: string | null
+}

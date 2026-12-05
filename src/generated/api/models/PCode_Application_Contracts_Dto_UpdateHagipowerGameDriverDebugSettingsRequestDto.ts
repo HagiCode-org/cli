@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_UpdateHagipowerGameDriverDebugSettingsRequestDto = {
-  probeIntervalSeconds?: number | null;
-};
-
+  probeIntervalSeconds?: number | null
+}

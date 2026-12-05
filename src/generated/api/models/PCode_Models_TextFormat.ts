@@ -3,7 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum PCode_Models_TextFormat {
-  PLAIN = 'Plain',
-  MARKDOWN = 'Markdown',
-  HTML = 'Html',
+  PLAIN = "Plain",
+  MARKDOWN = "Markdown",
+  HTML = "Html",
 }

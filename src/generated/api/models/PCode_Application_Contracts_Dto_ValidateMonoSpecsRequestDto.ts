@@ -9,6 +9,5 @@ export type PCode_Application_Contracts_Dto_ValidateMonoSpecsRequestDto = {
   /**
    * The project path to validate for MonoSpecs configuration.
    */
-  projectPath: string;
-};
-
+  projectPath: string
+}

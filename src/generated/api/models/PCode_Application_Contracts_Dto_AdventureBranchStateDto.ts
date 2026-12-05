@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_AdventureBranchStateDto = {
-  branchStateId?: string | null;
-  labelKey?: string | null;
-};
-
+  branchStateId?: string | null
+  labelKey?: string | null
+}

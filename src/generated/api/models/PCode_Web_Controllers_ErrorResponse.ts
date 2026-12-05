@@ -9,10 +9,9 @@ export type PCode_Web_Controllers_ErrorResponse = {
   /**
    * Error code
    */
-  error?: string | null;
+  error?: string | null
   /**
    * Error message
    */
-  message?: string | null;
-};
-
+  message?: string | null
+}

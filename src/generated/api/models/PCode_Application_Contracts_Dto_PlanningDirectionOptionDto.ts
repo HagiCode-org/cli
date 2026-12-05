@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_PlanningDirectionOptionDto = {
   /**
    * Stable planning direction identifier.
    */
-  id?: string | null;
+  id?: string | null
   /**
    * Whether the planning direction is enabled.
    */
-  enabled?: boolean;
-};
-
+  enabled?: boolean
+}

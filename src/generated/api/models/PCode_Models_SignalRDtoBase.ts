@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_SignalRDtoBase = {
-  readonly type: string;
-  id: string;
-  readonly timestamp: string;
-  target?: string | null;
-};
-
+  readonly type: string
+  id: string
+  readonly timestamp: string
+  target?: string | null
+}

@@ -6,8 +6,7 @@
  * Response for session cancellation
  */
 export type PCode_Web_Controllers_CancelSessionResponseDto = {
-  sessionId?: string | null;
-  status?: string | null;
-  cancelledAt?: string;
-};
-
+  sessionId?: string | null
+  status?: string | null
+  cancelledAt?: string
+}

@@ -3,16 +3,15 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_DataManagement_ImageStorageFileSummaryDto = {
-  ownerId?: string | null;
-  ownerType?: string | null;
-  imageId?: string | null;
-  fileName?: string | null;
-  sizeBytes?: number;
-  formattedSize?: string | null;
-  mimeType?: string | null;
-  lastModifiedAt?: string;
-  previewUrl?: string | null;
-  managementStatus?: string | null;
-  canDelete?: boolean;
-};
-
+  ownerId?: string | null
+  ownerType?: string | null
+  imageId?: string | null
+  fileName?: string | null
+  sizeBytes?: number
+  formattedSize?: string | null
+  mimeType?: string | null
+  lastModifiedAt?: string
+  previewUrl?: string | null
+  managementStatus?: string | null
+  canDelete?: boolean
+}

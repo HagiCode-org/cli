@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Application_Contracts_Dto_SessionSummaryDto } from './PCode_Application_Contracts_Dto_SessionSummaryDto';
+import type { PCode_Application_Contracts_Dto_SessionSummaryDto } from "./PCode_Application_Contracts_Dto_SessionSummaryDto"
 /**
  * Response DTO for concurrency status
  */
@@ -10,18 +10,17 @@ export type PCode_Application_Contracts_Dto_ConcurrencyStatusDto = {
   /**
    * Current number of active sessions for the user
    */
-  currentActiveCount?: number;
+  currentActiveCount?: number
   /**
    * Maximum concurrent sessions allowed for the user
    */
-  maxConcurrentLimit?: number;
+  maxConcurrentLimit?: number
   /**
    * Whether the user has a valid license
    */
-  hasLicense?: boolean;
+  hasLicense?: boolean
   /**
    * List of currently active sessions
    */
-  activeSessions?: Array<PCode_Application_Contracts_Dto_SessionSummaryDto> | null;
-};
-
+  activeSessions?: Array<PCode_Application_Contracts_Dto_SessionSummaryDto> | null
+}

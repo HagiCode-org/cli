@@ -2,4 +2,4 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-export type PCode_Application_Contracts_Dto_FrontendConfigNotificationsDto = Record<string, any>;
+export type PCode_Application_Contracts_Dto_FrontendConfigNotificationsDto = Record<string, any>

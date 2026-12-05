@@ -2,9 +2,8 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Models_AIProviderType } from './PCode_Models_AIProviderType';
+import type { PCode_Models_AIProviderType } from "./PCode_Models_AIProviderType"
 export type PCode_Models_StageExecutorInfoDto = {
-  providerType: PCode_Models_AIProviderType;
-  lastUpdated: string;
-};
-
+  providerType: PCode_Models_AIProviderType
+  lastUpdated: string
+}

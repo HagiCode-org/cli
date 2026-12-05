@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_OpenCodeModelCatalogEntryDto = {
-  providerId?: string | null;
-  modelId?: string | null;
-  qualifiedModelId?: string | null;
-};
-
+  providerId?: string | null
+  modelId?: string | null
+  qualifiedModelId?: string | null
+}

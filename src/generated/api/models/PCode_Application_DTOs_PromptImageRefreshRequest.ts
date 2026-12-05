@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_DTOs_PromptImageRefreshRequest = {
-  promptIds?: Array<string> | null;
-};
-
+  promptIds?: Array<string> | null
+}

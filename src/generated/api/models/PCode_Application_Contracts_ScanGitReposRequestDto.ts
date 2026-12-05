@@ -9,22 +9,21 @@ export type PCode_Application_Contracts_ScanGitReposRequestDto = {
   /**
    * Root path to start scanning
    */
-  rootPath?: string | null;
+  rootPath?: string | null
   /**
    * Maximum depth to scan (1 = root directory only, default 3)
    */
-  maxDepth?: number;
+  maxDepth?: number
   /**
    * Whether to exclude hidden directories (default true)
    */
-  excludeHidden?: boolean;
+  excludeHidden?: boolean
   /**
    * Maximum number of folders to scan per depth level (default 1000)
    */
-  maxFoldersPerLevel?: number;
+  maxFoldersPerLevel?: number
   /**
    * Optional patterns to exclude (e.g., "node_modules", ".venv")
    */
-  excludePatterns?: Array<string> | null;
-};
-
+  excludePatterns?: Array<string> | null
+}

@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Models_QueueMessageSummaryDto } from './PCode_Models_QueueMessageSummaryDto';
+import type { PCode_Models_QueueMessageSummaryDto } from "./PCode_Models_QueueMessageSummaryDto"
 /**
  * Processing status response DTO for a session
  */
@@ -10,18 +10,17 @@ export type PCode_Application_Contracts_Dto_ProcessingStatusDto = {
   /**
    * The session ID
    */
-  sessionId: string;
+  sessionId: string
   /**
    * Whether a message is currently being processed (not just queued)
    */
-  isProcessing: boolean;
+  isProcessing: boolean
   /**
    * Number of messages currently in the queue
    */
-  queuedMessageCount: number;
+  queuedMessageCount: number
   /**
    * Details about queued messages (first 100 characters of content)
    */
-  queueMessages: Array<PCode_Models_QueueMessageSummaryDto>;
-};
-
+  queueMessages: Array<PCode_Models_QueueMessageSummaryDto>
+}

@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_DomainServices_Contracts_GitCommitResponseDto = {
-  success?: boolean;
-  commitHash?: string | null;
-  actualMessage?: string | null;
-  coAuthorAdded?: boolean;
-  errorMessage?: string | null;
-};
-
+  success?: boolean
+  commitHash?: string | null
+  actualMessage?: string | null
+  coAuthorAdded?: boolean
+  errorMessage?: string | null
+}

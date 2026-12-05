@@ -2,28 +2,29 @@
 // @generated from file hagicode/config/v1/doubao_input_service.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/doubao_input_service.proto.
  */
-export const file_hagicode_config_v1_doubao_input_service: GenFile = /*@__PURE__*/
-  fileDesc("Ci1oYWdpY29kZS9jb25maWcvdjEvZG91YmFvX2lucHV0X3NlcnZpY2UucHJvdG8SEmhhZ2ljb2RlLmNvbmZpZy52MSISChBHZXRTdGF0dXNSZXF1ZXN0IlQKEUdldFN0YXR1c1Jlc3BvbnNlEj8KBnJlc3VsdBgBIAEoCzIvLmhhZ2ljb2RlLmNvbmZpZy52MS5Eb3ViYW9JbnB1dFNlcnZpY2VTdGF0dXNEdG8iXwobRG91YmFvSW5wdXRTZXJ2aWNlU3RhdHVzRHRvEhEKCWF2YWlsYWJsZRgBIAEoCBINCgVzdGF0ZRgCIAEoCRITCgZyZWFzb24YAyABKAlIAIgBAUIJCgdfcmVhc29uMnsKH0RvdWJhb0lucHV0U2VydmljZVN0YXR1c1NlcnZpY2USWAoJR2V0U3RhdHVzEiQuaGFnaWNvZGUuY29uZmlnLnYxLkdldFN0YXR1c1JlcXVlc3QaJS5oYWdpY29kZS5jb25maWcudjEuR2V0U3RhdHVzUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw");
+export const file_hagicode_config_v1_doubao_input_service: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ci1oYWdpY29kZS9jb25maWcvdjEvZG91YmFvX2lucHV0X3NlcnZpY2UucHJvdG8SEmhhZ2ljb2RlLmNvbmZpZy52MSISChBHZXRTdGF0dXNSZXF1ZXN0IlQKEUdldFN0YXR1c1Jlc3BvbnNlEj8KBnJlc3VsdBgBIAEoCzIvLmhhZ2ljb2RlLmNvbmZpZy52MS5Eb3ViYW9JbnB1dFNlcnZpY2VTdGF0dXNEdG8iXwobRG91YmFvSW5wdXRTZXJ2aWNlU3RhdHVzRHRvEhEKCWF2YWlsYWJsZRgBIAEoCBINCgVzdGF0ZRgCIAEoCRITCgZyZWFzb24YAyABKAlIAIgBAUIJCgdfcmVhc29uMnsKH0RvdWJhb0lucHV0U2VydmljZVN0YXR1c1NlcnZpY2USWAoJR2V0U3RhdHVzEiQuaGFnaWNvZGUuY29uZmlnLnYxLkdldFN0YXR1c1JlcXVlc3QaJS5oYWdpY29kZS5jb25maWcudjEuR2V0U3RhdHVzUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw",
+  )
 
 /**
  * @generated from message hagicode.config.v1.GetStatusRequest
  */
-export type GetStatusRequest = Message<"hagicode.config.v1.GetStatusRequest"> & {
-};
+export type GetStatusRequest = Message<"hagicode.config.v1.GetStatusRequest"> & {}
 
 /**
  * Describes the message hagicode.config.v1.GetStatusRequest.
  * Use `create(GetStatusRequestSchema)` to create a new message.
  */
-export const GetStatusRequestSchema: GenMessage<GetStatusRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_doubao_input_service, 0);
+export const GetStatusRequestSchema: GenMessage<GetStatusRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_doubao_input_service, 0)
 
 /**
  * @generated from message hagicode.config.v1.GetStatusResponse
@@ -32,15 +33,14 @@ export type GetStatusResponse = Message<"hagicode.config.v1.GetStatusResponse"> 
   /**
    * @generated from field: hagicode.config.v1.DoubaoInputServiceStatusDto result = 1;
    */
-  result?: DoubaoInputServiceStatusDto | undefined;
-};
+  result?: DoubaoInputServiceStatusDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetStatusResponse.
  * Use `create(GetStatusResponseSchema)` to create a new message.
  */
-export const GetStatusResponseSchema: GenMessage<GetStatusResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_doubao_input_service, 1);
+export const GetStatusResponseSchema: GenMessage<GetStatusResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_doubao_input_service, 1)
 
 /**
  * @generated from message hagicode.config.v1.DoubaoInputServiceStatusDto
@@ -49,29 +49,28 @@ export type DoubaoInputServiceStatusDto = Message<"hagicode.config.v1.DoubaoInpu
   /**
    * @generated from field: bool available = 1;
    */
-  available: boolean;
+  available: boolean
 
   /**
    * ready, starting, failed or unavailable.
    *
    * @generated from field: string state = 2;
    */
-  state: string;
+  state: string
 
   /**
    * Set only when available is false: unsupported-platform, service-not-running, api-mismatch, engine-starting, engine-failed or not-local-caller.
    *
    * @generated from field: optional string reason = 3;
    */
-  reason?: string | undefined;
-};
+  reason?: string | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.DoubaoInputServiceStatusDto.
  * Use `create(DoubaoInputServiceStatusDtoSchema)` to create a new message.
  */
-export const DoubaoInputServiceStatusDtoSchema: GenMessage<DoubaoInputServiceStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_doubao_input_service, 2);
+export const DoubaoInputServiceStatusDtoSchema: GenMessage<DoubaoInputServiceStatusDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_doubao_input_service, 2)
 
 /**
  * @generated from service hagicode.config.v1.DoubaoInputServiceStatusService
@@ -84,10 +83,8 @@ export const DoubaoInputServiceStatusService: GenService<{
    * @generated from rpc hagicode.config.v1.DoubaoInputServiceStatusService.GetStatus
    */
   getStatus: {
-    methodKind: "unary";
-    input: typeof GetStatusRequestSchema;
-    output: typeof GetStatusResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_doubao_input_service, 0);
-
+    methodKind: "unary"
+    input: typeof GetStatusRequestSchema
+    output: typeof GetStatusResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_doubao_input_service, 0)

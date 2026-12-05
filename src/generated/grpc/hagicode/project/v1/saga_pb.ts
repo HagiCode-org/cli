@@ -2,17 +2,21 @@
 // @generated from file hagicode/project/v1/saga.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenEnum, GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { enumDesc, fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/saga.proto.
  */
-export const file_hagicode_project_v1_saga: GenFile = /*@__PURE__*/
-  fileDesc("Ch5oYWdpY29kZS9wcm9qZWN0L3YxL3NhZ2EucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiPAoVR2V0U2FnYVN1bW1hcnlSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDwoHc2FnYV9pZBgCIAEoCSJKChZHZXRTYWdhU3VtbWFyeVJlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLnByb2plY3QudjEuU2FnYVN1bW1hcnkiaQoLU2FnYVN1bW1hcnkSDwoHc2FnYV9pZBgBIAEoCRIUCgxoYXNfc25hcHNob3QYAiABKAgSMwoIc25hcHNob3QYAyABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FTbmFwc2hvdCKDAgoMU2FnYVNuYXBzaG90EhAKCHJldmlzaW9uGAEgASgFEg0KBXN0YXRlGAIgASgJEi4KCnVwZGF0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBG5vdGUYBCABKAkSNQoJYXJ0aWZhY3RzGAUgASgLMiIuaGFnaWNvZGUucHJvamVjdC52MS5TYWdhQXJ0aWZhY3RzEhoKDW5leHRfYXJ0aWZhY3QYBiABKAlIAIgBARIvCgZjb3VudHMYByABKAsyHy5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FDb3VudHNCEAoOX25leHRfYXJ0aWZhY3QiUQoNU2FnYUFydGlmYWN0cxIMCgRnb2FsGAEgASgIEhAKCHJlc2VhcmNoGAIgASgIEhIKCmFjY2VwdGFuY2UYAyABKAgSDAoEcGxhbhgEIAEoCCJfCgpTYWdhQ291bnRzEg0KBXRvdGFsGAEgASgFEgwKBGRvbmUYAiABKAUSDwoHYmxvY2tlZBgDIAEoBRIPCgdwZW5kaW5nGAQgASgFEhIKCnN1cGVyc2VkZWQYBSABKAUiagoSR2V0U2FnYUZpbGVSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDwoHc2FnYV9pZBgCIAEoCRIvCgRraW5kGAMgASgOMiEuaGFnaWNvZGUucHJvamVjdC52MS5TYWdhRmlsZUtpbmQiRAoTR2V0U2FnYUZpbGVSZXNwb25zZRItCgZyZXN1bHQYASABKAsyHS5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FGaWxlIm0KCFNhZ2FGaWxlEg8KB3NhZ2FfaWQYASABKAkSLwoEa2luZBgCIAEoDjIhLmhhZ2ljb2RlLnByb2plY3QudjEuU2FnYUZpbGVLaW5kEg4KBmV4aXN0cxgDIAEoCBIPCgdjb250ZW50GAQgASgJKqABCgxTYWdhRmlsZUtpbmQSHgoaU0FHQV9GSUxFX0tJTkRfVU5TUEVDSUZJRUQQABIXChNTQUdBX0ZJTEVfS0lORF9HT0FMEAESGwoXU0FHQV9GSUxFX0tJTkRfUkVTRUFSQ0gQAhIdChlTQUdBX0ZJTEVfS0lORF9BQ0NFUFRBTkNFEAMSGwoXU0FHQV9GSUxFX0tJTkRfUFJPR1JFU1MQBDLaAQoLU2FnYVNlcnZpY2USaQoOR2V0U2FnYVN1bW1hcnkSKi5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFNhZ2FTdW1tYXJ5UmVxdWVzdBorLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0U2FnYVN1bW1hcnlSZXNwb25zZRJgCgtHZXRTYWdhRmlsZRInLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0U2FnYUZpbGVSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRTYWdhRmlsZVJlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+export const file_hagicode_project_v1_saga: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ch5oYWdpY29kZS9wcm9qZWN0L3YxL3NhZ2EucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiPAoVR2V0U2FnYVN1bW1hcnlSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDwoHc2FnYV9pZBgCIAEoCSJKChZHZXRTYWdhU3VtbWFyeVJlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLnByb2plY3QudjEuU2FnYVN1bW1hcnkiaQoLU2FnYVN1bW1hcnkSDwoHc2FnYV9pZBgBIAEoCRIUCgxoYXNfc25hcHNob3QYAiABKAgSMwoIc25hcHNob3QYAyABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FTbmFwc2hvdCKDAgoMU2FnYVNuYXBzaG90EhAKCHJldmlzaW9uGAEgASgFEg0KBXN0YXRlGAIgASgJEi4KCnVwZGF0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEgwKBG5vdGUYBCABKAkSNQoJYXJ0aWZhY3RzGAUgASgLMiIuaGFnaWNvZGUucHJvamVjdC52MS5TYWdhQXJ0aWZhY3RzEhoKDW5leHRfYXJ0aWZhY3QYBiABKAlIAIgBARIvCgZjb3VudHMYByABKAsyHy5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FDb3VudHNCEAoOX25leHRfYXJ0aWZhY3QiUQoNU2FnYUFydGlmYWN0cxIMCgRnb2FsGAEgASgIEhAKCHJlc2VhcmNoGAIgASgIEhIKCmFjY2VwdGFuY2UYAyABKAgSDAoEcGxhbhgEIAEoCCJfCgpTYWdhQ291bnRzEg0KBXRvdGFsGAEgASgFEgwKBGRvbmUYAiABKAUSDwoHYmxvY2tlZBgDIAEoBRIPCgdwZW5kaW5nGAQgASgFEhIKCnN1cGVyc2VkZWQYBSABKAUiagoSR2V0U2FnYUZpbGVSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSDwoHc2FnYV9pZBgCIAEoCRIvCgRraW5kGAMgASgOMiEuaGFnaWNvZGUucHJvamVjdC52MS5TYWdhRmlsZUtpbmQiRAoTR2V0U2FnYUZpbGVSZXNwb25zZRItCgZyZXN1bHQYASABKAsyHS5oYWdpY29kZS5wcm9qZWN0LnYxLlNhZ2FGaWxlIm0KCFNhZ2FGaWxlEg8KB3NhZ2FfaWQYASABKAkSLwoEa2luZBgCIAEoDjIhLmhhZ2ljb2RlLnByb2plY3QudjEuU2FnYUZpbGVLaW5kEg4KBmV4aXN0cxgDIAEoCBIPCgdjb250ZW50GAQgASgJKqABCgxTYWdhRmlsZUtpbmQSHgoaU0FHQV9GSUxFX0tJTkRfVU5TUEVDSUZJRUQQABIXChNTQUdBX0ZJTEVfS0lORF9HT0FMEAESGwoXU0FHQV9GSUxFX0tJTkRfUkVTRUFSQ0gQAhIdChlTQUdBX0ZJTEVfS0lORF9BQ0NFUFRBTkNFEAMSGwoXU0FHQV9GSUxFX0tJTkRfUFJPR1JFU1MQBDLaAQoLU2FnYVNlcnZpY2USaQoOR2V0U2FnYVN1bW1hcnkSKi5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFNhZ2FTdW1tYXJ5UmVxdWVzdBorLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0U2FnYVN1bW1hcnlSZXNwb25zZRJgCgtHZXRTYWdhRmlsZRInLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0U2FnYUZpbGVSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRTYWdhRmlsZVJlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.project.v1.GetSagaSummaryRequest
@@ -21,20 +25,19 @@ export type GetSagaSummaryRequest = Message<"hagicode.project.v1.GetSagaSummaryR
   /**
    * @generated from field: string project_id = 1;
    */
-  projectId: string;
+  projectId: string
 
   /**
    * @generated from field: string saga_id = 2;
    */
-  sagaId: string;
-};
+  sagaId: string
+}
 
 /**
  * Describes the message hagicode.project.v1.GetSagaSummaryRequest.
  * Use `create(GetSagaSummaryRequestSchema)` to create a new message.
  */
-export const GetSagaSummaryRequestSchema: GenMessage<GetSagaSummaryRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 0);
+export const GetSagaSummaryRequestSchema: GenMessage<GetSagaSummaryRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 0)
 
 /**
  * @generated from message hagicode.project.v1.GetSagaSummaryResponse
@@ -43,15 +46,14 @@ export type GetSagaSummaryResponse = Message<"hagicode.project.v1.GetSagaSummary
   /**
    * @generated from field: hagicode.project.v1.SagaSummary result = 1;
    */
-  result?: SagaSummary | undefined;
-};
+  result?: SagaSummary | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetSagaSummaryResponse.
  * Use `create(GetSagaSummaryResponseSchema)` to create a new message.
  */
-export const GetSagaSummaryResponseSchema: GenMessage<GetSagaSummaryResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 1);
+export const GetSagaSummaryResponseSchema: GenMessage<GetSagaSummaryResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 1)
 
 /**
  * @generated from message hagicode.project.v1.SagaSummary
@@ -60,27 +62,26 @@ export type SagaSummary = Message<"hagicode.project.v1.SagaSummary"> & {
   /**
    * @generated from field: string saga_id = 1;
    */
-  sagaId: string;
+  sagaId: string
 
   /**
    * @generated from field: bool has_snapshot = 2;
    */
-  hasSnapshot: boolean;
+  hasSnapshot: boolean
 
   /**
    * Absent when the identity exists but runtime/status.json does not.
    *
    * @generated from field: hagicode.project.v1.SagaSnapshot snapshot = 3;
    */
-  snapshot?: SagaSnapshot | undefined;
-};
+  snapshot?: SagaSnapshot | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.SagaSummary.
  * Use `create(SagaSummarySchema)` to create a new message.
  */
-export const SagaSummarySchema: GenMessage<SagaSummary> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 2);
+export const SagaSummarySchema: GenMessage<SagaSummary> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 2)
 
 /**
  * @generated from message hagicode.project.v1.SagaSnapshot
@@ -89,47 +90,46 @@ export type SagaSnapshot = Message<"hagicode.project.v1.SagaSnapshot"> & {
   /**
    * @generated from field: int32 revision = 1;
    */
-  revision: number;
+  revision: number
 
   /**
    * draft | planned | running | paused | done; independent of conversation activity.
    *
    * @generated from field: string state = 2;
    */
-  state: string;
+  state: string
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at = 3;
    */
-  updatedAt?: Timestamp | undefined;
+  updatedAt?: Timestamp | undefined
 
   /**
    * @generated from field: string note = 4;
    */
-  note: string;
+  note: string
 
   /**
    * @generated from field: hagicode.project.v1.SagaArtifacts artifacts = 5;
    */
-  artifacts?: SagaArtifacts | undefined;
+  artifacts?: SagaArtifacts | undefined
 
   /**
    * @generated from field: optional string next_artifact = 6;
    */
-  nextArtifact?: string | undefined;
+  nextArtifact?: string | undefined
 
   /**
    * @generated from field: hagicode.project.v1.SagaCounts counts = 7;
    */
-  counts?: SagaCounts | undefined;
-};
+  counts?: SagaCounts | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.SagaSnapshot.
  * Use `create(SagaSnapshotSchema)` to create a new message.
  */
-export const SagaSnapshotSchema: GenMessage<SagaSnapshot> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 3);
+export const SagaSnapshotSchema: GenMessage<SagaSnapshot> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 3)
 
 /**
  * @generated from message hagicode.project.v1.SagaArtifacts
@@ -138,30 +138,29 @@ export type SagaArtifacts = Message<"hagicode.project.v1.SagaArtifacts"> & {
   /**
    * @generated from field: bool goal = 1;
    */
-  goal: boolean;
+  goal: boolean
 
   /**
    * @generated from field: bool research = 2;
    */
-  research: boolean;
+  research: boolean
 
   /**
    * @generated from field: bool acceptance = 3;
    */
-  acceptance: boolean;
+  acceptance: boolean
 
   /**
    * @generated from field: bool plan = 4;
    */
-  plan: boolean;
-};
+  plan: boolean
+}
 
 /**
  * Describes the message hagicode.project.v1.SagaArtifacts.
  * Use `create(SagaArtifactsSchema)` to create a new message.
  */
-export const SagaArtifactsSchema: GenMessage<SagaArtifacts> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 4);
+export const SagaArtifactsSchema: GenMessage<SagaArtifacts> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 4)
 
 /**
  * @generated from message hagicode.project.v1.SagaCounts
@@ -170,35 +169,34 @@ export type SagaCounts = Message<"hagicode.project.v1.SagaCounts"> & {
   /**
    * @generated from field: int32 total = 1;
    */
-  total: number;
+  total: number
 
   /**
    * @generated from field: int32 done = 2;
    */
-  done: number;
+  done: number
 
   /**
    * @generated from field: int32 blocked = 3;
    */
-  blocked: number;
+  blocked: number
 
   /**
    * @generated from field: int32 pending = 4;
    */
-  pending: number;
+  pending: number
 
   /**
    * @generated from field: int32 superseded = 5;
    */
-  superseded: number;
-};
+  superseded: number
+}
 
 /**
  * Describes the message hagicode.project.v1.SagaCounts.
  * Use `create(SagaCountsSchema)` to create a new message.
  */
-export const SagaCountsSchema: GenMessage<SagaCounts> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 5);
+export const SagaCountsSchema: GenMessage<SagaCounts> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 5)
 
 /**
  * @generated from message hagicode.project.v1.GetSagaFileRequest
@@ -207,25 +205,24 @@ export type GetSagaFileRequest = Message<"hagicode.project.v1.GetSagaFileRequest
   /**
    * @generated from field: string project_id = 1;
    */
-  projectId: string;
+  projectId: string
 
   /**
    * @generated from field: string saga_id = 2;
    */
-  sagaId: string;
+  sagaId: string
 
   /**
    * @generated from field: hagicode.project.v1.SagaFileKind kind = 3;
    */
-  kind: SagaFileKind;
-};
+  kind: SagaFileKind
+}
 
 /**
  * Describes the message hagicode.project.v1.GetSagaFileRequest.
  * Use `create(GetSagaFileRequestSchema)` to create a new message.
  */
-export const GetSagaFileRequestSchema: GenMessage<GetSagaFileRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 6);
+export const GetSagaFileRequestSchema: GenMessage<GetSagaFileRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 6)
 
 /**
  * @generated from message hagicode.project.v1.GetSagaFileResponse
@@ -234,15 +231,14 @@ export type GetSagaFileResponse = Message<"hagicode.project.v1.GetSagaFileRespon
   /**
    * @generated from field: hagicode.project.v1.SagaFile result = 1;
    */
-  result?: SagaFile | undefined;
-};
+  result?: SagaFile | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetSagaFileResponse.
  * Use `create(GetSagaFileResponseSchema)` to create a new message.
  */
-export const GetSagaFileResponseSchema: GenMessage<GetSagaFileResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 7);
+export const GetSagaFileResponseSchema: GenMessage<GetSagaFileResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 7)
 
 /**
  * @generated from message hagicode.project.v1.SagaFile
@@ -251,34 +247,33 @@ export type SagaFile = Message<"hagicode.project.v1.SagaFile"> & {
   /**
    * @generated from field: string saga_id = 1;
    */
-  sagaId: string;
+  sagaId: string
 
   /**
    * @generated from field: hagicode.project.v1.SagaFileKind kind = 2;
    */
-  kind: SagaFileKind;
+  kind: SagaFileKind
 
   /**
    * False when the Saga exists but the key file has not been written yet; content is then empty.
    *
    * @generated from field: bool exists = 3;
    */
-  exists: boolean;
+  exists: boolean
 
   /**
    * UTF-8 text of the whole file; a file over 512 KiB is refused, never truncated.
    *
    * @generated from field: string content = 4;
    */
-  content: string;
-};
+  content: string
+}
 
 /**
  * Describes the message hagicode.project.v1.SagaFile.
  * Use `create(SagaFileSchema)` to create a new message.
  */
-export const SagaFileSchema: GenMessage<SagaFile> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_saga, 8);
+export const SagaFileSchema: GenMessage<SagaFile> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_saga, 8)
 
 /**
  * @generated from enum hagicode.project.v1.SagaFileKind
@@ -313,8 +308,7 @@ export enum SagaFileKind {
 /**
  * Describes the enum hagicode.project.v1.SagaFileKind.
  */
-export const SagaFileKindSchema: GenEnum<SagaFileKind> = /*@__PURE__*/
-  enumDesc(file_hagicode_project_v1_saga, 0);
+export const SagaFileKindSchema: GenEnum<SagaFileKind> = /*@__PURE__*/ enumDesc(file_hagicode_project_v1_saga, 0)
 
 /**
  * Read-only durable Saga state; access follows existing registered-project RPC semantics.
@@ -326,20 +320,18 @@ export const SagaService: GenService<{
    * @generated from rpc hagicode.project.v1.SagaService.GetSagaSummary
    */
   getSagaSummary: {
-    methodKind: "unary";
-    input: typeof GetSagaSummaryRequestSchema;
-    output: typeof GetSagaSummaryResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetSagaSummaryRequestSchema
+    output: typeof GetSagaSummaryResponseSchema
+  }
   /**
    * Read-only text of one Saga key file; the caller names the file by enum, never by path.
    *
    * @generated from rpc hagicode.project.v1.SagaService.GetSagaFile
    */
   getSagaFile: {
-    methodKind: "unary";
-    input: typeof GetSagaFileRequestSchema;
-    output: typeof GetSagaFileResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_saga, 0);
-
+    methodKind: "unary"
+    input: typeof GetSagaFileRequestSchema
+    output: typeof GetSagaFileResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_saga, 0)

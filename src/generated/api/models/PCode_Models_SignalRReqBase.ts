@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_SignalRReqBase = {
-  commandType: string | null;
-  requestId?: string | null;
-  timestamp?: string;
-};
-
+  commandType: string | null
+  requestId?: string | null
+  timestamp?: string
+}

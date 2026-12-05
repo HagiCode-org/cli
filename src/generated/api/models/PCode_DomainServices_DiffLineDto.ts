@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_DomainServices_DiffLineDto = {
-  type?: string | null;
-  content?: string | null;
-  oldLineNumber?: number;
-  newLineNumber?: number;
-};
-
+  type?: string | null
+  content?: string | null
+  oldLineNumber?: number
+  newLineNumber?: number
+}

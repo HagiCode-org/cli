@@ -2,17 +2,21 @@
 // @generated from file hagicode/community/v1/skill_install_stream.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/skill_install_stream.proto.
  */
-export const file_hagicode_community_v1_skill_install_stream: GenFile = /*@__PURE__*/
-  fileDesc("CjBoYWdpY29kZS9jb21tdW5pdHkvdjEvc2tpbGxfaW5zdGFsbF9zdHJlYW0ucHJvdG8SFWhhZ2ljb2RlLmNvbW11bml0eS52MSLLAQoZU3RyZWFtSW5zdGFsbFNraWxsUmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZzb3VyY2UYAiABKAkSEgoKc2tpbGxfc2x1ZxgDIAEoCRIUCgd2ZXJzaW9uGAQgASgJSACIAQESGwoOaW5zdGFsbF90YXJnZXQYBSABKAlIAYgBARIaCg1za2lsbF9iYXNlX2lkGAYgASgJSAKIAQFCCgoIX3ZlcnNpb25CEQoPX2luc3RhbGxfdGFyZ2V0QhAKDl9za2lsbF9iYXNlX2lkIl8KGlN0cmVhbUluc3RhbGxTa2lsbFJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5JbnN0YWxsU2tpbGxTdHJlYW1FdmVudER0byLZBAoaSW5zdGFsbFNraWxsU3RyZWFtRXZlbnREdG8SEgoKZXZlbnRfdHlwZRgBIAEoCRIQCghza2lsbF9pZBgCIAEoCRIOCgZzb3VyY2UYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIhChRub3JtYWxpemVkX3NraWxsX2tleRgFIAEoCUgAiAEBEh4KEWluc3RhbGxfcmVmZXJlbmNlGAYgASgJSAGIAQESHAoPY29tbWFuZF9wcmV2aWV3GAcgASgJSAKIAQESFAoHdmVyc2lvbhgIIAEoCUgDiAEBEg4KBnN0YXR1cxgJIAEoCRIZCgx1c2VyX21lc3NhZ2UYCiABKAlIBIgBARIfChJkaWFnbm9zdGljX21lc3NhZ2UYCyABKAlIBYgBARIYCgtsYXRlc3RfbGluZRgMIAEoCUgGiAEBEi8KC29jY3VycmVkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbCg5pbnN0YWxsX3RhcmdldBgOIAEoCUgHiAEBEhoKDXNraWxsX2Jhc2VfaWQYDyABKAlICIgBAUIXChVfbm9ybWFsaXplZF9za2lsbF9rZXlCFAoSX2luc3RhbGxfcmVmZXJlbmNlQhIKEF9jb21tYW5kX3ByZXZpZXdCCgoIX3ZlcnNpb25CDwoNX3VzZXJfbWVzc2FnZUIVChNfZGlhZ25vc3RpY19tZXNzYWdlQg4KDF9sYXRlc3RfbGluZUIRCg9faW5zdGFsbF90YXJnZXRCEAoOX3NraWxsX2Jhc2VfaWQymAEKGVNraWxsSW5zdGFsbFN0cmVhbVNlcnZpY2USewoSU3RyZWFtSW5zdGFsbFNraWxsEjAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlN0cmVhbUluc3RhbGxTa2lsbFJlcXVlc3QaMS5oYWdpY29kZS5jb21tdW5pdHkudjEuU3RyZWFtSW5zdGFsbFNraWxsUmVzcG9uc2UwAUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+export const file_hagicode_community_v1_skill_install_stream: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CjBoYWdpY29kZS9jb21tdW5pdHkvdjEvc2tpbGxfaW5zdGFsbF9zdHJlYW0ucHJvdG8SFWhhZ2ljb2RlLmNvbW11bml0eS52MSLLAQoZU3RyZWFtSW5zdGFsbFNraWxsUmVxdWVzdBIKCgJpZBgBIAEoCRIOCgZzb3VyY2UYAiABKAkSEgoKc2tpbGxfc2x1ZxgDIAEoCRIUCgd2ZXJzaW9uGAQgASgJSACIAQESGwoOaW5zdGFsbF90YXJnZXQYBSABKAlIAYgBARIaCg1za2lsbF9iYXNlX2lkGAYgASgJSAKIAQFCCgoIX3ZlcnNpb25CEQoPX2luc3RhbGxfdGFyZ2V0QhAKDl9za2lsbF9iYXNlX2lkIl8KGlN0cmVhbUluc3RhbGxTa2lsbFJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5JbnN0YWxsU2tpbGxTdHJlYW1FdmVudER0byLZBAoaSW5zdGFsbFNraWxsU3RyZWFtRXZlbnREdG8SEgoKZXZlbnRfdHlwZRgBIAEoCRIQCghza2lsbF9pZBgCIAEoCRIOCgZzb3VyY2UYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIhChRub3JtYWxpemVkX3NraWxsX2tleRgFIAEoCUgAiAEBEh4KEWluc3RhbGxfcmVmZXJlbmNlGAYgASgJSAGIAQESHAoPY29tbWFuZF9wcmV2aWV3GAcgASgJSAKIAQESFAoHdmVyc2lvbhgIIAEoCUgDiAEBEg4KBnN0YXR1cxgJIAEoCRIZCgx1c2VyX21lc3NhZ2UYCiABKAlIBIgBARIfChJkaWFnbm9zdGljX21lc3NhZ2UYCyABKAlIBYgBARIYCgtsYXRlc3RfbGluZRgMIAEoCUgGiAEBEi8KC29jY3VycmVkX2F0GA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbCg5pbnN0YWxsX3RhcmdldBgOIAEoCUgHiAEBEhoKDXNraWxsX2Jhc2VfaWQYDyABKAlICIgBAUIXChVfbm9ybWFsaXplZF9za2lsbF9rZXlCFAoSX2luc3RhbGxfcmVmZXJlbmNlQhIKEF9jb21tYW5kX3ByZXZpZXdCCgoIX3ZlcnNpb25CDwoNX3VzZXJfbWVzc2FnZUIVChNfZGlhZ25vc3RpY19tZXNzYWdlQg4KDF9sYXRlc3RfbGluZUIRCg9faW5zdGFsbF90YXJnZXRCEAoOX3NraWxsX2Jhc2VfaWQymAEKGVNraWxsSW5zdGFsbFN0cmVhbVNlcnZpY2USewoSU3RyZWFtSW5zdGFsbFNraWxsEjAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlN0cmVhbUluc3RhbGxTa2lsbFJlcXVlc3QaMS5oYWdpY29kZS5jb21tdW5pdHkudjEuU3RyZWFtSW5zdGFsbFNraWxsUmVzcG9uc2UwAUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.community.v1.StreamInstallSkillRequest
@@ -21,40 +25,39 @@ export type StreamInstallSkillRequest = Message<"hagicode.community.v1.StreamIns
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string source = 2;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string skill_slug = 3;
    */
-  skillSlug: string;
+  skillSlug: string
 
   /**
    * @generated from field: optional string version = 4;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: optional string install_target = 5;
    */
-  installTarget?: string | undefined;
+  installTarget?: string | undefined
 
   /**
    * @generated from field: optional string skill_base_id = 6;
    */
-  skillBaseId?: string | undefined;
-};
+  skillBaseId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.StreamInstallSkillRequest.
  * Use `create(StreamInstallSkillRequestSchema)` to create a new message.
  */
-export const StreamInstallSkillRequestSchema: GenMessage<StreamInstallSkillRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_install_stream, 0);
+export const StreamInstallSkillRequestSchema: GenMessage<StreamInstallSkillRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_install_stream, 0)
 
 /**
  * One event; `result` is the same object the REST stream wrote in the `data:` line of the event named `result.event_type`.
@@ -65,15 +68,14 @@ export type StreamInstallSkillResponse = Message<"hagicode.community.v1.StreamIn
   /**
    * @generated from field: hagicode.community.v1.InstallSkillStreamEventDto result = 1;
    */
-  result?: InstallSkillStreamEventDto | undefined;
-};
+  result?: InstallSkillStreamEventDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.StreamInstallSkillResponse.
  * Use `create(StreamInstallSkillResponseSchema)` to create a new message.
  */
-export const StreamInstallSkillResponseSchema: GenMessage<StreamInstallSkillResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_install_stream, 1);
+export const StreamInstallSkillResponseSchema: GenMessage<StreamInstallSkillResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_install_stream, 1)
 
 /**
  * @generated from message hagicode.community.v1.InstallSkillStreamEventDto
@@ -82,85 +84,84 @@ export type InstallSkillStreamEventDto = Message<"hagicode.community.v1.InstallS
   /**
    * @generated from field: string event_type = 1;
    */
-  eventType: string;
+  eventType: string
 
   /**
    * @generated from field: string skill_id = 2;
    */
-  skillId: string;
+  skillId: string
 
   /**
    * @generated from field: string source = 3;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string skill_slug = 4;
    */
-  skillSlug: string;
+  skillSlug: string
 
   /**
    * @generated from field: optional string normalized_skill_key = 5;
    */
-  normalizedSkillKey?: string | undefined;
+  normalizedSkillKey?: string | undefined
 
   /**
    * @generated from field: optional string install_reference = 6;
    */
-  installReference?: string | undefined;
+  installReference?: string | undefined
 
   /**
    * @generated from field: optional string command_preview = 7;
    */
-  commandPreview?: string | undefined;
+  commandPreview?: string | undefined
 
   /**
    * @generated from field: optional string version = 8;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: string status = 9;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string user_message = 10;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: optional string diagnostic_message = 11;
    */
-  diagnosticMessage?: string | undefined;
+  diagnosticMessage?: string | undefined
 
   /**
    * @generated from field: optional string latest_line = 12;
    */
-  latestLine?: string | undefined;
+  latestLine?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp occurred_at = 13;
    */
-  occurredAt?: Timestamp | undefined;
+  occurredAt?: Timestamp | undefined
 
   /**
    * @generated from field: optional string install_target = 14;
    */
-  installTarget?: string | undefined;
+  installTarget?: string | undefined
 
   /**
    * @generated from field: optional string skill_base_id = 15;
    */
-  skillBaseId?: string | undefined;
-};
+  skillBaseId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.InstallSkillStreamEventDto.
  * Use `create(InstallSkillStreamEventDtoSchema)` to create a new message.
  */
-export const InstallSkillStreamEventDtoSchema: GenMessage<InstallSkillStreamEventDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_install_stream, 2);
+export const InstallSkillStreamEventDtoSchema: GenMessage<InstallSkillStreamEventDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_install_stream, 2)
 
 /**
  * Live progress of a managed skill install. Replaces the server-sent-event stream of GET /api/skills/gallery/install/stream:
@@ -174,10 +175,8 @@ export const SkillInstallStreamService: GenService<{
    * @generated from rpc hagicode.community.v1.SkillInstallStreamService.StreamInstallSkill
    */
   streamInstallSkill: {
-    methodKind: "server_streaming";
-    input: typeof StreamInstallSkillRequestSchema;
-    output: typeof StreamInstallSkillResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_skill_install_stream, 0);
-
+    methodKind: "server_streaming"
+    input: typeof StreamInstallSkillRequestSchema
+    output: typeof StreamInstallSkillResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_skill_install_stream, 0)

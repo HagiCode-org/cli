@@ -9,14 +9,13 @@ export type PCode_Web_Controllers_CharacterTemplateProxyErrorResponse = {
   /**
    * Machine-readable error identifier.
    */
-  error?: string | null;
+  error?: string | null
   /**
    * Human-readable explanation of the failure.
    */
-  message?: string | null;
+  message?: string | null
   /**
    * Optional upstream HTTP status surfaced for diagnostics.
    */
-  upstreamStatus?: number | null;
-};
-
+  upstreamStatus?: number | null
+}

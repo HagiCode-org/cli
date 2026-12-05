@@ -9,6 +9,5 @@ export type PCode_Application_Contracts_Dto_PostMessageResponseDto = {
   /**
    * Success message
    */
-  message: string;
-};
-
+  message: string
+}

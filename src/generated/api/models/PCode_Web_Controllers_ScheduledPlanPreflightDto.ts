@@ -9,13 +9,13 @@ export type PCode_Web_Controllers_ScheduledPlanPreflightDto = {
   /**
    * Runtime that runs the script, such as `node` or `bash`.
    */
-  runtime?: string | null;
+  runtime?: string | null
   /**
    * Script file, relative to the project root.
    */
-  file?: string | null;
+  file?: string | null
   /**
    * Seconds before the check is stopped. Absent means no timeout.
    */
-  timeoutSeconds?: number | null;
-};
+  timeoutSeconds?: number | null
+}

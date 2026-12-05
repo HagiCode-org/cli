@@ -1,77 +1,66 @@
-import { Command, CommanderError } from 'commander';
-import { registerAgentCommands } from './commands/agent';
-import { registerChatCommands } from './commands/chat';
-import { registerHagiTaskCommands } from './commands/hagitask';
-import { registerPlanCommands } from './commands/plan';
-import { registerProjectCommands } from './commands/project';
-import { registerProposalCommands } from './commands/proposal';
-import { registerSagaCommands } from './commands/saga';
-import { registerSkillsCommands } from './commands/skills';
-import { registerScrumCommands } from './commands/scrum';
-import { registerHeroCommands } from './commands/hero';
-import { registerUsageCommands } from './commands/usage';
-import { registerVaultCommands } from './commands/vault';
-import {
-  createDefaultDependencies,
-  addGlobalApiOptions,
-  type AppDependencies,
-} from './runtime/commandContext';
-import { getActiveBaseUrl } from './runtime/apiRuntime';
-import { CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from './runtime/errors';
+import { Command, CommanderError } from "commander"
+import { registerAgentCommands } from "./commands/agent"
+import { registerChatCommands } from "./commands/chat"
+import { registerHagiTaskCommands } from "./commands/hagitask"
+import { registerPlanCommands } from "./commands/plan"
+import { registerProjectCommands } from "./commands/project"
+import { registerProposalCommands } from "./commands/proposal"
+import { registerSagaCommands } from "./commands/saga"
+import { registerSkillsCommands } from "./commands/skills"
+import { registerScrumCommands } from "./commands/scrum"
+import { registerHeroCommands } from "./commands/hero"
+import { registerUsageCommands } from "./commands/usage"
+import { registerVaultCommands } from "./commands/vault"
+import { createDefaultDependencies, addGlobalApiOptions, type AppDependencies } from "./runtime/commandContext"
+import { getActiveBaseUrl } from "./runtime/apiRuntime"
+import { CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
 
 function inferJsonMode(argv: readonly string[]): boolean {
-  return argv.includes('--json');
+  return argv.includes("--json")
 }
 
-export function createCliApp(
-  dependencies: AppDependencies = createDefaultDependencies(),
-  jsonMode = false,
-): Command {
-  const program = new Command();
+export function createCliApp(dependencies: AppDependencies = createDefaultDependencies(), jsonMode = false): Command {
+  const program = new Command()
 
   program
-    .name('hagi')
-    .description('HagiCode CLI for project, proposal, Saga, vault, chat, HagiTask, and scheduled plan management, plus agent-facing capabilities.')
+    .name("hagi")
+    .description("HagiCode CLI for project, proposal, Saga, vault, chat, HagiTask, and scheduled plan management, plus agent-facing capabilities.")
     .showHelpAfterError()
-    .exitOverride();
+    .exitOverride()
 
   program.configureOutput({
-    writeOut: value => {
-      dependencies.io.stdout(value);
+    writeOut: (value) => {
+      dependencies.io.stdout(value)
     },
-    writeErr: value => {
+    writeErr: (value) => {
       if (!jsonMode) {
-        dependencies.io.stderr(value);
+        dependencies.io.stderr(value)
       }
     },
     getOutHelpWidth: () => 100,
     getErrHelpWidth: () => 100,
-  });
+  })
 
-  addGlobalApiOptions(program);
-  registerProjectCommands(program, dependencies);
-  registerProposalCommands(program, dependencies);
-  registerVaultCommands(program, dependencies);
-  registerChatCommands(program, dependencies);
-  registerHagiTaskCommands(program, dependencies);
-  registerPlanCommands(program, dependencies);
-  registerSkillsCommands(program, dependencies);
-  registerAgentCommands(program, dependencies);
-  registerSagaCommands(program, dependencies);
-  registerHeroCommands(program, dependencies);
-  registerUsageCommands(program, dependencies);
-  registerScrumCommands(program, dependencies);
+  addGlobalApiOptions(program)
+  registerProjectCommands(program, dependencies)
+  registerProposalCommands(program, dependencies)
+  registerVaultCommands(program, dependencies)
+  registerChatCommands(program, dependencies)
+  registerHagiTaskCommands(program, dependencies)
+  registerPlanCommands(program, dependencies)
+  registerSkillsCommands(program, dependencies)
+  registerAgentCommands(program, dependencies)
+  registerSagaCommands(program, dependencies)
+  registerHeroCommands(program, dependencies)
+  registerUsageCommands(program, dependencies)
+  registerScrumCommands(program, dependencies)
 
-  return program;
+  return program
 }
 
-function handleCommanderError(
-  error: CommanderError,
-  dependencies: AppDependencies,
-  jsonMode: boolean,
-): number {
-  if (error.exitCode === 0 || error.code === 'commander.helpDisplayed' || error.code === 'commander.version') {
-    return 0;
+function handleCommanderError(error: CommanderError, dependencies: AppDependencies, jsonMode: boolean): number {
+  if (error.exitCode === 0 || error.code === "commander.helpDisplayed" || error.code === "commander.version") {
+    return 0
   }
 
   if (jsonMode) {
@@ -83,33 +72,30 @@ function handleCommanderError(
         },
         { json: true },
       ),
-    );
+    )
   }
 
-  return EXIT_CODES.USAGE;
+  return EXIT_CODES.USAGE
 }
 
-export async function runCli(
-  argv: readonly string[] = process.argv,
-  dependencies: AppDependencies = createDefaultDependencies(),
-): Promise<number> {
-  const jsonMode = inferJsonMode(argv);
-  const program = createCliApp(dependencies, jsonMode);
+export async function runCli(argv: readonly string[] = process.argv, dependencies: AppDependencies = createDefaultDependencies()): Promise<number> {
+  const jsonMode = inferJsonMode(argv)
+  const program = createCliApp(dependencies, jsonMode)
 
   try {
-    await program.parseAsync([...argv]);
-    return 0;
+    await program.parseAsync([...argv])
+    return 0
   } catch (error) {
     if (error instanceof CommanderError) {
-      return handleCommanderError(error, dependencies, jsonMode);
+      return handleCommanderError(error, dependencies, jsonMode)
     }
 
-    const cliError = normalizeCliError(error, { baseUrl: getActiveBaseUrl() });
+    const cliError = normalizeCliError(error, { baseUrl: getActiveBaseUrl() })
     // A lock command that already printed its own reason line (the heartbeat watcher) is not reported a second time.
-    const alreadyReported = (error instanceof CliLockLostError || error instanceof CliSagaRefusalError) && error.reported;
+    const alreadyReported = (error instanceof CliLockLostError || error instanceof CliSagaRefusalError) && error.reported
     if (!alreadyReported) {
-      dependencies.io.stderr(renderCliError(cliError, { json: jsonMode }));
+      dependencies.io.stderr(renderCliError(cliError, { json: jsonMode }))
     }
-    return cliError.exitCode;
+    return cliError.exitCode
   }
 }

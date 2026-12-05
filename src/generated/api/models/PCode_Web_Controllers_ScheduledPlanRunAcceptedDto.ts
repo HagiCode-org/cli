@@ -3,5 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_ScheduledPlanRunAcceptedDto = {
-  planId?: string | null;
-};
+  planId?: string | null
+}

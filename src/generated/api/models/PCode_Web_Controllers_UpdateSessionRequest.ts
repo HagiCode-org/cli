@@ -2,11 +2,10 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Models_SessionStatus } from './PCode_Models_SessionStatus';
+import type { PCode_Models_SessionStatus } from "./PCode_Models_SessionStatus"
 export type PCode_Web_Controllers_UpdateSessionRequest = {
-  title: string;
-  description?: string | null;
-  status?: PCode_Models_SessionStatus;
-  metadata?: string | null;
-};
-
+  title: string
+  description?: string | null
+  status?: PCode_Models_SessionStatus
+  metadata?: string | null
+}

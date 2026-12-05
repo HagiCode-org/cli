@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_ProjectId = {
-  value?: string;
-};
-
+  value?: string
+}

@@ -9,10 +9,9 @@ export type PCode_Application_Contracts_Dto_DataManagement_CleanArchivedResultDt
   /**
    * Whether the cleanup operation was successful
    */
-  success?: boolean;
+  success?: boolean
   /**
    * The number of sessions that were deleted
    */
-  deletedSessionCount?: number;
-};
-
+  deletedSessionCount?: number
+}

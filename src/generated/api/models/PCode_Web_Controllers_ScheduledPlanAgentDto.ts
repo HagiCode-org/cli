@@ -3,5 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_ScheduledPlanAgentDto = {
-  heroId?: string | null;
-};
+  heroId?: string | null
+}

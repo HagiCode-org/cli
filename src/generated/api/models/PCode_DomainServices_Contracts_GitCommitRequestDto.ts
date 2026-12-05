@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_DomainServices_Contracts_GitCommitRequestDto = {
-  message?: string | null;
-  skipCI?: boolean;
-};
-
+  message?: string | null
+  skipCI?: boolean
+}

@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_TargetProjectReferenceDto = {
-  projectId?: string;
-  name?: string | null;
-  physicalPath?: string | null;
-  accessType?: string | null;
-};
-
+  projectId?: string
+  name?: string | null
+  physicalPath?: string | null
+  accessType?: string | null
+}

@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type Volo_Abp_AspNetCore_Mvc_ApplicationConfigurations_ObjectExtending_ExtensionPropertyPermissionPolicyDto = {
-  permissionNames?: Array<string> | null;
-  requiresAll?: boolean;
-};
-
+  permissionNames?: Array<string> | null
+  requiresAll?: boolean
+}

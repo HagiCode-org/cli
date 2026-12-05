@@ -9,6 +9,5 @@ export type PCode_Application_Contracts_Dto_CessionIdResponseDto = {
   /**
    * The CessionId value
    */
-  cessionId: string;
-};
-
+  cessionId: string
+}

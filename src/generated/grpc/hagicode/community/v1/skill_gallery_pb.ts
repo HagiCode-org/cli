@@ -2,17 +2,21 @@
 // @generated from file hagicode/community/v1/skill_gallery.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/skill_gallery.proto.
  */
-export const file_hagicode_community_v1_skill_gallery: GenFile = /*@__PURE__*/
-  fileDesc("CiloYWdpY29kZS9jb21tdW5pdHkvdjEvc2tpbGxfZ2FsbGVyeS5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIj8KFUdldExvY2FsU2tpbGxzUmVxdWVzdBIXCgpwcm9qZWN0X2lkGAEgASgJSACIAQFCDQoLX3Byb2plY3RfaWQiXwoWR2V0TG9jYWxTa2lsbHNSZXNwb25zZRJFCgZyZXN1bHQYASABKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxTa2lsbEludmVudG9yeVJlc3BvbnNlRHRvIiwKHEdldEJ1aWx0SW5Ta2lsbERldGFpbFJlcXVlc3QSDAoEc2x1ZxgBIAEoCSJdCh1HZXRCdWlsdEluU2tpbGxEZXRhaWxSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5jb21tdW5pdHkudjEuQnVpbHRJblNraWxsRGV0YWlsRHRvInAKIlNldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3QSSgoEYm9keRgBIAEoCzI8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0RHRvInIKI1NldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlc3BvbnNlEksKBnJlc3VsdBgBIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXN1bHREdG8i9wEKGExvY2FsU2tpbGxCdWlsdEluSW5mb0R0bxIPCgdlbmFibGVkGAEgASgIEhQKB3ZlcnNpb24YAiABKAlIAIgBARITCgZzb3VyY2UYAyABKAlIAYgBARIXCgpyZXBvc2l0b3J5GAQgASgJSAKIAQESEAoDcmVmGAUgASgJSAOIAQESEQoEcGF0aBgGIAEoCUgEiAEBEhkKDGNvbnRlbnRfaGFzaBgHIAEoCUgFiAEBQgoKCF92ZXJzaW9uQgkKB19zb3VyY2VCDQoLX3JlcG9zaXRvcnlCBgoEX3JlZkIHCgVfcGF0aEIPCg1fY29udGVudF9oYXNoIrwCCiNMb2NhbFNraWxsTWFuYWdlZEluc3RhbGxNZXRhZGF0YUR0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoBRIQCghza2lsbF9pZBgCIAEoCRIOCgZzb3VyY2UYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIUCgd2ZXJzaW9uGAUgASgJSACIAQESIQoUbm9ybWFsaXplZF9za2lsbF9rZXkYBiABKAlIAYgBARIeChFpbnN0YWxsX3JlZmVyZW5jZRgHIAEoCUgCiAEBEjMKD3JlY29yZGVkX2F0X3V0YxgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCCgoIX3ZlcnNpb25CFwoVX25vcm1hbGl6ZWRfc2tpbGxfa2V5QhQKEl9pbnN0YWxsX3JlZmVyZW5jZSKWAwoRTG9jYWxTa2lsbEl0ZW1EdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVzY29wZRgDIAEoCRIMCgRwYXRoGAQgASgJEg4KBmFnZW50cxgFIAMoCRJcChhtYW5hZ2VkX2luc3RhbGxfbWV0YWRhdGEYBiABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxTa2lsbE1hbmFnZWRJbnN0YWxsTWV0YWRhdGFEdG8SDgoGb3JpZ2luGAcgASgJEkEKCGJ1aWx0X2luGAggASgLMi8uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxvY2FsU2tpbGxCdWlsdEluSW5mb0R0bxJNCg5zZWxmX2V2b2x1dGlvbhgJIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Mb2NhbFNraWxsU2VsZkV2b2x1dGlvbkluZm9EdG8SEgoKc2NvcGVfa2luZBgKIAEoCRIXCgpwcm9qZWN0X2lkGAsgASgJSACIAQFCDQoLX3Byb2plY3RfaWQiYwoeTG9jYWxTa2lsbFNlbGZFdm9sdXRpb25JbmZvRHRvEg8KB2VuYWJsZWQYASABKAgSDgoGc3RhdHVzGAIgASgJEhQKB3ZlcnNpb24YAyABKAlIAIgBAUIKCghfdmVyc2lvbiKPAQoeTG9jYWxTa2lsbEludmVudG9yeVJlc3BvbnNlRHRvEjQKEGdlbmVyYXRlZF9hdF91dGMYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjcKBWl0ZW1zGAIgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxvY2FsU2tpbGxJdGVtRHRvIrEBChtCdWlsdEluU2tpbGxEZXRhaWxTb3VyY2VEdG8SEQoEdHlwZRgBIAEoCUgAiAEBEhcKCnJlcG9zaXRvcnkYAiABKAlIAYgBARIQCgNyZWYYAyABKAlIAogBARIRCgRwYXRoGAQgASgJSAOIAQESEAoDdXJsGAUgASgJSASIAQFCBwoFX3R5cGVCDQoLX3JlcG9zaXRvcnlCBgoEX3JlZkIHCgVfcGF0aEIGCgRfdXJsIjwKGEJ1aWx0SW5Ta2lsbEZpbGVFbnRyeUR0bxIMCgRwYXRoGAEgASgJEhIKCnNpemVfYnl0ZXMYAiABKAMiOQobQnVpbHRJblNraWxsTWV0YWRhdGFQYWlyRHRvEgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCSKOBAoVQnVpbHRJblNraWxsRGV0YWlsRHRvEgwKBHNsdWcYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIUCgd2ZXJzaW9uGAQgASgJSACIAQESDwoHZW5hYmxlZBgFIAEoCBJECghtZXRhZGF0YRgGIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5CdWlsdEluU2tpbGxNZXRhZGF0YVBhaXJEdG8SQgoGc291cmNlGAcgASgLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkJ1aWx0SW5Ta2lsbERldGFpbFNvdXJjZUR0bxIZCgxjb250ZW50X2hhc2gYCCABKAlIAYgBARI+CgVmaWxlcxgJIAMoCzIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5CdWlsdEluU2tpbGxGaWxlRW50cnlEdG8SEgoKZmlsZV9jb3VudBgKIAEoBRIYChB0b3RhbF9zaXplX2J5dGVzGAsgASgDEhcKD2ZpbGVzX3RydW5jYXRlZBgMIAEoCBIVCg1saWNlbnNlX2ZpbGVzGA0gAygJEgwKBGJvZHkYDiABKAkSFgoOYm9keV90cnVuY2F0ZWQYDyABKAgSFwoPYm9keV9zaXplX2J5dGVzGBAgASgDQgoKCF92ZXJzaW9uQg8KDV9jb250ZW50X2hhc2givAEKJFNldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlc3VsdER0bxIMCgRzbHVnGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSEQoJc3VjY2VlZGVkGAMgASgIEhkKDHVzZXJfbWVzc2FnZRgEIAEoCUgAiAEBEh8KEmRpYWdub3N0aWNfbWVzc2FnZRgFIAEoCUgBiAEBQg8KDV91c2VyX21lc3NhZ2VCFQoTX2RpYWdub3N0aWNfbWVzc2FnZSJGCiVTZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0RHRvEgwKBHNsdWcYASABKAkSDwoHZW5hYmxlZBgCIAEoCCJ8CihTZXRTZWxmRXZvbHV0aW9uU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0ElAKBGJvZHkYASABKAsyQi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVxdWVzdER0byJ+CilTZXRTZWxmRXZvbHV0aW9uU2tpbGxBdmFpbGFiaWxpdHlSZXNwb25zZRJRCgZyZXN1bHQYASABKAsyQS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzdWx0RHRvInQKK1NldFNlbGZFdm9sdXRpb25Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3REdG8SDAoEc2x1ZxgBIAEoCRIPCgdlbmFibGVkGAIgASgIEhcKCnByb2plY3RfaWQYAyABKAlIAIgBAUINCgtfcHJvamVjdF9pZCKKAQoqU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzdWx0RHRvEgwKBHNsdWcYASABKAkSDwoHZW5hYmxlZBgCIAEoCBIRCglzdWNjZWVkZWQYAyABKAgSGQoMdXNlcl9tZXNzYWdlGAQgASgJSACIAQFCDwoNX3VzZXJfbWVzc2FnZSIbChlMaXN0VXNlclNraWxsQmFzZXNSZXF1ZXN0Il8KGkxpc3RVc2VyU2tpbGxCYXNlc1Jlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Vc2VyU2tpbGxCYXNlTGlzdFJlc3VsdER0byJaChdBZGRVc2VyU2tpbGxCYXNlUmVxdWVzdBI/CgRib2R5GAEgASgLMjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkFkZFVzZXJTa2lsbEJhc2VSZXF1ZXN0RHRvIlkKGEFkZFVzZXJTa2lsbEJhc2VSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byItChpSZW1vdmVVc2VyU2tpbGxCYXNlUmVxdWVzdBIPCgdiYXNlX2lkGAEgASgJImIKG1JlbW92ZVVzZXJTa2lsbEJhc2VSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlVXNlclNraWxsQmFzZVJlc3VsdER0byItChpSZXNjYW5Vc2VyU2tpbGxCYXNlUmVxdWVzdBIPCgdiYXNlX2lkGAEgASgJIlwKG1Jlc2NhblVzZXJTa2lsbEJhc2VSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byJ4CiZTZXRVc2VyU2tpbGxCYXNlRXhjbHVkZWRGb2xkZXJzUmVxdWVzdBJOCgRib2R5GAEgASgLMkAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnNSZXF1ZXN0RHRvImgKJ1NldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byJgChpTZXRVc2VyU2tpbGxFbmFibGVkUmVxdWVzdBJCCgRib2R5GAEgASgLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFVzZXJTa2lsbEVuYWJsZWRSZXF1ZXN0RHRvImIKG1NldFVzZXJTa2lsbEVuYWJsZWRSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlc3VsdER0byKcAwoQVXNlclNraWxsQmFzZUR0bxIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgRwYXRoGAMgASgJEg4KBnN0YXR1cxgEIAEoCRIaCg1zdGF0dXNfcmVhc29uGAUgASgJSACIAQESGwoOc3RhdHVzX21lc3NhZ2UYBiABKAlIAYgBARIzCgZza2lsbHMYByADKAsyIy5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsRHRvEhgKEHNraWxsc190cnVuY2F0ZWQYCCABKAgSGAoQZXhjbHVkZWRfZm9sZGVycxgJIAMoCRIUCgx0b3RhbF9za2lsbHMYCiABKAUSFAoMcmVhZHlfc2tpbGxzGAsgASgFEhUKDWZhaWxlZF9za2lsbHMYDCABKAUSRQoLc2Nhbl9pc3N1ZXMYDSADKAsyMC5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVNjYW5Jc3N1ZUR0b0IQCg5fc3RhdHVzX3JlYXNvbkIRCg9fc3RhdHVzX21lc3NhZ2UiNwoZVXNlclNraWxsQmFzZVNjYW5Jc3N1ZUR0bxIMCgRwYXRoGAEgASgJEgwKBGNvZGUYAiABKAki/QEKDFVzZXJTa2lsbER0bxIMCgRzbHVnGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIPCgdlbmFibGVkGAQgASgIEg4KBnN0YXR1cxgFIAEoCRIbCg5jb25mbGljdHNfd2l0aBgGIAEoCUgBiAEBEjwKCHByb2JsZW1zGAcgAygLMiouaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVzZXJTa2lsbFByb2JsZW1EdG8SCgoCaWQYCCABKAkSDAoEcGF0aBgJIAEoCUIOCgxfZGVzY3JpcHRpb25CEQoPX2NvbmZsaWN0c193aXRoIjQKE1VzZXJTa2lsbFByb2JsZW1EdG8SDAoEY29kZRgBIAEoCRIPCgdtZXNzYWdlGAIgASgJIkgKGkFkZFVzZXJTa2lsbEJhc2VSZXF1ZXN0RHRvEgwKBHBhdGgYASABKAkSEgoFbGFiZWwYAiABKAlIAIgBAUIICgZfbGFiZWwikwEKGlVzZXJTa2lsbEJhc2VMaXN0UmVzdWx0RHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIZCgx1c2VyX21lc3NhZ2UYAiABKAlIAIgBARI2CgViYXNlcxgDIAMoCzInLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Vc2VyU2tpbGxCYXNlRHRvQg8KDV91c2VyX21lc3NhZ2UijgEKFlVzZXJTa2lsbEJhc2VSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEjUKBGJhc2UYAyABKAsyJy5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZUR0b0IPCg1fdXNlcl9tZXNzYWdlIm4KHFJlbW92ZVVzZXJTa2lsbEJhc2VSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEg8KB2Jhc2VfaWQYAyABKAlCDwoNX3VzZXJfbWVzc2FnZSJNCilTZXRVc2VyU2tpbGxCYXNlRXhjbHVkZWRGb2xkZXJzUmVxdWVzdER0bxIPCgdiYXNlX2lkGAEgASgJEg8KB2ZvbGRlcnMYAiADKAkiVQodU2V0VXNlclNraWxsRW5hYmxlZFJlcXVlc3REdG8SDwoHYmFzZV9pZBgBIAEoCRISCgpza2lsbF9zbHVnGAIgASgJEg8KB2VuYWJsZWQYAyABKAgikwEKHFNldFVzZXJTa2lsbEVuYWJsZWRSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEg8KB2Jhc2VfaWQYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIPCgdlbmFibGVkGAUgASgIQg8KDV91c2VyX21lc3NhZ2Uy1goKE1NraWxsR2FsbGVyeVNlcnZpY2USbQoOR2V0TG9jYWxTa2lsbHMSLC5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0TG9jYWxTa2lsbHNSZXF1ZXN0Gi0uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldExvY2FsU2tpbGxzUmVzcG9uc2USggEKFUdldEJ1aWx0SW5Ta2lsbERldGFpbBIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXRCdWlsdEluU2tpbGxEZXRhaWxSZXF1ZXN0GjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldEJ1aWx0SW5Ta2lsbERldGFpbFJlc3BvbnNlEpQBChtTZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHkSOS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0QnVpbHRJblNraWxsQXZhaWxhYmlsaXR5UmVxdWVzdBo6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXNwb25zZRKmAQohU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5Ej8uaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFNlbGZFdm9sdXRpb25Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3QaQC5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzcG9uc2USeQoSTGlzdFVzZXJTa2lsbEJhc2VzEjAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RVc2VyU2tpbGxCYXNlc1JlcXVlc3QaMS5oYWdpY29kZS5jb21tdW5pdHkudjEuTGlzdFVzZXJTa2lsbEJhc2VzUmVzcG9uc2UScwoQQWRkVXNlclNraWxsQmFzZRIuLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRVc2VyU2tpbGxCYXNlUmVxdWVzdBovLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRVc2VyU2tpbGxCYXNlUmVzcG9uc2USfAoTUmVtb3ZlVXNlclNraWxsQmFzZRIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZW1vdmVVc2VyU2tpbGxCYXNlUmVxdWVzdBoyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZW1vdmVVc2VyU2tpbGxCYXNlUmVzcG9uc2USfAoTUmVzY2FuVXNlclNraWxsQmFzZRIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZXNjYW5Vc2VyU2tpbGxCYXNlUmVxdWVzdBoyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZXNjYW5Vc2VyU2tpbGxCYXNlUmVzcG9uc2USoAEKH1NldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnMSPS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsQmFzZUV4Y2x1ZGVkRm9sZGVyc1JlcXVlc3QaPi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsQmFzZUV4Y2x1ZGVkRm9sZGVyc1Jlc3BvbnNlEnwKE1NldFVzZXJTa2lsbEVuYWJsZWQSMS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlcXVlc3QaMi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+export const file_hagicode_community_v1_skill_gallery: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiloYWdpY29kZS9jb21tdW5pdHkvdjEvc2tpbGxfZ2FsbGVyeS5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIj8KFUdldExvY2FsU2tpbGxzUmVxdWVzdBIXCgpwcm9qZWN0X2lkGAEgASgJSACIAQFCDQoLX3Byb2plY3RfaWQiXwoWR2V0TG9jYWxTa2lsbHNSZXNwb25zZRJFCgZyZXN1bHQYASABKAsyNS5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxTa2lsbEludmVudG9yeVJlc3BvbnNlRHRvIiwKHEdldEJ1aWx0SW5Ta2lsbERldGFpbFJlcXVlc3QSDAoEc2x1ZxgBIAEoCSJdCh1HZXRCdWlsdEluU2tpbGxEZXRhaWxSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5jb21tdW5pdHkudjEuQnVpbHRJblNraWxsRGV0YWlsRHRvInAKIlNldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3QSSgoEYm9keRgBIAEoCzI8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0RHRvInIKI1NldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlc3BvbnNlEksKBnJlc3VsdBgBIAEoCzI7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXN1bHREdG8i9wEKGExvY2FsU2tpbGxCdWlsdEluSW5mb0R0bxIPCgdlbmFibGVkGAEgASgIEhQKB3ZlcnNpb24YAiABKAlIAIgBARITCgZzb3VyY2UYAyABKAlIAYgBARIXCgpyZXBvc2l0b3J5GAQgASgJSAKIAQESEAoDcmVmGAUgASgJSAOIAQESEQoEcGF0aBgGIAEoCUgEiAEBEhkKDGNvbnRlbnRfaGFzaBgHIAEoCUgFiAEBQgoKCF92ZXJzaW9uQgkKB19zb3VyY2VCDQoLX3JlcG9zaXRvcnlCBgoEX3JlZkIHCgVfcGF0aEIPCg1fY29udGVudF9oYXNoIrwCCiNMb2NhbFNraWxsTWFuYWdlZEluc3RhbGxNZXRhZGF0YUR0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoBRIQCghza2lsbF9pZBgCIAEoCRIOCgZzb3VyY2UYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIUCgd2ZXJzaW9uGAUgASgJSACIAQESIQoUbm9ybWFsaXplZF9za2lsbF9rZXkYBiABKAlIAYgBARIeChFpbnN0YWxsX3JlZmVyZW5jZRgHIAEoCUgCiAEBEjMKD3JlY29yZGVkX2F0X3V0YxgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCCgoIX3ZlcnNpb25CFwoVX25vcm1hbGl6ZWRfc2tpbGxfa2V5QhQKEl9pbnN0YWxsX3JlZmVyZW5jZSKWAwoRTG9jYWxTa2lsbEl0ZW1EdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVzY29wZRgDIAEoCRIMCgRwYXRoGAQgASgJEg4KBmFnZW50cxgFIAMoCRJcChhtYW5hZ2VkX2luc3RhbGxfbWV0YWRhdGEYBiABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxTa2lsbE1hbmFnZWRJbnN0YWxsTWV0YWRhdGFEdG8SDgoGb3JpZ2luGAcgASgJEkEKCGJ1aWx0X2luGAggASgLMi8uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxvY2FsU2tpbGxCdWlsdEluSW5mb0R0bxJNCg5zZWxmX2V2b2x1dGlvbhgJIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Mb2NhbFNraWxsU2VsZkV2b2x1dGlvbkluZm9EdG8SEgoKc2NvcGVfa2luZBgKIAEoCRIXCgpwcm9qZWN0X2lkGAsgASgJSACIAQFCDQoLX3Byb2plY3RfaWQiYwoeTG9jYWxTa2lsbFNlbGZFdm9sdXRpb25JbmZvRHRvEg8KB2VuYWJsZWQYASABKAgSDgoGc3RhdHVzGAIgASgJEhQKB3ZlcnNpb24YAyABKAlIAIgBAUIKCghfdmVyc2lvbiKPAQoeTG9jYWxTa2lsbEludmVudG9yeVJlc3BvbnNlRHRvEjQKEGdlbmVyYXRlZF9hdF91dGMYASABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjcKBWl0ZW1zGAIgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxvY2FsU2tpbGxJdGVtRHRvIrEBChtCdWlsdEluU2tpbGxEZXRhaWxTb3VyY2VEdG8SEQoEdHlwZRgBIAEoCUgAiAEBEhcKCnJlcG9zaXRvcnkYAiABKAlIAYgBARIQCgNyZWYYAyABKAlIAogBARIRCgRwYXRoGAQgASgJSAOIAQESEAoDdXJsGAUgASgJSASIAQFCBwoFX3R5cGVCDQoLX3JlcG9zaXRvcnlCBgoEX3JlZkIHCgVfcGF0aEIGCgRfdXJsIjwKGEJ1aWx0SW5Ta2lsbEZpbGVFbnRyeUR0bxIMCgRwYXRoGAEgASgJEhIKCnNpemVfYnl0ZXMYAiABKAMiOQobQnVpbHRJblNraWxsTWV0YWRhdGFQYWlyRHRvEgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCSKOBAoVQnVpbHRJblNraWxsRGV0YWlsRHRvEgwKBHNsdWcYASABKAkSDAoEbmFtZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIUCgd2ZXJzaW9uGAQgASgJSACIAQESDwoHZW5hYmxlZBgFIAEoCBJECghtZXRhZGF0YRgGIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5CdWlsdEluU2tpbGxNZXRhZGF0YVBhaXJEdG8SQgoGc291cmNlGAcgASgLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkJ1aWx0SW5Ta2lsbERldGFpbFNvdXJjZUR0bxIZCgxjb250ZW50X2hhc2gYCCABKAlIAYgBARI+CgVmaWxlcxgJIAMoCzIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5CdWlsdEluU2tpbGxGaWxlRW50cnlEdG8SEgoKZmlsZV9jb3VudBgKIAEoBRIYChB0b3RhbF9zaXplX2J5dGVzGAsgASgDEhcKD2ZpbGVzX3RydW5jYXRlZBgMIAEoCBIVCg1saWNlbnNlX2ZpbGVzGA0gAygJEgwKBGJvZHkYDiABKAkSFgoOYm9keV90cnVuY2F0ZWQYDyABKAgSFwoPYm9keV9zaXplX2J5dGVzGBAgASgDQgoKCF92ZXJzaW9uQg8KDV9jb250ZW50X2hhc2givAEKJFNldEJ1aWx0SW5Ta2lsbEF2YWlsYWJpbGl0eVJlc3VsdER0bxIMCgRzbHVnGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSEQoJc3VjY2VlZGVkGAMgASgIEhkKDHVzZXJfbWVzc2FnZRgEIAEoCUgAiAEBEh8KEmRpYWdub3N0aWNfbWVzc2FnZRgFIAEoCUgBiAEBQg8KDV91c2VyX21lc3NhZ2VCFQoTX2RpYWdub3N0aWNfbWVzc2FnZSJGCiVTZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0RHRvEgwKBHNsdWcYASABKAkSDwoHZW5hYmxlZBgCIAEoCCJ8CihTZXRTZWxmRXZvbHV0aW9uU2tpbGxBdmFpbGFiaWxpdHlSZXF1ZXN0ElAKBGJvZHkYASABKAsyQi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVxdWVzdER0byJ+CilTZXRTZWxmRXZvbHV0aW9uU2tpbGxBdmFpbGFiaWxpdHlSZXNwb25zZRJRCgZyZXN1bHQYASABKAsyQS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzdWx0RHRvInQKK1NldFNlbGZFdm9sdXRpb25Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3REdG8SDAoEc2x1ZxgBIAEoCRIPCgdlbmFibGVkGAIgASgIEhcKCnByb2plY3RfaWQYAyABKAlIAIgBAUINCgtfcHJvamVjdF9pZCKKAQoqU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzdWx0RHRvEgwKBHNsdWcYASABKAkSDwoHZW5hYmxlZBgCIAEoCBIRCglzdWNjZWVkZWQYAyABKAgSGQoMdXNlcl9tZXNzYWdlGAQgASgJSACIAQFCDwoNX3VzZXJfbWVzc2FnZSIbChlMaXN0VXNlclNraWxsQmFzZXNSZXF1ZXN0Il8KGkxpc3RVc2VyU2tpbGxCYXNlc1Jlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Vc2VyU2tpbGxCYXNlTGlzdFJlc3VsdER0byJaChdBZGRVc2VyU2tpbGxCYXNlUmVxdWVzdBI/CgRib2R5GAEgASgLMjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkFkZFVzZXJTa2lsbEJhc2VSZXF1ZXN0RHRvIlkKGEFkZFVzZXJTa2lsbEJhc2VSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byItChpSZW1vdmVVc2VyU2tpbGxCYXNlUmVxdWVzdBIPCgdiYXNlX2lkGAEgASgJImIKG1JlbW92ZVVzZXJTa2lsbEJhc2VSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlVXNlclNraWxsQmFzZVJlc3VsdER0byItChpSZXNjYW5Vc2VyU2tpbGxCYXNlUmVxdWVzdBIPCgdiYXNlX2lkGAEgASgJIlwKG1Jlc2NhblVzZXJTa2lsbEJhc2VSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byJ4CiZTZXRVc2VyU2tpbGxCYXNlRXhjbHVkZWRGb2xkZXJzUmVxdWVzdBJOCgRib2R5GAEgASgLMkAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnNSZXF1ZXN0RHRvImgKJ1NldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVJlc3VsdER0byJgChpTZXRVc2VyU2tpbGxFbmFibGVkUmVxdWVzdBJCCgRib2R5GAEgASgLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFVzZXJTa2lsbEVuYWJsZWRSZXF1ZXN0RHRvImIKG1NldFVzZXJTa2lsbEVuYWJsZWRSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlc3VsdER0byKcAwoQVXNlclNraWxsQmFzZUR0bxIKCgJpZBgBIAEoCRINCgVsYWJlbBgCIAEoCRIMCgRwYXRoGAMgASgJEg4KBnN0YXR1cxgEIAEoCRIaCg1zdGF0dXNfcmVhc29uGAUgASgJSACIAQESGwoOc3RhdHVzX21lc3NhZ2UYBiABKAlIAYgBARIzCgZza2lsbHMYByADKAsyIy5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsRHRvEhgKEHNraWxsc190cnVuY2F0ZWQYCCABKAgSGAoQZXhjbHVkZWRfZm9sZGVycxgJIAMoCRIUCgx0b3RhbF9za2lsbHMYCiABKAUSFAoMcmVhZHlfc2tpbGxzGAsgASgFEhUKDWZhaWxlZF9za2lsbHMYDCABKAUSRQoLc2Nhbl9pc3N1ZXMYDSADKAsyMC5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZVNjYW5Jc3N1ZUR0b0IQCg5fc3RhdHVzX3JlYXNvbkIRCg9fc3RhdHVzX21lc3NhZ2UiNwoZVXNlclNraWxsQmFzZVNjYW5Jc3N1ZUR0bxIMCgRwYXRoGAEgASgJEgwKBGNvZGUYAiABKAki/QEKDFVzZXJTa2lsbER0bxIMCgRzbHVnGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIPCgdlbmFibGVkGAQgASgIEg4KBnN0YXR1cxgFIAEoCRIbCg5jb25mbGljdHNfd2l0aBgGIAEoCUgBiAEBEjwKCHByb2JsZW1zGAcgAygLMiouaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVzZXJTa2lsbFByb2JsZW1EdG8SCgoCaWQYCCABKAkSDAoEcGF0aBgJIAEoCUIOCgxfZGVzY3JpcHRpb25CEQoPX2NvbmZsaWN0c193aXRoIjQKE1VzZXJTa2lsbFByb2JsZW1EdG8SDAoEY29kZRgBIAEoCRIPCgdtZXNzYWdlGAIgASgJIkgKGkFkZFVzZXJTa2lsbEJhc2VSZXF1ZXN0RHRvEgwKBHBhdGgYASABKAkSEgoFbGFiZWwYAiABKAlIAIgBAUIICgZfbGFiZWwikwEKGlVzZXJTa2lsbEJhc2VMaXN0UmVzdWx0RHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIZCgx1c2VyX21lc3NhZ2UYAiABKAlIAIgBARI2CgViYXNlcxgDIAMoCzInLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Vc2VyU2tpbGxCYXNlRHRvQg8KDV91c2VyX21lc3NhZ2UijgEKFlVzZXJTa2lsbEJhc2VSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEjUKBGJhc2UYAyABKAsyJy5oYWdpY29kZS5jb21tdW5pdHkudjEuVXNlclNraWxsQmFzZUR0b0IPCg1fdXNlcl9tZXNzYWdlIm4KHFJlbW92ZVVzZXJTa2lsbEJhc2VSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEg8KB2Jhc2VfaWQYAyABKAlCDwoNX3VzZXJfbWVzc2FnZSJNCilTZXRVc2VyU2tpbGxCYXNlRXhjbHVkZWRGb2xkZXJzUmVxdWVzdER0bxIPCgdiYXNlX2lkGAEgASgJEg8KB2ZvbGRlcnMYAiADKAkiVQodU2V0VXNlclNraWxsRW5hYmxlZFJlcXVlc3REdG8SDwoHYmFzZV9pZBgBIAEoCRISCgpza2lsbF9zbHVnGAIgASgJEg8KB2VuYWJsZWQYAyABKAgikwEKHFNldFVzZXJTa2lsbEVuYWJsZWRSZXN1bHREdG8SEQoJc3VjY2VlZGVkGAEgASgIEhkKDHVzZXJfbWVzc2FnZRgCIAEoCUgAiAEBEg8KB2Jhc2VfaWQYAyABKAkSEgoKc2tpbGxfc2x1ZxgEIAEoCRIPCgdlbmFibGVkGAUgASgIQg8KDV91c2VyX21lc3NhZ2Uy1goKE1NraWxsR2FsbGVyeVNlcnZpY2USbQoOR2V0TG9jYWxTa2lsbHMSLC5oYWdpY29kZS5jb21tdW5pdHkudjEuR2V0TG9jYWxTa2lsbHNSZXF1ZXN0Gi0uaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldExvY2FsU2tpbGxzUmVzcG9uc2USggEKFUdldEJ1aWx0SW5Ta2lsbERldGFpbBIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXRCdWlsdEluU2tpbGxEZXRhaWxSZXF1ZXN0GjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldEJ1aWx0SW5Ta2lsbERldGFpbFJlc3BvbnNlEpQBChtTZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHkSOS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0QnVpbHRJblNraWxsQXZhaWxhYmlsaXR5UmVxdWVzdBo6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRCdWlsdEluU2tpbGxBdmFpbGFiaWxpdHlSZXNwb25zZRKmAQohU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5Ej8uaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldFNlbGZFdm9sdXRpb25Ta2lsbEF2YWlsYWJpbGl0eVJlcXVlc3QaQC5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0U2VsZkV2b2x1dGlvblNraWxsQXZhaWxhYmlsaXR5UmVzcG9uc2USeQoSTGlzdFVzZXJTa2lsbEJhc2VzEjAuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RVc2VyU2tpbGxCYXNlc1JlcXVlc3QaMS5oYWdpY29kZS5jb21tdW5pdHkudjEuTGlzdFVzZXJTa2lsbEJhc2VzUmVzcG9uc2UScwoQQWRkVXNlclNraWxsQmFzZRIuLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRVc2VyU2tpbGxCYXNlUmVxdWVzdBovLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRVc2VyU2tpbGxCYXNlUmVzcG9uc2USfAoTUmVtb3ZlVXNlclNraWxsQmFzZRIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZW1vdmVVc2VyU2tpbGxCYXNlUmVxdWVzdBoyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZW1vdmVVc2VyU2tpbGxCYXNlUmVzcG9uc2USfAoTUmVzY2FuVXNlclNraWxsQmFzZRIxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZXNjYW5Vc2VyU2tpbGxCYXNlUmVxdWVzdBoyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZXNjYW5Vc2VyU2tpbGxCYXNlUmVzcG9uc2USoAEKH1NldFVzZXJTa2lsbEJhc2VFeGNsdWRlZEZvbGRlcnMSPS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsQmFzZUV4Y2x1ZGVkRm9sZGVyc1JlcXVlc3QaPi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsQmFzZUV4Y2x1ZGVkRm9sZGVyc1Jlc3BvbnNlEnwKE1NldFVzZXJTa2lsbEVuYWJsZWQSMS5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlcXVlc3QaMi5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0VXNlclNraWxsRW5hYmxlZFJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.community.v1.GetLocalSkillsRequest
@@ -21,15 +25,14 @@ export type GetLocalSkillsRequest = Message<"hagicode.community.v1.GetLocalSkill
   /**
    * @generated from field: optional string project_id = 1;
    */
-  projectId?: string | undefined;
-};
+  projectId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetLocalSkillsRequest.
  * Use `create(GetLocalSkillsRequestSchema)` to create a new message.
  */
-export const GetLocalSkillsRequestSchema: GenMessage<GetLocalSkillsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 0);
+export const GetLocalSkillsRequestSchema: GenMessage<GetLocalSkillsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 0)
 
 /**
  * @generated from message hagicode.community.v1.GetLocalSkillsResponse
@@ -38,15 +41,14 @@ export type GetLocalSkillsResponse = Message<"hagicode.community.v1.GetLocalSkil
   /**
    * @generated from field: hagicode.community.v1.LocalSkillInventoryResponseDto result = 1;
    */
-  result?: LocalSkillInventoryResponseDto | undefined;
-};
+  result?: LocalSkillInventoryResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetLocalSkillsResponse.
  * Use `create(GetLocalSkillsResponseSchema)` to create a new message.
  */
-export const GetLocalSkillsResponseSchema: GenMessage<GetLocalSkillsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 1);
+export const GetLocalSkillsResponseSchema: GenMessage<GetLocalSkillsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 1)
 
 /**
  * @generated from message hagicode.community.v1.GetBuiltInSkillDetailRequest
@@ -55,15 +57,14 @@ export type GetBuiltInSkillDetailRequest = Message<"hagicode.community.v1.GetBui
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
-};
+  slug: string
+}
 
 /**
  * Describes the message hagicode.community.v1.GetBuiltInSkillDetailRequest.
  * Use `create(GetBuiltInSkillDetailRequestSchema)` to create a new message.
  */
-export const GetBuiltInSkillDetailRequestSchema: GenMessage<GetBuiltInSkillDetailRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 2);
+export const GetBuiltInSkillDetailRequestSchema: GenMessage<GetBuiltInSkillDetailRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 2)
 
 /**
  * @generated from message hagicode.community.v1.GetBuiltInSkillDetailResponse
@@ -72,15 +73,14 @@ export type GetBuiltInSkillDetailResponse = Message<"hagicode.community.v1.GetBu
   /**
    * @generated from field: hagicode.community.v1.BuiltInSkillDetailDto result = 1;
    */
-  result?: BuiltInSkillDetailDto | undefined;
-};
+  result?: BuiltInSkillDetailDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.GetBuiltInSkillDetailResponse.
  * Use `create(GetBuiltInSkillDetailResponseSchema)` to create a new message.
  */
-export const GetBuiltInSkillDetailResponseSchema: GenMessage<GetBuiltInSkillDetailResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 3);
+export const GetBuiltInSkillDetailResponseSchema: GenMessage<GetBuiltInSkillDetailResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 3)
 
 /**
  * @generated from message hagicode.community.v1.SetBuiltInSkillAvailabilityRequest
@@ -89,15 +89,14 @@ export type SetBuiltInSkillAvailabilityRequest = Message<"hagicode.community.v1.
   /**
    * @generated from field: hagicode.community.v1.SetBuiltInSkillAvailabilityRequestDto body = 1;
    */
-  body?: SetBuiltInSkillAvailabilityRequestDto | undefined;
-};
+  body?: SetBuiltInSkillAvailabilityRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetBuiltInSkillAvailabilityRequest.
  * Use `create(SetBuiltInSkillAvailabilityRequestSchema)` to create a new message.
  */
-export const SetBuiltInSkillAvailabilityRequestSchema: GenMessage<SetBuiltInSkillAvailabilityRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 4);
+export const SetBuiltInSkillAvailabilityRequestSchema: GenMessage<SetBuiltInSkillAvailabilityRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 4)
 
 /**
  * @generated from message hagicode.community.v1.SetBuiltInSkillAvailabilityResponse
@@ -106,15 +105,14 @@ export type SetBuiltInSkillAvailabilityResponse = Message<"hagicode.community.v1
   /**
    * @generated from field: hagicode.community.v1.SetBuiltInSkillAvailabilityResultDto result = 1;
    */
-  result?: SetBuiltInSkillAvailabilityResultDto | undefined;
-};
+  result?: SetBuiltInSkillAvailabilityResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetBuiltInSkillAvailabilityResponse.
  * Use `create(SetBuiltInSkillAvailabilityResponseSchema)` to create a new message.
  */
-export const SetBuiltInSkillAvailabilityResponseSchema: GenMessage<SetBuiltInSkillAvailabilityResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 5);
+export const SetBuiltInSkillAvailabilityResponseSchema: GenMessage<SetBuiltInSkillAvailabilityResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 5)
 
 /**
  * @generated from message hagicode.community.v1.LocalSkillBuiltInInfoDto
@@ -123,45 +121,44 @@ export type LocalSkillBuiltInInfoDto = Message<"hagicode.community.v1.LocalSkill
   /**
    * @generated from field: bool enabled = 1;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: optional string version = 2;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: optional string source = 3;
    */
-  source?: string | undefined;
+  source?: string | undefined
 
   /**
    * @generated from field: optional string repository = 4;
    */
-  repository?: string | undefined;
+  repository?: string | undefined
 
   /**
    * @generated from field: optional string ref = 5;
    */
-  ref?: string | undefined;
+  ref?: string | undefined
 
   /**
    * @generated from field: optional string path = 6;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: optional string content_hash = 7;
    */
-  contentHash?: string | undefined;
-};
+  contentHash?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalSkillBuiltInInfoDto.
  * Use `create(LocalSkillBuiltInInfoDtoSchema)` to create a new message.
  */
-export const LocalSkillBuiltInInfoDtoSchema: GenMessage<LocalSkillBuiltInInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 6);
+export const LocalSkillBuiltInInfoDtoSchema: GenMessage<LocalSkillBuiltInInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 6)
 
 /**
  * @generated from message hagicode.community.v1.LocalSkillManagedInstallMetadataDto
@@ -170,50 +167,49 @@ export type LocalSkillManagedInstallMetadataDto = Message<"hagicode.community.v1
   /**
    * @generated from field: int32 schema_version = 1;
    */
-  schemaVersion: number;
+  schemaVersion: number
 
   /**
    * @generated from field: string skill_id = 2;
    */
-  skillId: string;
+  skillId: string
 
   /**
    * @generated from field: string source = 3;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string skill_slug = 4;
    */
-  skillSlug: string;
+  skillSlug: string
 
   /**
    * @generated from field: optional string version = 5;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: optional string normalized_skill_key = 6;
    */
-  normalizedSkillKey?: string | undefined;
+  normalizedSkillKey?: string | undefined
 
   /**
    * @generated from field: optional string install_reference = 7;
    */
-  installReference?: string | undefined;
+  installReference?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp recorded_at_utc = 8;
    */
-  recordedAtUtc?: Timestamp | undefined;
-};
+  recordedAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalSkillManagedInstallMetadataDto.
  * Use `create(LocalSkillManagedInstallMetadataDtoSchema)` to create a new message.
  */
-export const LocalSkillManagedInstallMetadataDtoSchema: GenMessage<LocalSkillManagedInstallMetadataDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 7);
+export const LocalSkillManagedInstallMetadataDtoSchema: GenMessage<LocalSkillManagedInstallMetadataDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 7)
 
 /**
  * @generated from message hagicode.community.v1.LocalSkillItemDto
@@ -222,65 +218,64 @@ export type LocalSkillItemDto = Message<"hagicode.community.v1.LocalSkillItemDto
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string scope = 3;
    */
-  scope: string;
+  scope: string
 
   /**
    * @generated from field: string path = 4;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: repeated string agents = 5;
    */
-  agents: string[];
+  agents: string[]
 
   /**
    * @generated from field: hagicode.community.v1.LocalSkillManagedInstallMetadataDto managed_install_metadata = 6;
    */
-  managedInstallMetadata?: LocalSkillManagedInstallMetadataDto | undefined;
+  managedInstallMetadata?: LocalSkillManagedInstallMetadataDto | undefined
 
   /**
    * @generated from field: string origin = 7;
    */
-  origin: string;
+  origin: string
 
   /**
    * @generated from field: hagicode.community.v1.LocalSkillBuiltInInfoDto built_in = 8;
    */
-  builtIn?: LocalSkillBuiltInInfoDto | undefined;
+  builtIn?: LocalSkillBuiltInInfoDto | undefined
 
   /**
    * @generated from field: hagicode.community.v1.LocalSkillSelfEvolutionInfoDto self_evolution = 9;
    */
-  selfEvolution?: LocalSkillSelfEvolutionInfoDto | undefined;
+  selfEvolution?: LocalSkillSelfEvolutionInfoDto | undefined
 
   /**
    * @generated from field: string scope_kind = 10;
    */
-  scopeKind: string;
+  scopeKind: string
 
   /**
    * @generated from field: optional string project_id = 11;
    */
-  projectId?: string | undefined;
-};
+  projectId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalSkillItemDto.
  * Use `create(LocalSkillItemDtoSchema)` to create a new message.
  */
-export const LocalSkillItemDtoSchema: GenMessage<LocalSkillItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 8);
+export const LocalSkillItemDtoSchema: GenMessage<LocalSkillItemDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 8)
 
 /**
  * @generated from message hagicode.community.v1.LocalSkillSelfEvolutionInfoDto
@@ -289,25 +284,24 @@ export type LocalSkillSelfEvolutionInfoDto = Message<"hagicode.community.v1.Loca
   /**
    * @generated from field: bool enabled = 1;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: string status = 2;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string version = 3;
    */
-  version?: string | undefined;
-};
+  version?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalSkillSelfEvolutionInfoDto.
  * Use `create(LocalSkillSelfEvolutionInfoDtoSchema)` to create a new message.
  */
-export const LocalSkillSelfEvolutionInfoDtoSchema: GenMessage<LocalSkillSelfEvolutionInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 9);
+export const LocalSkillSelfEvolutionInfoDtoSchema: GenMessage<LocalSkillSelfEvolutionInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 9)
 
 /**
  * @generated from message hagicode.community.v1.LocalSkillInventoryResponseDto
@@ -316,20 +310,19 @@ export type LocalSkillInventoryResponseDto = Message<"hagicode.community.v1.Loca
   /**
    * @generated from field: google.protobuf.Timestamp generated_at_utc = 1;
    */
-  generatedAtUtc?: Timestamp | undefined;
+  generatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.LocalSkillItemDto items = 2;
    */
-  items: LocalSkillItemDto[];
-};
+  items: LocalSkillItemDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalSkillInventoryResponseDto.
  * Use `create(LocalSkillInventoryResponseDtoSchema)` to create a new message.
  */
-export const LocalSkillInventoryResponseDtoSchema: GenMessage<LocalSkillInventoryResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 10);
+export const LocalSkillInventoryResponseDtoSchema: GenMessage<LocalSkillInventoryResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 10)
 
 /**
  * @generated from message hagicode.community.v1.BuiltInSkillDetailSourceDto
@@ -338,35 +331,34 @@ export type BuiltInSkillDetailSourceDto = Message<"hagicode.community.v1.BuiltIn
   /**
    * @generated from field: optional string type = 1;
    */
-  type?: string | undefined;
+  type?: string | undefined
 
   /**
    * @generated from field: optional string repository = 2;
    */
-  repository?: string | undefined;
+  repository?: string | undefined
 
   /**
    * @generated from field: optional string ref = 3;
    */
-  ref?: string | undefined;
+  ref?: string | undefined
 
   /**
    * @generated from field: optional string path = 4;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: optional string url = 5;
    */
-  url?: string | undefined;
-};
+  url?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.BuiltInSkillDetailSourceDto.
  * Use `create(BuiltInSkillDetailSourceDtoSchema)` to create a new message.
  */
-export const BuiltInSkillDetailSourceDtoSchema: GenMessage<BuiltInSkillDetailSourceDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 11);
+export const BuiltInSkillDetailSourceDtoSchema: GenMessage<BuiltInSkillDetailSourceDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 11)
 
 /**
  * @generated from message hagicode.community.v1.BuiltInSkillFileEntryDto
@@ -375,20 +367,19 @@ export type BuiltInSkillFileEntryDto = Message<"hagicode.community.v1.BuiltInSki
   /**
    * @generated from field: string path = 1;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: int64 size_bytes = 2;
    */
-  sizeBytes: bigint;
-};
+  sizeBytes: bigint
+}
 
 /**
  * Describes the message hagicode.community.v1.BuiltInSkillFileEntryDto.
  * Use `create(BuiltInSkillFileEntryDtoSchema)` to create a new message.
  */
-export const BuiltInSkillFileEntryDtoSchema: GenMessage<BuiltInSkillFileEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 12);
+export const BuiltInSkillFileEntryDtoSchema: GenMessage<BuiltInSkillFileEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 12)
 
 /**
  * @generated from message hagicode.community.v1.BuiltInSkillMetadataPairDto
@@ -397,20 +388,19 @@ export type BuiltInSkillMetadataPairDto = Message<"hagicode.community.v1.BuiltIn
   /**
    * @generated from field: string key = 1;
    */
-  key: string;
+  key: string
 
   /**
    * @generated from field: string value = 2;
    */
-  value: string;
-};
+  value: string
+}
 
 /**
  * Describes the message hagicode.community.v1.BuiltInSkillMetadataPairDto.
  * Use `create(BuiltInSkillMetadataPairDtoSchema)` to create a new message.
  */
-export const BuiltInSkillMetadataPairDtoSchema: GenMessage<BuiltInSkillMetadataPairDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 13);
+export const BuiltInSkillMetadataPairDtoSchema: GenMessage<BuiltInSkillMetadataPairDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 13)
 
 /**
  * @generated from message hagicode.community.v1.BuiltInSkillDetailDto
@@ -419,90 +409,89 @@ export type BuiltInSkillDetailDto = Message<"hagicode.community.v1.BuiltInSkillD
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string description = 3;
    */
-  description: string;
+  description: string
 
   /**
    * @generated from field: optional string version = 4;
    */
-  version?: string | undefined;
+  version?: string | undefined
 
   /**
    * @generated from field: bool enabled = 5;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: repeated hagicode.community.v1.BuiltInSkillMetadataPairDto metadata = 6;
    */
-  metadata: BuiltInSkillMetadataPairDto[];
+  metadata: BuiltInSkillMetadataPairDto[]
 
   /**
    * @generated from field: hagicode.community.v1.BuiltInSkillDetailSourceDto source = 7;
    */
-  source?: BuiltInSkillDetailSourceDto | undefined;
+  source?: BuiltInSkillDetailSourceDto | undefined
 
   /**
    * @generated from field: optional string content_hash = 8;
    */
-  contentHash?: string | undefined;
+  contentHash?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.BuiltInSkillFileEntryDto files = 9;
    */
-  files: BuiltInSkillFileEntryDto[];
+  files: BuiltInSkillFileEntryDto[]
 
   /**
    * @generated from field: int32 file_count = 10;
    */
-  fileCount: number;
+  fileCount: number
 
   /**
    * @generated from field: int64 total_size_bytes = 11;
    */
-  totalSizeBytes: bigint;
+  totalSizeBytes: bigint
 
   /**
    * @generated from field: bool files_truncated = 12;
    */
-  filesTruncated: boolean;
+  filesTruncated: boolean
 
   /**
    * @generated from field: repeated string license_files = 13;
    */
-  licenseFiles: string[];
+  licenseFiles: string[]
 
   /**
    * @generated from field: string body = 14;
    */
-  body: string;
+  body: string
 
   /**
    * @generated from field: bool body_truncated = 15;
    */
-  bodyTruncated: boolean;
+  bodyTruncated: boolean
 
   /**
    * @generated from field: int64 body_size_bytes = 16;
    */
-  bodySizeBytes: bigint;
-};
+  bodySizeBytes: bigint
+}
 
 /**
  * Describes the message hagicode.community.v1.BuiltInSkillDetailDto.
  * Use `create(BuiltInSkillDetailDtoSchema)` to create a new message.
  */
-export const BuiltInSkillDetailDtoSchema: GenMessage<BuiltInSkillDetailDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 14);
+export const BuiltInSkillDetailDtoSchema: GenMessage<BuiltInSkillDetailDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 14)
 
 /**
  * @generated from message hagicode.community.v1.SetBuiltInSkillAvailabilityResultDto
@@ -511,35 +500,34 @@ export type SetBuiltInSkillAvailabilityResultDto = Message<"hagicode.community.v
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: bool enabled = 2;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: bool succeeded = 3;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 4;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: optional string diagnostic_message = 5;
    */
-  diagnosticMessage?: string | undefined;
-};
+  diagnosticMessage?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetBuiltInSkillAvailabilityResultDto.
  * Use `create(SetBuiltInSkillAvailabilityResultDtoSchema)` to create a new message.
  */
-export const SetBuiltInSkillAvailabilityResultDtoSchema: GenMessage<SetBuiltInSkillAvailabilityResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 15);
+export const SetBuiltInSkillAvailabilityResultDtoSchema: GenMessage<SetBuiltInSkillAvailabilityResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 15)
 
 /**
  * @generated from message hagicode.community.v1.SetBuiltInSkillAvailabilityRequestDto
@@ -548,20 +536,19 @@ export type SetBuiltInSkillAvailabilityRequestDto = Message<"hagicode.community.
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: bool enabled = 2;
    */
-  enabled: boolean;
-};
+  enabled: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.SetBuiltInSkillAvailabilityRequestDto.
  * Use `create(SetBuiltInSkillAvailabilityRequestDtoSchema)` to create a new message.
  */
-export const SetBuiltInSkillAvailabilityRequestDtoSchema: GenMessage<SetBuiltInSkillAvailabilityRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 16);
+export const SetBuiltInSkillAvailabilityRequestDtoSchema: GenMessage<SetBuiltInSkillAvailabilityRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 16)
 
 /**
  * @generated from message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityRequest
@@ -570,15 +557,14 @@ export type SetSelfEvolutionSkillAvailabilityRequest = Message<"hagicode.communi
   /**
    * @generated from field: hagicode.community.v1.SetSelfEvolutionSkillAvailabilityRequestDto body = 1;
    */
-  body?: SetSelfEvolutionSkillAvailabilityRequestDto | undefined;
-};
+  body?: SetSelfEvolutionSkillAvailabilityRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityRequest.
  * Use `create(SetSelfEvolutionSkillAvailabilityRequestSchema)` to create a new message.
  */
-export const SetSelfEvolutionSkillAvailabilityRequestSchema: GenMessage<SetSelfEvolutionSkillAvailabilityRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 17);
+export const SetSelfEvolutionSkillAvailabilityRequestSchema: GenMessage<SetSelfEvolutionSkillAvailabilityRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 17)
 
 /**
  * @generated from message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityResponse
@@ -587,15 +573,14 @@ export type SetSelfEvolutionSkillAvailabilityResponse = Message<"hagicode.commun
   /**
    * @generated from field: hagicode.community.v1.SetSelfEvolutionSkillAvailabilityResultDto result = 1;
    */
-  result?: SetSelfEvolutionSkillAvailabilityResultDto | undefined;
-};
+  result?: SetSelfEvolutionSkillAvailabilityResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityResponse.
  * Use `create(SetSelfEvolutionSkillAvailabilityResponseSchema)` to create a new message.
  */
-export const SetSelfEvolutionSkillAvailabilityResponseSchema: GenMessage<SetSelfEvolutionSkillAvailabilityResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 18);
+export const SetSelfEvolutionSkillAvailabilityResponseSchema: GenMessage<SetSelfEvolutionSkillAvailabilityResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 18)
 
 /**
  * @generated from message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityRequestDto
@@ -604,25 +589,24 @@ export type SetSelfEvolutionSkillAvailabilityRequestDto = Message<"hagicode.comm
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: bool enabled = 2;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: optional string project_id = 3;
    */
-  projectId?: string | undefined;
-};
+  projectId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityRequestDto.
  * Use `create(SetSelfEvolutionSkillAvailabilityRequestDtoSchema)` to create a new message.
  */
-export const SetSelfEvolutionSkillAvailabilityRequestDtoSchema: GenMessage<SetSelfEvolutionSkillAvailabilityRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 19);
+export const SetSelfEvolutionSkillAvailabilityRequestDtoSchema: GenMessage<SetSelfEvolutionSkillAvailabilityRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 19)
 
 /**
  * @generated from message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityResultDto
@@ -631,43 +615,40 @@ export type SetSelfEvolutionSkillAvailabilityResultDto = Message<"hagicode.commu
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: bool enabled = 2;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: bool succeeded = 3;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 4;
    */
-  userMessage?: string | undefined;
-};
+  userMessage?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetSelfEvolutionSkillAvailabilityResultDto.
  * Use `create(SetSelfEvolutionSkillAvailabilityResultDtoSchema)` to create a new message.
  */
-export const SetSelfEvolutionSkillAvailabilityResultDtoSchema: GenMessage<SetSelfEvolutionSkillAvailabilityResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 20);
+export const SetSelfEvolutionSkillAvailabilityResultDtoSchema: GenMessage<SetSelfEvolutionSkillAvailabilityResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 20)
 
 /**
  * @generated from message hagicode.community.v1.ListUserSkillBasesRequest
  */
-export type ListUserSkillBasesRequest = Message<"hagicode.community.v1.ListUserSkillBasesRequest"> & {
-};
+export type ListUserSkillBasesRequest = Message<"hagicode.community.v1.ListUserSkillBasesRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.ListUserSkillBasesRequest.
  * Use `create(ListUserSkillBasesRequestSchema)` to create a new message.
  */
-export const ListUserSkillBasesRequestSchema: GenMessage<ListUserSkillBasesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 21);
+export const ListUserSkillBasesRequestSchema: GenMessage<ListUserSkillBasesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 21)
 
 /**
  * @generated from message hagicode.community.v1.ListUserSkillBasesResponse
@@ -676,15 +657,14 @@ export type ListUserSkillBasesResponse = Message<"hagicode.community.v1.ListUser
   /**
    * @generated from field: hagicode.community.v1.UserSkillBaseListResultDto result = 1;
    */
-  result?: UserSkillBaseListResultDto | undefined;
-};
+  result?: UserSkillBaseListResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.ListUserSkillBasesResponse.
  * Use `create(ListUserSkillBasesResponseSchema)` to create a new message.
  */
-export const ListUserSkillBasesResponseSchema: GenMessage<ListUserSkillBasesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 22);
+export const ListUserSkillBasesResponseSchema: GenMessage<ListUserSkillBasesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 22)
 
 /**
  * @generated from message hagicode.community.v1.AddUserSkillBaseRequest
@@ -693,15 +673,14 @@ export type AddUserSkillBaseRequest = Message<"hagicode.community.v1.AddUserSkil
   /**
    * @generated from field: hagicode.community.v1.AddUserSkillBaseRequestDto body = 1;
    */
-  body?: AddUserSkillBaseRequestDto | undefined;
-};
+  body?: AddUserSkillBaseRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddUserSkillBaseRequest.
  * Use `create(AddUserSkillBaseRequestSchema)` to create a new message.
  */
-export const AddUserSkillBaseRequestSchema: GenMessage<AddUserSkillBaseRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 23);
+export const AddUserSkillBaseRequestSchema: GenMessage<AddUserSkillBaseRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 23)
 
 /**
  * @generated from message hagicode.community.v1.AddUserSkillBaseResponse
@@ -710,15 +689,14 @@ export type AddUserSkillBaseResponse = Message<"hagicode.community.v1.AddUserSki
   /**
    * @generated from field: hagicode.community.v1.UserSkillBaseResultDto result = 1;
    */
-  result?: UserSkillBaseResultDto | undefined;
-};
+  result?: UserSkillBaseResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddUserSkillBaseResponse.
  * Use `create(AddUserSkillBaseResponseSchema)` to create a new message.
  */
-export const AddUserSkillBaseResponseSchema: GenMessage<AddUserSkillBaseResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 24);
+export const AddUserSkillBaseResponseSchema: GenMessage<AddUserSkillBaseResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 24)
 
 /**
  * @generated from message hagicode.community.v1.RemoveUserSkillBaseRequest
@@ -727,15 +705,14 @@ export type RemoveUserSkillBaseRequest = Message<"hagicode.community.v1.RemoveUs
   /**
    * @generated from field: string base_id = 1;
    */
-  baseId: string;
-};
+  baseId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.RemoveUserSkillBaseRequest.
  * Use `create(RemoveUserSkillBaseRequestSchema)` to create a new message.
  */
-export const RemoveUserSkillBaseRequestSchema: GenMessage<RemoveUserSkillBaseRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 25);
+export const RemoveUserSkillBaseRequestSchema: GenMessage<RemoveUserSkillBaseRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 25)
 
 /**
  * @generated from message hagicode.community.v1.RemoveUserSkillBaseResponse
@@ -744,15 +721,14 @@ export type RemoveUserSkillBaseResponse = Message<"hagicode.community.v1.RemoveU
   /**
    * @generated from field: hagicode.community.v1.RemoveUserSkillBaseResultDto result = 1;
    */
-  result?: RemoveUserSkillBaseResultDto | undefined;
-};
+  result?: RemoveUserSkillBaseResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.RemoveUserSkillBaseResponse.
  * Use `create(RemoveUserSkillBaseResponseSchema)` to create a new message.
  */
-export const RemoveUserSkillBaseResponseSchema: GenMessage<RemoveUserSkillBaseResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 26);
+export const RemoveUserSkillBaseResponseSchema: GenMessage<RemoveUserSkillBaseResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 26)
 
 /**
  * @generated from message hagicode.community.v1.RescanUserSkillBaseRequest
@@ -761,15 +737,14 @@ export type RescanUserSkillBaseRequest = Message<"hagicode.community.v1.RescanUs
   /**
    * @generated from field: string base_id = 1;
    */
-  baseId: string;
-};
+  baseId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.RescanUserSkillBaseRequest.
  * Use `create(RescanUserSkillBaseRequestSchema)` to create a new message.
  */
-export const RescanUserSkillBaseRequestSchema: GenMessage<RescanUserSkillBaseRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 27);
+export const RescanUserSkillBaseRequestSchema: GenMessage<RescanUserSkillBaseRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 27)
 
 /**
  * @generated from message hagicode.community.v1.RescanUserSkillBaseResponse
@@ -778,15 +753,14 @@ export type RescanUserSkillBaseResponse = Message<"hagicode.community.v1.RescanU
   /**
    * @generated from field: hagicode.community.v1.UserSkillBaseResultDto result = 1;
    */
-  result?: UserSkillBaseResultDto | undefined;
-};
+  result?: UserSkillBaseResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.RescanUserSkillBaseResponse.
  * Use `create(RescanUserSkillBaseResponseSchema)` to create a new message.
  */
-export const RescanUserSkillBaseResponseSchema: GenMessage<RescanUserSkillBaseResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 28);
+export const RescanUserSkillBaseResponseSchema: GenMessage<RescanUserSkillBaseResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 28)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillBaseExcludedFoldersRequest
@@ -795,15 +769,14 @@ export type SetUserSkillBaseExcludedFoldersRequest = Message<"hagicode.community
   /**
    * @generated from field: hagicode.community.v1.SetUserSkillBaseExcludedFoldersRequestDto body = 1;
    */
-  body?: SetUserSkillBaseExcludedFoldersRequestDto | undefined;
-};
+  body?: SetUserSkillBaseExcludedFoldersRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillBaseExcludedFoldersRequest.
  * Use `create(SetUserSkillBaseExcludedFoldersRequestSchema)` to create a new message.
  */
-export const SetUserSkillBaseExcludedFoldersRequestSchema: GenMessage<SetUserSkillBaseExcludedFoldersRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 29);
+export const SetUserSkillBaseExcludedFoldersRequestSchema: GenMessage<SetUserSkillBaseExcludedFoldersRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 29)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillBaseExcludedFoldersResponse
@@ -812,15 +785,14 @@ export type SetUserSkillBaseExcludedFoldersResponse = Message<"hagicode.communit
   /**
    * @generated from field: hagicode.community.v1.UserSkillBaseResultDto result = 1;
    */
-  result?: UserSkillBaseResultDto | undefined;
-};
+  result?: UserSkillBaseResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillBaseExcludedFoldersResponse.
  * Use `create(SetUserSkillBaseExcludedFoldersResponseSchema)` to create a new message.
  */
-export const SetUserSkillBaseExcludedFoldersResponseSchema: GenMessage<SetUserSkillBaseExcludedFoldersResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 30);
+export const SetUserSkillBaseExcludedFoldersResponseSchema: GenMessage<SetUserSkillBaseExcludedFoldersResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 30)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillEnabledRequest
@@ -829,15 +801,14 @@ export type SetUserSkillEnabledRequest = Message<"hagicode.community.v1.SetUserS
   /**
    * @generated from field: hagicode.community.v1.SetUserSkillEnabledRequestDto body = 1;
    */
-  body?: SetUserSkillEnabledRequestDto | undefined;
-};
+  body?: SetUserSkillEnabledRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillEnabledRequest.
  * Use `create(SetUserSkillEnabledRequestSchema)` to create a new message.
  */
-export const SetUserSkillEnabledRequestSchema: GenMessage<SetUserSkillEnabledRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 31);
+export const SetUserSkillEnabledRequestSchema: GenMessage<SetUserSkillEnabledRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 31)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillEnabledResponse
@@ -846,15 +817,14 @@ export type SetUserSkillEnabledResponse = Message<"hagicode.community.v1.SetUser
   /**
    * @generated from field: hagicode.community.v1.SetUserSkillEnabledResultDto result = 1;
    */
-  result?: SetUserSkillEnabledResultDto | undefined;
-};
+  result?: SetUserSkillEnabledResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillEnabledResponse.
  * Use `create(SetUserSkillEnabledResponseSchema)` to create a new message.
  */
-export const SetUserSkillEnabledResponseSchema: GenMessage<SetUserSkillEnabledResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 32);
+export const SetUserSkillEnabledResponseSchema: GenMessage<SetUserSkillEnabledResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 32)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillBaseDto
@@ -863,75 +833,74 @@ export type UserSkillBaseDto = Message<"hagicode.community.v1.UserSkillBaseDto">
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string label = 2;
    */
-  label: string;
+  label: string
 
   /**
    * @generated from field: string path = 3;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: string status = 4;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string status_reason = 5;
    */
-  statusReason?: string | undefined;
+  statusReason?: string | undefined
 
   /**
    * @generated from field: optional string status_message = 6;
    */
-  statusMessage?: string | undefined;
+  statusMessage?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.UserSkillDto skills = 7;
    */
-  skills: UserSkillDto[];
+  skills: UserSkillDto[]
 
   /**
    * @generated from field: bool skills_truncated = 8;
    */
-  skillsTruncated: boolean;
+  skillsTruncated: boolean
 
   /**
    * @generated from field: repeated string excluded_folders = 9;
    */
-  excludedFolders: string[];
+  excludedFolders: string[]
 
   /**
    * @generated from field: int32 total_skills = 10;
    */
-  totalSkills: number;
+  totalSkills: number
 
   /**
    * @generated from field: int32 ready_skills = 11;
    */
-  readySkills: number;
+  readySkills: number
 
   /**
    * @generated from field: int32 failed_skills = 12;
    */
-  failedSkills: number;
+  failedSkills: number
 
   /**
    * @generated from field: repeated hagicode.community.v1.UserSkillBaseScanIssueDto scan_issues = 13;
    */
-  scanIssues: UserSkillBaseScanIssueDto[];
-};
+  scanIssues: UserSkillBaseScanIssueDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillBaseDto.
  * Use `create(UserSkillBaseDtoSchema)` to create a new message.
  */
-export const UserSkillBaseDtoSchema: GenMessage<UserSkillBaseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 33);
+export const UserSkillBaseDtoSchema: GenMessage<UserSkillBaseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 33)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillBaseScanIssueDto
@@ -940,20 +909,19 @@ export type UserSkillBaseScanIssueDto = Message<"hagicode.community.v1.UserSkill
   /**
    * @generated from field: string path = 1;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: string code = 2;
    */
-  code: string;
-};
+  code: string
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillBaseScanIssueDto.
  * Use `create(UserSkillBaseScanIssueDtoSchema)` to create a new message.
  */
-export const UserSkillBaseScanIssueDtoSchema: GenMessage<UserSkillBaseScanIssueDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 34);
+export const UserSkillBaseScanIssueDtoSchema: GenMessage<UserSkillBaseScanIssueDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 34)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillDto
@@ -962,55 +930,54 @@ export type UserSkillDto = Message<"hagicode.community.v1.UserSkillDto"> & {
   /**
    * @generated from field: string slug = 1;
    */
-  slug: string;
+  slug: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: bool enabled = 4;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: string status = 5;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: optional string conflicts_with = 6;
    */
-  conflictsWith?: string | undefined;
+  conflictsWith?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.UserSkillProblemDto problems = 7;
    */
-  problems: UserSkillProblemDto[];
+  problems: UserSkillProblemDto[]
 
   /**
    * @generated from field: string id = 8;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string path = 9;
    */
-  path: string;
-};
+  path: string
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillDto.
  * Use `create(UserSkillDtoSchema)` to create a new message.
  */
-export const UserSkillDtoSchema: GenMessage<UserSkillDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 35);
+export const UserSkillDtoSchema: GenMessage<UserSkillDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 35)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillProblemDto
@@ -1019,20 +986,19 @@ export type UserSkillProblemDto = Message<"hagicode.community.v1.UserSkillProble
   /**
    * @generated from field: string code = 1;
    */
-  code: string;
+  code: string
 
   /**
    * @generated from field: string message = 2;
    */
-  message: string;
-};
+  message: string
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillProblemDto.
  * Use `create(UserSkillProblemDtoSchema)` to create a new message.
  */
-export const UserSkillProblemDtoSchema: GenMessage<UserSkillProblemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 36);
+export const UserSkillProblemDtoSchema: GenMessage<UserSkillProblemDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 36)
 
 /**
  * @generated from message hagicode.community.v1.AddUserSkillBaseRequestDto
@@ -1041,20 +1007,19 @@ export type AddUserSkillBaseRequestDto = Message<"hagicode.community.v1.AddUserS
   /**
    * @generated from field: string path = 1;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: optional string label = 2;
    */
-  label?: string | undefined;
-};
+  label?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddUserSkillBaseRequestDto.
  * Use `create(AddUserSkillBaseRequestDtoSchema)` to create a new message.
  */
-export const AddUserSkillBaseRequestDtoSchema: GenMessage<AddUserSkillBaseRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 37);
+export const AddUserSkillBaseRequestDtoSchema: GenMessage<AddUserSkillBaseRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 37)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillBaseListResultDto
@@ -1063,25 +1028,24 @@ export type UserSkillBaseListResultDto = Message<"hagicode.community.v1.UserSkil
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 2;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.UserSkillBaseDto bases = 3;
    */
-  bases: UserSkillBaseDto[];
-};
+  bases: UserSkillBaseDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillBaseListResultDto.
  * Use `create(UserSkillBaseListResultDtoSchema)` to create a new message.
  */
-export const UserSkillBaseListResultDtoSchema: GenMessage<UserSkillBaseListResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 38);
+export const UserSkillBaseListResultDtoSchema: GenMessage<UserSkillBaseListResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 38)
 
 /**
  * @generated from message hagicode.community.v1.UserSkillBaseResultDto
@@ -1090,25 +1054,24 @@ export type UserSkillBaseResultDto = Message<"hagicode.community.v1.UserSkillBas
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 2;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.UserSkillBaseDto base = 3;
    */
-  base?: UserSkillBaseDto | undefined;
-};
+  base?: UserSkillBaseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.UserSkillBaseResultDto.
  * Use `create(UserSkillBaseResultDtoSchema)` to create a new message.
  */
-export const UserSkillBaseResultDtoSchema: GenMessage<UserSkillBaseResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 39);
+export const UserSkillBaseResultDtoSchema: GenMessage<UserSkillBaseResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 39)
 
 /**
  * @generated from message hagicode.community.v1.RemoveUserSkillBaseResultDto
@@ -1117,25 +1080,24 @@ export type RemoveUserSkillBaseResultDto = Message<"hagicode.community.v1.Remove
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 2;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: string base_id = 3;
    */
-  baseId: string;
-};
+  baseId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.RemoveUserSkillBaseResultDto.
  * Use `create(RemoveUserSkillBaseResultDtoSchema)` to create a new message.
  */
-export const RemoveUserSkillBaseResultDtoSchema: GenMessage<RemoveUserSkillBaseResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 40);
+export const RemoveUserSkillBaseResultDtoSchema: GenMessage<RemoveUserSkillBaseResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 40)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillBaseExcludedFoldersRequestDto
@@ -1144,20 +1106,19 @@ export type SetUserSkillBaseExcludedFoldersRequestDto = Message<"hagicode.commun
   /**
    * @generated from field: string base_id = 1;
    */
-  baseId: string;
+  baseId: string
 
   /**
    * @generated from field: repeated string folders = 2;
    */
-  folders: string[];
-};
+  folders: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillBaseExcludedFoldersRequestDto.
  * Use `create(SetUserSkillBaseExcludedFoldersRequestDtoSchema)` to create a new message.
  */
-export const SetUserSkillBaseExcludedFoldersRequestDtoSchema: GenMessage<SetUserSkillBaseExcludedFoldersRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 41);
+export const SetUserSkillBaseExcludedFoldersRequestDtoSchema: GenMessage<SetUserSkillBaseExcludedFoldersRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 41)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillEnabledRequestDto
@@ -1166,25 +1127,24 @@ export type SetUserSkillEnabledRequestDto = Message<"hagicode.community.v1.SetUs
   /**
    * @generated from field: string base_id = 1;
    */
-  baseId: string;
+  baseId: string
 
   /**
    * @generated from field: string skill_slug = 2;
    */
-  skillSlug: string;
+  skillSlug: string
 
   /**
    * @generated from field: bool enabled = 3;
    */
-  enabled: boolean;
-};
+  enabled: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillEnabledRequestDto.
  * Use `create(SetUserSkillEnabledRequestDtoSchema)` to create a new message.
  */
-export const SetUserSkillEnabledRequestDtoSchema: GenMessage<SetUserSkillEnabledRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 42);
+export const SetUserSkillEnabledRequestDtoSchema: GenMessage<SetUserSkillEnabledRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 42)
 
 /**
  * @generated from message hagicode.community.v1.SetUserSkillEnabledResultDto
@@ -1193,35 +1153,34 @@ export type SetUserSkillEnabledResultDto = Message<"hagicode.community.v1.SetUse
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string user_message = 2;
    */
-  userMessage?: string | undefined;
+  userMessage?: string | undefined
 
   /**
    * @generated from field: string base_id = 3;
    */
-  baseId: string;
+  baseId: string
 
   /**
    * @generated from field: string skill_slug = 4;
    */
-  skillSlug: string;
+  skillSlug: string
 
   /**
    * @generated from field: bool enabled = 5;
    */
-  enabled: boolean;
-};
+  enabled: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.SetUserSkillEnabledResultDto.
  * Use `create(SetUserSkillEnabledResultDtoSchema)` to create a new message.
  */
-export const SetUserSkillEnabledResultDtoSchema: GenMessage<SetUserSkillEnabledResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_skill_gallery, 43);
+export const SetUserSkillEnabledResultDtoSchema: GenMessage<SetUserSkillEnabledResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_skill_gallery, 43)
 
 /**
  * @generated from service hagicode.community.v1.SkillGalleryService
@@ -1231,82 +1190,80 @@ export const SkillGalleryService: GenService<{
    * @generated from rpc hagicode.community.v1.SkillGalleryService.GetLocalSkills
    */
   getLocalSkills: {
-    methodKind: "unary";
-    input: typeof GetLocalSkillsRequestSchema;
-    output: typeof GetLocalSkillsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetLocalSkillsRequestSchema
+    output: typeof GetLocalSkillsResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.GetBuiltInSkillDetail
    */
   getBuiltInSkillDetail: {
-    methodKind: "unary";
-    input: typeof GetBuiltInSkillDetailRequestSchema;
-    output: typeof GetBuiltInSkillDetailResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetBuiltInSkillDetailRequestSchema
+    output: typeof GetBuiltInSkillDetailResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.SetBuiltInSkillAvailability
    */
   setBuiltInSkillAvailability: {
-    methodKind: "unary";
-    input: typeof SetBuiltInSkillAvailabilityRequestSchema;
-    output: typeof SetBuiltInSkillAvailabilityResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SetBuiltInSkillAvailabilityRequestSchema
+    output: typeof SetBuiltInSkillAvailabilityResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.SetSelfEvolutionSkillAvailability
    */
   setSelfEvolutionSkillAvailability: {
-    methodKind: "unary";
-    input: typeof SetSelfEvolutionSkillAvailabilityRequestSchema;
-    output: typeof SetSelfEvolutionSkillAvailabilityResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SetSelfEvolutionSkillAvailabilityRequestSchema
+    output: typeof SetSelfEvolutionSkillAvailabilityResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.ListUserSkillBases
    */
   listUserSkillBases: {
-    methodKind: "unary";
-    input: typeof ListUserSkillBasesRequestSchema;
-    output: typeof ListUserSkillBasesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListUserSkillBasesRequestSchema
+    output: typeof ListUserSkillBasesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.AddUserSkillBase
    */
   addUserSkillBase: {
-    methodKind: "unary";
-    input: typeof AddUserSkillBaseRequestSchema;
-    output: typeof AddUserSkillBaseResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof AddUserSkillBaseRequestSchema
+    output: typeof AddUserSkillBaseResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.RemoveUserSkillBase
    */
   removeUserSkillBase: {
-    methodKind: "unary";
-    input: typeof RemoveUserSkillBaseRequestSchema;
-    output: typeof RemoveUserSkillBaseResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof RemoveUserSkillBaseRequestSchema
+    output: typeof RemoveUserSkillBaseResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.RescanUserSkillBase
    */
   rescanUserSkillBase: {
-    methodKind: "unary";
-    input: typeof RescanUserSkillBaseRequestSchema;
-    output: typeof RescanUserSkillBaseResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof RescanUserSkillBaseRequestSchema
+    output: typeof RescanUserSkillBaseResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.SetUserSkillBaseExcludedFolders
    */
   setUserSkillBaseExcludedFolders: {
-    methodKind: "unary";
-    input: typeof SetUserSkillBaseExcludedFoldersRequestSchema;
-    output: typeof SetUserSkillBaseExcludedFoldersResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SetUserSkillBaseExcludedFoldersRequestSchema
+    output: typeof SetUserSkillBaseExcludedFoldersResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.SkillGalleryService.SetUserSkillEnabled
    */
   setUserSkillEnabled: {
-    methodKind: "unary";
-    input: typeof SetUserSkillEnabledRequestSchema;
-    output: typeof SetUserSkillEnabledResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_skill_gallery, 0);
-
+    methodKind: "unary"
+    input: typeof SetUserSkillEnabledRequestSchema
+    output: typeof SetUserSkillEnabledResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_skill_gallery, 0)

@@ -6,6 +6,6 @@
  * Method used for proposal name correction
  */
 export enum PCode_Application_Contracts_Dto_CorrectionMethodDto {
-  SELECT = 'Select',
-  CUSTOM = 'Custom',
+  SELECT = "Select",
+  CUSTOM = "Custom",
 }

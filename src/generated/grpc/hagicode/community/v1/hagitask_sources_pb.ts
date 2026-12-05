@@ -2,28 +2,29 @@
 // @generated from file hagicode/community/v1/hagitask_sources.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/hagitask_sources.proto.
  */
-export const file_hagicode_community_v1_hagitask_sources: GenFile = /*@__PURE__*/
-  fileDesc("CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfc291cmNlcy5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIhwKGkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0ImMKG0xpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VMaXN0UmVzcG9uc2VEdG8iXAoYQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0EkAKBGJvZHkYASABKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0RHRvImYKGUFkZEhhZ2lUYXNrU291cmNlUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlT3BlcmF0aW9uUmVzcG9uc2VEdG8iegofU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkSRAoEYm9keRgCIAEoCzI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvIm0KIFNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9wZXJhdGlvblJlc3BvbnNlRHRvIjAKG1JlbW92ZUhhZ2lUYXNrU291cmNlUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkiaQocUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXNwb25zZRJJCgZyZXN1bHQYASABKAsyOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0byIfCh1SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVxdWVzdCJpCh5SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVzcG9uc2USRwoGcmVzdWx0GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvImYKIFVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0EkIKBGJvZHkYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8iagohVXBkYXRlSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlEkUKBnJlc3VsdBgBIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9yZGVyUmVzcG9uc2VEdG8iaQobSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSFAoHbWVzc2FnZRgCIAEoCUgAiAEBEhEKBHBhdGgYAyABKAlIAYgBAUIKCghfbWVzc2FnZUIHCgVfcGF0aCKJAgoRSGFnaVRhc2tTb3VyY2VEdG8SCgoCaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhEKBHBhdGgYAyABKAlIAIgBARITCgtzb3VyY2Vfa2luZBgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhEKCXJlbW92YWJsZRgGIAEoCBIOCgZzdGF0dXMYByABKAkSEgoKdGFza19jb3VudBgIIAEoBRIQCghwb3NpdGlvbhgJIAEoBRJHCgtkaWFnbm9zdGljcxgKIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZURpYWdub3N0aWNEdG9CBwoFX3BhdGgioQEKHUhhZ2lUYXNrU291cmNlTGlzdFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byL+AQoiSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoJc291cmNlX2lkGAIgASgJSACIAQESOAoGc291cmNlGAMgASgLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEhIKBWVycm9yGAQgASgJSAGIAQESRwoLZGlhZ25vc3RpY3MYBSADKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvQgwKCl9zb3VyY2VfaWRCCAoGX2Vycm9yImUKG0FkZEhhZ2lUYXNrU291cmNlUmVxdWVzdER0bxIRCgRwYXRoGAEgASgJSACIAQESGQoMZGlzcGxheV9uYW1lGAIgASgJSAGIAQFCBwoFX3BhdGhCDwoNX2Rpc3BsYXlfbmFtZSIyCh9IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvEg8KB2VuYWJsZWQYASABKAgipAEKIEhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byLTAQoeSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEjcKBWl0ZW1zGAMgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAQgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0b0IICgZfZXJyb3IiMwodSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8SEgoKc291cmNlX2lkcxgBIAMoCTK2BgoWSGFnaVRhc2tTb3VyY2VzU2VydmljZRJ8ChNMaXN0SGFnaVRhc2tTb3VyY2VzEjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0GjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJ2ChFBZGRIYWdpVGFza1NvdXJjZRIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRIYWdpVGFza1NvdXJjZVJlcXVlc3QaMC5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXNwb25zZRKLAQoYU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkEjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVzcG9uc2USfwoUUmVtb3ZlSGFnaVRhc2tTb3VyY2USMi5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlbW92ZUhhZ2lUYXNrU291cmNlUmVzcG9uc2UShQEKFlJlZnJlc2hIYWdpVGFza1NvdXJjZXMSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1JlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlEo4BChlVcGRhdGVIYWdpVGFza1NvdXJjZU9yZGVyEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXNwb25zZUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z");
+export const file_hagicode_community_v1_hagitask_sources: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfc291cmNlcy5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIhwKGkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0ImMKG0xpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VMaXN0UmVzcG9uc2VEdG8iXAoYQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0EkAKBGJvZHkYASABKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0RHRvImYKGUFkZEhhZ2lUYXNrU291cmNlUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlT3BlcmF0aW9uUmVzcG9uc2VEdG8iegofU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkSRAoEYm9keRgCIAEoCzI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvIm0KIFNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9wZXJhdGlvblJlc3BvbnNlRHRvIjAKG1JlbW92ZUhhZ2lUYXNrU291cmNlUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkiaQocUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXNwb25zZRJJCgZyZXN1bHQYASABKAsyOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0byIfCh1SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVxdWVzdCJpCh5SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVzcG9uc2USRwoGcmVzdWx0GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvImYKIFVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0EkIKBGJvZHkYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8iagohVXBkYXRlSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlEkUKBnJlc3VsdBgBIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9yZGVyUmVzcG9uc2VEdG8iaQobSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSFAoHbWVzc2FnZRgCIAEoCUgAiAEBEhEKBHBhdGgYAyABKAlIAYgBAUIKCghfbWVzc2FnZUIHCgVfcGF0aCKJAgoRSGFnaVRhc2tTb3VyY2VEdG8SCgoCaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhEKBHBhdGgYAyABKAlIAIgBARITCgtzb3VyY2Vfa2luZBgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhEKCXJlbW92YWJsZRgGIAEoCBIOCgZzdGF0dXMYByABKAkSEgoKdGFza19jb3VudBgIIAEoBRIQCghwb3NpdGlvbhgJIAEoBRJHCgtkaWFnbm9zdGljcxgKIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZURpYWdub3N0aWNEdG9CBwoFX3BhdGgioQEKHUhhZ2lUYXNrU291cmNlTGlzdFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byL+AQoiSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoJc291cmNlX2lkGAIgASgJSACIAQESOAoGc291cmNlGAMgASgLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEhIKBWVycm9yGAQgASgJSAGIAQESRwoLZGlhZ25vc3RpY3MYBSADKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvQgwKCl9zb3VyY2VfaWRCCAoGX2Vycm9yImUKG0FkZEhhZ2lUYXNrU291cmNlUmVxdWVzdER0bxIRCgRwYXRoGAEgASgJSACIAQESGQoMZGlzcGxheV9uYW1lGAIgASgJSAGIAQFCBwoFX3BhdGhCDwoNX2Rpc3BsYXlfbmFtZSIyCh9IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvEg8KB2VuYWJsZWQYASABKAgipAEKIEhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byLTAQoeSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEjcKBWl0ZW1zGAMgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAQgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0b0IICgZfZXJyb3IiMwodSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8SEgoKc291cmNlX2lkcxgBIAMoCTK2BgoWSGFnaVRhc2tTb3VyY2VzU2VydmljZRJ8ChNMaXN0SGFnaVRhc2tTb3VyY2VzEjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0GjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJ2ChFBZGRIYWdpVGFza1NvdXJjZRIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRIYWdpVGFza1NvdXJjZVJlcXVlc3QaMC5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXNwb25zZRKLAQoYU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkEjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVzcG9uc2USfwoUUmVtb3ZlSGFnaVRhc2tTb3VyY2USMi5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlbW92ZUhhZ2lUYXNrU291cmNlUmVzcG9uc2UShQEKFlJlZnJlc2hIYWdpVGFza1NvdXJjZXMSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1JlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlEo4BChlVcGRhdGVIYWdpVGFza1NvdXJjZU9yZGVyEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXNwb25zZUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z",
+  )
 
 /**
  * @generated from message hagicode.community.v1.ListHagiTaskSourcesRequest
  */
-export type ListHagiTaskSourcesRequest = Message<"hagicode.community.v1.ListHagiTaskSourcesRequest"> & {
-};
+export type ListHagiTaskSourcesRequest = Message<"hagicode.community.v1.ListHagiTaskSourcesRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.ListHagiTaskSourcesRequest.
  * Use `create(ListHagiTaskSourcesRequestSchema)` to create a new message.
  */
-export const ListHagiTaskSourcesRequestSchema: GenMessage<ListHagiTaskSourcesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 0);
+export const ListHagiTaskSourcesRequestSchema: GenMessage<ListHagiTaskSourcesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 0)
 
 /**
  * @generated from message hagicode.community.v1.ListHagiTaskSourcesResponse
@@ -32,15 +33,14 @@ export type ListHagiTaskSourcesResponse = Message<"hagicode.community.v1.ListHag
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceListResponseDto result = 1;
    */
-  result?: HagiTaskSourceListResponseDto | undefined;
-};
+  result?: HagiTaskSourceListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.ListHagiTaskSourcesResponse.
  * Use `create(ListHagiTaskSourcesResponseSchema)` to create a new message.
  */
-export const ListHagiTaskSourcesResponseSchema: GenMessage<ListHagiTaskSourcesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 1);
+export const ListHagiTaskSourcesResponseSchema: GenMessage<ListHagiTaskSourcesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 1)
 
 /**
  * @generated from message hagicode.community.v1.AddHagiTaskSourceRequest
@@ -49,15 +49,14 @@ export type AddHagiTaskSourceRequest = Message<"hagicode.community.v1.AddHagiTas
   /**
    * @generated from field: hagicode.community.v1.AddHagiTaskSourceRequestDto body = 1;
    */
-  body?: AddHagiTaskSourceRequestDto | undefined;
-};
+  body?: AddHagiTaskSourceRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddHagiTaskSourceRequest.
  * Use `create(AddHagiTaskSourceRequestSchema)` to create a new message.
  */
-export const AddHagiTaskSourceRequestSchema: GenMessage<AddHagiTaskSourceRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 2);
+export const AddHagiTaskSourceRequestSchema: GenMessage<AddHagiTaskSourceRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 2)
 
 /**
  * @generated from message hagicode.community.v1.AddHagiTaskSourceResponse
@@ -66,15 +65,14 @@ export type AddHagiTaskSourceResponse = Message<"hagicode.community.v1.AddHagiTa
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceOperationResponseDto result = 1;
    */
-  result?: HagiTaskSourceOperationResponseDto | undefined;
-};
+  result?: HagiTaskSourceOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddHagiTaskSourceResponse.
  * Use `create(AddHagiTaskSourceResponseSchema)` to create a new message.
  */
-export const AddHagiTaskSourceResponseSchema: GenMessage<AddHagiTaskSourceResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 3);
+export const AddHagiTaskSourceResponseSchema: GenMessage<AddHagiTaskSourceResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 3)
 
 /**
  * @generated from message hagicode.community.v1.SetHagiTaskSourceEnabledRequest
@@ -83,20 +81,19 @@ export type SetHagiTaskSourceEnabledRequest = Message<"hagicode.community.v1.Set
   /**
    * @generated from field: string source_id = 1;
    */
-  sourceId: string;
+  sourceId: string
 
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceEnabledRequestDto body = 2;
    */
-  body?: HagiTaskSourceEnabledRequestDto | undefined;
-};
+  body?: HagiTaskSourceEnabledRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetHagiTaskSourceEnabledRequest.
  * Use `create(SetHagiTaskSourceEnabledRequestSchema)` to create a new message.
  */
-export const SetHagiTaskSourceEnabledRequestSchema: GenMessage<SetHagiTaskSourceEnabledRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 4);
+export const SetHagiTaskSourceEnabledRequestSchema: GenMessage<SetHagiTaskSourceEnabledRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 4)
 
 /**
  * @generated from message hagicode.community.v1.SetHagiTaskSourceEnabledResponse
@@ -105,15 +102,14 @@ export type SetHagiTaskSourceEnabledResponse = Message<"hagicode.community.v1.Se
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceOperationResponseDto result = 1;
    */
-  result?: HagiTaskSourceOperationResponseDto | undefined;
-};
+  result?: HagiTaskSourceOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetHagiTaskSourceEnabledResponse.
  * Use `create(SetHagiTaskSourceEnabledResponseSchema)` to create a new message.
  */
-export const SetHagiTaskSourceEnabledResponseSchema: GenMessage<SetHagiTaskSourceEnabledResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 5);
+export const SetHagiTaskSourceEnabledResponseSchema: GenMessage<SetHagiTaskSourceEnabledResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 5)
 
 /**
  * @generated from message hagicode.community.v1.RemoveHagiTaskSourceRequest
@@ -122,15 +118,14 @@ export type RemoveHagiTaskSourceRequest = Message<"hagicode.community.v1.RemoveH
   /**
    * @generated from field: string source_id = 1;
    */
-  sourceId: string;
-};
+  sourceId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.RemoveHagiTaskSourceRequest.
  * Use `create(RemoveHagiTaskSourceRequestSchema)` to create a new message.
  */
-export const RemoveHagiTaskSourceRequestSchema: GenMessage<RemoveHagiTaskSourceRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 6);
+export const RemoveHagiTaskSourceRequestSchema: GenMessage<RemoveHagiTaskSourceRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 6)
 
 /**
  * @generated from message hagicode.community.v1.RemoveHagiTaskSourceResponse
@@ -139,28 +134,25 @@ export type RemoveHagiTaskSourceResponse = Message<"hagicode.community.v1.Remove
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceOperationResponseDto result = 1;
    */
-  result?: HagiTaskSourceOperationResponseDto | undefined;
-};
+  result?: HagiTaskSourceOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.RemoveHagiTaskSourceResponse.
  * Use `create(RemoveHagiTaskSourceResponseSchema)` to create a new message.
  */
-export const RemoveHagiTaskSourceResponseSchema: GenMessage<RemoveHagiTaskSourceResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 7);
+export const RemoveHagiTaskSourceResponseSchema: GenMessage<RemoveHagiTaskSourceResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 7)
 
 /**
  * @generated from message hagicode.community.v1.RefreshHagiTaskSourcesRequest
  */
-export type RefreshHagiTaskSourcesRequest = Message<"hagicode.community.v1.RefreshHagiTaskSourcesRequest"> & {
-};
+export type RefreshHagiTaskSourcesRequest = Message<"hagicode.community.v1.RefreshHagiTaskSourcesRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.RefreshHagiTaskSourcesRequest.
  * Use `create(RefreshHagiTaskSourcesRequestSchema)` to create a new message.
  */
-export const RefreshHagiTaskSourcesRequestSchema: GenMessage<RefreshHagiTaskSourcesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 8);
+export const RefreshHagiTaskSourcesRequestSchema: GenMessage<RefreshHagiTaskSourcesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 8)
 
 /**
  * @generated from message hagicode.community.v1.RefreshHagiTaskSourcesResponse
@@ -169,15 +161,14 @@ export type RefreshHagiTaskSourcesResponse = Message<"hagicode.community.v1.Refr
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceRefreshResponseDto result = 1;
    */
-  result?: HagiTaskSourceRefreshResponseDto | undefined;
-};
+  result?: HagiTaskSourceRefreshResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.RefreshHagiTaskSourcesResponse.
  * Use `create(RefreshHagiTaskSourcesResponseSchema)` to create a new message.
  */
-export const RefreshHagiTaskSourcesResponseSchema: GenMessage<RefreshHagiTaskSourcesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 9);
+export const RefreshHagiTaskSourcesResponseSchema: GenMessage<RefreshHagiTaskSourcesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 9)
 
 /**
  * @generated from message hagicode.community.v1.UpdateHagiTaskSourceOrderRequest
@@ -186,15 +177,14 @@ export type UpdateHagiTaskSourceOrderRequest = Message<"hagicode.community.v1.Up
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceOrderRequestDto body = 1;
    */
-  body?: HagiTaskSourceOrderRequestDto | undefined;
-};
+  body?: HagiTaskSourceOrderRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.UpdateHagiTaskSourceOrderRequest.
  * Use `create(UpdateHagiTaskSourceOrderRequestSchema)` to create a new message.
  */
-export const UpdateHagiTaskSourceOrderRequestSchema: GenMessage<UpdateHagiTaskSourceOrderRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 10);
+export const UpdateHagiTaskSourceOrderRequestSchema: GenMessage<UpdateHagiTaskSourceOrderRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 10)
 
 /**
  * @generated from message hagicode.community.v1.UpdateHagiTaskSourceOrderResponse
@@ -203,15 +193,14 @@ export type UpdateHagiTaskSourceOrderResponse = Message<"hagicode.community.v1.U
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceOrderResponseDto result = 1;
    */
-  result?: HagiTaskSourceOrderResponseDto | undefined;
-};
+  result?: HagiTaskSourceOrderResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.UpdateHagiTaskSourceOrderResponse.
  * Use `create(UpdateHagiTaskSourceOrderResponseSchema)` to create a new message.
  */
-export const UpdateHagiTaskSourceOrderResponseSchema: GenMessage<UpdateHagiTaskSourceOrderResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 11);
+export const UpdateHagiTaskSourceOrderResponseSchema: GenMessage<UpdateHagiTaskSourceOrderResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 11)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceDiagnosticDto
@@ -220,25 +209,24 @@ export type HagiTaskSourceDiagnosticDto = Message<"hagicode.community.v1.HagiTas
   /**
    * @generated from field: string code = 1;
    */
-  code: string;
+  code: string
 
   /**
    * @generated from field: optional string message = 2;
    */
-  message?: string | undefined;
+  message?: string | undefined
 
   /**
    * @generated from field: optional string path = 3;
    */
-  path?: string | undefined;
-};
+  path?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceDiagnosticDto.
  * Use `create(HagiTaskSourceDiagnosticDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceDiagnosticDtoSchema: GenMessage<HagiTaskSourceDiagnosticDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 12);
+export const HagiTaskSourceDiagnosticDtoSchema: GenMessage<HagiTaskSourceDiagnosticDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 12)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceDto
@@ -247,60 +235,59 @@ export type HagiTaskSourceDto = Message<"hagicode.community.v1.HagiTaskSourceDto
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: optional string path = 3;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: string source_kind = 4;
    */
-  sourceKind: string;
+  sourceKind: string
 
   /**
    * @generated from field: bool enabled = 5;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: bool removable = 6;
    */
-  removable: boolean;
+  removable: boolean
 
   /**
    * @generated from field: string status = 7;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: int32 task_count = 8;
    */
-  taskCount: number;
+  taskCount: number
 
   /**
    * @generated from field: int32 position = 9;
    */
-  position: number;
+  position: number
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDiagnosticDto diagnostics = 10;
    */
-  diagnostics: HagiTaskSourceDiagnosticDto[];
-};
+  diagnostics: HagiTaskSourceDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceDto.
  * Use `create(HagiTaskSourceDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceDtoSchema: GenMessage<HagiTaskSourceDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 13);
+export const HagiTaskSourceDtoSchema: GenMessage<HagiTaskSourceDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 13)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceListResponseDto
@@ -309,20 +296,19 @@ export type HagiTaskSourceListResponseDto = Message<"hagicode.community.v1.HagiT
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDto items = 1;
    */
-  items: HagiTaskSourceDto[];
+  items: HagiTaskSourceDto[]
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDiagnosticDto diagnostics = 2;
    */
-  diagnostics: HagiTaskSourceDiagnosticDto[];
-};
+  diagnostics: HagiTaskSourceDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceListResponseDto.
  * Use `create(HagiTaskSourceListResponseDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceListResponseDtoSchema: GenMessage<HagiTaskSourceListResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 14);
+export const HagiTaskSourceListResponseDtoSchema: GenMessage<HagiTaskSourceListResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 14)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceOperationResponseDto
@@ -331,35 +317,34 @@ export type HagiTaskSourceOperationResponseDto = Message<"hagicode.community.v1.
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string source_id = 2;
    */
-  sourceId?: string | undefined;
+  sourceId?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.HagiTaskSourceDto source = 3;
    */
-  source?: HagiTaskSourceDto | undefined;
+  source?: HagiTaskSourceDto | undefined
 
   /**
    * @generated from field: optional string error = 4;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDiagnosticDto diagnostics = 5;
    */
-  diagnostics: HagiTaskSourceDiagnosticDto[];
-};
+  diagnostics: HagiTaskSourceDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceOperationResponseDto.
  * Use `create(HagiTaskSourceOperationResponseDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceOperationResponseDtoSchema: GenMessage<HagiTaskSourceOperationResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 15);
+export const HagiTaskSourceOperationResponseDtoSchema: GenMessage<HagiTaskSourceOperationResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 15)
 
 /**
  * @generated from message hagicode.community.v1.AddHagiTaskSourceRequestDto
@@ -368,20 +353,19 @@ export type AddHagiTaskSourceRequestDto = Message<"hagicode.community.v1.AddHagi
   /**
    * @generated from field: optional string path = 1;
    */
-  path?: string | undefined;
+  path?: string | undefined
 
   /**
    * @generated from field: optional string display_name = 2;
    */
-  displayName?: string | undefined;
-};
+  displayName?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.AddHagiTaskSourceRequestDto.
  * Use `create(AddHagiTaskSourceRequestDtoSchema)` to create a new message.
  */
-export const AddHagiTaskSourceRequestDtoSchema: GenMessage<AddHagiTaskSourceRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 16);
+export const AddHagiTaskSourceRequestDtoSchema: GenMessage<AddHagiTaskSourceRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 16)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceEnabledRequestDto
@@ -390,15 +374,14 @@ export type HagiTaskSourceEnabledRequestDto = Message<"hagicode.community.v1.Hag
   /**
    * @generated from field: bool enabled = 1;
    */
-  enabled: boolean;
-};
+  enabled: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceEnabledRequestDto.
  * Use `create(HagiTaskSourceEnabledRequestDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceEnabledRequestDtoSchema: GenMessage<HagiTaskSourceEnabledRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 17);
+export const HagiTaskSourceEnabledRequestDtoSchema: GenMessage<HagiTaskSourceEnabledRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 17)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceRefreshResponseDto
@@ -407,20 +390,19 @@ export type HagiTaskSourceRefreshResponseDto = Message<"hagicode.community.v1.Ha
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDto items = 1;
    */
-  items: HagiTaskSourceDto[];
+  items: HagiTaskSourceDto[]
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDiagnosticDto diagnostics = 2;
    */
-  diagnostics: HagiTaskSourceDiagnosticDto[];
-};
+  diagnostics: HagiTaskSourceDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceRefreshResponseDto.
  * Use `create(HagiTaskSourceRefreshResponseDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceRefreshResponseDtoSchema: GenMessage<HagiTaskSourceRefreshResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 18);
+export const HagiTaskSourceRefreshResponseDtoSchema: GenMessage<HagiTaskSourceRefreshResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 18)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceOrderResponseDto
@@ -429,30 +411,29 @@ export type HagiTaskSourceOrderResponseDto = Message<"hagicode.community.v1.Hagi
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string error = 2;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDto items = 3;
    */
-  items: HagiTaskSourceDto[];
+  items: HagiTaskSourceDto[]
 
   /**
    * @generated from field: repeated hagicode.community.v1.HagiTaskSourceDiagnosticDto diagnostics = 4;
    */
-  diagnostics: HagiTaskSourceDiagnosticDto[];
-};
+  diagnostics: HagiTaskSourceDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceOrderResponseDto.
  * Use `create(HagiTaskSourceOrderResponseDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceOrderResponseDtoSchema: GenMessage<HagiTaskSourceOrderResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 19);
+export const HagiTaskSourceOrderResponseDtoSchema: GenMessage<HagiTaskSourceOrderResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 19)
 
 /**
  * @generated from message hagicode.community.v1.HagiTaskSourceOrderRequestDto
@@ -461,15 +442,14 @@ export type HagiTaskSourceOrderRequestDto = Message<"hagicode.community.v1.HagiT
   /**
    * @generated from field: repeated string source_ids = 1;
    */
-  sourceIds: string[];
-};
+  sourceIds: string[]
+}
 
 /**
  * Describes the message hagicode.community.v1.HagiTaskSourceOrderRequestDto.
  * Use `create(HagiTaskSourceOrderRequestDtoSchema)` to create a new message.
  */
-export const HagiTaskSourceOrderRequestDtoSchema: GenMessage<HagiTaskSourceOrderRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_hagitask_sources, 20);
+export const HagiTaskSourceOrderRequestDtoSchema: GenMessage<HagiTaskSourceOrderRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_hagitask_sources, 20)
 
 /**
  * @generated from service hagicode.community.v1.HagiTaskSourcesService
@@ -479,50 +459,48 @@ export const HagiTaskSourcesService: GenService<{
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.ListHagiTaskSources
    */
   listHagiTaskSources: {
-    methodKind: "unary";
-    input: typeof ListHagiTaskSourcesRequestSchema;
-    output: typeof ListHagiTaskSourcesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListHagiTaskSourcesRequestSchema
+    output: typeof ListHagiTaskSourcesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.AddHagiTaskSource
    */
   addHagiTaskSource: {
-    methodKind: "unary";
-    input: typeof AddHagiTaskSourceRequestSchema;
-    output: typeof AddHagiTaskSourceResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof AddHagiTaskSourceRequestSchema
+    output: typeof AddHagiTaskSourceResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.SetHagiTaskSourceEnabled
    */
   setHagiTaskSourceEnabled: {
-    methodKind: "unary";
-    input: typeof SetHagiTaskSourceEnabledRequestSchema;
-    output: typeof SetHagiTaskSourceEnabledResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SetHagiTaskSourceEnabledRequestSchema
+    output: typeof SetHagiTaskSourceEnabledResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.RemoveHagiTaskSource
    */
   removeHagiTaskSource: {
-    methodKind: "unary";
-    input: typeof RemoveHagiTaskSourceRequestSchema;
-    output: typeof RemoveHagiTaskSourceResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof RemoveHagiTaskSourceRequestSchema
+    output: typeof RemoveHagiTaskSourceResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.RefreshHagiTaskSources
    */
   refreshHagiTaskSources: {
-    methodKind: "unary";
-    input: typeof RefreshHagiTaskSourcesRequestSchema;
-    output: typeof RefreshHagiTaskSourcesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof RefreshHagiTaskSourcesRequestSchema
+    output: typeof RefreshHagiTaskSourcesResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.UpdateHagiTaskSourceOrder
    */
   updateHagiTaskSourceOrder: {
-    methodKind: "unary";
-    input: typeof UpdateHagiTaskSourceOrderRequestSchema;
-    output: typeof UpdateHagiTaskSourceOrderResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_hagitask_sources, 0);
-
+    methodKind: "unary"
+    input: typeof UpdateHagiTaskSourceOrderRequestSchema
+    output: typeof UpdateHagiTaskSourceOrderResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_hagitask_sources, 0)

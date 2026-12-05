@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_OpenSpecFileResponseDto = {
-  content: string;
-  isArchived: boolean;
-  archivedDate: string;
-};
-
+  content: string
+  isArchived: boolean
+  archivedDate: string
+}

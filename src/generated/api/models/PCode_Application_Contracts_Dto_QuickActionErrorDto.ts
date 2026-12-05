@@ -16,25 +16,24 @@ export type PCode_Application_Contracts_Dto_QuickActionErrorDto = {
    * - TIMEOUT: Command execution exceeded timeout limit
    * - INVALID_WORKING_DIR: Working directory validation failed
    */
-  code: string;
+  code: string
   /**
    * Human-readable error message
    * Safe to display to end users
    */
-  message: string;
+  message: string
   /**
    * Additional error details
    * May contain stack traces, inner errors, etc.
    * Should not be displayed to end users in production
    */
-  details?: any;
+  details?: any
   /**
    * ISO 8601 timestamp when the error occurred
    */
-  timestamp: string;
+  timestamp: string
   /**
    * The correlation ID for tracking this error
    */
-  correlationId: string;
-};
-
+  correlationId: string
+}

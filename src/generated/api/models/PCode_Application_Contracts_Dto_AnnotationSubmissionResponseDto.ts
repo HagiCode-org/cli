@@ -9,14 +9,13 @@ export type PCode_Application_Contracts_Dto_AnnotationSubmissionResponseDto = {
   /**
    * Success message
    */
-  message: string;
+  message: string
   /**
    * Number of annotations submitted
    */
-  annotationCount?: number;
+  annotationCount?: number
   /**
    * Number of files included
    */
-  fileCount?: number;
-};
-
+  fileCount?: number
+}

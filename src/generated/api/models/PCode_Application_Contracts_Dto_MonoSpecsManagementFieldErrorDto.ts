@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_MonoSpecsManagementFieldErrorDto = {
-  field?: string | null;
-  code?: string | null;
-  message?: string | null;
-};
-
+  field?: string | null
+  code?: string | null
+  message?: string | null
+}

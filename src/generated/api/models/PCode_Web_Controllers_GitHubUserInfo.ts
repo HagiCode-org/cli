@@ -6,9 +6,8 @@
  * GitHub user information
  */
 export type PCode_Web_Controllers_GitHubUserInfo = {
-  login?: string | null;
-  name?: string | null;
-  avatarUrl?: string | null;
-  email?: string | null;
-};
-
+  login?: string | null
+  name?: string | null
+  avatarUrl?: string | null
+  email?: string | null
+}

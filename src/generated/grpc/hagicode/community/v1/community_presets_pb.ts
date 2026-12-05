@@ -2,30 +2,32 @@
 // @generated from file hagicode/community/v1/community_presets.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/community/v1/community_presets.proto.
  */
-export const file_hagicode_community_v1_community_presets: GenFile = /*@__PURE__*/
-  fileDesc("Ci1oYWdpY29kZS9jb21tdW5pdHkvdjEvY29tbXVuaXR5X3ByZXNldHMucHJvdG8SFWhhZ2ljb2RlLmNvbW11bml0eS52MSIdChtMaXN0Q29tbXVuaXR5UHJlc2V0c1JlcXVlc3QiYwocTGlzdENvbW11bml0eVByZXNldHNSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxIYWdpVGFza0xpc3RSZXNwb25zZUR0byJmCh1JbnN0YWxsQ29tbXVuaXR5UHJlc2V0UmVxdWVzdBJFCgRib2R5GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eVByZXNldEluc3RhbGxSZXF1ZXN0RHRvImwKHkluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXNwb25zZRJKCgZyZXN1bHQYASABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0T3BlcmF0aW9uUmVzcG9uc2VEdG8ifAogU2V0Q29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3QSEQoJcHJlc2V0X2lkGAEgASgJEkUKBGJvZHkYAiABKAsyNy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3REdG8ibwohU2V0Q29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlc3BvbnNlEkoKBnJlc3VsdBgBIAEoCzI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRPcGVyYXRpb25SZXNwb25zZUR0byI0Ch9Vbmluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXF1ZXN0EhEKCXByZXNldF9pZBgBIAEoCSJuCiBVbmluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXNwb25zZRJKCgZyZXN1bHQYASABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0T3BlcmF0aW9uUmVzcG9uc2VEdG8iIAoeUmVmcmVzaENvbW11bml0eVByZXNldHNSZXF1ZXN0IiEKH1JlZnJlc2hDb21tdW5pdHlQcmVzZXRzUmVzcG9uc2UihwEKFkNvbW11bml0eVByZXNldFJpc2tEdG8SGQoRZGVjbGFyZXNfY29tbWFuZHMYASABKAgSFwoPZGVjbGFyZXNfc2tpbGxzGAIgASgIEhYKDmRlY2xhcmVzX2hvb2tzGAMgASgIEiEKGWRlY2xhcmVzX2NsaV9yZXF1aXJlbWVudHMYBCABKAgi2QQKGExvY2FsSGFnaVRhc2tMaXN0SXRlbUR0bxIRCglwcmVzZXRfaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEg8KB3ZlcnNpb24YAyABKAkSEwoLc291cmNlX2tpbmQYBCABKAkSGQoRaW5zdGFsbGF0aW9uX2tpbmQYBSABKAkSFwoPbWFuYWdlbWVudF9raW5kGAYgASgJEiAKGGlzX3Nlc3Npb25fY3JlYXRpb25fb25seRgHIAEoCBIPCgdlbmFibGVkGAggASgIEhQKDGlzX3JlbW92YWJsZRgJIAEoCBIRCglwdWJsaXNoZXIYCiABKAkSHQoQc291cmNlX3JlZmVyZW5jZRgLIAEoCUgAiAEBEhsKDmFyY2hpdmVfc2hhMjU2GAwgASgJSAGIAQESNAoQaW5zdGFsbGVkX2F0X3V0YxgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoScmVsYXRpdmVfZGlyZWN0b3J5GA4gASgJEhgKC2Rlc2NyaXB0aW9uGA8gASgJSAKIAQESPAoFcmlza3MYECABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0Umlza0R0bxIWCglzb3VyY2VfaWQYESABKAlIA4gBARIRCgRpY29uGBIgASgJSASIAQFCEwoRX3NvdXJjZV9yZWZlcmVuY2VCEQoPX2FyY2hpdmVfc2hhMjU2Qg4KDF9kZXNjcmlwdGlvbkIMCgpfc291cmNlX2lkQgcKBV9pY29uIloKHVByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSDwoHbWVzc2FnZRgCIAEoCRIRCgRwYXRoGAMgASgJSACIAQFCBwoFX3BhdGgiqQEKHExvY2FsSGFnaVRhc2tMaXN0UmVzcG9uc2VEdG8SPgoFaXRlbXMYASADKAsyLy5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxIYWdpVGFza0xpc3RJdGVtRHRvEkkKC2RpYWdub3N0aWNzGAIgAygLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvIqwDCh5Db21tdW5pdHlQcmVzZXRJbnN0YWxsYXRpb25EdG8SEQoJcHJlc2V0X2lkGAEgASgJEhYKCW5hbWVzcGFjZRgCIAEoCUgAiAEBEg8KB3ZlcnNpb24YAyABKAkSEQoJcHVibGlzaGVyGAQgASgJEh0KEHNvdXJjZV9yZWZlcmVuY2UYBSABKAlIAYgBARIWCg5hcmNoaXZlX3NoYTI1NhgGIAEoCRI0ChBpbnN0YWxsZWRfYXRfdXRjGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIaChJyZWxhdGl2ZV9kaXJlY3RvcnkYCCABKAkSDwoHZW5hYmxlZBgJIAEoCBI8CgVyaXNrcxgKIAEoCzItLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRSaXNrRHRvEhYKCXNvdXJjZV9pZBgLIAEoCUgCiAEBEhEKBGljb24YDCABKAlIA4gBAUIMCgpfbmFtZXNwYWNlQhMKEV9zb3VyY2VfcmVmZXJlbmNlQgwKCl9zb3VyY2VfaWRCBwoFX2ljb24ilAIKI0NvbW11bml0eVByZXNldE9wZXJhdGlvblJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIWCglwcmVzZXRfaWQYAiABKAlIAIgBARISCgVlcnJvchgDIAEoCUgBiAEBEksKDGluc3RhbGxhdGlvbhgEIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRJbnN0YWxsYXRpb25EdG8SSQoLZGlhZ25vc3RpY3MYBSADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CDAoKX3ByZXNldF9pZEIICgZfZXJyb3IisgIKIENvbW11bml0eVByZXNldEluc3RhbGxSZXF1ZXN0RHRvEhYKDmFyY2hpdmVfYmFzZTY0GAEgASgJEh8KEmV4cGVjdGVkX3ByZXNldF9pZBgCIAEoCUgAiAEBEh0KEGV4cGVjdGVkX3ZlcnNpb24YAyABKAlIAYgBARIcCg9leHBlY3RlZF9zaGEyNTYYBCABKAlIAogBARIWCglwdWJsaXNoZXIYBSABKAlIA4gBARIdChBzb3VyY2VfcmVmZXJlbmNlGAYgASgJSASIAQFCFQoTX2V4cGVjdGVkX3ByZXNldF9pZEITChFfZXhwZWN0ZWRfdmVyc2lvbkISChBfZXhwZWN0ZWRfc2hhMjU2QgwKCl9wdWJsaXNoZXJCEwoRX3NvdXJjZV9yZWZlcmVuY2UiMwogQ29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3REdG8SDwoHZW5hYmxlZBgBIAEoCDLMBQoXQ29tbXVuaXR5UHJlc2V0c1NlcnZpY2USfwoUTGlzdENvbW11bml0eVByZXNldHMSMi5oYWdpY29kZS5jb21tdW5pdHkudjEuTGlzdENvbW11bml0eVByZXNldHNSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RDb21tdW5pdHlQcmVzZXRzUmVzcG9uc2UShQEKFkluc3RhbGxDb21tdW5pdHlQcmVzZXQSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eVByZXNldFJlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eVByZXNldFJlc3BvbnNlEo4BChlTZXRDb21tdW5pdHlQcmVzZXRFbmFibGVkEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldENvbW11bml0eVByZXNldEVuYWJsZWRSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldENvbW11bml0eVByZXNldEVuYWJsZWRSZXNwb25zZRKLAQoYVW5pbnN0YWxsQ29tbXVuaXR5UHJlc2V0EjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVuaW5zdGFsbENvbW11bml0eVByZXNldFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuVW5pbnN0YWxsQ29tbXVuaXR5UHJlc2V0UmVzcG9uc2USiAEKF1JlZnJlc2hDb21tdW5pdHlQcmVzZXRzEjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlZnJlc2hDb21tdW5pdHlQcmVzZXRzUmVxdWVzdBo2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZWZyZXNoQ29tbXVuaXR5UHJlc2V0c1Jlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+export const file_hagicode_community_v1_community_presets: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ci1oYWdpY29kZS9jb21tdW5pdHkvdjEvY29tbXVuaXR5X3ByZXNldHMucHJvdG8SFWhhZ2ljb2RlLmNvbW11bml0eS52MSIdChtMaXN0Q29tbXVuaXR5UHJlc2V0c1JlcXVlc3QiYwocTGlzdENvbW11bml0eVByZXNldHNSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxIYWdpVGFza0xpc3RSZXNwb25zZUR0byJmCh1JbnN0YWxsQ29tbXVuaXR5UHJlc2V0UmVxdWVzdBJFCgRib2R5GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkNvbW11bml0eVByZXNldEluc3RhbGxSZXF1ZXN0RHRvImwKHkluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXNwb25zZRJKCgZyZXN1bHQYASABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0T3BlcmF0aW9uUmVzcG9uc2VEdG8ifAogU2V0Q29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3QSEQoJcHJlc2V0X2lkGAEgASgJEkUKBGJvZHkYAiABKAsyNy5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3REdG8ibwohU2V0Q29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlc3BvbnNlEkoKBnJlc3VsdBgBIAEoCzI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRPcGVyYXRpb25SZXNwb25zZUR0byI0Ch9Vbmluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXF1ZXN0EhEKCXByZXNldF9pZBgBIAEoCSJuCiBVbmluc3RhbGxDb21tdW5pdHlQcmVzZXRSZXNwb25zZRJKCgZyZXN1bHQYASABKAsyOi5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0T3BlcmF0aW9uUmVzcG9uc2VEdG8iIAoeUmVmcmVzaENvbW11bml0eVByZXNldHNSZXF1ZXN0IiEKH1JlZnJlc2hDb21tdW5pdHlQcmVzZXRzUmVzcG9uc2UihwEKFkNvbW11bml0eVByZXNldFJpc2tEdG8SGQoRZGVjbGFyZXNfY29tbWFuZHMYASABKAgSFwoPZGVjbGFyZXNfc2tpbGxzGAIgASgIEhYKDmRlY2xhcmVzX2hvb2tzGAMgASgIEiEKGWRlY2xhcmVzX2NsaV9yZXF1aXJlbWVudHMYBCABKAgi2QQKGExvY2FsSGFnaVRhc2tMaXN0SXRlbUR0bxIRCglwcmVzZXRfaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEg8KB3ZlcnNpb24YAyABKAkSEwoLc291cmNlX2tpbmQYBCABKAkSGQoRaW5zdGFsbGF0aW9uX2tpbmQYBSABKAkSFwoPbWFuYWdlbWVudF9raW5kGAYgASgJEiAKGGlzX3Nlc3Npb25fY3JlYXRpb25fb25seRgHIAEoCBIPCgdlbmFibGVkGAggASgIEhQKDGlzX3JlbW92YWJsZRgJIAEoCBIRCglwdWJsaXNoZXIYCiABKAkSHQoQc291cmNlX3JlZmVyZW5jZRgLIAEoCUgAiAEBEhsKDmFyY2hpdmVfc2hhMjU2GAwgASgJSAGIAQESNAoQaW5zdGFsbGVkX2F0X3V0YxgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoScmVsYXRpdmVfZGlyZWN0b3J5GA4gASgJEhgKC2Rlc2NyaXB0aW9uGA8gASgJSAKIAQESPAoFcmlza3MYECABKAsyLS5oYWdpY29kZS5jb21tdW5pdHkudjEuQ29tbXVuaXR5UHJlc2V0Umlza0R0bxIWCglzb3VyY2VfaWQYESABKAlIA4gBARIRCgRpY29uGBIgASgJSASIAQFCEwoRX3NvdXJjZV9yZWZlcmVuY2VCEQoPX2FyY2hpdmVfc2hhMjU2Qg4KDF9kZXNjcmlwdGlvbkIMCgpfc291cmNlX2lkQgcKBV9pY29uIloKHVByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSDwoHbWVzc2FnZRgCIAEoCRIRCgRwYXRoGAMgASgJSACIAQFCBwoFX3BhdGgiqQEKHExvY2FsSGFnaVRhc2tMaXN0UmVzcG9uc2VEdG8SPgoFaXRlbXMYASADKAsyLy5oYWdpY29kZS5jb21tdW5pdHkudjEuTG9jYWxIYWdpVGFza0xpc3RJdGVtRHRvEkkKC2RpYWdub3N0aWNzGAIgAygLMjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlByZXNldFRhc2tQbHVnaW5EaWFnbm9zdGljRHRvIqwDCh5Db21tdW5pdHlQcmVzZXRJbnN0YWxsYXRpb25EdG8SEQoJcHJlc2V0X2lkGAEgASgJEhYKCW5hbWVzcGFjZRgCIAEoCUgAiAEBEg8KB3ZlcnNpb24YAyABKAkSEQoJcHVibGlzaGVyGAQgASgJEh0KEHNvdXJjZV9yZWZlcmVuY2UYBSABKAlIAYgBARIWCg5hcmNoaXZlX3NoYTI1NhgGIAEoCRI0ChBpbnN0YWxsZWRfYXRfdXRjGAcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIaChJyZWxhdGl2ZV9kaXJlY3RvcnkYCCABKAkSDwoHZW5hYmxlZBgJIAEoCBI8CgVyaXNrcxgKIAEoCzItLmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRSaXNrRHRvEhYKCXNvdXJjZV9pZBgLIAEoCUgCiAEBEhEKBGljb24YDCABKAlIA4gBAUIMCgpfbmFtZXNwYWNlQhMKEV9zb3VyY2VfcmVmZXJlbmNlQgwKCl9zb3VyY2VfaWRCBwoFX2ljb24ilAIKI0NvbW11bml0eVByZXNldE9wZXJhdGlvblJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBIWCglwcmVzZXRfaWQYAiABKAlIAIgBARISCgVlcnJvchgDIAEoCUgBiAEBEksKDGluc3RhbGxhdGlvbhgEIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Db21tdW5pdHlQcmVzZXRJbnN0YWxsYXRpb25EdG8SSQoLZGlhZ25vc3RpY3MYBSADKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUHJlc2V0VGFza1BsdWdpbkRpYWdub3N0aWNEdG9CDAoKX3ByZXNldF9pZEIICgZfZXJyb3IisgIKIENvbW11bml0eVByZXNldEluc3RhbGxSZXF1ZXN0RHRvEhYKDmFyY2hpdmVfYmFzZTY0GAEgASgJEh8KEmV4cGVjdGVkX3ByZXNldF9pZBgCIAEoCUgAiAEBEh0KEGV4cGVjdGVkX3ZlcnNpb24YAyABKAlIAYgBARIcCg9leHBlY3RlZF9zaGEyNTYYBCABKAlIAogBARIWCglwdWJsaXNoZXIYBSABKAlIA4gBARIdChBzb3VyY2VfcmVmZXJlbmNlGAYgASgJSASIAQFCFQoTX2V4cGVjdGVkX3ByZXNldF9pZEITChFfZXhwZWN0ZWRfdmVyc2lvbkISChBfZXhwZWN0ZWRfc2hhMjU2QgwKCl9wdWJsaXNoZXJCEwoRX3NvdXJjZV9yZWZlcmVuY2UiMwogQ29tbXVuaXR5UHJlc2V0RW5hYmxlZFJlcXVlc3REdG8SDwoHZW5hYmxlZBgBIAEoCDLMBQoXQ29tbXVuaXR5UHJlc2V0c1NlcnZpY2USfwoUTGlzdENvbW11bml0eVByZXNldHMSMi5oYWdpY29kZS5jb21tdW5pdHkudjEuTGlzdENvbW11bml0eVByZXNldHNSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RDb21tdW5pdHlQcmVzZXRzUmVzcG9uc2UShQEKFkluc3RhbGxDb21tdW5pdHlQcmVzZXQSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eVByZXNldFJlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuSW5zdGFsbENvbW11bml0eVByZXNldFJlc3BvbnNlEo4BChlTZXRDb21tdW5pdHlQcmVzZXRFbmFibGVkEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldENvbW11bml0eVByZXNldEVuYWJsZWRSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldENvbW11bml0eVByZXNldEVuYWJsZWRSZXNwb25zZRKLAQoYVW5pbnN0YWxsQ29tbXVuaXR5UHJlc2V0EjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVuaW5zdGFsbENvbW11bml0eVByZXNldFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuVW5pbnN0YWxsQ29tbXVuaXR5UHJlc2V0UmVzcG9uc2USiAEKF1JlZnJlc2hDb21tdW5pdHlQcmVzZXRzEjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlZnJlc2hDb21tdW5pdHlQcmVzZXRzUmVxdWVzdBo2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZWZyZXNoQ29tbXVuaXR5UHJlc2V0c1Jlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.community.v1.ListCommunityPresetsRequest
  */
-export type ListCommunityPresetsRequest = Message<"hagicode.community.v1.ListCommunityPresetsRequest"> & {
-};
+export type ListCommunityPresetsRequest = Message<"hagicode.community.v1.ListCommunityPresetsRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.ListCommunityPresetsRequest.
  * Use `create(ListCommunityPresetsRequestSchema)` to create a new message.
  */
-export const ListCommunityPresetsRequestSchema: GenMessage<ListCommunityPresetsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 0);
+export const ListCommunityPresetsRequestSchema: GenMessage<ListCommunityPresetsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 0)
 
 /**
  * @generated from message hagicode.community.v1.ListCommunityPresetsResponse
@@ -34,15 +36,14 @@ export type ListCommunityPresetsResponse = Message<"hagicode.community.v1.ListCo
   /**
    * @generated from field: hagicode.community.v1.LocalHagiTaskListResponseDto result = 1;
    */
-  result?: LocalHagiTaskListResponseDto | undefined;
-};
+  result?: LocalHagiTaskListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.ListCommunityPresetsResponse.
  * Use `create(ListCommunityPresetsResponseSchema)` to create a new message.
  */
-export const ListCommunityPresetsResponseSchema: GenMessage<ListCommunityPresetsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 1);
+export const ListCommunityPresetsResponseSchema: GenMessage<ListCommunityPresetsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 1)
 
 /**
  * @generated from message hagicode.community.v1.InstallCommunityPresetRequest
@@ -51,15 +52,14 @@ export type InstallCommunityPresetRequest = Message<"hagicode.community.v1.Insta
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetInstallRequestDto body = 1;
    */
-  body?: CommunityPresetInstallRequestDto | undefined;
-};
+  body?: CommunityPresetInstallRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.InstallCommunityPresetRequest.
  * Use `create(InstallCommunityPresetRequestSchema)` to create a new message.
  */
-export const InstallCommunityPresetRequestSchema: GenMessage<InstallCommunityPresetRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 2);
+export const InstallCommunityPresetRequestSchema: GenMessage<InstallCommunityPresetRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 2)
 
 /**
  * @generated from message hagicode.community.v1.InstallCommunityPresetResponse
@@ -68,15 +68,14 @@ export type InstallCommunityPresetResponse = Message<"hagicode.community.v1.Inst
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetOperationResponseDto result = 1;
    */
-  result?: CommunityPresetOperationResponseDto | undefined;
-};
+  result?: CommunityPresetOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.InstallCommunityPresetResponse.
  * Use `create(InstallCommunityPresetResponseSchema)` to create a new message.
  */
-export const InstallCommunityPresetResponseSchema: GenMessage<InstallCommunityPresetResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 3);
+export const InstallCommunityPresetResponseSchema: GenMessage<InstallCommunityPresetResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 3)
 
 /**
  * @generated from message hagicode.community.v1.SetCommunityPresetEnabledRequest
@@ -85,20 +84,19 @@ export type SetCommunityPresetEnabledRequest = Message<"hagicode.community.v1.Se
   /**
    * @generated from field: string preset_id = 1;
    */
-  presetId: string;
+  presetId: string
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetEnabledRequestDto body = 2;
    */
-  body?: CommunityPresetEnabledRequestDto | undefined;
-};
+  body?: CommunityPresetEnabledRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetCommunityPresetEnabledRequest.
  * Use `create(SetCommunityPresetEnabledRequestSchema)` to create a new message.
  */
-export const SetCommunityPresetEnabledRequestSchema: GenMessage<SetCommunityPresetEnabledRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 4);
+export const SetCommunityPresetEnabledRequestSchema: GenMessage<SetCommunityPresetEnabledRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 4)
 
 /**
  * @generated from message hagicode.community.v1.SetCommunityPresetEnabledResponse
@@ -107,15 +105,14 @@ export type SetCommunityPresetEnabledResponse = Message<"hagicode.community.v1.S
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetOperationResponseDto result = 1;
    */
-  result?: CommunityPresetOperationResponseDto | undefined;
-};
+  result?: CommunityPresetOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.SetCommunityPresetEnabledResponse.
  * Use `create(SetCommunityPresetEnabledResponseSchema)` to create a new message.
  */
-export const SetCommunityPresetEnabledResponseSchema: GenMessage<SetCommunityPresetEnabledResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 5);
+export const SetCommunityPresetEnabledResponseSchema: GenMessage<SetCommunityPresetEnabledResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 5)
 
 /**
  * @generated from message hagicode.community.v1.UninstallCommunityPresetRequest
@@ -124,15 +121,14 @@ export type UninstallCommunityPresetRequest = Message<"hagicode.community.v1.Uni
   /**
    * @generated from field: string preset_id = 1;
    */
-  presetId: string;
-};
+  presetId: string
+}
 
 /**
  * Describes the message hagicode.community.v1.UninstallCommunityPresetRequest.
  * Use `create(UninstallCommunityPresetRequestSchema)` to create a new message.
  */
-export const UninstallCommunityPresetRequestSchema: GenMessage<UninstallCommunityPresetRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 6);
+export const UninstallCommunityPresetRequestSchema: GenMessage<UninstallCommunityPresetRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 6)
 
 /**
  * @generated from message hagicode.community.v1.UninstallCommunityPresetResponse
@@ -141,41 +137,36 @@ export type UninstallCommunityPresetResponse = Message<"hagicode.community.v1.Un
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetOperationResponseDto result = 1;
    */
-  result?: CommunityPresetOperationResponseDto | undefined;
-};
+  result?: CommunityPresetOperationResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.UninstallCommunityPresetResponse.
  * Use `create(UninstallCommunityPresetResponseSchema)` to create a new message.
  */
-export const UninstallCommunityPresetResponseSchema: GenMessage<UninstallCommunityPresetResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 7);
+export const UninstallCommunityPresetResponseSchema: GenMessage<UninstallCommunityPresetResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 7)
 
 /**
  * @generated from message hagicode.community.v1.RefreshCommunityPresetsRequest
  */
-export type RefreshCommunityPresetsRequest = Message<"hagicode.community.v1.RefreshCommunityPresetsRequest"> & {
-};
+export type RefreshCommunityPresetsRequest = Message<"hagicode.community.v1.RefreshCommunityPresetsRequest"> & {}
 
 /**
  * Describes the message hagicode.community.v1.RefreshCommunityPresetsRequest.
  * Use `create(RefreshCommunityPresetsRequestSchema)` to create a new message.
  */
-export const RefreshCommunityPresetsRequestSchema: GenMessage<RefreshCommunityPresetsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 8);
+export const RefreshCommunityPresetsRequestSchema: GenMessage<RefreshCommunityPresetsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 8)
 
 /**
  * @generated from message hagicode.community.v1.RefreshCommunityPresetsResponse
  */
-export type RefreshCommunityPresetsResponse = Message<"hagicode.community.v1.RefreshCommunityPresetsResponse"> & {
-};
+export type RefreshCommunityPresetsResponse = Message<"hagicode.community.v1.RefreshCommunityPresetsResponse"> & {}
 
 /**
  * Describes the message hagicode.community.v1.RefreshCommunityPresetsResponse.
  * Use `create(RefreshCommunityPresetsResponseSchema)` to create a new message.
  */
-export const RefreshCommunityPresetsResponseSchema: GenMessage<RefreshCommunityPresetsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 9);
+export const RefreshCommunityPresetsResponseSchema: GenMessage<RefreshCommunityPresetsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 9)
 
 /**
  * @generated from message hagicode.community.v1.CommunityPresetRiskDto
@@ -184,30 +175,29 @@ export type CommunityPresetRiskDto = Message<"hagicode.community.v1.CommunityPre
   /**
    * @generated from field: bool declares_commands = 1;
    */
-  declaresCommands: boolean;
+  declaresCommands: boolean
 
   /**
    * @generated from field: bool declares_skills = 2;
    */
-  declaresSkills: boolean;
+  declaresSkills: boolean
 
   /**
    * @generated from field: bool declares_hooks = 3;
    */
-  declaresHooks: boolean;
+  declaresHooks: boolean
 
   /**
    * @generated from field: bool declares_cli_requirements = 4;
    */
-  declaresCliRequirements: boolean;
-};
+  declaresCliRequirements: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityPresetRiskDto.
  * Use `create(CommunityPresetRiskDtoSchema)` to create a new message.
  */
-export const CommunityPresetRiskDtoSchema: GenMessage<CommunityPresetRiskDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 10);
+export const CommunityPresetRiskDtoSchema: GenMessage<CommunityPresetRiskDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 10)
 
 /**
  * @generated from message hagicode.community.v1.LocalHagiTaskListItemDto
@@ -216,100 +206,99 @@ export type LocalHagiTaskListItemDto = Message<"hagicode.community.v1.LocalHagiT
   /**
    * @generated from field: string preset_id = 1;
    */
-  presetId: string;
+  presetId: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: string version = 3;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: string source_kind = 4;
    */
-  sourceKind: string;
+  sourceKind: string
 
   /**
    * @generated from field: string installation_kind = 5;
    */
-  installationKind: string;
+  installationKind: string
 
   /**
    * @generated from field: string management_kind = 6;
    */
-  managementKind: string;
+  managementKind: string
 
   /**
    * @generated from field: bool is_session_creation_only = 7;
    */
-  isSessionCreationOnly: boolean;
+  isSessionCreationOnly: boolean
 
   /**
    * @generated from field: bool enabled = 8;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: bool is_removable = 9;
    */
-  isRemovable: boolean;
+  isRemovable: boolean
 
   /**
    * @generated from field: string publisher = 10;
    */
-  publisher: string;
+  publisher: string
 
   /**
    * @generated from field: optional string source_reference = 11;
    */
-  sourceReference?: string | undefined;
+  sourceReference?: string | undefined
 
   /**
    * @generated from field: optional string archive_sha256 = 12;
    */
-  archiveSha256?: string | undefined;
+  archiveSha256?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp installed_at_utc = 13;
    */
-  installedAtUtc?: Timestamp | undefined;
+  installedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string relative_directory = 14;
    */
-  relativeDirectory: string;
+  relativeDirectory: string
 
   /**
    * @generated from field: optional string description = 15;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetRiskDto risks = 16;
    */
-  risks?: CommunityPresetRiskDto | undefined;
+  risks?: CommunityPresetRiskDto | undefined
 
   /**
    * @generated from field: optional string source_id = 17;
    */
-  sourceId?: string | undefined;
+  sourceId?: string | undefined
 
   /**
    * @generated from field: optional string icon = 18;
    */
-  icon?: string | undefined;
-};
+  icon?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalHagiTaskListItemDto.
  * Use `create(LocalHagiTaskListItemDtoSchema)` to create a new message.
  */
-export const LocalHagiTaskListItemDtoSchema: GenMessage<LocalHagiTaskListItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 11);
+export const LocalHagiTaskListItemDtoSchema: GenMessage<LocalHagiTaskListItemDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 11)
 
 /**
  * @generated from message hagicode.community.v1.PresetTaskPluginDiagnosticDto
@@ -318,25 +307,24 @@ export type PresetTaskPluginDiagnosticDto = Message<"hagicode.community.v1.Prese
   /**
    * @generated from field: string code = 1;
    */
-  code: string;
+  code: string
 
   /**
    * @generated from field: string message = 2;
    */
-  message: string;
+  message: string
 
   /**
    * @generated from field: optional string path = 3;
    */
-  path?: string | undefined;
-};
+  path?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.PresetTaskPluginDiagnosticDto.
  * Use `create(PresetTaskPluginDiagnosticDtoSchema)` to create a new message.
  */
-export const PresetTaskPluginDiagnosticDtoSchema: GenMessage<PresetTaskPluginDiagnosticDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 12);
+export const PresetTaskPluginDiagnosticDtoSchema: GenMessage<PresetTaskPluginDiagnosticDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 12)
 
 /**
  * @generated from message hagicode.community.v1.LocalHagiTaskListResponseDto
@@ -345,20 +333,19 @@ export type LocalHagiTaskListResponseDto = Message<"hagicode.community.v1.LocalH
   /**
    * @generated from field: repeated hagicode.community.v1.LocalHagiTaskListItemDto items = 1;
    */
-  items: LocalHagiTaskListItemDto[];
+  items: LocalHagiTaskListItemDto[]
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 2;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.LocalHagiTaskListResponseDto.
  * Use `create(LocalHagiTaskListResponseDtoSchema)` to create a new message.
  */
-export const LocalHagiTaskListResponseDtoSchema: GenMessage<LocalHagiTaskListResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 13);
+export const LocalHagiTaskListResponseDtoSchema: GenMessage<LocalHagiTaskListResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 13)
 
 /**
  * @generated from message hagicode.community.v1.CommunityPresetInstallationDto
@@ -367,70 +354,69 @@ export type CommunityPresetInstallationDto = Message<"hagicode.community.v1.Comm
   /**
    * @generated from field: string preset_id = 1;
    */
-  presetId: string;
+  presetId: string
 
   /**
    * @generated from field: optional string namespace = 2;
    */
-  namespace?: string | undefined;
+  namespace?: string | undefined
 
   /**
    * @generated from field: string version = 3;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: string publisher = 4;
    */
-  publisher: string;
+  publisher: string
 
   /**
    * @generated from field: optional string source_reference = 5;
    */
-  sourceReference?: string | undefined;
+  sourceReference?: string | undefined
 
   /**
    * @generated from field: string archive_sha256 = 6;
    */
-  archiveSha256: string;
+  archiveSha256: string
 
   /**
    * @generated from field: google.protobuf.Timestamp installed_at_utc = 7;
    */
-  installedAtUtc?: Timestamp | undefined;
+  installedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string relative_directory = 8;
    */
-  relativeDirectory: string;
+  relativeDirectory: string
 
   /**
    * @generated from field: bool enabled = 9;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetRiskDto risks = 10;
    */
-  risks?: CommunityPresetRiskDto | undefined;
+  risks?: CommunityPresetRiskDto | undefined
 
   /**
    * @generated from field: optional string source_id = 11;
    */
-  sourceId?: string | undefined;
+  sourceId?: string | undefined
 
   /**
    * @generated from field: optional string icon = 12;
    */
-  icon?: string | undefined;
-};
+  icon?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityPresetInstallationDto.
  * Use `create(CommunityPresetInstallationDtoSchema)` to create a new message.
  */
-export const CommunityPresetInstallationDtoSchema: GenMessage<CommunityPresetInstallationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 14);
+export const CommunityPresetInstallationDtoSchema: GenMessage<CommunityPresetInstallationDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 14)
 
 /**
  * @generated from message hagicode.community.v1.CommunityPresetOperationResponseDto
@@ -439,35 +425,34 @@ export type CommunityPresetOperationResponseDto = Message<"hagicode.community.v1
   /**
    * @generated from field: bool succeeded = 1;
    */
-  succeeded: boolean;
+  succeeded: boolean
 
   /**
    * @generated from field: optional string preset_id = 2;
    */
-  presetId?: string | undefined;
+  presetId?: string | undefined
 
   /**
    * @generated from field: optional string error = 3;
    */
-  error?: string | undefined;
+  error?: string | undefined
 
   /**
    * @generated from field: hagicode.community.v1.CommunityPresetInstallationDto installation = 4;
    */
-  installation?: CommunityPresetInstallationDto | undefined;
+  installation?: CommunityPresetInstallationDto | undefined
 
   /**
    * @generated from field: repeated hagicode.community.v1.PresetTaskPluginDiagnosticDto diagnostics = 5;
    */
-  diagnostics: PresetTaskPluginDiagnosticDto[];
-};
+  diagnostics: PresetTaskPluginDiagnosticDto[]
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityPresetOperationResponseDto.
  * Use `create(CommunityPresetOperationResponseDtoSchema)` to create a new message.
  */
-export const CommunityPresetOperationResponseDtoSchema: GenMessage<CommunityPresetOperationResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 15);
+export const CommunityPresetOperationResponseDtoSchema: GenMessage<CommunityPresetOperationResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 15)
 
 /**
  * @generated from message hagicode.community.v1.CommunityPresetInstallRequestDto
@@ -476,40 +461,39 @@ export type CommunityPresetInstallRequestDto = Message<"hagicode.community.v1.Co
   /**
    * @generated from field: string archive_base64 = 1;
    */
-  archiveBase64: string;
+  archiveBase64: string
 
   /**
    * @generated from field: optional string expected_preset_id = 2;
    */
-  expectedPresetId?: string | undefined;
+  expectedPresetId?: string | undefined
 
   /**
    * @generated from field: optional string expected_version = 3;
    */
-  expectedVersion?: string | undefined;
+  expectedVersion?: string | undefined
 
   /**
    * @generated from field: optional string expected_sha256 = 4;
    */
-  expectedSha256?: string | undefined;
+  expectedSha256?: string | undefined
 
   /**
    * @generated from field: optional string publisher = 5;
    */
-  publisher?: string | undefined;
+  publisher?: string | undefined
 
   /**
    * @generated from field: optional string source_reference = 6;
    */
-  sourceReference?: string | undefined;
-};
+  sourceReference?: string | undefined
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityPresetInstallRequestDto.
  * Use `create(CommunityPresetInstallRequestDtoSchema)` to create a new message.
  */
-export const CommunityPresetInstallRequestDtoSchema: GenMessage<CommunityPresetInstallRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 16);
+export const CommunityPresetInstallRequestDtoSchema: GenMessage<CommunityPresetInstallRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 16)
 
 /**
  * @generated from message hagicode.community.v1.CommunityPresetEnabledRequestDto
@@ -518,15 +502,14 @@ export type CommunityPresetEnabledRequestDto = Message<"hagicode.community.v1.Co
   /**
    * @generated from field: bool enabled = 1;
    */
-  enabled: boolean;
-};
+  enabled: boolean
+}
 
 /**
  * Describes the message hagicode.community.v1.CommunityPresetEnabledRequestDto.
  * Use `create(CommunityPresetEnabledRequestDtoSchema)` to create a new message.
  */
-export const CommunityPresetEnabledRequestDtoSchema: GenMessage<CommunityPresetEnabledRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_community_v1_community_presets, 17);
+export const CommunityPresetEnabledRequestDtoSchema: GenMessage<CommunityPresetEnabledRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_community_presets, 17)
 
 /**
  * @generated from service hagicode.community.v1.CommunityPresetsService
@@ -536,42 +519,40 @@ export const CommunityPresetsService: GenService<{
    * @generated from rpc hagicode.community.v1.CommunityPresetsService.ListCommunityPresets
    */
   listCommunityPresets: {
-    methodKind: "unary";
-    input: typeof ListCommunityPresetsRequestSchema;
-    output: typeof ListCommunityPresetsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ListCommunityPresetsRequestSchema
+    output: typeof ListCommunityPresetsResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.CommunityPresetsService.InstallCommunityPreset
    */
   installCommunityPreset: {
-    methodKind: "unary";
-    input: typeof InstallCommunityPresetRequestSchema;
-    output: typeof InstallCommunityPresetResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof InstallCommunityPresetRequestSchema
+    output: typeof InstallCommunityPresetResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.CommunityPresetsService.SetCommunityPresetEnabled
    */
   setCommunityPresetEnabled: {
-    methodKind: "unary";
-    input: typeof SetCommunityPresetEnabledRequestSchema;
-    output: typeof SetCommunityPresetEnabledResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof SetCommunityPresetEnabledRequestSchema
+    output: typeof SetCommunityPresetEnabledResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.CommunityPresetsService.UninstallCommunityPreset
    */
   uninstallCommunityPreset: {
-    methodKind: "unary";
-    input: typeof UninstallCommunityPresetRequestSchema;
-    output: typeof UninstallCommunityPresetResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof UninstallCommunityPresetRequestSchema
+    output: typeof UninstallCommunityPresetResponseSchema
+  }
   /**
    * @generated from rpc hagicode.community.v1.CommunityPresetsService.RefreshCommunityPresets
    */
   refreshCommunityPresets: {
-    methodKind: "unary";
-    input: typeof RefreshCommunityPresetsRequestSchema;
-    output: typeof RefreshCommunityPresetsResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_community_v1_community_presets, 0);
-
+    methodKind: "unary"
+    input: typeof RefreshCommunityPresetsRequestSchema
+    output: typeof RefreshCommunityPresetsResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_community_presets, 0)

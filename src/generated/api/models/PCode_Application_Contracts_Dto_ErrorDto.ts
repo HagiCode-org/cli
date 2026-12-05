@@ -9,14 +9,13 @@ export type PCode_Application_Contracts_Dto_ErrorDto = {
   /**
    * Error message describing what went wrong
    */
-  error: string;
+  error: string
   /**
    * Optional machine-readable error code for client-side handling and diagnostics.
    */
-  errorCode?: string | null;
+  errorCode?: string | null
   /**
    * Optional correlation identifier for tracing this error across logs and services.
    */
-  correlationId?: string | null;
-};
-
+  correlationId?: string | null
+}

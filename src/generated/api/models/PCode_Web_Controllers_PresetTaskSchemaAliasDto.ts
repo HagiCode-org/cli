@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_PresetTaskSchemaAliasDto = {
-  key?: string | null;
+  key?: string | null
   /**
    * Always true. The backend still accepts the alias but clients should send the key.
    */
-  deprecated?: boolean;
-};
-
+  deprecated?: boolean
+}

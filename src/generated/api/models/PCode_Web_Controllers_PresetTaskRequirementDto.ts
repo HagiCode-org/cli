@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_PresetTaskRequirementDto = {
-  type?: string | null;
-  name?: string | null;
-  names?: Array<string> | null;
-};
-
+  type?: string | null
+  name?: string | null
+  names?: Array<string> | null
+}

@@ -3,11 +3,10 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_Citation = {
-  id?: string | null;
-  type?: string | null;
-  title?: string | null;
-  url?: string | null;
-  metadataJson?: string | null;
-  metadata?: Record<string, any> | null;
-};
-
+  id?: string | null
+  type?: string | null
+  title?: string | null
+  url?: string | null
+  metadataJson?: string | null
+  metadata?: Record<string, any> | null
+}

@@ -2,30 +2,32 @@
 // @generated from file hagicode/platform/v1/diagnostics.proto (package hagicode.platform.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/platform/v1/diagnostics.proto.
  */
-export const file_hagicode_platform_v1_diagnostics: GenFile = /*@__PURE__*/
-  fileDesc("CiZoYWdpY29kZS9wbGF0Zm9ybS92MS9kaWFnbm9zdGljcy5wcm90bxIUaGFnaWNvZGUucGxhdGZvcm0udjEiGgoYR2V0R2xvYmFsQ291bnRlcnNSZXF1ZXN0IlsKGUdldEdsb2JhbENvdW50ZXJzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2xvYmFsQ291bnRlclNuYXBzaG90RHRvIh0KG0dldENvbmN1cnJlbmN5U3RhdHVzUmVxdWVzdCJaChxHZXRDb25jdXJyZW5jeVN0YXR1c1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5U3RhdHVzRHRvIhwKGkdldENvbmN1cnJlbmN5TGltaXRSZXF1ZXN0Ii0KG0dldENvbmN1cnJlbmN5TGltaXRSZXNwb25zZRIOCgZyZXN1bHQYASABKAUiJQojQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1JlcXVlc3QicgokQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1Jlc3BvbnNlEkoKBnJlc3VsdBgBIAEoCzI6LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5T3ZlcmNsb2NrVHJpZ2dlclJlc3VsdER0byI5ChdHZXREbGNEZWJ1Z1N0YXRlUmVxdWVzdBITCgZkbGNfaWQYASABKAlIAIgBAUIJCgdfZGxjX2lkIlIKGEdldERsY0RlYnVnU3RhdGVSZXNwb25zZRI2CgZyZXN1bHQYASABKAsyJi5oYWdpY29kZS5wbGF0Zm9ybS52MS5EbGNEZWJ1Z1N0YXRlRHRvIl8KGlVwZGF0ZURsY0RlYnVnU3RhdGVSZXF1ZXN0EkEKBGJvZHkYASABKAsyMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5VcGRhdGVEbGNEZWJ1Z1N0YXRlUmVxdWVzdER0byJVChtVcGRhdGVEbGNEZWJ1Z1N0YXRlUmVzcG9uc2USNgoGcmVzdWx0GAEgASgLMiYuaGFnaWNvZGUucGxhdGZvcm0udjEuRGxjRGVidWdTdGF0ZUR0byLkAwoYR2xvYmFsQ291bnRlclNuYXBzaG90RHRvEh0KFXByb2plY3RfY3JlYXRlZF9jb3VudBgBIAEoAxIdChVzZXNzaW9uX2NyZWF0ZWRfY291bnQYAiABKAMSHgoWc2Vzc2lvbl9hcmNoaXZlZF9jb3VudBgDIAEoAxIdChVzZXNzaW9uX2RlbGV0ZWRfY291bnQYBCABKAMSIAoYcHJvcG9zYWxfb3B0aW1pemVkX2NvdW50GAUgASgDEiAKGHByb3Bvc2FsX2dlbmVyYXRlZF9jb3VudBgGIAEoAxIfChdwcm9wb3NhbF9leGVjdXRlZF9jb3VudBgHIAEoAxIfChdwcm9wb3NhbF9hcmNoaXZlZF9jb3VudBgIIAEoAxIZChF0b2tlbl9pbnB1dF90b3RhbBgJIAEoAxIgChh0b2tlbl9jYWNoZWRfaW5wdXRfdG90YWwYCiABKAMSGgoSdG9rZW5fb3V0cHV0X3RvdGFsGAsgASgDEiEKGXRva2VuX2NhY2hlZF9vdXRwdXRfdG90YWwYDCABKAMSNAoQbGFzdF91cGRhdGVkX3V0YxgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEwoLdG9rZW5fdG90YWwYDiABKAMizgMKEkNoYXRIZXJvU3VtbWFyeUR0bxIPCgdoZXJvX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIRCgRpY29uGAQgASgJSAGIAQESFQoNZXhlY3V0b3JfdHlwZRgFIAEoCRIZCgxhZ2VudF9jbGlfaWQYBiABKAlIAogBARIbCg5hZ2VudF9jbGlfbmFtZRgHIAEoCUgDiAEBEhsKDmFnZW50X2NsaV9pY29uGAggASgJSASIAQESFQoIbW9kZWxfaWQYCSABKAlIBYgBARIXCgptb2RlbF9uYW1lGAogASgJSAaIAQESFwoKbW9kZWxfaWNvbhgLIAEoCUgHiAEBEiIKFXNlY29uZGFyeV9tb2RlbF9sYWJlbBgMIAEoCUgIiAEBQg4KDF9kZXNjcmlwdGlvbkIHCgVfaWNvbkIPCg1fYWdlbnRfY2xpX2lkQhEKD19hZ2VudF9jbGlfbmFtZUIRCg9fYWdlbnRfY2xpX2ljb25CCwoJX21vZGVsX2lkQg0KC19tb2RlbF9uYW1lQg0KC19tb2RlbF9pY29uQhgKFl9zZWNvbmRhcnlfbW9kZWxfbGFiZWwiXwoUU3RhZ2VFeGVjdXRvckluZm9EdG8SFQoNcHJvdmlkZXJfdHlwZRgBIAEoCRIwCgxsYXN0X3VwZGF0ZWQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIrwCChVTdGFnZUhlcm9TZWxlY3Rpb25EdG8SEQoJc3RhZ2Vfa2V5GAEgASgJEhIKCnNjcmlwdF9rZXkYAiABKAkSFQoNc2NlbmFyaW9fbmFtZRgDIAEoCRIUCgdoZXJvX2lkGAQgASgJSACIAQESFgoJaGVyb19uYW1lGAUgASgJSAGIAQESFgoJaGVyb19pY29uGAYgASgJSAKIAQESFQoNZXhlY3V0b3JfdHlwZRgHIAEoCRIVCg11c2VkX2ZhbGxiYWNrGAggASgIEhgKEHNlbGVjdGlvbl9zb3VyY2UYCSABKAkSLwoLc2VsZWN0ZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgoKCF9oZXJvX2lkQgwKCl9oZXJvX25hbWVCDAoKX2hlcm9faWNvbiLfBAoRU2Vzc2lvblN1bW1hcnlEdG8SEgoKc2Vzc2lvbl9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIOCgZzdGF0dXMYAyABKAkSEQoJaXNfYWN0aXZlGAQgASgIEh8KEmNoYXRfZXhlY3V0b3JfdHlwZRgFIAEoCUgAiAEBEjsKCWNoYXRfaGVybxgGIAEoCzIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNoYXRIZXJvU3VtbWFyeUR0bxJZChJzdGFnZV9leGVjdXRvcl9tYXAYByADKAsyPS5oYWdpY29kZS5wbGF0Zm9ybS52MS5TZXNzaW9uU3VtbWFyeUR0by5TdGFnZUV4ZWN1dG9yTWFwRW50cnkSZAoYc3RhZ2VfaGVyb19zZWxlY3Rpb25fbWFwGAggAygLMkIuaGFnaWNvZGUucGxhdGZvcm0udjEuU2Vzc2lvblN1bW1hcnlEdG8uU3RhZ2VIZXJvU2VsZWN0aW9uTWFwRW50cnkaYwoVU3RhZ2VFeGVjdXRvck1hcEVudHJ5EgsKA2tleRgBIAEoCRI5CgV2YWx1ZRgCIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlN0YWdlRXhlY3V0b3JJbmZvRHRvOgI4ARppChpTdGFnZUhlcm9TZWxlY3Rpb25NYXBFbnRyeRILCgNrZXkYASABKAkSOgoFdmFsdWUYAiABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5TdGFnZUhlcm9TZWxlY3Rpb25EdG86AjgBQhUKE19jaGF0X2V4ZWN1dG9yX3R5cGUikggKFENvbmN1cnJlbmN5U3RhdHVzRHRvEhwKFGN1cnJlbnRfYWN0aXZlX2NvdW50GAEgASgFEhwKFG1heF9jb25jdXJyZW50X2xpbWl0GAIgASgFEhMKC2hhc19saWNlbnNlGAMgASgIEkAKD2FjdGl2ZV9zZXNzaW9ucxgEIAMoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlNlc3Npb25TdW1tYXJ5RHRvEikKHGVmZmVjdGl2ZV9jb25jdXJyZW5jeV9zb3VyY2UYBSABKAlIAIgBARJ0Ch5lZmZlY3RpdmVfY29uY3VycmVuY3lfbWV0YWRhdGEYBiADKAsyTC5oYWdpY29kZS5wbGF0Zm9ybS52MS5Db25jdXJyZW5jeVN0YXR1c0R0by5FZmZlY3RpdmVDb25jdXJyZW5jeU1ldGFkYXRhRW50cnkSHQoVYmFzZV9jb25jdXJyZW50X2xpbWl0GAcgASgFEiIKGmVmZmVjdGl2ZV9jb25jdXJyZW50X2xpbWl0GAggASgFEhsKE2lzX292ZXJjbG9ja19hY3RpdmUYCSABKAgSHgoWb3ZlcmNsb2NrX2Jvb3N0X2Ftb3VudBgKIAEoBRI+ChpvdmVyY2xvY2tfYWN0aXZlX3VudGlsX3V0YxgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAocb3ZlcmNsb2NrX2Nvb2xkb3duX3VudGlsX3V0YxgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoVb3ZlcmNsb2NrX3RvdGFsX2NvdW50GA0gASgFEh0KFWNhbl90cmlnZ2VyX292ZXJjbG9jaxgOIAEoCBIrCh5vdmVyY2xvY2tfZGlzYWJsZWRfcmVhc29uX2NvZGUYDyABKAlIAYgBARIiChpzaG93X3R1cmJvX2VuZ2luZV9ndWlkYW5jZRgQIAEoCBIuCiF0dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF9rZXkYESABKAlIAogBARIvCiJ0dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF90eXBlGBIgASgJSAOIAQEaQwohRWZmZWN0aXZlQ29uY3VycmVuY3lNZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCHwodX2VmZmVjdGl2ZV9jb25jdXJyZW5jeV9zb3VyY2VCIQofX292ZXJjbG9ja19kaXNhYmxlZF9yZWFzb25fY29kZUIkCiJfdHVyYm9fZW5naW5lX2d1aWRhbmNlX3Byb2R1Y3Rfa2V5QiUKI190dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF90eXBlIoUCChxDb25jdXJyZW5jeU92ZXJjbG9ja1N0YXRlRHRvEhMKC3RvdGFsX2NvdW50GAEgASgFEjkKFWxhc3RfYWN0aXZhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoQYWN0aXZlX3VudGlsX3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNgoSY29vbGRvd25fdW50aWxfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIUCgxib29zdF9hbW91bnQYBSABKAUSEQoJaXNfYWN0aXZlGAYgASgIIuIBCiRDb25jdXJyZW5jeU92ZXJjbG9ja1RyaWdnZXJSZXN1bHREdG8SEQoJYWN0aXZhdGVkGAEgASgIEhgKC3JlYXNvbl9jb2RlGAIgASgJSACIAQESQQoFc3RhdGUYAyABKAsyMi5oYWdpY29kZS5wbGF0Zm9ybS52MS5Db25jdXJyZW5jeU92ZXJjbG9ja1N0YXRlRHRvEjoKBnN0YXR1cxgEIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5U3RhdHVzRHRvQg4KDF9yZWFzb25fY29kZSKcBgoXRGxjSW5zdGFsbGF0aW9uU3RhdGVEdG8SDgoGZGxjX2lkGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRIUCgxpc19pbnN0YWxsZWQYAyABKAgSEgoKaXNfZW5hYmxlZBgEIAEoCBITCgtpc192ZXJpZmllZBgFIAEoCBIWCglpc19hY3RpdmUYBiABKAhIAIgBARIOCgZzdGF0dXMYByABKAkSFwoPbGlmZWN5Y2xlX3N0YXRlGAggASgJEhsKDmZhaWx1cmVfcmVhc29uGAkgASgJSAGIAQESHgoRaG9zdF9pc19pbnN0YWxsZWQYCiABKAhIAogBARIcCg9ob3N0X2lzX2VuYWJsZWQYCyABKAhIA4gBARIdChBob3N0X2lzX3ZlcmlmaWVkGAwgASgISASIAQESGwoOaG9zdF9pc19hY3RpdmUYDSABKAhIBYgBARIYCgtob3N0X3N0YXR1cxgOIAEoCUgGiAEBEiEKFGhvc3RfbGlmZWN5Y2xlX3N0YXRlGA8gASgJSAeIAQESIAoTaG9zdF9mYWlsdXJlX3JlYXNvbhgQIAEoCUgIiAEBEiUKGGRpc2FibGVfb3ZlcnJpZGVfYXBwbGllZBgRIAEoCEgJiAEBEhwKD292ZXJyaWRlX3NvdXJjZRgSIAEoCUgKiAEBEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGBMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIMCgpfaXNfYWN0aXZlQhEKD19mYWlsdXJlX3JlYXNvbkIUChJfaG9zdF9pc19pbnN0YWxsZWRCEgoQX2hvc3RfaXNfZW5hYmxlZEITChFfaG9zdF9pc192ZXJpZmllZEIRCg9faG9zdF9pc19hY3RpdmVCDgoMX2hvc3Rfc3RhdHVzQhcKFV9ob3N0X2xpZmVjeWNsZV9zdGF0ZUIWChRfaG9zdF9mYWlsdXJlX3JlYXNvbkIbChlfZGlzYWJsZV9vdmVycmlkZV9hcHBsaWVkQhIKEF9vdmVycmlkZV9zb3VyY2UilAMKEERsY0RlYnVnU3RhdGVEdG8SDgoGZGxjX2lkGAEgASgJEhMKC2lzX2Rpc2FibGVkGAIgASgIEjIKDnVwZGF0ZWRfYXRfdXRjGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgZzb3VyY2UYBCABKAlIAIgBARJDCgxhY2Nlc3Nfc3RhdGUYBSABKAsyLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5EbGNJbnN0YWxsYXRpb25TdGF0ZUR0bxISCgppc19lbmFibGVkGAYgASgIEh8KF2Rpc2FibGVfb3ZlcnJpZGVfYWN0aXZlGAcgASgIEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcCg9vdmVycmlkZV9zb3VyY2UYCSABKAlIAYgBARIeChZlbmFibGVfb3ZlcnJpZGVfYWN0aXZlGAogASgIQgkKB19zb3VyY2VCEgoQX292ZXJyaWRlX3NvdXJjZSLSAQodVXBkYXRlRGxjRGVidWdTdGF0ZVJlcXVlc3REdG8SEwoGZGxjX2lkGAEgASgJSACIAQESGAoLaXNfZGlzYWJsZWQYAiABKAhIAYgBARIXCgppc19lbmFibGVkGAMgASgISAKIAQESHwoXZGlzYWJsZV9vdmVycmlkZV9hY3RpdmUYBCABKAgSHgoWZW5hYmxlX292ZXJyaWRlX2FjdGl2ZRgFIAEoCEIJCgdfZGxjX2lkQg4KDF9pc19kaXNhYmxlZEINCgtfaXNfZW5hYmxlZDKMBgoSRGlhZ25vc3RpY3NTZXJ2aWNlEnQKEUdldEdsb2JhbENvdW50ZXJzEi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0R2xvYmFsQ291bnRlcnNSZXF1ZXN0Gi8uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0R2xvYmFsQ291bnRlcnNSZXNwb25zZRJ9ChRHZXRDb25jdXJyZW5jeVN0YXR1cxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5U3RhdHVzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5U3RhdHVzUmVzcG9uc2USegoTR2V0Q29uY3VycmVuY3lMaW1pdBIwLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5TGltaXRSZXF1ZXN0GjEuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0Q29uY3VycmVuY3lMaW1pdFJlc3BvbnNlEpUBChxBY3RpdmF0ZUNvbmN1cnJlbmN5T3ZlcmNsb2NrEjkuaGFnaWNvZGUucGxhdGZvcm0udjEuQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1JlcXVlc3QaOi5oYWdpY29kZS5wbGF0Zm9ybS52MS5BY3RpdmF0ZUNvbmN1cnJlbmN5T3ZlcmNsb2NrUmVzcG9uc2UScQoQR2V0RGxjRGVidWdTdGF0ZRItLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldERsY0RlYnVnU3RhdGVSZXF1ZXN0Gi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0RGxjRGVidWdTdGF0ZVJlc3BvbnNlEnoKE1VwZGF0ZURsY0RlYnVnU3RhdGUSMC5oYWdpY29kZS5wbGF0Zm9ybS52MS5VcGRhdGVEbGNEZWJ1Z1N0YXRlUmVxdWVzdBoxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlVwZGF0ZURsY0RlYnVnU3RhdGVSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+export const file_hagicode_platform_v1_diagnostics: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiZoYWdpY29kZS9wbGF0Zm9ybS92MS9kaWFnbm9zdGljcy5wcm90bxIUaGFnaWNvZGUucGxhdGZvcm0udjEiGgoYR2V0R2xvYmFsQ291bnRlcnNSZXF1ZXN0IlsKGUdldEdsb2JhbENvdW50ZXJzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2xvYmFsQ291bnRlclNuYXBzaG90RHRvIh0KG0dldENvbmN1cnJlbmN5U3RhdHVzUmVxdWVzdCJaChxHZXRDb25jdXJyZW5jeVN0YXR1c1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5U3RhdHVzRHRvIhwKGkdldENvbmN1cnJlbmN5TGltaXRSZXF1ZXN0Ii0KG0dldENvbmN1cnJlbmN5TGltaXRSZXNwb25zZRIOCgZyZXN1bHQYASABKAUiJQojQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1JlcXVlc3QicgokQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1Jlc3BvbnNlEkoKBnJlc3VsdBgBIAEoCzI6LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5T3ZlcmNsb2NrVHJpZ2dlclJlc3VsdER0byI5ChdHZXREbGNEZWJ1Z1N0YXRlUmVxdWVzdBITCgZkbGNfaWQYASABKAlIAIgBAUIJCgdfZGxjX2lkIlIKGEdldERsY0RlYnVnU3RhdGVSZXNwb25zZRI2CgZyZXN1bHQYASABKAsyJi5oYWdpY29kZS5wbGF0Zm9ybS52MS5EbGNEZWJ1Z1N0YXRlRHRvIl8KGlVwZGF0ZURsY0RlYnVnU3RhdGVSZXF1ZXN0EkEKBGJvZHkYASABKAsyMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5VcGRhdGVEbGNEZWJ1Z1N0YXRlUmVxdWVzdER0byJVChtVcGRhdGVEbGNEZWJ1Z1N0YXRlUmVzcG9uc2USNgoGcmVzdWx0GAEgASgLMiYuaGFnaWNvZGUucGxhdGZvcm0udjEuRGxjRGVidWdTdGF0ZUR0byLkAwoYR2xvYmFsQ291bnRlclNuYXBzaG90RHRvEh0KFXByb2plY3RfY3JlYXRlZF9jb3VudBgBIAEoAxIdChVzZXNzaW9uX2NyZWF0ZWRfY291bnQYAiABKAMSHgoWc2Vzc2lvbl9hcmNoaXZlZF9jb3VudBgDIAEoAxIdChVzZXNzaW9uX2RlbGV0ZWRfY291bnQYBCABKAMSIAoYcHJvcG9zYWxfb3B0aW1pemVkX2NvdW50GAUgASgDEiAKGHByb3Bvc2FsX2dlbmVyYXRlZF9jb3VudBgGIAEoAxIfChdwcm9wb3NhbF9leGVjdXRlZF9jb3VudBgHIAEoAxIfChdwcm9wb3NhbF9hcmNoaXZlZF9jb3VudBgIIAEoAxIZChF0b2tlbl9pbnB1dF90b3RhbBgJIAEoAxIgChh0b2tlbl9jYWNoZWRfaW5wdXRfdG90YWwYCiABKAMSGgoSdG9rZW5fb3V0cHV0X3RvdGFsGAsgASgDEiEKGXRva2VuX2NhY2hlZF9vdXRwdXRfdG90YWwYDCABKAMSNAoQbGFzdF91cGRhdGVkX3V0YxgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEwoLdG9rZW5fdG90YWwYDiABKAMizgMKEkNoYXRIZXJvU3VtbWFyeUR0bxIPCgdoZXJvX2lkGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIRCgRpY29uGAQgASgJSAGIAQESFQoNZXhlY3V0b3JfdHlwZRgFIAEoCRIZCgxhZ2VudF9jbGlfaWQYBiABKAlIAogBARIbCg5hZ2VudF9jbGlfbmFtZRgHIAEoCUgDiAEBEhsKDmFnZW50X2NsaV9pY29uGAggASgJSASIAQESFQoIbW9kZWxfaWQYCSABKAlIBYgBARIXCgptb2RlbF9uYW1lGAogASgJSAaIAQESFwoKbW9kZWxfaWNvbhgLIAEoCUgHiAEBEiIKFXNlY29uZGFyeV9tb2RlbF9sYWJlbBgMIAEoCUgIiAEBQg4KDF9kZXNjcmlwdGlvbkIHCgVfaWNvbkIPCg1fYWdlbnRfY2xpX2lkQhEKD19hZ2VudF9jbGlfbmFtZUIRCg9fYWdlbnRfY2xpX2ljb25CCwoJX21vZGVsX2lkQg0KC19tb2RlbF9uYW1lQg0KC19tb2RlbF9pY29uQhgKFl9zZWNvbmRhcnlfbW9kZWxfbGFiZWwiXwoUU3RhZ2VFeGVjdXRvckluZm9EdG8SFQoNcHJvdmlkZXJfdHlwZRgBIAEoCRIwCgxsYXN0X3VwZGF0ZWQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIrwCChVTdGFnZUhlcm9TZWxlY3Rpb25EdG8SEQoJc3RhZ2Vfa2V5GAEgASgJEhIKCnNjcmlwdF9rZXkYAiABKAkSFQoNc2NlbmFyaW9fbmFtZRgDIAEoCRIUCgdoZXJvX2lkGAQgASgJSACIAQESFgoJaGVyb19uYW1lGAUgASgJSAGIAQESFgoJaGVyb19pY29uGAYgASgJSAKIAQESFQoNZXhlY3V0b3JfdHlwZRgHIAEoCRIVCg11c2VkX2ZhbGxiYWNrGAggASgIEhgKEHNlbGVjdGlvbl9zb3VyY2UYCSABKAkSLwoLc2VsZWN0ZWRfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgoKCF9oZXJvX2lkQgwKCl9oZXJvX25hbWVCDAoKX2hlcm9faWNvbiLfBAoRU2Vzc2lvblN1bW1hcnlEdG8SEgoKc2Vzc2lvbl9pZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIOCgZzdGF0dXMYAyABKAkSEQoJaXNfYWN0aXZlGAQgASgIEh8KEmNoYXRfZXhlY3V0b3JfdHlwZRgFIAEoCUgAiAEBEjsKCWNoYXRfaGVybxgGIAEoCzIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNoYXRIZXJvU3VtbWFyeUR0bxJZChJzdGFnZV9leGVjdXRvcl9tYXAYByADKAsyPS5oYWdpY29kZS5wbGF0Zm9ybS52MS5TZXNzaW9uU3VtbWFyeUR0by5TdGFnZUV4ZWN1dG9yTWFwRW50cnkSZAoYc3RhZ2VfaGVyb19zZWxlY3Rpb25fbWFwGAggAygLMkIuaGFnaWNvZGUucGxhdGZvcm0udjEuU2Vzc2lvblN1bW1hcnlEdG8uU3RhZ2VIZXJvU2VsZWN0aW9uTWFwRW50cnkaYwoVU3RhZ2VFeGVjdXRvck1hcEVudHJ5EgsKA2tleRgBIAEoCRI5CgV2YWx1ZRgCIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlN0YWdlRXhlY3V0b3JJbmZvRHRvOgI4ARppChpTdGFnZUhlcm9TZWxlY3Rpb25NYXBFbnRyeRILCgNrZXkYASABKAkSOgoFdmFsdWUYAiABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5TdGFnZUhlcm9TZWxlY3Rpb25EdG86AjgBQhUKE19jaGF0X2V4ZWN1dG9yX3R5cGUikggKFENvbmN1cnJlbmN5U3RhdHVzRHRvEhwKFGN1cnJlbnRfYWN0aXZlX2NvdW50GAEgASgFEhwKFG1heF9jb25jdXJyZW50X2xpbWl0GAIgASgFEhMKC2hhc19saWNlbnNlGAMgASgIEkAKD2FjdGl2ZV9zZXNzaW9ucxgEIAMoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlNlc3Npb25TdW1tYXJ5RHRvEikKHGVmZmVjdGl2ZV9jb25jdXJyZW5jeV9zb3VyY2UYBSABKAlIAIgBARJ0Ch5lZmZlY3RpdmVfY29uY3VycmVuY3lfbWV0YWRhdGEYBiADKAsyTC5oYWdpY29kZS5wbGF0Zm9ybS52MS5Db25jdXJyZW5jeVN0YXR1c0R0by5FZmZlY3RpdmVDb25jdXJyZW5jeU1ldGFkYXRhRW50cnkSHQoVYmFzZV9jb25jdXJyZW50X2xpbWl0GAcgASgFEiIKGmVmZmVjdGl2ZV9jb25jdXJyZW50X2xpbWl0GAggASgFEhsKE2lzX292ZXJjbG9ja19hY3RpdmUYCSABKAgSHgoWb3ZlcmNsb2NrX2Jvb3N0X2Ftb3VudBgKIAEoBRI+ChpvdmVyY2xvY2tfYWN0aXZlX3VudGlsX3V0YxgLIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAocb3ZlcmNsb2NrX2Nvb2xkb3duX3VudGlsX3V0YxgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHQoVb3ZlcmNsb2NrX3RvdGFsX2NvdW50GA0gASgFEh0KFWNhbl90cmlnZ2VyX292ZXJjbG9jaxgOIAEoCBIrCh5vdmVyY2xvY2tfZGlzYWJsZWRfcmVhc29uX2NvZGUYDyABKAlIAYgBARIiChpzaG93X3R1cmJvX2VuZ2luZV9ndWlkYW5jZRgQIAEoCBIuCiF0dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF9rZXkYESABKAlIAogBARIvCiJ0dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF90eXBlGBIgASgJSAOIAQEaQwohRWZmZWN0aXZlQ29uY3VycmVuY3lNZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCHwodX2VmZmVjdGl2ZV9jb25jdXJyZW5jeV9zb3VyY2VCIQofX292ZXJjbG9ja19kaXNhYmxlZF9yZWFzb25fY29kZUIkCiJfdHVyYm9fZW5naW5lX2d1aWRhbmNlX3Byb2R1Y3Rfa2V5QiUKI190dXJib19lbmdpbmVfZ3VpZGFuY2VfcHJvZHVjdF90eXBlIoUCChxDb25jdXJyZW5jeU92ZXJjbG9ja1N0YXRlRHRvEhMKC3RvdGFsX2NvdW50GAEgASgFEjkKFWxhc3RfYWN0aXZhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNAoQYWN0aXZlX3VudGlsX3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNgoSY29vbGRvd25fdW50aWxfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIUCgxib29zdF9hbW91bnQYBSABKAUSEQoJaXNfYWN0aXZlGAYgASgIIuIBCiRDb25jdXJyZW5jeU92ZXJjbG9ja1RyaWdnZXJSZXN1bHREdG8SEQoJYWN0aXZhdGVkGAEgASgIEhgKC3JlYXNvbl9jb2RlGAIgASgJSACIAQESQQoFc3RhdGUYAyABKAsyMi5oYWdpY29kZS5wbGF0Zm9ybS52MS5Db25jdXJyZW5jeU92ZXJjbG9ja1N0YXRlRHRvEjoKBnN0YXR1cxgEIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbmN1cnJlbmN5U3RhdHVzRHRvQg4KDF9yZWFzb25fY29kZSKcBgoXRGxjSW5zdGFsbGF0aW9uU3RhdGVEdG8SDgoGZGxjX2lkGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRIUCgxpc19pbnN0YWxsZWQYAyABKAgSEgoKaXNfZW5hYmxlZBgEIAEoCBITCgtpc192ZXJpZmllZBgFIAEoCBIWCglpc19hY3RpdmUYBiABKAhIAIgBARIOCgZzdGF0dXMYByABKAkSFwoPbGlmZWN5Y2xlX3N0YXRlGAggASgJEhsKDmZhaWx1cmVfcmVhc29uGAkgASgJSAGIAQESHgoRaG9zdF9pc19pbnN0YWxsZWQYCiABKAhIAogBARIcCg9ob3N0X2lzX2VuYWJsZWQYCyABKAhIA4gBARIdChBob3N0X2lzX3ZlcmlmaWVkGAwgASgISASIAQESGwoOaG9zdF9pc19hY3RpdmUYDSABKAhIBYgBARIYCgtob3N0X3N0YXR1cxgOIAEoCUgGiAEBEiEKFGhvc3RfbGlmZWN5Y2xlX3N0YXRlGA8gASgJSAeIAQESIAoTaG9zdF9mYWlsdXJlX3JlYXNvbhgQIAEoCUgIiAEBEiUKGGRpc2FibGVfb3ZlcnJpZGVfYXBwbGllZBgRIAEoCEgJiAEBEhwKD292ZXJyaWRlX3NvdXJjZRgSIAEoCUgKiAEBEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGBMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIMCgpfaXNfYWN0aXZlQhEKD19mYWlsdXJlX3JlYXNvbkIUChJfaG9zdF9pc19pbnN0YWxsZWRCEgoQX2hvc3RfaXNfZW5hYmxlZEITChFfaG9zdF9pc192ZXJpZmllZEIRCg9faG9zdF9pc19hY3RpdmVCDgoMX2hvc3Rfc3RhdHVzQhcKFV9ob3N0X2xpZmVjeWNsZV9zdGF0ZUIWChRfaG9zdF9mYWlsdXJlX3JlYXNvbkIbChlfZGlzYWJsZV9vdmVycmlkZV9hcHBsaWVkQhIKEF9vdmVycmlkZV9zb3VyY2UilAMKEERsY0RlYnVnU3RhdGVEdG8SDgoGZGxjX2lkGAEgASgJEhMKC2lzX2Rpc2FibGVkGAIgASgIEjIKDnVwZGF0ZWRfYXRfdXRjGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgZzb3VyY2UYBCABKAlIAIgBARJDCgxhY2Nlc3Nfc3RhdGUYBSABKAsyLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5EbGNJbnN0YWxsYXRpb25TdGF0ZUR0bxISCgppc19lbmFibGVkGAYgASgIEh8KF2Rpc2FibGVfb3ZlcnJpZGVfYWN0aXZlGAcgASgIEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcCg9vdmVycmlkZV9zb3VyY2UYCSABKAlIAYgBARIeChZlbmFibGVfb3ZlcnJpZGVfYWN0aXZlGAogASgIQgkKB19zb3VyY2VCEgoQX292ZXJyaWRlX3NvdXJjZSLSAQodVXBkYXRlRGxjRGVidWdTdGF0ZVJlcXVlc3REdG8SEwoGZGxjX2lkGAEgASgJSACIAQESGAoLaXNfZGlzYWJsZWQYAiABKAhIAYgBARIXCgppc19lbmFibGVkGAMgASgISAKIAQESHwoXZGlzYWJsZV9vdmVycmlkZV9hY3RpdmUYBCABKAgSHgoWZW5hYmxlX292ZXJyaWRlX2FjdGl2ZRgFIAEoCEIJCgdfZGxjX2lkQg4KDF9pc19kaXNhYmxlZEINCgtfaXNfZW5hYmxlZDKMBgoSRGlhZ25vc3RpY3NTZXJ2aWNlEnQKEUdldEdsb2JhbENvdW50ZXJzEi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0R2xvYmFsQ291bnRlcnNSZXF1ZXN0Gi8uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0R2xvYmFsQ291bnRlcnNSZXNwb25zZRJ9ChRHZXRDb25jdXJyZW5jeVN0YXR1cxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5U3RhdHVzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5U3RhdHVzUmVzcG9uc2USegoTR2V0Q29uY3VycmVuY3lMaW1pdBIwLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbmN1cnJlbmN5TGltaXRSZXF1ZXN0GjEuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0Q29uY3VycmVuY3lMaW1pdFJlc3BvbnNlEpUBChxBY3RpdmF0ZUNvbmN1cnJlbmN5T3ZlcmNsb2NrEjkuaGFnaWNvZGUucGxhdGZvcm0udjEuQWN0aXZhdGVDb25jdXJyZW5jeU92ZXJjbG9ja1JlcXVlc3QaOi5oYWdpY29kZS5wbGF0Zm9ybS52MS5BY3RpdmF0ZUNvbmN1cnJlbmN5T3ZlcmNsb2NrUmVzcG9uc2UScQoQR2V0RGxjRGVidWdTdGF0ZRItLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldERsY0RlYnVnU3RhdGVSZXF1ZXN0Gi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0RGxjRGVidWdTdGF0ZVJlc3BvbnNlEnoKE1VwZGF0ZURsY0RlYnVnU3RhdGUSMC5oYWdpY29kZS5wbGF0Zm9ybS52MS5VcGRhdGVEbGNEZWJ1Z1N0YXRlUmVxdWVzdBoxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlVwZGF0ZURsY0RlYnVnU3RhdGVSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.platform.v1.GetGlobalCountersRequest
  */
-export type GetGlobalCountersRequest = Message<"hagicode.platform.v1.GetGlobalCountersRequest"> & {
-};
+export type GetGlobalCountersRequest = Message<"hagicode.platform.v1.GetGlobalCountersRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetGlobalCountersRequest.
  * Use `create(GetGlobalCountersRequestSchema)` to create a new message.
  */
-export const GetGlobalCountersRequestSchema: GenMessage<GetGlobalCountersRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 0);
+export const GetGlobalCountersRequestSchema: GenMessage<GetGlobalCountersRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 0)
 
 /**
  * @generated from message hagicode.platform.v1.GetGlobalCountersResponse
@@ -34,28 +36,25 @@ export type GetGlobalCountersResponse = Message<"hagicode.platform.v1.GetGlobalC
   /**
    * @generated from field: hagicode.platform.v1.GlobalCounterSnapshotDto result = 1;
    */
-  result?: GlobalCounterSnapshotDto | undefined;
-};
+  result?: GlobalCounterSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetGlobalCountersResponse.
  * Use `create(GetGlobalCountersResponseSchema)` to create a new message.
  */
-export const GetGlobalCountersResponseSchema: GenMessage<GetGlobalCountersResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 1);
+export const GetGlobalCountersResponseSchema: GenMessage<GetGlobalCountersResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 1)
 
 /**
  * @generated from message hagicode.platform.v1.GetConcurrencyStatusRequest
  */
-export type GetConcurrencyStatusRequest = Message<"hagicode.platform.v1.GetConcurrencyStatusRequest"> & {
-};
+export type GetConcurrencyStatusRequest = Message<"hagicode.platform.v1.GetConcurrencyStatusRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetConcurrencyStatusRequest.
  * Use `create(GetConcurrencyStatusRequestSchema)` to create a new message.
  */
-export const GetConcurrencyStatusRequestSchema: GenMessage<GetConcurrencyStatusRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 2);
+export const GetConcurrencyStatusRequestSchema: GenMessage<GetConcurrencyStatusRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 2)
 
 /**
  * @generated from message hagicode.platform.v1.GetConcurrencyStatusResponse
@@ -64,28 +63,25 @@ export type GetConcurrencyStatusResponse = Message<"hagicode.platform.v1.GetConc
   /**
    * @generated from field: hagicode.platform.v1.ConcurrencyStatusDto result = 1;
    */
-  result?: ConcurrencyStatusDto | undefined;
-};
+  result?: ConcurrencyStatusDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetConcurrencyStatusResponse.
  * Use `create(GetConcurrencyStatusResponseSchema)` to create a new message.
  */
-export const GetConcurrencyStatusResponseSchema: GenMessage<GetConcurrencyStatusResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 3);
+export const GetConcurrencyStatusResponseSchema: GenMessage<GetConcurrencyStatusResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 3)
 
 /**
  * @generated from message hagicode.platform.v1.GetConcurrencyLimitRequest
  */
-export type GetConcurrencyLimitRequest = Message<"hagicode.platform.v1.GetConcurrencyLimitRequest"> & {
-};
+export type GetConcurrencyLimitRequest = Message<"hagicode.platform.v1.GetConcurrencyLimitRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetConcurrencyLimitRequest.
  * Use `create(GetConcurrencyLimitRequestSchema)` to create a new message.
  */
-export const GetConcurrencyLimitRequestSchema: GenMessage<GetConcurrencyLimitRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 4);
+export const GetConcurrencyLimitRequestSchema: GenMessage<GetConcurrencyLimitRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 4)
 
 /**
  * @generated from message hagicode.platform.v1.GetConcurrencyLimitResponse
@@ -94,28 +90,25 @@ export type GetConcurrencyLimitResponse = Message<"hagicode.platform.v1.GetConcu
   /**
    * @generated from field: int32 result = 1;
    */
-  result: number;
-};
+  result: number
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetConcurrencyLimitResponse.
  * Use `create(GetConcurrencyLimitResponseSchema)` to create a new message.
  */
-export const GetConcurrencyLimitResponseSchema: GenMessage<GetConcurrencyLimitResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 5);
+export const GetConcurrencyLimitResponseSchema: GenMessage<GetConcurrencyLimitResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 5)
 
 /**
  * @generated from message hagicode.platform.v1.ActivateConcurrencyOverclockRequest
  */
-export type ActivateConcurrencyOverclockRequest = Message<"hagicode.platform.v1.ActivateConcurrencyOverclockRequest"> & {
-};
+export type ActivateConcurrencyOverclockRequest = Message<"hagicode.platform.v1.ActivateConcurrencyOverclockRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.ActivateConcurrencyOverclockRequest.
  * Use `create(ActivateConcurrencyOverclockRequestSchema)` to create a new message.
  */
-export const ActivateConcurrencyOverclockRequestSchema: GenMessage<ActivateConcurrencyOverclockRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 6);
+export const ActivateConcurrencyOverclockRequestSchema: GenMessage<ActivateConcurrencyOverclockRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 6)
 
 /**
  * @generated from message hagicode.platform.v1.ActivateConcurrencyOverclockResponse
@@ -124,15 +117,14 @@ export type ActivateConcurrencyOverclockResponse = Message<"hagicode.platform.v1
   /**
    * @generated from field: hagicode.platform.v1.ConcurrencyOverclockTriggerResultDto result = 1;
    */
-  result?: ConcurrencyOverclockTriggerResultDto | undefined;
-};
+  result?: ConcurrencyOverclockTriggerResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ActivateConcurrencyOverclockResponse.
  * Use `create(ActivateConcurrencyOverclockResponseSchema)` to create a new message.
  */
-export const ActivateConcurrencyOverclockResponseSchema: GenMessage<ActivateConcurrencyOverclockResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 7);
+export const ActivateConcurrencyOverclockResponseSchema: GenMessage<ActivateConcurrencyOverclockResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 7)
 
 /**
  * @generated from message hagicode.platform.v1.GetDlcDebugStateRequest
@@ -141,15 +133,14 @@ export type GetDlcDebugStateRequest = Message<"hagicode.platform.v1.GetDlcDebugS
   /**
    * @generated from field: optional string dlc_id = 1;
    */
-  dlcId?: string | undefined;
-};
+  dlcId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetDlcDebugStateRequest.
  * Use `create(GetDlcDebugStateRequestSchema)` to create a new message.
  */
-export const GetDlcDebugStateRequestSchema: GenMessage<GetDlcDebugStateRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 8);
+export const GetDlcDebugStateRequestSchema: GenMessage<GetDlcDebugStateRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 8)
 
 /**
  * @generated from message hagicode.platform.v1.GetDlcDebugStateResponse
@@ -158,15 +149,14 @@ export type GetDlcDebugStateResponse = Message<"hagicode.platform.v1.GetDlcDebug
   /**
    * @generated from field: hagicode.platform.v1.DlcDebugStateDto result = 1;
    */
-  result?: DlcDebugStateDto | undefined;
-};
+  result?: DlcDebugStateDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetDlcDebugStateResponse.
  * Use `create(GetDlcDebugStateResponseSchema)` to create a new message.
  */
-export const GetDlcDebugStateResponseSchema: GenMessage<GetDlcDebugStateResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 9);
+export const GetDlcDebugStateResponseSchema: GenMessage<GetDlcDebugStateResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 9)
 
 /**
  * @generated from message hagicode.platform.v1.UpdateDlcDebugStateRequest
@@ -175,15 +165,14 @@ export type UpdateDlcDebugStateRequest = Message<"hagicode.platform.v1.UpdateDlc
   /**
    * @generated from field: hagicode.platform.v1.UpdateDlcDebugStateRequestDto body = 1;
    */
-  body?: UpdateDlcDebugStateRequestDto | undefined;
-};
+  body?: UpdateDlcDebugStateRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.UpdateDlcDebugStateRequest.
  * Use `create(UpdateDlcDebugStateRequestSchema)` to create a new message.
  */
-export const UpdateDlcDebugStateRequestSchema: GenMessage<UpdateDlcDebugStateRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 10);
+export const UpdateDlcDebugStateRequestSchema: GenMessage<UpdateDlcDebugStateRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 10)
 
 /**
  * @generated from message hagicode.platform.v1.UpdateDlcDebugStateResponse
@@ -192,15 +181,14 @@ export type UpdateDlcDebugStateResponse = Message<"hagicode.platform.v1.UpdateDl
   /**
    * @generated from field: hagicode.platform.v1.DlcDebugStateDto result = 1;
    */
-  result?: DlcDebugStateDto | undefined;
-};
+  result?: DlcDebugStateDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.UpdateDlcDebugStateResponse.
  * Use `create(UpdateDlcDebugStateResponseSchema)` to create a new message.
  */
-export const UpdateDlcDebugStateResponseSchema: GenMessage<UpdateDlcDebugStateResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 11);
+export const UpdateDlcDebugStateResponseSchema: GenMessage<UpdateDlcDebugStateResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 11)
 
 /**
  * @generated from message hagicode.platform.v1.GlobalCounterSnapshotDto
@@ -209,80 +197,79 @@ export type GlobalCounterSnapshotDto = Message<"hagicode.platform.v1.GlobalCount
   /**
    * @generated from field: int64 project_created_count = 1;
    */
-  projectCreatedCount: bigint;
+  projectCreatedCount: bigint
 
   /**
    * @generated from field: int64 session_created_count = 2;
    */
-  sessionCreatedCount: bigint;
+  sessionCreatedCount: bigint
 
   /**
    * @generated from field: int64 session_archived_count = 3;
    */
-  sessionArchivedCount: bigint;
+  sessionArchivedCount: bigint
 
   /**
    * @generated from field: int64 session_deleted_count = 4;
    */
-  sessionDeletedCount: bigint;
+  sessionDeletedCount: bigint
 
   /**
    * @generated from field: int64 proposal_optimized_count = 5;
    */
-  proposalOptimizedCount: bigint;
+  proposalOptimizedCount: bigint
 
   /**
    * @generated from field: int64 proposal_generated_count = 6;
    */
-  proposalGeneratedCount: bigint;
+  proposalGeneratedCount: bigint
 
   /**
    * @generated from field: int64 proposal_executed_count = 7;
    */
-  proposalExecutedCount: bigint;
+  proposalExecutedCount: bigint
 
   /**
    * @generated from field: int64 proposal_archived_count = 8;
    */
-  proposalArchivedCount: bigint;
+  proposalArchivedCount: bigint
 
   /**
    * @generated from field: int64 token_input_total = 9;
    */
-  tokenInputTotal: bigint;
+  tokenInputTotal: bigint
 
   /**
    * @generated from field: int64 token_cached_input_total = 10;
    */
-  tokenCachedInputTotal: bigint;
+  tokenCachedInputTotal: bigint
 
   /**
    * @generated from field: int64 token_output_total = 11;
    */
-  tokenOutputTotal: bigint;
+  tokenOutputTotal: bigint
 
   /**
    * @generated from field: int64 token_cached_output_total = 12;
    */
-  tokenCachedOutputTotal: bigint;
+  tokenCachedOutputTotal: bigint
 
   /**
    * @generated from field: google.protobuf.Timestamp last_updated_utc = 13;
    */
-  lastUpdatedUtc?: Timestamp | undefined;
+  lastUpdatedUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int64 token_total = 14;
    */
-  tokenTotal: bigint;
-};
+  tokenTotal: bigint
+}
 
 /**
  * Describes the message hagicode.platform.v1.GlobalCounterSnapshotDto.
  * Use `create(GlobalCounterSnapshotDtoSchema)` to create a new message.
  */
-export const GlobalCounterSnapshotDtoSchema: GenMessage<GlobalCounterSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 12);
+export const GlobalCounterSnapshotDtoSchema: GenMessage<GlobalCounterSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 12)
 
 /**
  * @generated from message hagicode.platform.v1.ChatHeroSummaryDto
@@ -291,70 +278,69 @@ export type ChatHeroSummaryDto = Message<"hagicode.platform.v1.ChatHeroSummaryDt
   /**
    * @generated from field: string hero_id = 1;
    */
-  heroId: string;
+  heroId: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string description = 3;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: optional string icon = 4;
    */
-  icon?: string | undefined;
+  icon?: string | undefined
 
   /**
    * @generated from field: string executor_type = 5;
    */
-  executorType: string;
+  executorType: string
 
   /**
    * @generated from field: optional string agent_cli_id = 6;
    */
-  agentCliId?: string | undefined;
+  agentCliId?: string | undefined
 
   /**
    * @generated from field: optional string agent_cli_name = 7;
    */
-  agentCliName?: string | undefined;
+  agentCliName?: string | undefined
 
   /**
    * @generated from field: optional string agent_cli_icon = 8;
    */
-  agentCliIcon?: string | undefined;
+  agentCliIcon?: string | undefined
 
   /**
    * @generated from field: optional string model_id = 9;
    */
-  modelId?: string | undefined;
+  modelId?: string | undefined
 
   /**
    * @generated from field: optional string model_name = 10;
    */
-  modelName?: string | undefined;
+  modelName?: string | undefined
 
   /**
    * @generated from field: optional string model_icon = 11;
    */
-  modelIcon?: string | undefined;
+  modelIcon?: string | undefined
 
   /**
    * @generated from field: optional string secondary_model_label = 12;
    */
-  secondaryModelLabel?: string | undefined;
-};
+  secondaryModelLabel?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ChatHeroSummaryDto.
  * Use `create(ChatHeroSummaryDtoSchema)` to create a new message.
  */
-export const ChatHeroSummaryDtoSchema: GenMessage<ChatHeroSummaryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 13);
+export const ChatHeroSummaryDtoSchema: GenMessage<ChatHeroSummaryDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 13)
 
 /**
  * @generated from message hagicode.platform.v1.StageExecutorInfoDto
@@ -363,20 +349,19 @@ export type StageExecutorInfoDto = Message<"hagicode.platform.v1.StageExecutorIn
   /**
    * @generated from field: string provider_type = 1;
    */
-  providerType: string;
+  providerType: string
 
   /**
    * @generated from field: google.protobuf.Timestamp last_updated = 2;
    */
-  lastUpdated?: Timestamp | undefined;
-};
+  lastUpdated?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.StageExecutorInfoDto.
  * Use `create(StageExecutorInfoDtoSchema)` to create a new message.
  */
-export const StageExecutorInfoDtoSchema: GenMessage<StageExecutorInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 14);
+export const StageExecutorInfoDtoSchema: GenMessage<StageExecutorInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 14)
 
 /**
  * @generated from message hagicode.platform.v1.StageHeroSelectionDto
@@ -385,60 +370,59 @@ export type StageHeroSelectionDto = Message<"hagicode.platform.v1.StageHeroSelec
   /**
    * @generated from field: string stage_key = 1;
    */
-  stageKey: string;
+  stageKey: string
 
   /**
    * @generated from field: string script_key = 2;
    */
-  scriptKey: string;
+  scriptKey: string
 
   /**
    * @generated from field: string scenario_name = 3;
    */
-  scenarioName: string;
+  scenarioName: string
 
   /**
    * @generated from field: optional string hero_id = 4;
    */
-  heroId?: string | undefined;
+  heroId?: string | undefined
 
   /**
    * @generated from field: optional string hero_name = 5;
    */
-  heroName?: string | undefined;
+  heroName?: string | undefined
 
   /**
    * @generated from field: optional string hero_icon = 6;
    */
-  heroIcon?: string | undefined;
+  heroIcon?: string | undefined
 
   /**
    * @generated from field: string executor_type = 7;
    */
-  executorType: string;
+  executorType: string
 
   /**
    * @generated from field: bool used_fallback = 8;
    */
-  usedFallback: boolean;
+  usedFallback: boolean
 
   /**
    * @generated from field: string selection_source = 9;
    */
-  selectionSource: string;
+  selectionSource: string
 
   /**
    * @generated from field: google.protobuf.Timestamp selected_at = 10;
    */
-  selectedAt?: Timestamp | undefined;
-};
+  selectedAt?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.StageHeroSelectionDto.
  * Use `create(StageHeroSelectionDtoSchema)` to create a new message.
  */
-export const StageHeroSelectionDtoSchema: GenMessage<StageHeroSelectionDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 15);
+export const StageHeroSelectionDtoSchema: GenMessage<StageHeroSelectionDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 15)
 
 /**
  * @generated from message hagicode.platform.v1.SessionSummaryDto
@@ -447,50 +431,49 @@ export type SessionSummaryDto = Message<"hagicode.platform.v1.SessionSummaryDto"
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: string title = 2;
    */
-  title: string;
+  title: string
 
   /**
    * @generated from field: string status = 3;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: bool is_active = 4;
    */
-  isActive: boolean;
+  isActive: boolean
 
   /**
    * @generated from field: optional string chat_executor_type = 5;
    */
-  chatExecutorType?: string | undefined;
+  chatExecutorType?: string | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.ChatHeroSummaryDto chat_hero = 6;
    */
-  chatHero?: ChatHeroSummaryDto | undefined;
+  chatHero?: ChatHeroSummaryDto | undefined
 
   /**
    * @generated from field: map<string, hagicode.platform.v1.StageExecutorInfoDto> stage_executor_map = 7;
    */
-  stageExecutorMap: { [key: string]: StageExecutorInfoDto };
+  stageExecutorMap: { [key: string]: StageExecutorInfoDto }
 
   /**
    * @generated from field: map<string, hagicode.platform.v1.StageHeroSelectionDto> stage_hero_selection_map = 8;
    */
-  stageHeroSelectionMap: { [key: string]: StageHeroSelectionDto };
-};
+  stageHeroSelectionMap: { [key: string]: StageHeroSelectionDto }
+}
 
 /**
  * Describes the message hagicode.platform.v1.SessionSummaryDto.
  * Use `create(SessionSummaryDtoSchema)` to create a new message.
  */
-export const SessionSummaryDtoSchema: GenMessage<SessionSummaryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 16);
+export const SessionSummaryDtoSchema: GenMessage<SessionSummaryDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 16)
 
 /**
  * @generated from message hagicode.platform.v1.ConcurrencyStatusDto
@@ -499,100 +482,99 @@ export type ConcurrencyStatusDto = Message<"hagicode.platform.v1.ConcurrencyStat
   /**
    * @generated from field: int32 current_active_count = 1;
    */
-  currentActiveCount: number;
+  currentActiveCount: number
 
   /**
    * @generated from field: int32 max_concurrent_limit = 2;
    */
-  maxConcurrentLimit: number;
+  maxConcurrentLimit: number
 
   /**
    * @generated from field: bool has_license = 3;
    */
-  hasLicense: boolean;
+  hasLicense: boolean
 
   /**
    * @generated from field: repeated hagicode.platform.v1.SessionSummaryDto active_sessions = 4;
    */
-  activeSessions: SessionSummaryDto[];
+  activeSessions: SessionSummaryDto[]
 
   /**
    * @generated from field: optional string effective_concurrency_source = 5;
    */
-  effectiveConcurrencySource?: string | undefined;
+  effectiveConcurrencySource?: string | undefined
 
   /**
    * @generated from field: map<string, string> effective_concurrency_metadata = 6;
    */
-  effectiveConcurrencyMetadata: { [key: string]: string };
+  effectiveConcurrencyMetadata: { [key: string]: string }
 
   /**
    * @generated from field: int32 base_concurrent_limit = 7;
    */
-  baseConcurrentLimit: number;
+  baseConcurrentLimit: number
 
   /**
    * @generated from field: int32 effective_concurrent_limit = 8;
    */
-  effectiveConcurrentLimit: number;
+  effectiveConcurrentLimit: number
 
   /**
    * @generated from field: bool is_overclock_active = 9;
    */
-  isOverclockActive: boolean;
+  isOverclockActive: boolean
 
   /**
    * @generated from field: int32 overclock_boost_amount = 10;
    */
-  overclockBoostAmount: number;
+  overclockBoostAmount: number
 
   /**
    * @generated from field: google.protobuf.Timestamp overclock_active_until_utc = 11;
    */
-  overclockActiveUntilUtc?: Timestamp | undefined;
+  overclockActiveUntilUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp overclock_cooldown_until_utc = 12;
    */
-  overclockCooldownUntilUtc?: Timestamp | undefined;
+  overclockCooldownUntilUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int32 overclock_total_count = 13;
    */
-  overclockTotalCount: number;
+  overclockTotalCount: number
 
   /**
    * @generated from field: bool can_trigger_overclock = 14;
    */
-  canTriggerOverclock: boolean;
+  canTriggerOverclock: boolean
 
   /**
    * @generated from field: optional string overclock_disabled_reason_code = 15;
    */
-  overclockDisabledReasonCode?: string | undefined;
+  overclockDisabledReasonCode?: string | undefined
 
   /**
    * @generated from field: bool show_turbo_engine_guidance = 16;
    */
-  showTurboEngineGuidance: boolean;
+  showTurboEngineGuidance: boolean
 
   /**
    * @generated from field: optional string turbo_engine_guidance_product_key = 17;
    */
-  turboEngineGuidanceProductKey?: string | undefined;
+  turboEngineGuidanceProductKey?: string | undefined
 
   /**
    * @generated from field: optional string turbo_engine_guidance_product_type = 18;
    */
-  turboEngineGuidanceProductType?: string | undefined;
-};
+  turboEngineGuidanceProductType?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ConcurrencyStatusDto.
  * Use `create(ConcurrencyStatusDtoSchema)` to create a new message.
  */
-export const ConcurrencyStatusDtoSchema: GenMessage<ConcurrencyStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 17);
+export const ConcurrencyStatusDtoSchema: GenMessage<ConcurrencyStatusDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 17)
 
 /**
  * @generated from message hagicode.platform.v1.ConcurrencyOverclockStateDto
@@ -601,40 +583,39 @@ export type ConcurrencyOverclockStateDto = Message<"hagicode.platform.v1.Concurr
   /**
    * @generated from field: int32 total_count = 1;
    */
-  totalCount: number;
+  totalCount: number
 
   /**
    * @generated from field: google.protobuf.Timestamp last_activated_at_utc = 2;
    */
-  lastActivatedAtUtc?: Timestamp | undefined;
+  lastActivatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp active_until_utc = 3;
    */
-  activeUntilUtc?: Timestamp | undefined;
+  activeUntilUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp cooldown_until_utc = 4;
    */
-  cooldownUntilUtc?: Timestamp | undefined;
+  cooldownUntilUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int32 boost_amount = 5;
    */
-  boostAmount: number;
+  boostAmount: number
 
   /**
    * @generated from field: bool is_active = 6;
    */
-  isActive: boolean;
-};
+  isActive: boolean
+}
 
 /**
  * Describes the message hagicode.platform.v1.ConcurrencyOverclockStateDto.
  * Use `create(ConcurrencyOverclockStateDtoSchema)` to create a new message.
  */
-export const ConcurrencyOverclockStateDtoSchema: GenMessage<ConcurrencyOverclockStateDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 18);
+export const ConcurrencyOverclockStateDtoSchema: GenMessage<ConcurrencyOverclockStateDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 18)
 
 /**
  * @generated from message hagicode.platform.v1.ConcurrencyOverclockTriggerResultDto
@@ -643,30 +624,29 @@ export type ConcurrencyOverclockTriggerResultDto = Message<"hagicode.platform.v1
   /**
    * @generated from field: bool activated = 1;
    */
-  activated: boolean;
+  activated: boolean
 
   /**
    * @generated from field: optional string reason_code = 2;
    */
-  reasonCode?: string | undefined;
+  reasonCode?: string | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.ConcurrencyOverclockStateDto state = 3;
    */
-  state?: ConcurrencyOverclockStateDto | undefined;
+  state?: ConcurrencyOverclockStateDto | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.ConcurrencyStatusDto status = 4;
    */
-  status?: ConcurrencyStatusDto | undefined;
-};
+  status?: ConcurrencyStatusDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ConcurrencyOverclockTriggerResultDto.
  * Use `create(ConcurrencyOverclockTriggerResultDtoSchema)` to create a new message.
  */
-export const ConcurrencyOverclockTriggerResultDtoSchema: GenMessage<ConcurrencyOverclockTriggerResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 19);
+export const ConcurrencyOverclockTriggerResultDtoSchema: GenMessage<ConcurrencyOverclockTriggerResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 19)
 
 /**
  * @generated from message hagicode.platform.v1.DlcInstallationStateDto
@@ -675,105 +655,104 @@ export type DlcInstallationStateDto = Message<"hagicode.platform.v1.DlcInstallat
   /**
    * @generated from field: string dlc_id = 1;
    */
-  dlcId: string;
+  dlcId: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: bool is_installed = 3;
    */
-  isInstalled: boolean;
+  isInstalled: boolean
 
   /**
    * @generated from field: bool is_enabled = 4;
    */
-  isEnabled: boolean;
+  isEnabled: boolean
 
   /**
    * @generated from field: bool is_verified = 5;
    */
-  isVerified: boolean;
+  isVerified: boolean
 
   /**
    * @generated from field: optional bool is_active = 6;
    */
-  isActive?: boolean | undefined;
+  isActive?: boolean | undefined
 
   /**
    * @generated from field: string status = 7;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: string lifecycle_state = 8;
    */
-  lifecycleState: string;
+  lifecycleState: string
 
   /**
    * @generated from field: optional string failure_reason = 9;
    */
-  failureReason?: string | undefined;
+  failureReason?: string | undefined
 
   /**
    * @generated from field: optional bool host_is_installed = 10;
    */
-  hostIsInstalled?: boolean | undefined;
+  hostIsInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_enabled = 11;
    */
-  hostIsEnabled?: boolean | undefined;
+  hostIsEnabled?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_verified = 12;
    */
-  hostIsVerified?: boolean | undefined;
+  hostIsVerified?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_active = 13;
    */
-  hostIsActive?: boolean | undefined;
+  hostIsActive?: boolean | undefined
 
   /**
    * @generated from field: optional string host_status = 14;
    */
-  hostStatus?: string | undefined;
+  hostStatus?: string | undefined
 
   /**
    * @generated from field: optional string host_lifecycle_state = 15;
    */
-  hostLifecycleState?: string | undefined;
+  hostLifecycleState?: string | undefined
 
   /**
    * @generated from field: optional string host_failure_reason = 16;
    */
-  hostFailureReason?: string | undefined;
+  hostFailureReason?: string | undefined
 
   /**
    * @generated from field: optional bool disable_override_applied = 17;
    */
-  disableOverrideApplied?: boolean | undefined;
+  disableOverrideApplied?: boolean | undefined
 
   /**
    * @generated from field: optional string override_source = 18;
    */
-  overrideSource?: string | undefined;
+  overrideSource?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp override_updated_at_utc = 19;
    */
-  overrideUpdatedAtUtc?: Timestamp | undefined;
-};
+  overrideUpdatedAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.DlcInstallationStateDto.
  * Use `create(DlcInstallationStateDtoSchema)` to create a new message.
  */
-export const DlcInstallationStateDtoSchema: GenMessage<DlcInstallationStateDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 20);
+export const DlcInstallationStateDtoSchema: GenMessage<DlcInstallationStateDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 20)
 
 /**
  * @generated from message hagicode.platform.v1.DlcDebugStateDto
@@ -782,60 +761,59 @@ export type DlcDebugStateDto = Message<"hagicode.platform.v1.DlcDebugStateDto"> 
   /**
    * @generated from field: string dlc_id = 1;
    */
-  dlcId: string;
+  dlcId: string
 
   /**
    * @generated from field: bool is_disabled = 2;
    */
-  isDisabled: boolean;
+  isDisabled: boolean
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 3;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional string source = 4;
    */
-  source?: string | undefined;
+  source?: string | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.DlcInstallationStateDto access_state = 5;
    */
-  accessState?: DlcInstallationStateDto | undefined;
+  accessState?: DlcInstallationStateDto | undefined
 
   /**
    * @generated from field: bool is_enabled = 6;
    */
-  isEnabled: boolean;
+  isEnabled: boolean
 
   /**
    * @generated from field: bool disable_override_active = 7;
    */
-  disableOverrideActive: boolean;
+  disableOverrideActive: boolean
 
   /**
    * @generated from field: google.protobuf.Timestamp override_updated_at_utc = 8;
    */
-  overrideUpdatedAtUtc?: Timestamp | undefined;
+  overrideUpdatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional string override_source = 9;
    */
-  overrideSource?: string | undefined;
+  overrideSource?: string | undefined
 
   /**
    * @generated from field: bool enable_override_active = 10;
    */
-  enableOverrideActive: boolean;
-};
+  enableOverrideActive: boolean
+}
 
 /**
  * Describes the message hagicode.platform.v1.DlcDebugStateDto.
  * Use `create(DlcDebugStateDtoSchema)` to create a new message.
  */
-export const DlcDebugStateDtoSchema: GenMessage<DlcDebugStateDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 21);
+export const DlcDebugStateDtoSchema: GenMessage<DlcDebugStateDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 21)
 
 /**
  * @generated from message hagicode.platform.v1.UpdateDlcDebugStateRequestDto
@@ -844,35 +822,34 @@ export type UpdateDlcDebugStateRequestDto = Message<"hagicode.platform.v1.Update
   /**
    * @generated from field: optional string dlc_id = 1;
    */
-  dlcId?: string | undefined;
+  dlcId?: string | undefined
 
   /**
    * @generated from field: optional bool is_disabled = 2;
    */
-  isDisabled?: boolean | undefined;
+  isDisabled?: boolean | undefined
 
   /**
    * @generated from field: optional bool is_enabled = 3;
    */
-  isEnabled?: boolean | undefined;
+  isEnabled?: boolean | undefined
 
   /**
    * @generated from field: bool disable_override_active = 4;
    */
-  disableOverrideActive: boolean;
+  disableOverrideActive: boolean
 
   /**
    * @generated from field: bool enable_override_active = 5;
    */
-  enableOverrideActive: boolean;
-};
+  enableOverrideActive: boolean
+}
 
 /**
  * Describes the message hagicode.platform.v1.UpdateDlcDebugStateRequestDto.
  * Use `create(UpdateDlcDebugStateRequestDtoSchema)` to create a new message.
  */
-export const UpdateDlcDebugStateRequestDtoSchema: GenMessage<UpdateDlcDebugStateRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_diagnostics, 22);
+export const UpdateDlcDebugStateRequestDtoSchema: GenMessage<UpdateDlcDebugStateRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_diagnostics, 22)
 
 /**
  * @generated from service hagicode.platform.v1.DiagnosticsService
@@ -884,60 +861,58 @@ export const DiagnosticsService: GenService<{
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.GetGlobalCounters
    */
   getGlobalCounters: {
-    methodKind: "unary";
-    input: typeof GetGlobalCountersRequestSchema;
-    output: typeof GetGlobalCountersResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetGlobalCountersRequestSchema
+    output: typeof GetGlobalCountersResponseSchema
+  }
   /**
    * Concurrency status.
    *
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.GetConcurrencyStatus
    */
   getConcurrencyStatus: {
-    methodKind: "unary";
-    input: typeof GetConcurrencyStatusRequestSchema;
-    output: typeof GetConcurrencyStatusResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetConcurrencyStatusRequestSchema
+    output: typeof GetConcurrencyStatusResponseSchema
+  }
   /**
    * Effective concurrent session limit.
    *
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.GetConcurrencyLimit
    */
   getConcurrencyLimit: {
-    methodKind: "unary";
-    input: typeof GetConcurrencyLimitRequestSchema;
-    output: typeof GetConcurrencyLimitResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetConcurrencyLimitRequestSchema
+    output: typeof GetConcurrencyLimitResponseSchema
+  }
   /**
    * Tries to activate the concurrency overclock.
    *
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.ActivateConcurrencyOverclock
    */
   activateConcurrencyOverclock: {
-    methodKind: "unary";
-    input: typeof ActivateConcurrencyOverclockRequestSchema;
-    output: typeof ActivateConcurrencyOverclockResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof ActivateConcurrencyOverclockRequestSchema
+    output: typeof ActivateConcurrencyOverclockResponseSchema
+  }
   /**
    * DLC program option state (debug).
    *
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.GetDlcDebugState
    */
   getDlcDebugState: {
-    methodKind: "unary";
-    input: typeof GetDlcDebugStateRequestSchema;
-    output: typeof GetDlcDebugStateResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetDlcDebugStateRequestSchema
+    output: typeof GetDlcDebugStateResponseSchema
+  }
   /**
    * Updates the DLC program option state (debug).
    *
    * @generated from rpc hagicode.platform.v1.DiagnosticsService.UpdateDlcDebugState
    */
   updateDlcDebugState: {
-    methodKind: "unary";
-    input: typeof UpdateDlcDebugStateRequestSchema;
-    output: typeof UpdateDlcDebugStateResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_platform_v1_diagnostics, 0);
-
+    methodKind: "unary"
+    input: typeof UpdateDlcDebugStateRequestSchema
+    output: typeof UpdateDlcDebugStateResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_platform_v1_diagnostics, 0)

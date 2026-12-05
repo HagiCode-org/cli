@@ -9,26 +9,25 @@ export type PCode_Application_Contracts_QuickActionConfigItemDto = {
   /**
    * Action type identifier
    */
-  actionType?: string | null;
+  actionType?: string | null
   /**
    * Display name
    */
-  displayName?: string | null;
+  displayName?: string | null
   /**
    * Description of what the command does
    */
-  description?: string | null;
+  description?: string | null
   /**
    * Command category
    */
-  category?: string | null;
+  category?: string | null
   /**
    * Whether this command requires a sub-path
    */
-  requiresSubPath?: boolean;
+  requiresSubPath?: boolean
   /**
    * Maximum timeout for this command
    */
-  timeoutSeconds?: number;
-};
-
+  timeoutSeconds?: number
+}

@@ -9,22 +9,21 @@ export type PCode_Web_Controllers_AgentTemplateManifestEntryDto = {
   /**
    * Stable template type identifier, for example `trait` or `soul`.
    */
-  templateType?: string | null;
+  templateType?: string | null
   /**
    * Display title for the template family.
    */
-  title?: string | null;
+  title?: string | null
   /**
    * Short description for the template family.
    */
-  description?: string | null;
+  description?: string | null
   /**
    * Stable public JSON path for the template family index.
    */
-  path?: string | null;
+  path?: string | null
   /**
    * Number of published templates in the family.
    */
-  count?: number | null;
-};
-
+  count?: number | null
+}

@@ -2,30 +2,32 @@
 // @generated from file hagicode/project/v1/path_reference.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/path_reference.proto.
  */
-export const file_hagicode_project_v1_path_reference: GenFile = /*@__PURE__*/
-  fileDesc("CihoYWdpY29kZS9wcm9qZWN0L3YxL3BhdGhfcmVmZXJlbmNlLnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIiMKIUdldFBhdGhSZWZlcmVuY2VDYW5kaWRhdGVzUmVxdWVzdCJtCiJHZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlc1Jlc3BvbnNlEkcKBnJlc3VsdBgBIAEoCzI3LmhhZ2ljb2RlLnByb2plY3QudjEuUGF0aFJlZmVyZW5jZUNhbmRpZGF0ZXNSZXNwb25zZUR0byKCAwoZUGF0aFJlZmVyZW5jZUNhbmRpZGF0ZUR0bxIKCgJpZBgBIAEoCRIOCgZzb3VyY2UYAiABKAkSFQoNZGlzcGxheV92YWx1ZRgDIAEoCRIVCg1waHlzaWNhbF9wYXRoGAQgASgJEhYKCWVudGl0eV9pZBgFIAEoCUgAiAEBEhcKCnByb2plY3RfaWQYBiABKAlIAYgBARIVCghzdWJ0aXRsZRgHIAEoCUgCiAEBEhgKC2Rlc2NyaXB0aW9uGAggASgJSAOIAQESTgoIbWV0YWRhdGEYCSADKAsyPC5oYWdpY29kZS5wcm9qZWN0LnYxLlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVEdG8uTWV0YWRhdGFFbnRyeRovCg1NZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCDAoKX2VudGl0eV9pZEINCgtfcHJvamVjdF9pZEILCglfc3VidGl0bGVCDgoMX2Rlc2NyaXB0aW9uIp4BCh5QYXRoUmVmZXJlbmNlQ2FuZGlkYXRlR3JvdXBEdG8SCwoDa2V5GAEgASgJEg0KBWxhYmVsGAIgASgJEkIKCmNhbmRpZGF0ZXMYAyADKAsyLi5oYWdpY29kZS5wcm9qZWN0LnYxLlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVEdG8SEgoFZXJyb3IYBCABKAlIAIgBAUIICgZfZXJyb3IinwEKIlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVzUmVzcG9uc2VEdG8SNAoQZ2VuZXJhdGVkX2F0X3V0YxgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQwoGZ3JvdXBzGAIgAygLMjMuaGFnaWNvZGUucHJvamVjdC52MS5QYXRoUmVmZXJlbmNlQ2FuZGlkYXRlR3JvdXBEdG8ypgEKFFBhdGhSZWZlcmVuY2VTZXJ2aWNlEo0BChpHZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlcxI2LmhhZ2ljb2RlLnByb2plY3QudjEuR2V0UGF0aFJlZmVyZW5jZUNhbmRpZGF0ZXNSZXF1ZXN0GjcuaGFnaWNvZGUucHJvamVjdC52MS5HZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlc1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+export const file_hagicode_project_v1_path_reference: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CihoYWdpY29kZS9wcm9qZWN0L3YxL3BhdGhfcmVmZXJlbmNlLnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIiMKIUdldFBhdGhSZWZlcmVuY2VDYW5kaWRhdGVzUmVxdWVzdCJtCiJHZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlc1Jlc3BvbnNlEkcKBnJlc3VsdBgBIAEoCzI3LmhhZ2ljb2RlLnByb2plY3QudjEuUGF0aFJlZmVyZW5jZUNhbmRpZGF0ZXNSZXNwb25zZUR0byKCAwoZUGF0aFJlZmVyZW5jZUNhbmRpZGF0ZUR0bxIKCgJpZBgBIAEoCRIOCgZzb3VyY2UYAiABKAkSFQoNZGlzcGxheV92YWx1ZRgDIAEoCRIVCg1waHlzaWNhbF9wYXRoGAQgASgJEhYKCWVudGl0eV9pZBgFIAEoCUgAiAEBEhcKCnByb2plY3RfaWQYBiABKAlIAYgBARIVCghzdWJ0aXRsZRgHIAEoCUgCiAEBEhgKC2Rlc2NyaXB0aW9uGAggASgJSAOIAQESTgoIbWV0YWRhdGEYCSADKAsyPC5oYWdpY29kZS5wcm9qZWN0LnYxLlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVEdG8uTWV0YWRhdGFFbnRyeRovCg1NZXRhZGF0YUVudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCDAoKX2VudGl0eV9pZEINCgtfcHJvamVjdF9pZEILCglfc3VidGl0bGVCDgoMX2Rlc2NyaXB0aW9uIp4BCh5QYXRoUmVmZXJlbmNlQ2FuZGlkYXRlR3JvdXBEdG8SCwoDa2V5GAEgASgJEg0KBWxhYmVsGAIgASgJEkIKCmNhbmRpZGF0ZXMYAyADKAsyLi5oYWdpY29kZS5wcm9qZWN0LnYxLlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVEdG8SEgoFZXJyb3IYBCABKAlIAIgBAUIICgZfZXJyb3IinwEKIlBhdGhSZWZlcmVuY2VDYW5kaWRhdGVzUmVzcG9uc2VEdG8SNAoQZ2VuZXJhdGVkX2F0X3V0YxgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQwoGZ3JvdXBzGAIgAygLMjMuaGFnaWNvZGUucHJvamVjdC52MS5QYXRoUmVmZXJlbmNlQ2FuZGlkYXRlR3JvdXBEdG8ypgEKFFBhdGhSZWZlcmVuY2VTZXJ2aWNlEo0BChpHZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlcxI2LmhhZ2ljb2RlLnByb2plY3QudjEuR2V0UGF0aFJlZmVyZW5jZUNhbmRpZGF0ZXNSZXF1ZXN0GjcuaGFnaWNvZGUucHJvamVjdC52MS5HZXRQYXRoUmVmZXJlbmNlQ2FuZGlkYXRlc1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.project.v1.GetPathReferenceCandidatesRequest
  */
-export type GetPathReferenceCandidatesRequest = Message<"hagicode.project.v1.GetPathReferenceCandidatesRequest"> & {
-};
+export type GetPathReferenceCandidatesRequest = Message<"hagicode.project.v1.GetPathReferenceCandidatesRequest"> & {}
 
 /**
  * Describes the message hagicode.project.v1.GetPathReferenceCandidatesRequest.
  * Use `create(GetPathReferenceCandidatesRequestSchema)` to create a new message.
  */
-export const GetPathReferenceCandidatesRequestSchema: GenMessage<GetPathReferenceCandidatesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_path_reference, 0);
+export const GetPathReferenceCandidatesRequestSchema: GenMessage<GetPathReferenceCandidatesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_path_reference, 0)
 
 /**
  * @generated from message hagicode.project.v1.GetPathReferenceCandidatesResponse
@@ -34,15 +36,14 @@ export type GetPathReferenceCandidatesResponse = Message<"hagicode.project.v1.Ge
   /**
    * @generated from field: hagicode.project.v1.PathReferenceCandidatesResponseDto result = 1;
    */
-  result?: PathReferenceCandidatesResponseDto | undefined;
-};
+  result?: PathReferenceCandidatesResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetPathReferenceCandidatesResponse.
  * Use `create(GetPathReferenceCandidatesResponseSchema)` to create a new message.
  */
-export const GetPathReferenceCandidatesResponseSchema: GenMessage<GetPathReferenceCandidatesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_path_reference, 1);
+export const GetPathReferenceCandidatesResponseSchema: GenMessage<GetPathReferenceCandidatesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_path_reference, 1)
 
 /**
  * @generated from message hagicode.project.v1.PathReferenceCandidateDto
@@ -51,55 +52,54 @@ export type PathReferenceCandidateDto = Message<"hagicode.project.v1.PathReferen
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string source = 2;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string display_value = 3;
    */
-  displayValue: string;
+  displayValue: string
 
   /**
    * @generated from field: string physical_path = 4;
    */
-  physicalPath: string;
+  physicalPath: string
 
   /**
    * @generated from field: optional string entity_id = 5;
    */
-  entityId?: string | undefined;
+  entityId?: string | undefined
 
   /**
    * @generated from field: optional string project_id = 6;
    */
-  projectId?: string | undefined;
+  projectId?: string | undefined
 
   /**
    * @generated from field: optional string subtitle = 7;
    */
-  subtitle?: string | undefined;
+  subtitle?: string | undefined
 
   /**
    * @generated from field: optional string description = 8;
    */
-  description?: string | undefined;
+  description?: string | undefined
 
   /**
    * @generated from field: map<string, string> metadata = 9;
    */
-  metadata: { [key: string]: string };
-};
+  metadata: { [key: string]: string }
+}
 
 /**
  * Describes the message hagicode.project.v1.PathReferenceCandidateDto.
  * Use `create(PathReferenceCandidateDtoSchema)` to create a new message.
  */
-export const PathReferenceCandidateDtoSchema: GenMessage<PathReferenceCandidateDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_path_reference, 2);
+export const PathReferenceCandidateDtoSchema: GenMessage<PathReferenceCandidateDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_path_reference, 2)
 
 /**
  * @generated from message hagicode.project.v1.PathReferenceCandidateGroupDto
@@ -108,30 +108,29 @@ export type PathReferenceCandidateGroupDto = Message<"hagicode.project.v1.PathRe
   /**
    * @generated from field: string key = 1;
    */
-  key: string;
+  key: string
 
   /**
    * @generated from field: string label = 2;
    */
-  label: string;
+  label: string
 
   /**
    * @generated from field: repeated hagicode.project.v1.PathReferenceCandidateDto candidates = 3;
    */
-  candidates: PathReferenceCandidateDto[];
+  candidates: PathReferenceCandidateDto[]
 
   /**
    * @generated from field: optional string error = 4;
    */
-  error?: string | undefined;
-};
+  error?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.PathReferenceCandidateGroupDto.
  * Use `create(PathReferenceCandidateGroupDtoSchema)` to create a new message.
  */
-export const PathReferenceCandidateGroupDtoSchema: GenMessage<PathReferenceCandidateGroupDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_path_reference, 3);
+export const PathReferenceCandidateGroupDtoSchema: GenMessage<PathReferenceCandidateGroupDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_path_reference, 3)
 
 /**
  * @generated from message hagicode.project.v1.PathReferenceCandidatesResponseDto
@@ -140,20 +139,19 @@ export type PathReferenceCandidatesResponseDto = Message<"hagicode.project.v1.Pa
   /**
    * @generated from field: google.protobuf.Timestamp generated_at_utc = 1;
    */
-  generatedAtUtc?: Timestamp | undefined;
+  generatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: repeated hagicode.project.v1.PathReferenceCandidateGroupDto groups = 2;
    */
-  groups: PathReferenceCandidateGroupDto[];
-};
+  groups: PathReferenceCandidateGroupDto[]
+}
 
 /**
  * Describes the message hagicode.project.v1.PathReferenceCandidatesResponseDto.
  * Use `create(PathReferenceCandidatesResponseDtoSchema)` to create a new message.
  */
-export const PathReferenceCandidatesResponseDtoSchema: GenMessage<PathReferenceCandidatesResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_path_reference, 4);
+export const PathReferenceCandidatesResponseDtoSchema: GenMessage<PathReferenceCandidatesResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_path_reference, 4)
 
 /**
  * @generated from service hagicode.project.v1.PathReferenceService
@@ -163,10 +161,8 @@ export const PathReferenceService: GenService<{
    * @generated from rpc hagicode.project.v1.PathReferenceService.GetPathReferenceCandidates
    */
   getPathReferenceCandidates: {
-    methodKind: "unary";
-    input: typeof GetPathReferenceCandidatesRequestSchema;
-    output: typeof GetPathReferenceCandidatesResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_path_reference, 0);
-
+    methodKind: "unary"
+    input: typeof GetPathReferenceCandidatesRequestSchema
+    output: typeof GetPathReferenceCandidatesResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_path_reference, 0)

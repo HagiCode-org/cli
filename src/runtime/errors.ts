@@ -1,6 +1,6 @@
-import { Code, ConnectError } from '@connectrpc/connect';
-import { ErrorDetailSchema } from '../generated/grpc/hagicode/common/v1/error_detail_pb';
-import { NODE_VERSION_EXIT_CODE } from './node-version';
+import { Code, ConnectError } from "@connectrpc/connect"
+import { ErrorDetailSchema } from "../generated/grpc/hagicode/common/v1/error_detail_pb"
+import { NODE_VERSION_EXIT_CODE } from "./node-version"
 
 export const EXIT_CODES = {
   /** A Saga write or check was refused, or a check failed; the reasons are printed and nothing was changed. */
@@ -29,21 +29,21 @@ export const EXIT_CODES = {
   HTTP_SERVER_ERROR: 50,
   TRANSPORT: 60,
   UNKNOWN: 70,
-} as const;
+} as const
 
 export type CliErrorPayload = {
-  exitCode: number;
-  message: string;
-  status?: number;
-  errorCode?: string;
-  correlationId?: string;
-  details?: unknown;
-};
+  exitCode: number
+  message: string
+  status?: number
+  errorCode?: string
+  correlationId?: string
+  details?: unknown
+}
 
 export class CliUsageError extends Error {
   constructor(message: string) {
-    super(message);
-    this.name = 'CliUsageError';
+    super(message)
+    this.name = "CliUsageError"
   }
 }
 
@@ -53,19 +53,19 @@ export class CliUsageError extends Error {
  */
 export class CliOperationFailedError extends Error {
   /** Structured values for `--json` (for example the object a refused write found stored). Not printed in text mode. */
-  details?: unknown;
+  details?: unknown
 
   constructor(message: string, options: { details?: unknown } = {}) {
-    super(message);
-    this.name = 'CliOperationFailedError';
-    this.details = options.details;
+    super(message)
+    this.name = "CliOperationFailedError"
+    this.details = options.details
   }
 }
 
 export class SagaResourceConflictError extends Error {
   constructor(conflicts: string[]) {
-    super(`Saga resources conflict with existing files: ${conflicts.join(', ')}. Re-run with --force to replace them.`);
-    this.name = 'SagaResourceConflictError';
+    super(`Saga resources conflict with existing files: ${conflicts.join(", ")}. Re-run with --force to replace them.`)
+    this.name = "SagaResourceConflictError"
   }
 }
 
@@ -74,25 +74,25 @@ export class SagaResourceConflictError extends Error {
  * failed rule. `reported` is set when the command already printed the outcome and reasons, so they are not printed twice.
  */
 export class CliSagaRefusalError extends Error {
-  readonly reasons: string[];
+  readonly reasons: string[]
   /** Extra result fields a refused command still reports, such as the method drift of `check`. */
-  readonly details: Record<string, unknown>;
-  reported: boolean;
+  readonly details: Record<string, unknown>
+  reported: boolean
 
   constructor(reasons: string[], options: { reported?: boolean; details?: Record<string, unknown> } = {}) {
-    super(reasons.join('; '));
-    this.name = 'CliSagaRefusalError';
-    this.reasons = reasons;
-    this.details = options.details ?? {};
-    this.reported = options.reported ?? false;
+    super(reasons.join("; "))
+    this.name = "CliSagaRefusalError"
+    this.reasons = reasons
+    this.details = options.details ?? {}
+    this.reported = options.reported ?? false
   }
 }
 
 /** `usage limits` read no usable quota figure. The payload is printed first; this sets exit code 34. Low quota is not an error. */
 export class CliQuotaUnknownError extends Error {
   constructor(message: string) {
-    super(message);
-    this.name = 'CliQuotaUnknownError';
+    super(message)
+    this.name = "CliQuotaUnknownError"
   }
 }
 
@@ -102,8 +102,8 @@ export class CliQuotaUnknownError extends Error {
  */
 export class CliNotFoundError extends Error {
   constructor(message: string) {
-    super(message);
-    this.name = 'CliNotFoundError';
+    super(message)
+    this.name = "CliNotFoundError"
   }
 }
 
@@ -112,12 +112,12 @@ export class CliNotFoundError extends Error {
  * not accepted (see `questionAnswers.ts`). The per-item outcomes are printed before this error is thrown.
  */
 export class CliQuestionAnswerError extends Error {
-  readonly exitCode: number;
+  readonly exitCode: number
 
   constructor(message: string, exitCode: number) {
-    super(message);
-    this.name = 'CliQuestionAnswerError';
-    this.exitCode = exitCode;
+    super(message)
+    this.name = "CliQuestionAnswerError"
+    this.exitCode = exitCode
   }
 }
 
@@ -127,8 +127,8 @@ export class CliQuestionAnswerError extends Error {
  */
 export class CliWaitTimeoutError extends Error {
   constructor(message: string) {
-    super(message);
-    this.name = 'CliWaitTimeoutError';
+    super(message)
+    this.name = "CliWaitTimeoutError"
   }
 }
 
@@ -137,79 +137,79 @@ export class CliWaitTimeoutError extends Error {
  * stop using the resource. `reported` is set when the command already printed the reason itself, so it is not printed twice.
  */
 export class CliLockLostError extends Error {
-  errorCode?: string;
-  reported: boolean;
+  errorCode?: string
+  reported: boolean
 
   constructor(message: string, options: { errorCode?: string; reported?: boolean } = {}) {
-    super(message);
-    this.name = 'CliLockLostError';
-    this.errorCode = options.errorCode;
-    this.reported = options.reported ?? false;
+    super(message)
+    this.name = "CliLockLostError"
+    this.errorCode = options.errorCode
+    this.reported = options.reported ?? false
   }
 }
 
 export class CliHttpError extends Error {
-  status: number;
-  details?: unknown;
+  status: number
+  details?: unknown
 
   constructor(status: number, message: string, details?: unknown) {
-    super(message);
-    this.name = 'CliHttpError';
-    this.status = status;
-    this.details = details;
+    super(message)
+    this.name = "CliHttpError"
+    this.status = status
+    this.details = details
   }
 }
 
 function asErrorObject(value: unknown): Record<string, unknown> | undefined {
-  if (!value || typeof value !== 'object' || Array.isArray(value)) {
-    return undefined;
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    return undefined
   }
 
-  return value as Record<string, unknown>;
+  return value as Record<string, unknown>
 }
 
 function readStringProperty(source: unknown, key: string): string | undefined {
-  const record = asErrorObject(source);
-  const value = record?.[key];
-  return typeof value === 'string' && value.trim() ? value.trim() : undefined;
+  const record = asErrorObject(source)
+  const value = record?.[key]
+  return typeof value === "string" && value.trim() ? value.trim() : undefined
 }
 
 function inferTransportError(message: string): boolean {
   return (
-    message.includes('fetch failed') ||
-    message.includes('ECONNREFUSED') ||
-    message.includes('ENOTFOUND') ||
-    message.includes('ECONNRESET') ||
-    message.includes('ETIMEDOUT') ||
-    message.includes('EHOSTUNREACH') ||
-    message.includes('EAI_AGAIN') ||
-    message.includes('Failed to parse URL') ||
-    message.includes('Invalid URL')
-  );
+    message.includes("fetch failed") ||
+    message.includes("ECONNREFUSED") ||
+    message.includes("ENOTFOUND") ||
+    message.includes("ECONNRESET") ||
+    message.includes("ETIMEDOUT") ||
+    message.includes("EHOSTUNREACH") ||
+    message.includes("EAI_AGAIN") ||
+    message.includes("Failed to parse URL") ||
+    message.includes("Invalid URL")
+  )
 }
 
 export function mapExitCodeFromStatus(status?: number): number {
   switch (status) {
     case 400:
-      return EXIT_CODES.HTTP_BAD_REQUEST;
+      return EXIT_CODES.HTTP_BAD_REQUEST
     case 401:
-      return EXIT_CODES.HTTP_UNAUTHORIZED;
+      return EXIT_CODES.HTTP_UNAUTHORIZED
     case 403:
-      return EXIT_CODES.HTTP_FORBIDDEN;
+      return EXIT_CODES.HTTP_FORBIDDEN
     case 404:
-      return EXIT_CODES.HTTP_NOT_FOUND;
+      return EXIT_CODES.HTTP_NOT_FOUND
     case 409:
-      return EXIT_CODES.HTTP_CONFLICT;
+      return EXIT_CODES.HTTP_CONFLICT
     default:
       if (status && status >= 400 && status < 500) {
-        return EXIT_CODES.HTTP_CLIENT_ERROR;
+        return EXIT_CODES.HTTP_CLIENT_ERROR
       }
 
       if (status && status >= 500) {
-        return EXIT_CODES.HTTP_SERVER_ERROR;
+        return EXIT_CODES.HTTP_SERVER_ERROR
       }
 
-      return EXIT_CODES.UNKNOWN;
+      return EXIT_CODES.UNKNOWN
   }
 }
 
@@ -232,17 +232,17 @@ const STATUS_BY_CODE: Partial<Record<Code, number>> = {
   [Code.DataLoss]: 500,
   [Code.Unavailable]: 503,
   [Code.DeadlineExceeded]: 504,
-};
+}
 
 // ResourceExhausted is 429 unless the server says a message was too large, which REST reported as 413.
-const TOO_LARGE_PATTERN = /exceeds?\s+the\s+maximum|too\s+large|payload\s+too\s+large/i;
+const TOO_LARGE_PATTERN = /exceeds?\s+the\s+maximum|too\s+large|payload\s+too\s+large/i
 
 export function mapStatusFromGrpcCode(error: ConnectError): number {
   if (error.code === Code.ResourceExhausted) {
-    return TOO_LARGE_PATTERN.test(error.rawMessage) ? 413 : 429;
+    return TOO_LARGE_PATTERN.test(error.rawMessage) ? 413 : 429
   }
 
-  return STATUS_BY_CODE[error.code] ?? 500;
+  return STATUS_BY_CODE[error.code] ?? 500
 }
 
 /**
@@ -251,21 +251,21 @@ export function mapStatusFromGrpcCode(error: ConnectError): number {
  */
 function isTransportFailure(error: ConnectError): boolean {
   if (error.code !== Code.Unavailable && error.code !== Code.Unknown && error.code !== Code.Internal && error.code !== Code.Aborted) {
-    return false;
+    return false
   }
 
-  return error.cause instanceof Error || inferTransportError(error.rawMessage);
+  return error.cause instanceof Error || inferTransportError(error.rawMessage)
 }
 
 /** A backend failure read from a `ConnectError`, in the shape the REST error body had. */
 export type BackendFailure = {
-  status: number;
-  message: string;
+  status: number
+  message: string
   /** Stable business code the server attached to the failure, when it sent one. */
-  code?: string;
+  code?: string
   /** `{ error, code?, ...values }`: the message plus the structured values of the failure (validation errors, diagnostics). */
-  body: Record<string, unknown>;
-};
+  body: Record<string, unknown>
+}
 
 /**
  * Reads a gRPC status failure as the old REST error body: the message under `error`, the business code under `code` and the
@@ -274,20 +274,20 @@ export type BackendFailure = {
  */
 export function readBackendFailure(error: unknown): BackendFailure | undefined {
   if (!(error instanceof ConnectError) || error.code === Code.Canceled || isTransportFailure(error)) {
-    return undefined;
+    return undefined
   }
 
-  const [detail] = error.findDetails(ErrorDetailSchema);
-  const code = detail && detail.code.length > 0 ? detail.code : undefined;
-  const data = (detail?.data ?? {}) as Record<string, unknown>;
-  const message = error.rawMessage.trim() || `The backend rejected the request (${Code[error.code]}).`;
+  const [detail] = error.findDetails(ErrorDetailSchema)
+  const code = detail && detail.code.length > 0 ? detail.code : undefined
+  const data = (detail?.data ?? {}) as Record<string, unknown>
+  const message = error.rawMessage.trim() || `The backend rejected the request (${Code[error.code]}).`
 
   return {
     status: mapStatusFromGrpcCode(error),
     message,
     code,
     body: { error: message, ...(code ? { code } : {}), ...data },
-  };
+  }
 }
 
 /**
@@ -296,11 +296,11 @@ export function readBackendFailure(error: unknown): BackendFailure | undefined {
  */
 export function toLockLostError(error: unknown): CliLockLostError | undefined {
   if (!(error instanceof ConnectError) || error.code !== Code.FailedPrecondition) {
-    return undefined;
+    return undefined
   }
 
-  const failure = readBackendFailure(error);
-  return new CliLockLostError(failure?.message ?? error.rawMessage, { errorCode: failure?.code });
+  const failure = readBackendFailure(error)
+  return new CliLockLostError(failure?.message ?? error.rawMessage, { errorCode: failure?.code })
 }
 
 /**
@@ -309,29 +309,25 @@ export function toLockLostError(error: unknown): CliLockLostError | undefined {
  */
 export function isTransientLockFailure(error: unknown): boolean {
   if (error instanceof ConnectError) {
-    return (
-      error.code === Code.Unavailable ||
-      error.code === Code.DeadlineExceeded ||
-      (error.code !== Code.Canceled && readBackendFailure(error) === undefined)
-    );
+    return error.code === Code.Unavailable || error.code === Code.DeadlineExceeded || (error.code !== Code.Canceled && readBackendFailure(error) === undefined)
   }
 
-  return error instanceof Error && inferTransportError(error.message);
+  return error instanceof Error && inferTransportError(error.message)
 }
 
 export type CliErrorContext = {
   /** Base URL the failed invocation resolved to, named in connection failures. */
-  baseUrl?: string;
-};
+  baseUrl?: string
+}
 
 function normalizeTransportError(message: string, context: CliErrorContext): CliErrorPayload {
-  const target = context.baseUrl ?? 'the configured backend';
+  const target = context.baseUrl ?? "the configured backend"
   return {
     exitCode: EXIT_CODES.TRANSPORT,
     message: /Failed to parse URL|Invalid URL/i.test(message)
       ? `Invalid HagiCode backend base URL: ${target}`
       : `Cannot reach HagiCode backend at ${target}. Check that the backend is running and the base URL is correct.`,
-  };
+  }
 }
 
 export function normalizeCliError(error: unknown, context: CliErrorContext = {}): CliErrorPayload {
@@ -339,7 +335,7 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
     return {
       exitCode: EXIT_CODES.USAGE,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliOperationFailedError) {
@@ -347,50 +343,50 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
       exitCode: EXIT_CODES.OPERATION_FAILED,
       message: error.message,
       details: error.details,
-    };
+    }
   }
 
   if (error instanceof SagaResourceConflictError) {
     return {
       exitCode: EXIT_CODES.SAGA_RESOURCE_CONFLICT,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliSagaRefusalError) {
     return {
       exitCode: EXIT_CODES.REFUSED,
-      message: [error.reasons.length > 1 ? 'Refused:' : 'Refused.', ...error.reasons.map(reason => `  - ${reason}`)].join('\n'),
+      message: [error.reasons.length > 1 ? "Refused:" : "Refused.", ...error.reasons.map((reason) => `  - ${reason}`)].join("\n"),
       details: { errors: error.reasons },
-    };
+    }
   }
 
   if (error instanceof CliQuotaUnknownError) {
     return {
       exitCode: EXIT_CODES.QUOTA_UNKNOWN,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliWaitTimeoutError) {
     return {
       exitCode: EXIT_CODES.WAIT_TIMEOUT,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliNotFoundError) {
     return {
       exitCode: EXIT_CODES.HTTP_NOT_FOUND,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliQuestionAnswerError) {
     return {
       exitCode: error.exitCode,
       message: error.message,
-    };
+    }
   }
 
   if (error instanceof CliLockLostError) {
@@ -398,7 +394,7 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
       exitCode: EXIT_CODES.LOCK_LOST,
       message: error.message,
       errorCode: error.errorCode,
-    };
+    }
   }
 
   if (error instanceof CliHttpError) {
@@ -407,29 +403,29 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
       status: error.status,
       message: error.message,
       details: error.details,
-    };
+    }
   }
 
   if (error instanceof ConnectError) {
-    const failure = readBackendFailure(error);
+    const failure = readBackendFailure(error)
     if (failure) {
-      const fieldLines = readFieldErrorLines(failure.body);
+      const fieldLines = readFieldErrorLines(failure.body)
 
       return {
         exitCode: mapExitCodeFromStatus(failure.status),
         status: failure.status,
-        message: fieldLines.length > 0 ? [failure.message, ...fieldLines].join('\n') : failure.message,
-        errorCode: readStringProperty(failure.body, 'errorCode') ?? failure.code,
-        correlationId: readStringProperty(failure.body, 'correlationId'),
+        message: fieldLines.length > 0 ? [failure.message, ...fieldLines].join("\n") : failure.message,
+        errorCode: readStringProperty(failure.body, "errorCode") ?? failure.code,
+        correlationId: readStringProperty(failure.body, "correlationId"),
         details: failure.body,
-      };
+      }
     }
 
     if (error.code === Code.Canceled) {
-      return { exitCode: EXIT_CODES.UNKNOWN, message: 'The request was cancelled.' };
+      return { exitCode: EXIT_CODES.UNKNOWN, message: "The request was cancelled." }
     }
 
-    return normalizeTransportError(error.rawMessage, context);
+    return normalizeTransportError(error.rawMessage, context)
   }
 
   if (error instanceof Error) {
@@ -437,16 +433,16 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
       return {
         exitCode: EXIT_CODES.UNKNOWN,
         message: error.message,
-      };
+      }
     }
 
-    return normalizeTransportError(error.message, context);
+    return normalizeTransportError(error.message, context)
   }
 
   return {
     exitCode: EXIT_CODES.UNKNOWN,
     message: String(error),
-  };
+  }
 }
 
 /**
@@ -454,16 +450,16 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
  * Entries of any other shape are skipped, and a body without a usable `errors` array yields no lines.
  */
 function readValidationLines(details: unknown): string[] {
-  const errors = asErrorObject(details)?.errors;
+  const errors = asErrorObject(details)?.errors
   if (!Array.isArray(errors)) {
-    return [];
+    return []
   }
 
-  return errors.flatMap(entry => {
-    const field = readStringProperty(entry, 'field');
-    const message = readStringProperty(entry, 'message');
-    return field && message ? [`  - ${field}: ${message}`] : [];
-  });
+  return errors.flatMap((entry) => {
+    const field = readStringProperty(entry, "field")
+    const message = readStringProperty(entry, "message")
+    return field && message ? [`  - ${field}: ${message}`] : []
+  })
 }
 
 /**
@@ -471,22 +467,19 @@ function readValidationLines(details: unknown): string[] {
  * The body itself stays in `details`, so JSON output keeps the full backend payload.
  */
 function readFieldErrorLines(details: unknown): string[] {
-  const fieldErrors = asErrorObject(details)?.fieldErrors;
+  const fieldErrors = asErrorObject(details)?.fieldErrors
   if (!Array.isArray(fieldErrors)) {
-    return [];
+    return []
   }
 
-  return fieldErrors.flatMap(entry => {
-    const field = readStringProperty(entry, 'field');
-    const message = readStringProperty(entry, 'message');
-    return field && message ? [`  - ${field}: ${message}`] : [];
-  });
+  return fieldErrors.flatMap((entry) => {
+    const field = readStringProperty(entry, "field")
+    const message = readStringProperty(entry, "message")
+    return field && message ? [`  - ${field}: ${message}`] : []
+  })
 }
 
-export function renderCliError(
-  payload: CliErrorPayload,
-  options: { json?: boolean } = {},
-): string {
+export function renderCliError(payload: CliErrorPayload, options: { json?: boolean } = {}): string {
   if (options.json) {
     return `${JSON.stringify(
       {
@@ -501,15 +494,15 @@ export function renderCliError(
       },
       null,
       2,
-    )}\n`;
+    )}\n`
   }
 
   const metadata = [
     payload.status ? `status=${payload.status}` : undefined,
     payload.errorCode ? `errorCode=${payload.errorCode}` : undefined,
     payload.correlationId ? `correlationId=${payload.correlationId}` : undefined,
-  ].filter(Boolean);
+  ].filter(Boolean)
 
-  const suffix = metadata.length > 0 ? ` (${metadata.join(', ')})` : '';
-  return [`${payload.message}${suffix}`, ...readValidationLines(payload.details)].join('\n') + '\n';
+  const suffix = metadata.length > 0 ? ` (${metadata.join(", ")})` : ""
+  return [`${payload.message}${suffix}`, ...readValidationLines(payload.details)].join("\n") + "\n"
 }

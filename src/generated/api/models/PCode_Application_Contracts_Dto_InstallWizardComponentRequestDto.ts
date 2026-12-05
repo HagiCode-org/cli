@@ -10,6 +10,5 @@ export type PCode_Application_Contracts_Dto_InstallWizardComponentRequestDto = {
   /**
    * The component identifier to install. Currently only "openspec" is supported.
    */
-  componentId: string;
-};
-
+  componentId: string
+}

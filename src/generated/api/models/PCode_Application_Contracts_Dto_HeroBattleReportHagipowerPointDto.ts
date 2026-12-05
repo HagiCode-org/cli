@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_HeroBattleReportHagipowerPointDto = {
-  bucketMinuteUtc?: string;
-  balance?: number;
-  totalBalance?: number;
-  accumulatedTotalBalance?: number;
-  isFilled?: boolean;
-};
-
+  bucketMinuteUtc?: string
+  balance?: number
+  totalBalance?: number
+  accumulatedTotalBalance?: number
+  isFilled?: boolean
+}

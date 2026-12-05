@@ -9,14 +9,13 @@ export type PCode_Application_Contracts_Dto_InstallWizardComponentResultDto = {
   /**
    * Whether the installation succeeded.
    */
-  success?: boolean;
+  success?: boolean
   /**
    * Human-readable result message for the user.
    */
-  message: string;
+  message: string
   /**
    * Diagnostic output from the installation process (may be truncated).
    */
-  diagnosticOutput?: string | null;
-};
-
+  diagnosticOutput?: string | null
+}

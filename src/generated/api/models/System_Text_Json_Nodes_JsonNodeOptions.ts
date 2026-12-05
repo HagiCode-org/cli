@@ -3,6 +3,5 @@
 /* tslint:disable */
 /* eslint-disable */
 export type System_Text_Json_Nodes_JsonNodeOptions = {
-  propertyNameCaseInsensitive?: boolean;
-};
-
+  propertyNameCaseInsensitive?: boolean
+}

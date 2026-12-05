@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_QueueMessageSummaryDto = {
-  index: number;
-  mode: number;
-  queuedAt: string;
-  contentPreview: string | null;
-};
-
+  index: number
+  mode: number
+  queuedAt: string
+  contentPreview: string | null
+}

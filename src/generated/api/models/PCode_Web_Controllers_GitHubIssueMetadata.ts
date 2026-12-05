@@ -9,22 +9,21 @@ export type PCode_Web_Controllers_GitHubIssueMetadata = {
   /**
    * Repository owner (username or organization)
    */
-  owner?: string | null;
+  owner?: string | null
   /**
    * Repository name
    */
-  repo?: string | null;
+  repo?: string | null
   /**
    * Issue number
    */
-  issueNumber?: number;
+  issueNumber?: number
   /**
    * Issue title
    */
-  issueTitle?: string | null;
+  issueTitle?: string | null
   /**
    * Full URL to the GitHub issue
    */
-  issueUrl?: string | null;
-};
-
+  issueUrl?: string | null
+}

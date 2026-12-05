@@ -9,91 +9,90 @@ export type PCode_Application_Contracts_Dto_RepositoryAggregationDto = {
   /**
    * Repository name
    */
-  name?: string | null;
+  name?: string | null
   /**
    * Repository path relative to project root
    */
-  path?: string | null;
+  path?: string | null
   /**
    * Relative path, storing the original path as defined in configuration
    */
-  relativePath?: string | null;
+  relativePath?: string | null
   /**
    * Repository display name
    */
-  displayName?: string | null;
+  displayName?: string | null
   /**
    * Repository type (e.g., "frontend", "backend", "library")
    */
-  type?: string | null;
+  type?: string | null
   /**
    * Icon for the repository (e.g., Unicode emoji like "🌐", "⚙️", "📚")
    */
-  icon?: string | null;
+  icon?: string | null
   /**
    * Repository URL
    */
-  url?: string | null;
+  url?: string | null
   /**
    * Whether the repository should be collapsed into the More disclosure by default.
    */
-  collapseToMore?: boolean;
+  collapseToMore?: boolean
   /**
    * Whether this is a valid Git repository
    */
-  isValidGitRepo?: boolean;
+  isValidGitRepo?: boolean
   /**
    * Current branch name (if available)
    */
-  branch?: string | null;
+  branch?: string | null
   /**
    * Whether there are uncommitted changes
    */
-  hasUncommittedChanges?: boolean;
+  hasUncommittedChanges?: boolean
   /**
    * Number of unpushed commits
    */
-  unpushedCommitCount?: number;
+  unpushedCommitCount?: number
   /**
    * Whether the current branch tracks an upstream branch
    */
-  hasTrackingBranch?: boolean;
+  hasTrackingBranch?: boolean
   /**
    * Tracked upstream branch name (for example "origin/main")
    */
-  trackingBranch?: string | null;
+  trackingBranch?: string | null
   /**
    * Number of commits the local branch is ahead of the tracked upstream branch
    */
-  aheadCount?: number;
+  aheadCount?: number
   /**
    * Number of commits the local branch is behind the tracked upstream branch
    */
-  behindCount?: number;
+  behindCount?: number
   /**
    * Normalized local-vs-remote sync state.
    * Supported values: synced, ahead, behind, diverged, no_upstream.
    */
-  syncState?: string | null;
+  syncState?: string | null
   /**
    * Whether this is an optional repository
    */
-  isOptional?: boolean;
+  isOptional?: boolean
   /**
    * Whether the name has been sanitized
    */
-  isSanitized?: boolean;
+  isSanitized?: boolean
   /**
    * Sanitization reason
    */
-  sanitizationReason?: string | null;
+  sanitizationReason?: string | null
   /**
    * Whether the name has a warning
    */
-  hasNameWarning?: boolean;
+  hasNameWarning?: boolean
   /**
    * List of name warnings
    */
-  nameWarnings?: Array<string> | null;
-};
-
+  nameWarnings?: Array<string> | null
+}

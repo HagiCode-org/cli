@@ -2,30 +2,32 @@
 // @generated from file hagicode/platform/v1/time.proto (package hagicode.platform.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/platform/v1/time.proto.
  */
-export const file_hagicode_platform_v1_time: GenFile = /*@__PURE__*/
-  fileDesc("Ch9oYWdpY29kZS9wbGF0Zm9ybS92MS90aW1lLnByb3RvEhRoYWdpY29kZS5wbGF0Zm9ybS52MSIWChRHZXRTZXJ2ZXJUaW1lUmVxdWVzdCJMChVHZXRTZXJ2ZXJUaW1lUmVzcG9uc2USMwoGcmVzdWx0GAEgASgLMiMuaGFnaWNvZGUucGxhdGZvcm0udjEuU2VydmVyVGltZUR0byL0AQoNU2VydmVyVGltZUR0bxIyCg5zZXJ2ZXJfbm93X3V0YxgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFAoMdGltZV96b25lX2lkGAIgASgJEhoKEnV0Y19vZmZzZXRfbWludXRlcxgDIAEoBRISCgpsb2NhbF9kYXRlGAQgASgJEjEKDWRheV9zdGFydF91dGMYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjYKEm5leHRfZGF5X3N0YXJ0X3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAydwoLVGltZVNlcnZpY2USaAoNR2V0U2VydmVyVGltZRIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFNlcnZlclRpbWVSZXF1ZXN0GisuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0U2VydmVyVGltZVJlc3BvbnNlQiqqAidQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUGxhdGZvcm0uVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+export const file_hagicode_platform_v1_time: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ch9oYWdpY29kZS9wbGF0Zm9ybS92MS90aW1lLnByb3RvEhRoYWdpY29kZS5wbGF0Zm9ybS52MSIWChRHZXRTZXJ2ZXJUaW1lUmVxdWVzdCJMChVHZXRTZXJ2ZXJUaW1lUmVzcG9uc2USMwoGcmVzdWx0GAEgASgLMiMuaGFnaWNvZGUucGxhdGZvcm0udjEuU2VydmVyVGltZUR0byL0AQoNU2VydmVyVGltZUR0bxIyCg5zZXJ2ZXJfbm93X3V0YxgBIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFAoMdGltZV96b25lX2lkGAIgASgJEhoKEnV0Y19vZmZzZXRfbWludXRlcxgDIAEoBRISCgpsb2NhbF9kYXRlGAQgASgJEjEKDWRheV9zdGFydF91dGMYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjYKEm5leHRfZGF5X3N0YXJ0X3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAydwoLVGltZVNlcnZpY2USaAoNR2V0U2VydmVyVGltZRIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFNlcnZlclRpbWVSZXF1ZXN0GisuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0U2VydmVyVGltZVJlc3BvbnNlQiqqAidQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUGxhdGZvcm0uVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.platform.v1.GetServerTimeRequest
  */
-export type GetServerTimeRequest = Message<"hagicode.platform.v1.GetServerTimeRequest"> & {
-};
+export type GetServerTimeRequest = Message<"hagicode.platform.v1.GetServerTimeRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetServerTimeRequest.
  * Use `create(GetServerTimeRequestSchema)` to create a new message.
  */
-export const GetServerTimeRequestSchema: GenMessage<GetServerTimeRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_time, 0);
+export const GetServerTimeRequestSchema: GenMessage<GetServerTimeRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_time, 0)
 
 /**
  * @generated from message hagicode.platform.v1.GetServerTimeResponse
@@ -34,15 +36,14 @@ export type GetServerTimeResponse = Message<"hagicode.platform.v1.GetServerTimeR
   /**
    * @generated from field: hagicode.platform.v1.ServerTimeDto result = 1;
    */
-  result?: ServerTimeDto | undefined;
-};
+  result?: ServerTimeDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetServerTimeResponse.
  * Use `create(GetServerTimeResponseSchema)` to create a new message.
  */
-export const GetServerTimeResponseSchema: GenMessage<GetServerTimeResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_time, 1);
+export const GetServerTimeResponseSchema: GenMessage<GetServerTimeResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_time, 1)
 
 /**
  * @generated from message hagicode.platform.v1.ServerTimeDto
@@ -51,40 +52,39 @@ export type ServerTimeDto = Message<"hagicode.platform.v1.ServerTimeDto"> & {
   /**
    * @generated from field: google.protobuf.Timestamp server_now_utc = 1;
    */
-  serverNowUtc?: Timestamp | undefined;
+  serverNowUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string time_zone_id = 2;
    */
-  timeZoneId: string;
+  timeZoneId: string
 
   /**
    * @generated from field: int32 utc_offset_minutes = 3;
    */
-  utcOffsetMinutes: number;
+  utcOffsetMinutes: number
 
   /**
    * @generated from field: string local_date = 4;
    */
-  localDate: string;
+  localDate: string
 
   /**
    * @generated from field: google.protobuf.Timestamp day_start_utc = 5;
    */
-  dayStartUtc?: Timestamp | undefined;
+  dayStartUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp next_day_start_utc = 6;
    */
-  nextDayStartUtc?: Timestamp | undefined;
-};
+  nextDayStartUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ServerTimeDto.
  * Use `create(ServerTimeDtoSchema)` to create a new message.
  */
-export const ServerTimeDtoSchema: GenMessage<ServerTimeDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_time, 2);
+export const ServerTimeDtoSchema: GenMessage<ServerTimeDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_time, 2)
 
 /**
  * @generated from service hagicode.platform.v1.TimeService
@@ -96,10 +96,8 @@ export const TimeService: GenService<{
    * @generated from rpc hagicode.platform.v1.TimeService.GetServerTime
    */
   getServerTime: {
-    methodKind: "unary";
-    input: typeof GetServerTimeRequestSchema;
-    output: typeof GetServerTimeResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_platform_v1_time, 0);
-
+    methodKind: "unary"
+    input: typeof GetServerTimeRequestSchema
+    output: typeof GetServerTimeResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_platform_v1_time, 0)

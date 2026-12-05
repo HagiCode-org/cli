@@ -9,30 +9,29 @@ export type PCode_Web_Controllers_DocsProviderPromotionDto = {
   /**
    * Whether promotion content is enabled.
    */
-  enabled?: boolean | null;
+  enabled?: boolean | null
   /**
    * Promotion title.
    */
-  title?: string | null;
+  title?: string | null
   /**
    * Promotion description text.
    */
-  description?: string | null;
+  description?: string | null
   /**
    * Promotion call-to-action label.
    */
-  ctaLabel?: string | null;
+  ctaLabel?: string | null
   /**
    * Promotion call-to-action URL.
    */
-  ctaUrl?: string | null;
+  ctaUrl?: string | null
   /**
    * Optional promotion sort priority.
    */
-  priority?: number | null;
+  priority?: number | null
   /**
    * Optional promotion badge text.
    */
-  badge?: string | null;
-};
-
+  badge?: string | null
+}

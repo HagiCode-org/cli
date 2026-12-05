@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Web_Controllers_AgentTemplateTagGroupsDto } from './PCode_Web_Controllers_AgentTemplateTagGroupsDto';
+import type { PCode_Web_Controllers_AgentTemplateTagGroupsDto } from "./PCode_Web_Controllers_AgentTemplateTagGroupsDto"
 /**
  * Shared summary metadata for a published template.
  */
@@ -10,31 +10,30 @@ export type PCode_Web_Controllers_AgentTemplateSummaryDto = {
   /**
    * Stable template identifier.
    */
-  id?: string | null;
+  id?: string | null
   /**
    * Published template family.
    */
-  templateType?: string | null;
+  templateType?: string | null
   /**
    * Human-readable template name.
    */
-  name?: string | null;
+  name?: string | null
   /**
    * Short template summary.
    */
-  summary?: string | null;
+  summary?: string | null
   /**
    * Stable detail path for the template JSON resource.
    */
-  path?: string | null;
+  path?: string | null
   /**
    * Flat tag array for search and indexing.
    */
-  tags?: Array<string> | null;
-  tagGroups?: PCode_Web_Controllers_AgentTemplateTagGroupsDto;
+  tags?: Array<string> | null
+  tagGroups?: PCode_Web_Controllers_AgentTemplateTagGroupsDto
   /**
    * Short preview text suitable for an inline detail preview.
    */
-  previewText?: string | null;
-};
-
+  previewText?: string | null
+}

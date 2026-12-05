@@ -9,21 +9,21 @@ export type PCode_Web_Controllers_ScheduledPlanQuotaResetDto = {
   /**
    * Quota window the reset belongs to, such as `claudeFiveHour`.
    */
-  window?: string | null;
+  window?: string | null
   /**
    * Minimum remaining quota percent, 1 to 100.
    */
-  minRemainingPercent?: number | null;
+  minRemainingPercent?: number | null
   /**
    * Maximum minutes before the reset at which the plan may trigger, 1 to 300.
    */
-  maxMinutesBeforeReset?: number | null;
+  maxMinutesBeforeReset?: number | null
   /**
    * The trigger waits for a manual confirmation (`hagi plan confirm`).
    */
-  requireManualConfirmation?: boolean | null;
+  requireManualConfirmation?: boolean | null
   /**
    * No confirmation is asked during unattended hours.
    */
-  skipConfirmationDuringUnattendedHours?: boolean | null;
-};
+  skipConfirmationDuringUnattendedHours?: boolean | null
+}

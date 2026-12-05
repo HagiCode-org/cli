@@ -9,30 +9,29 @@ export type PCode_Application_Contracts_Dto_BlockAnnotationDto = {
   /**
    * Line where the block starts
    */
-  startLineNumber: number;
+  startLineNumber: number
   /**
    * Line where the block ends
    */
-  endLineNumber: number;
+  endLineNumber: number
   /**
    * Original block content (exact text from the file)
    */
-  originalContent: string;
+  originalContent: string
   /**
    * Type of block (text, code, diagram, etc.)
    */
-  blockType: string;
+  blockType: string
   /**
    * User's annotation content
    */
-  annotationText: string;
+  annotationText: string
   /**
    * When annotation was created
    */
-  timestamp: string;
+  timestamp: string
   /**
    * Unique annotation identifier
    */
-  id: string;
-};
-
+  id: string
+}

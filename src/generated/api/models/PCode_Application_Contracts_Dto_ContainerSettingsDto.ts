@@ -9,14 +9,13 @@ export type PCode_Application_Contracts_Dto_ContainerSettingsDto = {
   /**
    * The configured absolute data directory used for runtime-managed content.
    */
-  dataDir?: string | null;
+  dataDir?: string | null
   /**
    * The configured container mount path for project discovery
    */
-  mountPath?: string | null;
+  mountPath?: string | null
   /**
    * Whether first-run project discovery flow is enabled
    */
-  firstRunCheckEnabled?: boolean;
-};
-
+  firstRunCheckEnabled?: boolean
+}

@@ -9,38 +9,37 @@ export type PCode_Application_Contracts_Dto_TokenThroughputDto = {
   /**
    * Input tokens consumed per minute (rate)
    */
-  inputTokensPerMinute: number;
+  inputTokensPerMinute: number
   /**
    * Output tokens generated per minute (rate)
    */
-  outputTokensPerMinute: number;
+  outputTokensPerMinute: number
   /**
    * Cumulative input tokens since service start (non-persistent)
    */
-  totalInputTokens: number;
+  totalInputTokens: number
   /**
    * Cumulative output tokens since service start (non-persistent)
    */
-  totalOutputTokens: number;
+  totalOutputTokens: number
   /**
    * Last update timestamp
    */
-  lastUpdated?: string;
+  lastUpdated?: string
   /**
    * Regular (non-cache) input tokens consumed per minute (rate)
    */
-  regularInputTokensPerMinute: number;
+  regularInputTokensPerMinute: number
   /**
    * Cache input tokens consumed per minute (rate)
    */
-  cacheInputTokensPerMinute: number;
+  cacheInputTokensPerMinute: number
   /**
    * Cumulative regular (non-cache) input tokens since service start (non-persistent)
    */
-  totalRegularInputTokens: number;
+  totalRegularInputTokens: number
   /**
    * Cumulative cache input tokens since service start (non-persistent)
    */
-  totalCacheInputTokens: number;
-};
-
+  totalCacheInputTokens: number
+}

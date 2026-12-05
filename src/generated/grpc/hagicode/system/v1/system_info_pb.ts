@@ -2,30 +2,32 @@
 // @generated from file hagicode/system/v1/system_info.proto (package hagicode.system.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/system/v1/system_info.proto.
  */
-export const file_hagicode_system_v1_system_info: GenFile = /*@__PURE__*/
-  fileDesc("CiRoYWdpY29kZS9zeXN0ZW0vdjEvc3lzdGVtX2luZm8ucHJvdG8SEmhhZ2ljb2RlLnN5c3RlbS52MSIWChRHZXRTeXN0ZW1JbmZvUmVxdWVzdCKgBQoVR2V0U3lzdGVtSW5mb1Jlc3BvbnNlEhQKDGlzX2NvbnRhaW5lchgBIAEoCBIZCgxkaXNjb3JkX2xpbmsYAiABKAlIAIgBARI7Cg9kZXBsb3ltZW50X2luZm8YAyABKAsyIi5oYWdpY29kZS5zeXN0ZW0udjEuRGVwbG95bWVudEluZm8SIgoVZGVmYXVsdF9leGVjdXRvcl90eXBlGAQgASgJSAGIAQESLgohZGVmYXVsdF9kb2N1bWVudF9zdWJqZWN0X3RoZW1lX2lkGAUgASgJSAKIAQESSQoXZG9jdW1lbnRfc3ViamVjdF90aGVtZXMYBiADKAsyKC5oYWdpY29kZS5zeXN0ZW0udjEuRG9jdW1lbnRTdWJqZWN0VGhlbWUSVQodZG9jdW1lbnRfc3ViamVjdF90aGVtZV9hY2Nlc3MYByABKAsyLi5oYWdpY29kZS5zeXN0ZW0udjEuRG9jdW1lbnRTdWJqZWN0VGhlbWVBY2Nlc3MSSQoXZGxjX2luc3RhbGxhdGlvbl9zdGF0ZXMYCCADKAsyKC5oYWdpY29kZS5zeXN0ZW0udjEuRGxjSW5zdGFsbGF0aW9uU3RhdGUSGwoOc2VydmVyX3ZlcnNpb24YCSABKAlIA4gBARJXCh50dXJib19lbmdpbmVfcHVyY2hhc2VfZ3VpZGFuY2UYCiABKAsyLy5oYWdpY29kZS5zeXN0ZW0udjEuVHVyYm9FbmdpbmVQdXJjaGFzZUd1aWRhbmNlQg8KDV9kaXNjb3JkX2xpbmtCGAoWX2RlZmF1bHRfZXhlY3V0b3JfdHlwZUIkCiJfZGVmYXVsdF9kb2N1bWVudF9zdWJqZWN0X3RoZW1lX2lkQhEKD19zZXJ2ZXJfdmVyc2lvbiKCAQoORGVwbG95bWVudEluZm8SFwoPZGVwbG95bWVudF90eXBlGAEgASgJEhQKDGlzX2NvbnRhaW5lchgCIAEoCBJBCgxjYXBhYmlsaXRpZXMYAyABKAsyKy5oYWdpY29kZS5zeXN0ZW0udjEuRW52aXJvbm1lbnRDYXBhYmlsaXRpZXMitwMKF0Vudmlyb25tZW50Q2FwYWJpbGl0aWVzEhAKCHBsYXRmb3JtGAEgASgJEiEKFGNvbnRhaW5lcl9tb3VudF9wYXRoGAIgASgJSACIAQESKAobY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkGAMgASgISAGIAQESLQogaGFzX3dyaXRlX2FjY2Vzc190b19wcm9qZWN0X3Jvb3QYBCABKAhIAogBARIeChFoYXNfZ2l0X2luc3RhbGxlZBgFIAEoCEgDiAEBEiIKFWhhc192c19jb2RlX2luc3RhbGxlZBgGIAEoCEgEiAEBEiIKFWNhbl9sYXVuY2hfaG9zdF9wYXRocxgHIAEoCEgFiAEBQhcKFV9jb250YWluZXJfbW91bnRfcGF0aEIeChxfY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkQiMKIV9oYXNfd3JpdGVfYWNjZXNzX3RvX3Byb2plY3Rfcm9vdEIUChJfaGFzX2dpdF9pbnN0YWxsZWRCGAoWX2hhc192c19jb2RlX2luc3RhbGxlZEIYChZfY2FuX2xhdW5jaF9ob3N0X3BhdGhzIoQBChREb2N1bWVudFN1YmplY3RUaGVtZRIKCgJpZBgBIAEoCRIYChBkaXNwbGF5X25hbWVfa2V5GAIgASgJEhcKD2Rlc2NyaXB0aW9uX2tleRgDIAEoCRISCgpzb3J0X29yZGVyGAQgASgFEhkKEXByZXZpZXdfc2xvdF9rZXlzGAUgAygJIosBChpEb2N1bWVudFN1YmplY3RUaGVtZUFjY2VzcxIZChFiYXNlbGluZV90aGVtZV9pZBgBIAEoCRIgChhleHRlbmRlZF90aGVtZXNfdW5sb2NrZWQYAiABKAgSHAoPcmVxdWlyZWRfZGxjX2lkGAMgASgJSACIAQFCEgoQX3JlcXVpcmVkX2RsY19pZCKZBgoURGxjSW5zdGFsbGF0aW9uU3RhdGUSDgoGZGxjX2lkGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRIUCgxpc19pbnN0YWxsZWQYAyABKAgSEgoKaXNfZW5hYmxlZBgEIAEoCBITCgtpc192ZXJpZmllZBgFIAEoCBIWCglpc19hY3RpdmUYBiABKAhIAIgBARIOCgZzdGF0dXMYByABKAkSFwoPbGlmZWN5Y2xlX3N0YXRlGAggASgJEhsKDmZhaWx1cmVfcmVhc29uGAkgASgJSAGIAQESHgoRaG9zdF9pc19pbnN0YWxsZWQYCiABKAhIAogBARIcCg9ob3N0X2lzX2VuYWJsZWQYCyABKAhIA4gBARIdChBob3N0X2lzX3ZlcmlmaWVkGAwgASgISASIAQESGwoOaG9zdF9pc19hY3RpdmUYDSABKAhIBYgBARIYCgtob3N0X3N0YXR1cxgOIAEoCUgGiAEBEiEKFGhvc3RfbGlmZWN5Y2xlX3N0YXRlGA8gASgJSAeIAQESIAoTaG9zdF9mYWlsdXJlX3JlYXNvbhgQIAEoCUgIiAEBEiUKGGRpc2FibGVfb3ZlcnJpZGVfYXBwbGllZBgRIAEoCEgJiAEBEhwKD292ZXJyaWRlX3NvdXJjZRgSIAEoCUgKiAEBEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGBMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIMCgpfaXNfYWN0aXZlQhEKD19mYWlsdXJlX3JlYXNvbkIUChJfaG9zdF9pc19pbnN0YWxsZWRCEgoQX2hvc3RfaXNfZW5hYmxlZEITChFfaG9zdF9pc192ZXJpZmllZEIRCg9faG9zdF9pc19hY3RpdmVCDgoMX2hvc3Rfc3RhdHVzQhcKFV9ob3N0X2xpZmVjeWNsZV9zdGF0ZUIWChRfaG9zdF9mYWlsdXJlX3JlYXNvbkIbChlfZGlzYWJsZV9vdmVycmlkZV9hcHBsaWVkQhIKEF9vdmVycmlkZV9zb3VyY2UiWwobVHVyYm9FbmdpbmVQdXJjaGFzZUd1aWRhbmNlEhYKDnB1cmNoYXNlX3N0YXRlGAEgASgJEhYKCXN0b3JlX3VybBgCIAEoCUgAiAEBQgwKCl9zdG9yZV91cmwyeQoRU3lzdGVtSW5mb1NlcnZpY2USZAoNR2V0U3lzdGVtSW5mbxIoLmhhZ2ljb2RlLnN5c3RlbS52MS5HZXRTeXN0ZW1JbmZvUmVxdWVzdBopLmhhZ2ljb2RlLnN5c3RlbS52MS5HZXRTeXN0ZW1JbmZvUmVzcG9uc2VCLKoCKVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5TeXN0ZW1JbmZvLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+export const file_hagicode_system_v1_system_info: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiRoYWdpY29kZS9zeXN0ZW0vdjEvc3lzdGVtX2luZm8ucHJvdG8SEmhhZ2ljb2RlLnN5c3RlbS52MSIWChRHZXRTeXN0ZW1JbmZvUmVxdWVzdCKgBQoVR2V0U3lzdGVtSW5mb1Jlc3BvbnNlEhQKDGlzX2NvbnRhaW5lchgBIAEoCBIZCgxkaXNjb3JkX2xpbmsYAiABKAlIAIgBARI7Cg9kZXBsb3ltZW50X2luZm8YAyABKAsyIi5oYWdpY29kZS5zeXN0ZW0udjEuRGVwbG95bWVudEluZm8SIgoVZGVmYXVsdF9leGVjdXRvcl90eXBlGAQgASgJSAGIAQESLgohZGVmYXVsdF9kb2N1bWVudF9zdWJqZWN0X3RoZW1lX2lkGAUgASgJSAKIAQESSQoXZG9jdW1lbnRfc3ViamVjdF90aGVtZXMYBiADKAsyKC5oYWdpY29kZS5zeXN0ZW0udjEuRG9jdW1lbnRTdWJqZWN0VGhlbWUSVQodZG9jdW1lbnRfc3ViamVjdF90aGVtZV9hY2Nlc3MYByABKAsyLi5oYWdpY29kZS5zeXN0ZW0udjEuRG9jdW1lbnRTdWJqZWN0VGhlbWVBY2Nlc3MSSQoXZGxjX2luc3RhbGxhdGlvbl9zdGF0ZXMYCCADKAsyKC5oYWdpY29kZS5zeXN0ZW0udjEuRGxjSW5zdGFsbGF0aW9uU3RhdGUSGwoOc2VydmVyX3ZlcnNpb24YCSABKAlIA4gBARJXCh50dXJib19lbmdpbmVfcHVyY2hhc2VfZ3VpZGFuY2UYCiABKAsyLy5oYWdpY29kZS5zeXN0ZW0udjEuVHVyYm9FbmdpbmVQdXJjaGFzZUd1aWRhbmNlQg8KDV9kaXNjb3JkX2xpbmtCGAoWX2RlZmF1bHRfZXhlY3V0b3JfdHlwZUIkCiJfZGVmYXVsdF9kb2N1bWVudF9zdWJqZWN0X3RoZW1lX2lkQhEKD19zZXJ2ZXJfdmVyc2lvbiKCAQoORGVwbG95bWVudEluZm8SFwoPZGVwbG95bWVudF90eXBlGAEgASgJEhQKDGlzX2NvbnRhaW5lchgCIAEoCBJBCgxjYXBhYmlsaXRpZXMYAyABKAsyKy5oYWdpY29kZS5zeXN0ZW0udjEuRW52aXJvbm1lbnRDYXBhYmlsaXRpZXMitwMKF0Vudmlyb25tZW50Q2FwYWJpbGl0aWVzEhAKCHBsYXRmb3JtGAEgASgJEiEKFGNvbnRhaW5lcl9tb3VudF9wYXRoGAIgASgJSACIAQESKAobY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkGAMgASgISAGIAQESLQogaGFzX3dyaXRlX2FjY2Vzc190b19wcm9qZWN0X3Jvb3QYBCABKAhIAogBARIeChFoYXNfZ2l0X2luc3RhbGxlZBgFIAEoCEgDiAEBEiIKFWhhc192c19jb2RlX2luc3RhbGxlZBgGIAEoCEgEiAEBEiIKFWNhbl9sYXVuY2hfaG9zdF9wYXRocxgHIAEoCEgFiAEBQhcKFV9jb250YWluZXJfbW91bnRfcGF0aEIeChxfY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkQiMKIV9oYXNfd3JpdGVfYWNjZXNzX3RvX3Byb2plY3Rfcm9vdEIUChJfaGFzX2dpdF9pbnN0YWxsZWRCGAoWX2hhc192c19jb2RlX2luc3RhbGxlZEIYChZfY2FuX2xhdW5jaF9ob3N0X3BhdGhzIoQBChREb2N1bWVudFN1YmplY3RUaGVtZRIKCgJpZBgBIAEoCRIYChBkaXNwbGF5X25hbWVfa2V5GAIgASgJEhcKD2Rlc2NyaXB0aW9uX2tleRgDIAEoCRISCgpzb3J0X29yZGVyGAQgASgFEhkKEXByZXZpZXdfc2xvdF9rZXlzGAUgAygJIosBChpEb2N1bWVudFN1YmplY3RUaGVtZUFjY2VzcxIZChFiYXNlbGluZV90aGVtZV9pZBgBIAEoCRIgChhleHRlbmRlZF90aGVtZXNfdW5sb2NrZWQYAiABKAgSHAoPcmVxdWlyZWRfZGxjX2lkGAMgASgJSACIAQFCEgoQX3JlcXVpcmVkX2RsY19pZCKZBgoURGxjSW5zdGFsbGF0aW9uU3RhdGUSDgoGZGxjX2lkGAEgASgJEhQKDGRpc3BsYXlfbmFtZRgCIAEoCRIUCgxpc19pbnN0YWxsZWQYAyABKAgSEgoKaXNfZW5hYmxlZBgEIAEoCBITCgtpc192ZXJpZmllZBgFIAEoCBIWCglpc19hY3RpdmUYBiABKAhIAIgBARIOCgZzdGF0dXMYByABKAkSFwoPbGlmZWN5Y2xlX3N0YXRlGAggASgJEhsKDmZhaWx1cmVfcmVhc29uGAkgASgJSAGIAQESHgoRaG9zdF9pc19pbnN0YWxsZWQYCiABKAhIAogBARIcCg9ob3N0X2lzX2VuYWJsZWQYCyABKAhIA4gBARIdChBob3N0X2lzX3ZlcmlmaWVkGAwgASgISASIAQESGwoOaG9zdF9pc19hY3RpdmUYDSABKAhIBYgBARIYCgtob3N0X3N0YXR1cxgOIAEoCUgGiAEBEiEKFGhvc3RfbGlmZWN5Y2xlX3N0YXRlGA8gASgJSAeIAQESIAoTaG9zdF9mYWlsdXJlX3JlYXNvbhgQIAEoCUgIiAEBEiUKGGRpc2FibGVfb3ZlcnJpZGVfYXBwbGllZBgRIAEoCEgJiAEBEhwKD292ZXJyaWRlX3NvdXJjZRgSIAEoCUgKiAEBEjsKF292ZXJyaWRlX3VwZGF0ZWRfYXRfdXRjGBMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIMCgpfaXNfYWN0aXZlQhEKD19mYWlsdXJlX3JlYXNvbkIUChJfaG9zdF9pc19pbnN0YWxsZWRCEgoQX2hvc3RfaXNfZW5hYmxlZEITChFfaG9zdF9pc192ZXJpZmllZEIRCg9faG9zdF9pc19hY3RpdmVCDgoMX2hvc3Rfc3RhdHVzQhcKFV9ob3N0X2xpZmVjeWNsZV9zdGF0ZUIWChRfaG9zdF9mYWlsdXJlX3JlYXNvbkIbChlfZGlzYWJsZV9vdmVycmlkZV9hcHBsaWVkQhIKEF9vdmVycmlkZV9zb3VyY2UiWwobVHVyYm9FbmdpbmVQdXJjaGFzZUd1aWRhbmNlEhYKDnB1cmNoYXNlX3N0YXRlGAEgASgJEhYKCXN0b3JlX3VybBgCIAEoCUgAiAEBQgwKCl9zdG9yZV91cmwyeQoRU3lzdGVtSW5mb1NlcnZpY2USZAoNR2V0U3lzdGVtSW5mbxIoLmhhZ2ljb2RlLnN5c3RlbS52MS5HZXRTeXN0ZW1JbmZvUmVxdWVzdBopLmhhZ2ljb2RlLnN5c3RlbS52MS5HZXRTeXN0ZW1JbmZvUmVzcG9uc2VCLKoCKVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5TeXN0ZW1JbmZvLlYxYgZwcm90bzM",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.system.v1.GetSystemInfoRequest
  */
-export type GetSystemInfoRequest = Message<"hagicode.system.v1.GetSystemInfoRequest"> & {
-};
+export type GetSystemInfoRequest = Message<"hagicode.system.v1.GetSystemInfoRequest"> & {}
 
 /**
  * Describes the message hagicode.system.v1.GetSystemInfoRequest.
  * Use `create(GetSystemInfoRequestSchema)` to create a new message.
  */
-export const GetSystemInfoRequestSchema: GenMessage<GetSystemInfoRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 0);
+export const GetSystemInfoRequestSchema: GenMessage<GetSystemInfoRequest> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 0)
 
 /**
  * @generated from message hagicode.system.v1.GetSystemInfoResponse
@@ -34,42 +36,42 @@ export type GetSystemInfoResponse = Message<"hagicode.system.v1.GetSystemInfoRes
   /**
    * @generated from field: bool is_container = 1;
    */
-  isContainer: boolean;
+  isContainer: boolean
 
   /**
    * @generated from field: optional string discord_link = 2;
    */
-  discordLink?: string | undefined;
+  discordLink?: string | undefined
 
   /**
    * @generated from field: hagicode.system.v1.DeploymentInfo deployment_info = 3;
    */
-  deploymentInfo?: DeploymentInfo | undefined;
+  deploymentInfo?: DeploymentInfo | undefined
 
   /**
    * @generated from field: optional string default_executor_type = 4;
    */
-  defaultExecutorType?: string | undefined;
+  defaultExecutorType?: string | undefined
 
   /**
    * @generated from field: optional string default_document_subject_theme_id = 5;
    */
-  defaultDocumentSubjectThemeId?: string | undefined;
+  defaultDocumentSubjectThemeId?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.system.v1.DocumentSubjectTheme document_subject_themes = 6;
    */
-  documentSubjectThemes: DocumentSubjectTheme[];
+  documentSubjectThemes: DocumentSubjectTheme[]
 
   /**
    * @generated from field: hagicode.system.v1.DocumentSubjectThemeAccess document_subject_theme_access = 7;
    */
-  documentSubjectThemeAccess?: DocumentSubjectThemeAccess | undefined;
+  documentSubjectThemeAccess?: DocumentSubjectThemeAccess | undefined
 
   /**
    * @generated from field: repeated hagicode.system.v1.DlcInstallationState dlc_installation_states = 8;
    */
-  dlcInstallationStates: DlcInstallationState[];
+  dlcInstallationStates: DlcInstallationState[]
 
   /**
    * Application version of the host, the same text shown in its startup banner.
@@ -77,22 +79,21 @@ export type GetSystemInfoResponse = Message<"hagicode.system.v1.GetSystemInfoRes
    *
    * @generated from field: optional string server_version = 9;
    */
-  serverVersion?: string | undefined;
+  serverVersion?: string | undefined
 
   /**
    * Turbo Engine purchase state derived from host truth. Absent when the backend did not compute it.
    *
    * @generated from field: hagicode.system.v1.TurboEnginePurchaseGuidance turbo_engine_purchase_guidance = 10;
    */
-  turboEnginePurchaseGuidance?: TurboEnginePurchaseGuidance | undefined;
-};
+  turboEnginePurchaseGuidance?: TurboEnginePurchaseGuidance | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.GetSystemInfoResponse.
  * Use `create(GetSystemInfoResponseSchema)` to create a new message.
  */
-export const GetSystemInfoResponseSchema: GenMessage<GetSystemInfoResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 1);
+export const GetSystemInfoResponseSchema: GenMessage<GetSystemInfoResponse> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 1)
 
 /**
  * @generated from message hagicode.system.v1.DeploymentInfo
@@ -101,25 +102,24 @@ export type DeploymentInfo = Message<"hagicode.system.v1.DeploymentInfo"> & {
   /**
    * @generated from field: string deployment_type = 1;
    */
-  deploymentType: string;
+  deploymentType: string
 
   /**
    * @generated from field: bool is_container = 2;
    */
-  isContainer: boolean;
+  isContainer: boolean
 
   /**
    * @generated from field: hagicode.system.v1.EnvironmentCapabilities capabilities = 3;
    */
-  capabilities?: EnvironmentCapabilities | undefined;
-};
+  capabilities?: EnvironmentCapabilities | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.DeploymentInfo.
  * Use `create(DeploymentInfoSchema)` to create a new message.
  */
-export const DeploymentInfoSchema: GenMessage<DeploymentInfo> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 2);
+export const DeploymentInfoSchema: GenMessage<DeploymentInfo> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 2)
 
 /**
  * @generated from message hagicode.system.v1.EnvironmentCapabilities
@@ -128,45 +128,44 @@ export type EnvironmentCapabilities = Message<"hagicode.system.v1.EnvironmentCap
   /**
    * @generated from field: string platform = 1;
    */
-  platform: string;
+  platform: string
 
   /**
    * @generated from field: optional string container_mount_path = 2;
    */
-  containerMountPath?: string | undefined;
+  containerMountPath?: string | undefined
 
   /**
    * @generated from field: optional bool container_first_run_enabled = 3;
    */
-  containerFirstRunEnabled?: boolean | undefined;
+  containerFirstRunEnabled?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_write_access_to_project_root = 4;
    */
-  hasWriteAccessToProjectRoot?: boolean | undefined;
+  hasWriteAccessToProjectRoot?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_git_installed = 5;
    */
-  hasGitInstalled?: boolean | undefined;
+  hasGitInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_vs_code_installed = 6;
    */
-  hasVsCodeInstalled?: boolean | undefined;
+  hasVsCodeInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool can_launch_host_paths = 7;
    */
-  canLaunchHostPaths?: boolean | undefined;
-};
+  canLaunchHostPaths?: boolean | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.EnvironmentCapabilities.
  * Use `create(EnvironmentCapabilitiesSchema)` to create a new message.
  */
-export const EnvironmentCapabilitiesSchema: GenMessage<EnvironmentCapabilities> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 3);
+export const EnvironmentCapabilitiesSchema: GenMessage<EnvironmentCapabilities> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 3)
 
 /**
  * @generated from message hagicode.system.v1.DocumentSubjectTheme
@@ -175,35 +174,34 @@ export type DocumentSubjectTheme = Message<"hagicode.system.v1.DocumentSubjectTh
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string display_name_key = 2;
    */
-  displayNameKey: string;
+  displayNameKey: string
 
   /**
    * @generated from field: string description_key = 3;
    */
-  descriptionKey: string;
+  descriptionKey: string
 
   /**
    * @generated from field: int32 sort_order = 4;
    */
-  sortOrder: number;
+  sortOrder: number
 
   /**
    * @generated from field: repeated string preview_slot_keys = 5;
    */
-  previewSlotKeys: string[];
-};
+  previewSlotKeys: string[]
+}
 
 /**
  * Describes the message hagicode.system.v1.DocumentSubjectTheme.
  * Use `create(DocumentSubjectThemeSchema)` to create a new message.
  */
-export const DocumentSubjectThemeSchema: GenMessage<DocumentSubjectTheme> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 4);
+export const DocumentSubjectThemeSchema: GenMessage<DocumentSubjectTheme> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 4)
 
 /**
  * @generated from message hagicode.system.v1.DocumentSubjectThemeAccess
@@ -212,25 +210,24 @@ export type DocumentSubjectThemeAccess = Message<"hagicode.system.v1.DocumentSub
   /**
    * @generated from field: string baseline_theme_id = 1;
    */
-  baselineThemeId: string;
+  baselineThemeId: string
 
   /**
    * @generated from field: bool extended_themes_unlocked = 2;
    */
-  extendedThemesUnlocked: boolean;
+  extendedThemesUnlocked: boolean
 
   /**
    * @generated from field: optional string required_dlc_id = 3;
    */
-  requiredDlcId?: string | undefined;
-};
+  requiredDlcId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.DocumentSubjectThemeAccess.
  * Use `create(DocumentSubjectThemeAccessSchema)` to create a new message.
  */
-export const DocumentSubjectThemeAccessSchema: GenMessage<DocumentSubjectThemeAccess> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 5);
+export const DocumentSubjectThemeAccessSchema: GenMessage<DocumentSubjectThemeAccess> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 5)
 
 /**
  * @generated from message hagicode.system.v1.DlcInstallationState
@@ -239,105 +236,104 @@ export type DlcInstallationState = Message<"hagicode.system.v1.DlcInstallationSt
   /**
    * @generated from field: string dlc_id = 1;
    */
-  dlcId: string;
+  dlcId: string
 
   /**
    * @generated from field: string display_name = 2;
    */
-  displayName: string;
+  displayName: string
 
   /**
    * @generated from field: bool is_installed = 3;
    */
-  isInstalled: boolean;
+  isInstalled: boolean
 
   /**
    * @generated from field: bool is_enabled = 4;
    */
-  isEnabled: boolean;
+  isEnabled: boolean
 
   /**
    * @generated from field: bool is_verified = 5;
    */
-  isVerified: boolean;
+  isVerified: boolean
 
   /**
    * @generated from field: optional bool is_active = 6;
    */
-  isActive?: boolean | undefined;
+  isActive?: boolean | undefined
 
   /**
    * @generated from field: string status = 7;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: string lifecycle_state = 8;
    */
-  lifecycleState: string;
+  lifecycleState: string
 
   /**
    * @generated from field: optional string failure_reason = 9;
    */
-  failureReason?: string | undefined;
+  failureReason?: string | undefined
 
   /**
    * @generated from field: optional bool host_is_installed = 10;
    */
-  hostIsInstalled?: boolean | undefined;
+  hostIsInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_enabled = 11;
    */
-  hostIsEnabled?: boolean | undefined;
+  hostIsEnabled?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_verified = 12;
    */
-  hostIsVerified?: boolean | undefined;
+  hostIsVerified?: boolean | undefined
 
   /**
    * @generated from field: optional bool host_is_active = 13;
    */
-  hostIsActive?: boolean | undefined;
+  hostIsActive?: boolean | undefined
 
   /**
    * @generated from field: optional string host_status = 14;
    */
-  hostStatus?: string | undefined;
+  hostStatus?: string | undefined
 
   /**
    * @generated from field: optional string host_lifecycle_state = 15;
    */
-  hostLifecycleState?: string | undefined;
+  hostLifecycleState?: string | undefined
 
   /**
    * @generated from field: optional string host_failure_reason = 16;
    */
-  hostFailureReason?: string | undefined;
+  hostFailureReason?: string | undefined
 
   /**
    * @generated from field: optional bool disable_override_applied = 17;
    */
-  disableOverrideApplied?: boolean | undefined;
+  disableOverrideApplied?: boolean | undefined
 
   /**
    * @generated from field: optional string override_source = 18;
    */
-  overrideSource?: string | undefined;
+  overrideSource?: string | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp override_updated_at_utc = 19;
    */
-  overrideUpdatedAtUtc?: Timestamp | undefined;
-};
+  overrideUpdatedAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.DlcInstallationState.
  * Use `create(DlcInstallationStateSchema)` to create a new message.
  */
-export const DlcInstallationStateSchema: GenMessage<DlcInstallationState> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 6);
+export const DlcInstallationStateSchema: GenMessage<DlcInstallationState> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 6)
 
 /**
  * @generated from message hagicode.system.v1.TurboEnginePurchaseGuidance
@@ -346,20 +342,19 @@ export type TurboEnginePurchaseGuidance = Message<"hagicode.system.v1.TurboEngin
   /**
    * @generated from field: string purchase_state = 1;
    */
-  purchaseState: string;
+  purchaseState: string
 
   /**
    * @generated from field: optional string store_url = 2;
    */
-  storeUrl?: string | undefined;
-};
+  storeUrl?: string | undefined
+}
 
 /**
  * Describes the message hagicode.system.v1.TurboEnginePurchaseGuidance.
  * Use `create(TurboEnginePurchaseGuidanceSchema)` to create a new message.
  */
-export const TurboEnginePurchaseGuidanceSchema: GenMessage<TurboEnginePurchaseGuidance> = /*@__PURE__*/
-  messageDesc(file_hagicode_system_v1_system_info, 7);
+export const TurboEnginePurchaseGuidanceSchema: GenMessage<TurboEnginePurchaseGuidance> = /*@__PURE__*/ messageDesc(file_hagicode_system_v1_system_info, 7)
 
 /**
  * @generated from service hagicode.system.v1.SystemInfoService
@@ -369,10 +364,8 @@ export const SystemInfoService: GenService<{
    * @generated from rpc hagicode.system.v1.SystemInfoService.GetSystemInfo
    */
   getSystemInfo: {
-    methodKind: "unary";
-    input: typeof GetSystemInfoRequestSchema;
-    output: typeof GetSystemInfoResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_system_v1_system_info, 0);
-
+    methodKind: "unary"
+    input: typeof GetSystemInfoRequestSchema
+    output: typeof GetSystemInfoResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_system_v1_system_info, 0)

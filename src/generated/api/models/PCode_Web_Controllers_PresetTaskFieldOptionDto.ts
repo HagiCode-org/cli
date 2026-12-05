@@ -3,7 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_PresetTaskFieldOptionDto = {
-  value?: string | null;
-  label?: string | null;
-};
-
+  value?: string | null
+  label?: string | null
+}

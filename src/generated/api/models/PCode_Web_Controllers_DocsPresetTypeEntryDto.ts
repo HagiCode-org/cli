@@ -2,7 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
-import type { PCode_Web_Controllers_DocsPresetProviderIndexEntryDto } from './PCode_Web_Controllers_DocsPresetProviderIndexEntryDto';
+import type { PCode_Web_Controllers_DocsPresetProviderIndexEntryDto } from "./PCode_Web_Controllers_DocsPresetProviderIndexEntryDto"
 /**
  * Preset type metadata from `presets/index.json`.
  */
@@ -10,14 +10,13 @@ export type PCode_Web_Controllers_DocsPresetTypeEntryDto = {
   /**
    * Relative path to the preset type folder.
    */
-  path?: string | null;
+  path?: string | null
   /**
    * Human-readable description of the preset type.
    */
-  description?: string | null;
+  description?: string | null
   /**
    * Provider entries keyed by provider id.
    */
-  providers?: Record<string, PCode_Web_Controllers_DocsPresetProviderIndexEntryDto> | null;
-};
-
+  providers?: Record<string, PCode_Web_Controllers_DocsPresetProviderIndexEntryDto> | null
+}

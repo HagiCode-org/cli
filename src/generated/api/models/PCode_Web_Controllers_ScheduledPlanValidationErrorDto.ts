@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_ScheduledPlanValidationErrorDto = {
-  field?: string | null;
-  message?: string | null;
-};
+  field?: string | null
+  message?: string | null
+}

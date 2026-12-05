@@ -2,17 +2,21 @@
 // @generated from file hagicode/session/v1/session_process_tree.proto (package hagicode.session.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/session/v1/session_process_tree.proto.
  */
-export const file_hagicode_session_v1_session_process_tree: GenFile = /*@__PURE__*/
-  fileDesc("Ci5oYWdpY29kZS9zZXNzaW9uL3YxL3Nlc3Npb25fcHJvY2Vzc190cmVlLnByb3RvEhNoYWdpY29kZS5zZXNzaW9uLnYxIjIKHEdldFNlc3Npb25Qcm9jZXNzVHJlZVJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJjCh1HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXNwb25zZRJCCgZyZXN1bHQYASABKAsyMi5oYWdpY29kZS5zZXNzaW9uLnYxLlNlc3Npb25Qcm9jZXNzVHJlZVNuYXBzaG90RHRvIqEDCh1TZXNzaW9uUHJvY2Vzc1RyZWVTbmFwc2hvdER0bxIMCgR0eXBlGAEgASgJEgoKAmlkGAIgASgJEhIKCnNlc3Npb25faWQYAyABKAkSEAoIcmV2aXNpb24YBCABKAMSLgoKc2FtcGxlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoSc2FtcGxlX2R1cmF0aW9uX21zGAYgASgDEhAKCHBsYXRmb3JtGAcgASgJEhIKCnJvb3Rfc3RhdGUYCCABKAkSTAoMY2FwYWJpbGl0aWVzGAkgASgLMjYuaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uUHJvY2Vzc1RyZWVDYXBhYmlsaXRpZXNEdG8SFQoNc2xvd19zYW1wbGluZxgKIAEoCBIZCgxzYW1wbGVfZXJyb3IYCyABKAlIAIgBARI9CgVub2RlcxgMIAMoCzIuLmhhZ2ljb2RlLnNlc3Npb24udjEuU2Vzc2lvblByb2Nlc3NUcmVlTm9kZUR0b0IPCg1fc2FtcGxlX2Vycm9yIoYBCiFTZXNzaW9uUHJvY2Vzc1RyZWVDYXBhYmlsaXRpZXNEdG8SFAoMY29tbWFuZF9saW5lGAEgASgIEhYKDnJlc291cmNlX3VzYWdlGAIgASgIEhgKEG9ycGhhbl9kZXRlY3Rpb24YAyABKAgSGQoRY2dyb3VwX21lbWJlcnNoaXAYBCABKAgi4gIKGVNlc3Npb25Qcm9jZXNzVHJlZU5vZGVEdG8SCwoDcGlkGAEgASgFEhIKCnBhcmVudF9waWQYAiABKAUSDAoEbmFtZRgDIAEoCRIZCgxjb21tYW5kX2xpbmUYBCABKAlIAIgBARIdChVjb21tYW5kX2xpbmVfcmVkYWN0ZWQYBSABKAgSHgoWY29tbWFuZF9saW5lX3RydW5jYXRlZBgGIAEoCBIyCg5zdGFydGVkX2F0X3V0YxgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGAoLY3B1X3BlcmNlbnQYCCABKAFIAYgBARIZCgxtZW1vcnlfYnl0ZXMYCSABKANIAogBARIOCgZzdGF0dXMYCiABKAkSEQoJaXNfb3JwaGFuGAsgASgIQg8KDV9jb21tYW5kX2xpbmVCDgoMX2NwdV9wZXJjZW50Qg8KDV9tZW1vcnlfYnl0ZXMinAEKHlRlcm1pbmF0ZVNlc3Npb25Qcm9jZXNzUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEgsKA3BpZBgCIAEoBRI3Cg5zdGFydGVkX2F0X3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAIgBARINCgVzY29wZRgEIAEoCUIRCg9fc3RhcnRlZF9hdF91dGMiaAofVGVybWluYXRlU2Vzc2lvblByb2Nlc3NSZXNwb25zZRJFCgZyZXN1bHQYASABKAsyNS5oYWdpY29kZS5zZXNzaW9uLnYxLlNlc3Npb25Qcm9jZXNzVGVybWluYXRlUmVzdWx0RHRvIrgCCiBTZXNzaW9uUHJvY2Vzc1Rlcm1pbmF0ZVJlc3VsdER0bxITCgtyZXN1bHRfY29kZRgBIAEoCRILCgNwaWQYAiABKAUSNwoOc3RhcnRlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESEgoFc2NvcGUYBCABKAlIAYgBARJCCgp0ZXJtaW5hdGVkGAUgAygLMi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uUHJvY2Vzc0lkZW50aXR5RHRvEkQKBmZhaWxlZBgGIAMoCzI0LmhhZ2ljb2RlLnNlc3Npb24udjEuU2Vzc2lvblByb2Nlc3NGYWlsZWRJZGVudGl0eUR0b0IRCg9fc3RhcnRlZF9hdF91dGNCCAoGX3Njb3BlIlwKGVNlc3Npb25Qcm9jZXNzSWRlbnRpdHlEdG8SCwoDcGlkGAEgASgFEjIKDnN0YXJ0ZWRfYXRfdXRjGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKXAQofU2Vzc2lvblByb2Nlc3NGYWlsZWRJZGVudGl0eUR0bxILCgNwaWQYASABKAUSMgoOc3RhcnRlZF9hdF91dGMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhMKC3Jlc3VsdF9jb2RlGAMgASgJEhMKBnJlYXNvbhgEIAEoCUgAiAEBQgkKB19yZWFzb24yogIKGVNlc3Npb25Qcm9jZXNzVHJlZVNlcnZpY2USfgoVR2V0U2Vzc2lvblByb2Nlc3NUcmVlEjEuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXF1ZXN0GjIuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXNwb25zZRKEAQoXVGVybWluYXRlU2Vzc2lvblByb2Nlc3MSMy5oYWdpY29kZS5zZXNzaW9uLnYxLlRlcm1pbmF0ZVNlc3Npb25Qcm9jZXNzUmVxdWVzdBo0LmhhZ2ljb2RlLnNlc3Npb24udjEuVGVybWluYXRlU2Vzc2lvblByb2Nlc3NSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlNlc3Npb24uVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+export const file_hagicode_session_v1_session_process_tree: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ci5oYWdpY29kZS9zZXNzaW9uL3YxL3Nlc3Npb25fcHJvY2Vzc190cmVlLnByb3RvEhNoYWdpY29kZS5zZXNzaW9uLnYxIjIKHEdldFNlc3Npb25Qcm9jZXNzVHJlZVJlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJjCh1HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXNwb25zZRJCCgZyZXN1bHQYASABKAsyMi5oYWdpY29kZS5zZXNzaW9uLnYxLlNlc3Npb25Qcm9jZXNzVHJlZVNuYXBzaG90RHRvIqEDCh1TZXNzaW9uUHJvY2Vzc1RyZWVTbmFwc2hvdER0bxIMCgR0eXBlGAEgASgJEgoKAmlkGAIgASgJEhIKCnNlc3Npb25faWQYAyABKAkSEAoIcmV2aXNpb24YBCABKAMSLgoKc2FtcGxlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGgoSc2FtcGxlX2R1cmF0aW9uX21zGAYgASgDEhAKCHBsYXRmb3JtGAcgASgJEhIKCnJvb3Rfc3RhdGUYCCABKAkSTAoMY2FwYWJpbGl0aWVzGAkgASgLMjYuaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uUHJvY2Vzc1RyZWVDYXBhYmlsaXRpZXNEdG8SFQoNc2xvd19zYW1wbGluZxgKIAEoCBIZCgxzYW1wbGVfZXJyb3IYCyABKAlIAIgBARI9CgVub2RlcxgMIAMoCzIuLmhhZ2ljb2RlLnNlc3Npb24udjEuU2Vzc2lvblByb2Nlc3NUcmVlTm9kZUR0b0IPCg1fc2FtcGxlX2Vycm9yIoYBCiFTZXNzaW9uUHJvY2Vzc1RyZWVDYXBhYmlsaXRpZXNEdG8SFAoMY29tbWFuZF9saW5lGAEgASgIEhYKDnJlc291cmNlX3VzYWdlGAIgASgIEhgKEG9ycGhhbl9kZXRlY3Rpb24YAyABKAgSGQoRY2dyb3VwX21lbWJlcnNoaXAYBCABKAgi4gIKGVNlc3Npb25Qcm9jZXNzVHJlZU5vZGVEdG8SCwoDcGlkGAEgASgFEhIKCnBhcmVudF9waWQYAiABKAUSDAoEbmFtZRgDIAEoCRIZCgxjb21tYW5kX2xpbmUYBCABKAlIAIgBARIdChVjb21tYW5kX2xpbmVfcmVkYWN0ZWQYBSABKAgSHgoWY29tbWFuZF9saW5lX3RydW5jYXRlZBgGIAEoCBIyCg5zdGFydGVkX2F0X3V0YxgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGAoLY3B1X3BlcmNlbnQYCCABKAFIAYgBARIZCgxtZW1vcnlfYnl0ZXMYCSABKANIAogBARIOCgZzdGF0dXMYCiABKAkSEQoJaXNfb3JwaGFuGAsgASgIQg8KDV9jb21tYW5kX2xpbmVCDgoMX2NwdV9wZXJjZW50Qg8KDV9tZW1vcnlfYnl0ZXMinAEKHlRlcm1pbmF0ZVNlc3Npb25Qcm9jZXNzUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEgsKA3BpZBgCIAEoBRI3Cg5zdGFydGVkX2F0X3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAIgBARINCgVzY29wZRgEIAEoCUIRCg9fc3RhcnRlZF9hdF91dGMiaAofVGVybWluYXRlU2Vzc2lvblByb2Nlc3NSZXNwb25zZRJFCgZyZXN1bHQYASABKAsyNS5oYWdpY29kZS5zZXNzaW9uLnYxLlNlc3Npb25Qcm9jZXNzVGVybWluYXRlUmVzdWx0RHRvIrgCCiBTZXNzaW9uUHJvY2Vzc1Rlcm1pbmF0ZVJlc3VsdER0bxITCgtyZXN1bHRfY29kZRgBIAEoCRILCgNwaWQYAiABKAUSNwoOc3RhcnRlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSACIAQESEgoFc2NvcGUYBCABKAlIAYgBARJCCgp0ZXJtaW5hdGVkGAUgAygLMi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5TZXNzaW9uUHJvY2Vzc0lkZW50aXR5RHRvEkQKBmZhaWxlZBgGIAMoCzI0LmhhZ2ljb2RlLnNlc3Npb24udjEuU2Vzc2lvblByb2Nlc3NGYWlsZWRJZGVudGl0eUR0b0IRCg9fc3RhcnRlZF9hdF91dGNCCAoGX3Njb3BlIlwKGVNlc3Npb25Qcm9jZXNzSWRlbnRpdHlEdG8SCwoDcGlkGAEgASgFEjIKDnN0YXJ0ZWRfYXRfdXRjGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCKXAQofU2Vzc2lvblByb2Nlc3NGYWlsZWRJZGVudGl0eUR0bxILCgNwaWQYASABKAUSMgoOc3RhcnRlZF9hdF91dGMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhMKC3Jlc3VsdF9jb2RlGAMgASgJEhMKBnJlYXNvbhgEIAEoCUgAiAEBQgkKB19yZWFzb24yogIKGVNlc3Npb25Qcm9jZXNzVHJlZVNlcnZpY2USfgoVR2V0U2Vzc2lvblByb2Nlc3NUcmVlEjEuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXF1ZXN0GjIuaGFnaWNvZGUuc2Vzc2lvbi52MS5HZXRTZXNzaW9uUHJvY2Vzc1RyZWVSZXNwb25zZRKEAQoXVGVybWluYXRlU2Vzc2lvblByb2Nlc3MSMy5oYWdpY29kZS5zZXNzaW9uLnYxLlRlcm1pbmF0ZVNlc3Npb25Qcm9jZXNzUmVxdWVzdBo0LmhhZ2ljb2RlLnNlc3Npb24udjEuVGVybWluYXRlU2Vzc2lvblByb2Nlc3NSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlNlc3Npb24uVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.session.v1.GetSessionProcessTreeRequest
@@ -21,15 +25,14 @@ export type GetSessionProcessTreeRequest = Message<"hagicode.session.v1.GetSessi
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
-};
+  sessionId: string
+}
 
 /**
  * Describes the message hagicode.session.v1.GetSessionProcessTreeRequest.
  * Use `create(GetSessionProcessTreeRequestSchema)` to create a new message.
  */
-export const GetSessionProcessTreeRequestSchema: GenMessage<GetSessionProcessTreeRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 0);
+export const GetSessionProcessTreeRequestSchema: GenMessage<GetSessionProcessTreeRequest> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 0)
 
 /**
  * @generated from message hagicode.session.v1.GetSessionProcessTreeResponse
@@ -38,15 +41,14 @@ export type GetSessionProcessTreeResponse = Message<"hagicode.session.v1.GetSess
   /**
    * @generated from field: hagicode.session.v1.SessionProcessTreeSnapshotDto result = 1;
    */
-  result?: SessionProcessTreeSnapshotDto | undefined;
-};
+  result?: SessionProcessTreeSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.session.v1.GetSessionProcessTreeResponse.
  * Use `create(GetSessionProcessTreeResponseSchema)` to create a new message.
  */
-export const GetSessionProcessTreeResponseSchema: GenMessage<GetSessionProcessTreeResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 1);
+export const GetSessionProcessTreeResponseSchema: GenMessage<GetSessionProcessTreeResponse> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 1)
 
 /**
  * A full process tree snapshot. Mirrors SessionProcessTreeUpdatedDto; a client ignores a snapshot whose revision is not
@@ -58,70 +60,69 @@ export type SessionProcessTreeSnapshotDto = Message<"hagicode.session.v1.Session
   /**
    * @generated from field: string type = 1;
    */
-  type: string;
+  type: string
 
   /**
    * @generated from field: string id = 2;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string session_id = 3;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: int64 revision = 4;
    */
-  revision: bigint;
+  revision: bigint
 
   /**
    * @generated from field: google.protobuf.Timestamp sampled_at = 5;
    */
-  sampledAt?: Timestamp | undefined;
+  sampledAt?: Timestamp | undefined
 
   /**
    * @generated from field: int64 sample_duration_ms = 6;
    */
-  sampleDurationMs: bigint;
+  sampleDurationMs: bigint
 
   /**
    * @generated from field: string platform = 7;
    */
-  platform: string;
+  platform: string
 
   /**
    * @generated from field: string root_state = 8;
    */
-  rootState: string;
+  rootState: string
 
   /**
    * @generated from field: hagicode.session.v1.SessionProcessTreeCapabilitiesDto capabilities = 9;
    */
-  capabilities?: SessionProcessTreeCapabilitiesDto | undefined;
+  capabilities?: SessionProcessTreeCapabilitiesDto | undefined
 
   /**
    * @generated from field: bool slow_sampling = 10;
    */
-  slowSampling: boolean;
+  slowSampling: boolean
 
   /**
    * @generated from field: optional string sample_error = 11;
    */
-  sampleError?: string | undefined;
+  sampleError?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.session.v1.SessionProcessTreeNodeDto nodes = 12;
    */
-  nodes: SessionProcessTreeNodeDto[];
-};
+  nodes: SessionProcessTreeNodeDto[]
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessTreeSnapshotDto.
  * Use `create(SessionProcessTreeSnapshotDtoSchema)` to create a new message.
  */
-export const SessionProcessTreeSnapshotDtoSchema: GenMessage<SessionProcessTreeSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 2);
+export const SessionProcessTreeSnapshotDtoSchema: GenMessage<SessionProcessTreeSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 2)
 
 /**
  * @generated from message hagicode.session.v1.SessionProcessTreeCapabilitiesDto
@@ -130,30 +131,29 @@ export type SessionProcessTreeCapabilitiesDto = Message<"hagicode.session.v1.Ses
   /**
    * @generated from field: bool command_line = 1;
    */
-  commandLine: boolean;
+  commandLine: boolean
 
   /**
    * @generated from field: bool resource_usage = 2;
    */
-  resourceUsage: boolean;
+  resourceUsage: boolean
 
   /**
    * @generated from field: bool orphan_detection = 3;
    */
-  orphanDetection: boolean;
+  orphanDetection: boolean
 
   /**
    * @generated from field: bool cgroup_membership = 4;
    */
-  cgroupMembership: boolean;
-};
+  cgroupMembership: boolean
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessTreeCapabilitiesDto.
  * Use `create(SessionProcessTreeCapabilitiesDtoSchema)` to create a new message.
  */
-export const SessionProcessTreeCapabilitiesDtoSchema: GenMessage<SessionProcessTreeCapabilitiesDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 3);
+export const SessionProcessTreeCapabilitiesDtoSchema: GenMessage<SessionProcessTreeCapabilitiesDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 3)
 
 /**
  * @generated from message hagicode.session.v1.SessionProcessTreeNodeDto
@@ -162,65 +162,64 @@ export type SessionProcessTreeNodeDto = Message<"hagicode.session.v1.SessionProc
   /**
    * @generated from field: int32 pid = 1;
    */
-  pid: number;
+  pid: number
 
   /**
    * @generated from field: int32 parent_pid = 2;
    */
-  parentPid: number;
+  parentPid: number
 
   /**
    * @generated from field: string name = 3;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string command_line = 4;
    */
-  commandLine?: string | undefined;
+  commandLine?: string | undefined
 
   /**
    * @generated from field: bool command_line_redacted = 5;
    */
-  commandLineRedacted: boolean;
+  commandLineRedacted: boolean
 
   /**
    * @generated from field: bool command_line_truncated = 6;
    */
-  commandLineTruncated: boolean;
+  commandLineTruncated: boolean
 
   /**
    * @generated from field: google.protobuf.Timestamp started_at_utc = 7;
    */
-  startedAtUtc?: Timestamp | undefined;
+  startedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional double cpu_percent = 8;
    */
-  cpuPercent?: number | undefined;
+  cpuPercent?: number | undefined
 
   /**
    * @generated from field: optional int64 memory_bytes = 9;
    */
-  memoryBytes?: bigint | undefined;
+  memoryBytes?: bigint | undefined
 
   /**
    * @generated from field: string status = 10;
    */
-  status: string;
+  status: string
 
   /**
    * @generated from field: bool is_orphan = 11;
    */
-  isOrphan: boolean;
-};
+  isOrphan: boolean
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessTreeNodeDto.
  * Use `create(SessionProcessTreeNodeDtoSchema)` to create a new message.
  */
-export const SessionProcessTreeNodeDtoSchema: GenMessage<SessionProcessTreeNodeDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 4);
+export const SessionProcessTreeNodeDtoSchema: GenMessage<SessionProcessTreeNodeDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 4)
 
 /**
  * @generated from message hagicode.session.v1.TerminateSessionProcessRequest
@@ -229,34 +228,33 @@ export type TerminateSessionProcessRequest = Message<"hagicode.session.v1.Termin
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: int32 pid = 2;
    */
-  pid: number;
+  pid: number
 
   /**
    * Required. A missing value is answered with result_code InvalidRequest.
    *
    * @generated from field: optional google.protobuf.Timestamp started_at_utc = 3;
    */
-  startedAtUtc?: Timestamp | undefined;
+  startedAtUtc?: Timestamp | undefined
 
   /**
    * "process" or "subtree". An empty value means "process".
    *
    * @generated from field: string scope = 4;
    */
-  scope: string;
-};
+  scope: string
+}
 
 /**
  * Describes the message hagicode.session.v1.TerminateSessionProcessRequest.
  * Use `create(TerminateSessionProcessRequestSchema)` to create a new message.
  */
-export const TerminateSessionProcessRequestSchema: GenMessage<TerminateSessionProcessRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 5);
+export const TerminateSessionProcessRequestSchema: GenMessage<TerminateSessionProcessRequest> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 5)
 
 /**
  * The result always carries a result_code; the gRPC status only reports whether the request could be evaluated.
@@ -267,15 +265,14 @@ export type TerminateSessionProcessResponse = Message<"hagicode.session.v1.Termi
   /**
    * @generated from field: hagicode.session.v1.SessionProcessTerminateResultDto result = 1;
    */
-  result?: SessionProcessTerminateResultDto | undefined;
-};
+  result?: SessionProcessTerminateResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.session.v1.TerminateSessionProcessResponse.
  * Use `create(TerminateSessionProcessResponseSchema)` to create a new message.
  */
-export const TerminateSessionProcessResponseSchema: GenMessage<TerminateSessionProcessResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 6);
+export const TerminateSessionProcessResponseSchema: GenMessage<TerminateSessionProcessResponse> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 6)
 
 /**
  * @generated from message hagicode.session.v1.SessionProcessTerminateResultDto
@@ -284,40 +281,39 @@ export type SessionProcessTerminateResultDto = Message<"hagicode.session.v1.Sess
   /**
    * @generated from field: string result_code = 1;
    */
-  resultCode: string;
+  resultCode: string
 
   /**
    * @generated from field: int32 pid = 2;
    */
-  pid: number;
+  pid: number
 
   /**
    * @generated from field: optional google.protobuf.Timestamp started_at_utc = 3;
    */
-  startedAtUtc?: Timestamp | undefined;
+  startedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional string scope = 4;
    */
-  scope?: string | undefined;
+  scope?: string | undefined
 
   /**
    * @generated from field: repeated hagicode.session.v1.SessionProcessIdentityDto terminated = 5;
    */
-  terminated: SessionProcessIdentityDto[];
+  terminated: SessionProcessIdentityDto[]
 
   /**
    * @generated from field: repeated hagicode.session.v1.SessionProcessFailedIdentityDto failed = 6;
    */
-  failed: SessionProcessFailedIdentityDto[];
-};
+  failed: SessionProcessFailedIdentityDto[]
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessTerminateResultDto.
  * Use `create(SessionProcessTerminateResultDtoSchema)` to create a new message.
  */
-export const SessionProcessTerminateResultDtoSchema: GenMessage<SessionProcessTerminateResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 7);
+export const SessionProcessTerminateResultDtoSchema: GenMessage<SessionProcessTerminateResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 7)
 
 /**
  * @generated from message hagicode.session.v1.SessionProcessIdentityDto
@@ -326,20 +322,19 @@ export type SessionProcessIdentityDto = Message<"hagicode.session.v1.SessionProc
   /**
    * @generated from field: int32 pid = 1;
    */
-  pid: number;
+  pid: number
 
   /**
    * @generated from field: google.protobuf.Timestamp started_at_utc = 2;
    */
-  startedAtUtc?: Timestamp | undefined;
-};
+  startedAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessIdentityDto.
  * Use `create(SessionProcessIdentityDtoSchema)` to create a new message.
  */
-export const SessionProcessIdentityDtoSchema: GenMessage<SessionProcessIdentityDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 8);
+export const SessionProcessIdentityDtoSchema: GenMessage<SessionProcessIdentityDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 8)
 
 /**
  * @generated from message hagicode.session.v1.SessionProcessFailedIdentityDto
@@ -348,30 +343,29 @@ export type SessionProcessFailedIdentityDto = Message<"hagicode.session.v1.Sessi
   /**
    * @generated from field: int32 pid = 1;
    */
-  pid: number;
+  pid: number
 
   /**
    * @generated from field: google.protobuf.Timestamp started_at_utc = 2;
    */
-  startedAtUtc?: Timestamp | undefined;
+  startedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string result_code = 3;
    */
-  resultCode: string;
+  resultCode: string
 
   /**
    * @generated from field: optional string reason = 4;
    */
-  reason?: string | undefined;
-};
+  reason?: string | undefined
+}
 
 /**
  * Describes the message hagicode.session.v1.SessionProcessFailedIdentityDto.
  * Use `create(SessionProcessFailedIdentityDtoSchema)` to create a new message.
  */
-export const SessionProcessFailedIdentityDtoSchema: GenMessage<SessionProcessFailedIdentityDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_session_v1_session_process_tree, 9);
+export const SessionProcessFailedIdentityDtoSchema: GenMessage<SessionProcessFailedIdentityDto> = /*@__PURE__*/ messageDesc(file_hagicode_session_v1_session_process_tree, 9)
 
 /**
  * Process tree of a session's CLI run: a one-time snapshot and a force-terminate action. Live updates stay on the
@@ -384,18 +378,16 @@ export const SessionProcessTreeService: GenService<{
    * @generated from rpc hagicode.session.v1.SessionProcessTreeService.GetSessionProcessTree
    */
   getSessionProcessTree: {
-    methodKind: "unary";
-    input: typeof GetSessionProcessTreeRequestSchema;
-    output: typeof GetSessionProcessTreeResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetSessionProcessTreeRequestSchema
+    output: typeof GetSessionProcessTreeResponseSchema
+  }
   /**
    * @generated from rpc hagicode.session.v1.SessionProcessTreeService.TerminateSessionProcess
    */
   terminateSessionProcess: {
-    methodKind: "unary";
-    input: typeof TerminateSessionProcessRequestSchema;
-    output: typeof TerminateSessionProcessResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_session_v1_session_process_tree, 0);
-
+    methodKind: "unary"
+    input: typeof TerminateSessionProcessRequestSchema
+    output: typeof TerminateSessionProcessResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_session_v1_session_process_tree, 0)

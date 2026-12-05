@@ -9,22 +9,21 @@ export type PCode_Application_Contracts_Dto_TokenThroughputSnapshot = {
   /**
    * Timestamp of the snapshot (ISO 8601 format)
    */
-  timestamp?: string;
+  timestamp?: string
   /**
    * Input tokens consumed at this snapshot (legacy compatibility field: regular + cache)
    */
-  inputTokens: number;
+  inputTokens: number
   /**
    * Output tokens consumed at this snapshot
    */
-  outputTokens: number;
+  outputTokens: number
   /**
    * Regular (non-cache) input tokens consumed at this snapshot
    */
-  regularInputTokens: number;
+  regularInputTokens: number
   /**
    * Cache input tokens consumed at this snapshot
    */
-  cacheInputTokens: number;
-};
-
+  cacheInputTokens: number
+}

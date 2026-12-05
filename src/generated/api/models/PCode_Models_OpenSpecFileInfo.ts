@@ -3,12 +3,11 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_OpenSpecFileInfo = {
-  fileName: string;
-  relativePath: string;
-  exists: boolean;
-  fileType: string;
-  isRequired: boolean;
-  isArchived: boolean;
-  archivedDate: string;
-};
-
+  fileName: string
+  relativePath: string
+  exists: boolean
+  fileType: string
+  isRequired: boolean
+  isArchived: boolean
+  archivedDate: string
+}

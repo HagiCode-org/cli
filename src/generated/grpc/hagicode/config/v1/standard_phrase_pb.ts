@@ -2,28 +2,29 @@
 // @generated from file hagicode/config/v1/standard_phrase.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/standard_phrase.proto.
  */
-export const file_hagicode_config_v1_standard_phrase: GenFile = /*@__PURE__*/
-  fileDesc("CihoYWdpY29kZS9jb25maWcvdjEvc3RhbmRhcmRfcGhyYXNlLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiGwoZR2V0U3RhbmRhcmRQaHJhc2VzUmVxdWVzdCJgChpHZXRTdGFuZGFyZFBocmFzZXNSZXNwb25zZRJCCgZyZXN1bHQYASABKAsyMi5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDb25maWd1cmF0aW9uRHRvImAKHFVwZGF0ZVN0YW5kYXJkUGhyYXNlc1JlcXVlc3QSQAoEYm9keRgBIAEoCzIyLmhhZ2ljb2RlLmNvbmZpZy52MS5TdGFuZGFyZFBocmFzZUNvbmZpZ3VyYXRpb25EdG8iYwodVXBkYXRlU3RhbmRhcmRQaHJhc2VzUmVzcG9uc2USQgoGcmVzdWx0GAEgASgLMjIuaGFnaWNvZGUuY29uZmlnLnYxLlN0YW5kYXJkUGhyYXNlQ29uZmlndXJhdGlvbkR0byJWChlTdGFuZGFyZFBocmFzZUNhdGVnb3J5RHRvEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJEg8KB2VuYWJsZWQYAyABKAgSDQoFb3JkZXIYBCABKAUiYQoWU3RhbmRhcmRQaHJhc2VFbnRyeUR0bxIKCgJpZBgBIAEoCRIUCgxkaXNwbGF5X3RleHQYAiABKAkSFgoOc3VibWl0dGVkX3RleHQYAyABKAkSDQoFb3JkZXIYBCABKAUilQEKHFN0YW5kYXJkUGhyYXNlQ3VzdG9tR3JvdXBEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdlbmFibGVkGAMgASgIEg0KBW9yZGVyGAQgASgFEjsKB3BocmFzZXMYBSADKAsyKi5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VFbnRyeUR0byJYChtTdGFuZGFyZFBocmFzZVBhdGhTb3VyY2VEdG8SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSDwoHZW5hYmxlZBgDIAEoCBINCgVvcmRlchgEIAEoBSKLAgoeU3RhbmRhcmRQaHJhc2VDb25maWd1cmF0aW9uRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJEkEKCmNhdGVnb3JpZXMYAiADKAsyLS5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDYXRlZ29yeUR0bxJFCgxwYXRoX3NvdXJjZXMYAyADKAsyLy5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VQYXRoU291cmNlRHRvEkcKDWN1c3RvbV9ncm91cHMYBCADKAsyMC5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDdXN0b21Hcm91cER0bzKKAgoVU3RhbmRhcmRQaHJhc2VTZXJ2aWNlEnMKEkdldFN0YW5kYXJkUGhyYXNlcxItLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRTdGFuZGFyZFBocmFzZXNSZXF1ZXN0Gi4uaGFnaWNvZGUuY29uZmlnLnYxLkdldFN0YW5kYXJkUGhyYXNlc1Jlc3BvbnNlEnwKFVVwZGF0ZVN0YW5kYXJkUGhyYXNlcxIwLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVTdGFuZGFyZFBocmFzZXNSZXF1ZXN0GjEuaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZVN0YW5kYXJkUGhyYXNlc1Jlc3BvbnNlQiiqAiVQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29uZmlnLlYxYgZwcm90bzM");
+export const file_hagicode_config_v1_standard_phrase: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CihoYWdpY29kZS9jb25maWcvdjEvc3RhbmRhcmRfcGhyYXNlLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiGwoZR2V0U3RhbmRhcmRQaHJhc2VzUmVxdWVzdCJgChpHZXRTdGFuZGFyZFBocmFzZXNSZXNwb25zZRJCCgZyZXN1bHQYASABKAsyMi5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDb25maWd1cmF0aW9uRHRvImAKHFVwZGF0ZVN0YW5kYXJkUGhyYXNlc1JlcXVlc3QSQAoEYm9keRgBIAEoCzIyLmhhZ2ljb2RlLmNvbmZpZy52MS5TdGFuZGFyZFBocmFzZUNvbmZpZ3VyYXRpb25EdG8iYwodVXBkYXRlU3RhbmRhcmRQaHJhc2VzUmVzcG9uc2USQgoGcmVzdWx0GAEgASgLMjIuaGFnaWNvZGUuY29uZmlnLnYxLlN0YW5kYXJkUGhyYXNlQ29uZmlndXJhdGlvbkR0byJWChlTdGFuZGFyZFBocmFzZUNhdGVnb3J5RHRvEgoKAmlkGAEgASgJEg0KBWxhYmVsGAIgASgJEg8KB2VuYWJsZWQYAyABKAgSDQoFb3JkZXIYBCABKAUiYQoWU3RhbmRhcmRQaHJhc2VFbnRyeUR0bxIKCgJpZBgBIAEoCRIUCgxkaXNwbGF5X3RleHQYAiABKAkSFgoOc3VibWl0dGVkX3RleHQYAyABKAkSDQoFb3JkZXIYBCABKAUilQEKHFN0YW5kYXJkUGhyYXNlQ3VzdG9tR3JvdXBEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIPCgdlbmFibGVkGAMgASgIEg0KBW9yZGVyGAQgASgFEjsKB3BocmFzZXMYBSADKAsyKi5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VFbnRyeUR0byJYChtTdGFuZGFyZFBocmFzZVBhdGhTb3VyY2VEdG8SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSDwoHZW5hYmxlZBgDIAEoCBINCgVvcmRlchgEIAEoBSKLAgoeU3RhbmRhcmRQaHJhc2VDb25maWd1cmF0aW9uRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJEkEKCmNhdGVnb3JpZXMYAiADKAsyLS5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDYXRlZ29yeUR0bxJFCgxwYXRoX3NvdXJjZXMYAyADKAsyLy5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VQYXRoU291cmNlRHRvEkcKDWN1c3RvbV9ncm91cHMYBCADKAsyMC5oYWdpY29kZS5jb25maWcudjEuU3RhbmRhcmRQaHJhc2VDdXN0b21Hcm91cER0bzKKAgoVU3RhbmRhcmRQaHJhc2VTZXJ2aWNlEnMKEkdldFN0YW5kYXJkUGhyYXNlcxItLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRTdGFuZGFyZFBocmFzZXNSZXF1ZXN0Gi4uaGFnaWNvZGUuY29uZmlnLnYxLkdldFN0YW5kYXJkUGhyYXNlc1Jlc3BvbnNlEnwKFVVwZGF0ZVN0YW5kYXJkUGhyYXNlcxIwLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVTdGFuZGFyZFBocmFzZXNSZXF1ZXN0GjEuaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZVN0YW5kYXJkUGhyYXNlc1Jlc3BvbnNlQiiqAiVQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29uZmlnLlYxYgZwcm90bzM",
+  )
 
 /**
  * @generated from message hagicode.config.v1.GetStandardPhrasesRequest
  */
-export type GetStandardPhrasesRequest = Message<"hagicode.config.v1.GetStandardPhrasesRequest"> & {
-};
+export type GetStandardPhrasesRequest = Message<"hagicode.config.v1.GetStandardPhrasesRequest"> & {}
 
 /**
  * Describes the message hagicode.config.v1.GetStandardPhrasesRequest.
  * Use `create(GetStandardPhrasesRequestSchema)` to create a new message.
  */
-export const GetStandardPhrasesRequestSchema: GenMessage<GetStandardPhrasesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 0);
+export const GetStandardPhrasesRequestSchema: GenMessage<GetStandardPhrasesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 0)
 
 /**
  * @generated from message hagicode.config.v1.GetStandardPhrasesResponse
@@ -32,15 +33,14 @@ export type GetStandardPhrasesResponse = Message<"hagicode.config.v1.GetStandard
   /**
    * @generated from field: hagicode.config.v1.StandardPhraseConfigurationDto result = 1;
    */
-  result?: StandardPhraseConfigurationDto | undefined;
-};
+  result?: StandardPhraseConfigurationDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetStandardPhrasesResponse.
  * Use `create(GetStandardPhrasesResponseSchema)` to create a new message.
  */
-export const GetStandardPhrasesResponseSchema: GenMessage<GetStandardPhrasesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 1);
+export const GetStandardPhrasesResponseSchema: GenMessage<GetStandardPhrasesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 1)
 
 /**
  * @generated from message hagicode.config.v1.UpdateStandardPhrasesRequest
@@ -49,15 +49,14 @@ export type UpdateStandardPhrasesRequest = Message<"hagicode.config.v1.UpdateSta
   /**
    * @generated from field: hagicode.config.v1.StandardPhraseConfigurationDto body = 1;
    */
-  body?: StandardPhraseConfigurationDto | undefined;
-};
+  body?: StandardPhraseConfigurationDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdateStandardPhrasesRequest.
  * Use `create(UpdateStandardPhrasesRequestSchema)` to create a new message.
  */
-export const UpdateStandardPhrasesRequestSchema: GenMessage<UpdateStandardPhrasesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 2);
+export const UpdateStandardPhrasesRequestSchema: GenMessage<UpdateStandardPhrasesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 2)
 
 /**
  * @generated from message hagicode.config.v1.UpdateStandardPhrasesResponse
@@ -66,15 +65,14 @@ export type UpdateStandardPhrasesResponse = Message<"hagicode.config.v1.UpdateSt
   /**
    * @generated from field: hagicode.config.v1.StandardPhraseConfigurationDto result = 1;
    */
-  result?: StandardPhraseConfigurationDto | undefined;
-};
+  result?: StandardPhraseConfigurationDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.UpdateStandardPhrasesResponse.
  * Use `create(UpdateStandardPhrasesResponseSchema)` to create a new message.
  */
-export const UpdateStandardPhrasesResponseSchema: GenMessage<UpdateStandardPhrasesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 3);
+export const UpdateStandardPhrasesResponseSchema: GenMessage<UpdateStandardPhrasesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 3)
 
 /**
  * @generated from message hagicode.config.v1.StandardPhraseCategoryDto
@@ -83,30 +81,29 @@ export type StandardPhraseCategoryDto = Message<"hagicode.config.v1.StandardPhra
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string label = 2;
    */
-  label: string;
+  label: string
 
   /**
    * @generated from field: bool enabled = 3;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: int32 order = 4;
    */
-  order: number;
-};
+  order: number
+}
 
 /**
  * Describes the message hagicode.config.v1.StandardPhraseCategoryDto.
  * Use `create(StandardPhraseCategoryDtoSchema)` to create a new message.
  */
-export const StandardPhraseCategoryDtoSchema: GenMessage<StandardPhraseCategoryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 4);
+export const StandardPhraseCategoryDtoSchema: GenMessage<StandardPhraseCategoryDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 4)
 
 /**
  * @generated from message hagicode.config.v1.StandardPhraseEntryDto
@@ -115,30 +112,29 @@ export type StandardPhraseEntryDto = Message<"hagicode.config.v1.StandardPhraseE
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string display_text = 2;
    */
-  displayText: string;
+  displayText: string
 
   /**
    * @generated from field: string submitted_text = 3;
    */
-  submittedText: string;
+  submittedText: string
 
   /**
    * @generated from field: int32 order = 4;
    */
-  order: number;
-};
+  order: number
+}
 
 /**
  * Describes the message hagicode.config.v1.StandardPhraseEntryDto.
  * Use `create(StandardPhraseEntryDtoSchema)` to create a new message.
  */
-export const StandardPhraseEntryDtoSchema: GenMessage<StandardPhraseEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 5);
+export const StandardPhraseEntryDtoSchema: GenMessage<StandardPhraseEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 5)
 
 /**
  * @generated from message hagicode.config.v1.StandardPhraseCustomGroupDto
@@ -147,35 +143,34 @@ export type StandardPhraseCustomGroupDto = Message<"hagicode.config.v1.StandardP
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: bool enabled = 3;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: int32 order = 4;
    */
-  order: number;
+  order: number
 
   /**
    * @generated from field: repeated hagicode.config.v1.StandardPhraseEntryDto phrases = 5;
    */
-  phrases: StandardPhraseEntryDto[];
-};
+  phrases: StandardPhraseEntryDto[]
+}
 
 /**
  * Describes the message hagicode.config.v1.StandardPhraseCustomGroupDto.
  * Use `create(StandardPhraseCustomGroupDtoSchema)` to create a new message.
  */
-export const StandardPhraseCustomGroupDtoSchema: GenMessage<StandardPhraseCustomGroupDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 6);
+export const StandardPhraseCustomGroupDtoSchema: GenMessage<StandardPhraseCustomGroupDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 6)
 
 /**
  * @generated from message hagicode.config.v1.StandardPhrasePathSourceDto
@@ -184,30 +179,29 @@ export type StandardPhrasePathSourceDto = Message<"hagicode.config.v1.StandardPh
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string label = 2;
    */
-  label: string;
+  label: string
 
   /**
    * @generated from field: bool enabled = 3;
    */
-  enabled: boolean;
+  enabled: boolean
 
   /**
    * @generated from field: int32 order = 4;
    */
-  order: number;
-};
+  order: number
+}
 
 /**
  * Describes the message hagicode.config.v1.StandardPhrasePathSourceDto.
  * Use `create(StandardPhrasePathSourceDtoSchema)` to create a new message.
  */
-export const StandardPhrasePathSourceDtoSchema: GenMessage<StandardPhrasePathSourceDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 7);
+export const StandardPhrasePathSourceDtoSchema: GenMessage<StandardPhrasePathSourceDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 7)
 
 /**
  * @generated from message hagicode.config.v1.StandardPhraseConfigurationDto
@@ -216,30 +210,29 @@ export type StandardPhraseConfigurationDto = Message<"hagicode.config.v1.Standar
   /**
    * @generated from field: string schema_version = 1;
    */
-  schemaVersion: string;
+  schemaVersion: string
 
   /**
    * @generated from field: repeated hagicode.config.v1.StandardPhraseCategoryDto categories = 2;
    */
-  categories: StandardPhraseCategoryDto[];
+  categories: StandardPhraseCategoryDto[]
 
   /**
    * @generated from field: repeated hagicode.config.v1.StandardPhrasePathSourceDto path_sources = 3;
    */
-  pathSources: StandardPhrasePathSourceDto[];
+  pathSources: StandardPhrasePathSourceDto[]
 
   /**
    * @generated from field: repeated hagicode.config.v1.StandardPhraseCustomGroupDto custom_groups = 4;
    */
-  customGroups: StandardPhraseCustomGroupDto[];
-};
+  customGroups: StandardPhraseCustomGroupDto[]
+}
 
 /**
  * Describes the message hagicode.config.v1.StandardPhraseConfigurationDto.
  * Use `create(StandardPhraseConfigurationDtoSchema)` to create a new message.
  */
-export const StandardPhraseConfigurationDtoSchema: GenMessage<StandardPhraseConfigurationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_standard_phrase, 8);
+export const StandardPhraseConfigurationDtoSchema: GenMessage<StandardPhraseConfigurationDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_standard_phrase, 8)
 
 /**
  * @generated from service hagicode.config.v1.StandardPhraseService
@@ -251,20 +244,18 @@ export const StandardPhraseService: GenService<{
    * @generated from rpc hagicode.config.v1.StandardPhraseService.GetStandardPhrases
    */
   getStandardPhrases: {
-    methodKind: "unary";
-    input: typeof GetStandardPhrasesRequestSchema;
-    output: typeof GetStandardPhrasesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetStandardPhrasesRequestSchema
+    output: typeof GetStandardPhrasesResponseSchema
+  }
   /**
    * Saves the standard phrase configuration. Field errors travel in the status details.
    *
    * @generated from rpc hagicode.config.v1.StandardPhraseService.UpdateStandardPhrases
    */
   updateStandardPhrases: {
-    methodKind: "unary";
-    input: typeof UpdateStandardPhrasesRequestSchema;
-    output: typeof UpdateStandardPhrasesResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_standard_phrase, 0);
-
+    methodKind: "unary"
+    input: typeof UpdateStandardPhrasesRequestSchema
+    output: typeof UpdateStandardPhrasesResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_standard_phrase, 0)

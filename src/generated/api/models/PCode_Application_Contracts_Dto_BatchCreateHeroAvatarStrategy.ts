@@ -3,6 +3,6 @@
 /* tslint:disable */
 /* eslint-disable */
 export enum PCode_Application_Contracts_Dto_BatchCreateHeroAvatarStrategy {
-  FIXED_SERIES = 'FixedSeries',
-  RANDOM = 'Random',
+  FIXED_SERIES = "FixedSeries",
+  RANDOM = "Random",
 }

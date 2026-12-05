@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Web_Controllers_PresetTaskSchemaSceneRegistrationDto = {
-  sceneKey?: string | null;
-  title?: string | null;
-  summary?: string | null;
-  backgroundImageSlot?: number;
-};
-
+  sceneKey?: string | null
+  title?: string | null
+  summary?: string | null
+  backgroundImageSlot?: number
+}

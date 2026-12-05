@@ -3,10 +3,9 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_ProjectDesignDocumentDto = {
-  path?: string | null;
-  repositoryPath?: string | null;
-  content?: string | null;
-  exists?: boolean;
-  version?: string | null;
-};
-
+  path?: string | null
+  repositoryPath?: string | null
+  content?: string | null
+  exists?: boolean
+  version?: string | null
+}

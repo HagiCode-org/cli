@@ -9,18 +9,17 @@ export type PCode_Application_Contracts_Dto_DataManagement_ValidationSummaryDto 
   /**
    * Number of projects in import data
    */
-  projectCount?: number;
+  projectCount?: number
   /**
    * Number of sessions in import data
    */
-  sessionCount?: number;
+  sessionCount?: number
   /**
    * Number of projects with duplicate IDs
    */
-  duplicateProjectCount?: number;
+  duplicateProjectCount?: number
   /**
    * Number of orphaned sessions (referencing non-existent projects)
    */
-  orphanedSessionCount?: number;
-};
-
+  orphanedSessionCount?: number
+}

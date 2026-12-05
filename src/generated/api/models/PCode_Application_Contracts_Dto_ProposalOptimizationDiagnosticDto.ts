@@ -3,9 +3,8 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Application_Contracts_Dto_ProposalOptimizationDiagnosticDto = {
-  code?: string | null;
-  severity?: string | null;
-  message?: string | null;
-  field?: string | null;
-};
-
+  code?: string | null
+  severity?: string | null
+  message?: string | null
+  field?: string | null
+}

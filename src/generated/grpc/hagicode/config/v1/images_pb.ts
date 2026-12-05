@@ -2,17 +2,21 @@
 // @generated from file hagicode/config/v1/images.proto (package hagicode.config.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/config/v1/images.proto.
  */
-export const file_hagicode_config_v1_images: GenFile = /*@__PURE__*/
-  fileDesc("Ch9oYWdpY29kZS9jb25maWcvdjEvaW1hZ2VzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiOgoSRGVsZXRlSW1hZ2VSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSEAoIaW1hZ2VfaWQYAiABKAkiJQoTRGVsZXRlSW1hZ2VSZXNwb25zZRIOCgZyZXN1bHQYASABKAgiOwoTR2V0SW1hZ2VJbmZvUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEhAKCGltYWdlX2lkGAIgASgJIkgKFEdldEltYWdlSW5mb1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLmNvbmZpZy52MS5JbWFnZUluZm9EdG8iLQoXR2V0U2Vzc2lvbkltYWdlc1JlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJMChhHZXRTZXNzaW9uSW1hZ2VzUmVzcG9uc2USMAoGcmVzdWx0GAEgAygLMiAuaGFnaWNvZGUuY29uZmlnLnYxLkltYWdlSW5mb0R0byK2AQoMSW1hZ2VJbmZvRHRvEhAKCGltYWdlX2lkGAEgASgJEhIKCnNlc3Npb25faWQYAiABKAkSEQoJZmlsZV9uYW1lGAMgASgJEhEKCWZpbGVfc2l6ZRgEIAEoAxIUCgxjb250ZW50X3R5cGUYBSABKAkSEwoLcHJldmlld191cmwYBiABKAkSLwoLdXBsb2FkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMsECCg1JbWFnZXNTZXJ2aWNlEl4KC0RlbGV0ZUltYWdlEiYuaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUltYWdlUmVxdWVzdBonLmhhZ2ljb2RlLmNvbmZpZy52MS5EZWxldGVJbWFnZVJlc3BvbnNlEmEKDEdldEltYWdlSW5mbxInLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRJbWFnZUluZm9SZXF1ZXN0GiguaGFnaWNvZGUuY29uZmlnLnYxLkdldEltYWdlSW5mb1Jlc3BvbnNlEm0KEEdldFNlc3Npb25JbWFnZXMSKy5oYWdpY29kZS5jb25maWcudjEuR2V0U2Vzc2lvbkltYWdlc1JlcXVlc3QaLC5oYWdpY29kZS5jb25maWcudjEuR2V0U2Vzc2lvbkltYWdlc1Jlc3BvbnNlQiiqAiVQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29uZmlnLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+export const file_hagicode_config_v1_images: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "Ch9oYWdpY29kZS9jb25maWcvdjEvaW1hZ2VzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiOgoSRGVsZXRlSW1hZ2VSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSEAoIaW1hZ2VfaWQYAiABKAkiJQoTRGVsZXRlSW1hZ2VSZXNwb25zZRIOCgZyZXN1bHQYASABKAgiOwoTR2V0SW1hZ2VJbmZvUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEhAKCGltYWdlX2lkGAIgASgJIkgKFEdldEltYWdlSW5mb1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLmNvbmZpZy52MS5JbWFnZUluZm9EdG8iLQoXR2V0U2Vzc2lvbkltYWdlc1JlcXVlc3QSEgoKc2Vzc2lvbl9pZBgBIAEoCSJMChhHZXRTZXNzaW9uSW1hZ2VzUmVzcG9uc2USMAoGcmVzdWx0GAEgAygLMiAuaGFnaWNvZGUuY29uZmlnLnYxLkltYWdlSW5mb0R0byK2AQoMSW1hZ2VJbmZvRHRvEhAKCGltYWdlX2lkGAEgASgJEhIKCnNlc3Npb25faWQYAiABKAkSEQoJZmlsZV9uYW1lGAMgASgJEhEKCWZpbGVfc2l6ZRgEIAEoAxIUCgxjb250ZW50X3R5cGUYBSABKAkSEwoLcHJldmlld191cmwYBiABKAkSLwoLdXBsb2FkZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wMsECCg1JbWFnZXNTZXJ2aWNlEl4KC0RlbGV0ZUltYWdlEiYuaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUltYWdlUmVxdWVzdBonLmhhZ2ljb2RlLmNvbmZpZy52MS5EZWxldGVJbWFnZVJlc3BvbnNlEmEKDEdldEltYWdlSW5mbxInLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRJbWFnZUluZm9SZXF1ZXN0GiguaGFnaWNvZGUuY29uZmlnLnYxLkdldEltYWdlSW5mb1Jlc3BvbnNlEm0KEEdldFNlc3Npb25JbWFnZXMSKy5oYWdpY29kZS5jb25maWcudjEuR2V0U2Vzc2lvbkltYWdlc1JlcXVlc3QaLC5oYWdpY29kZS5jb25maWcudjEuR2V0U2Vzc2lvbkltYWdlc1Jlc3BvbnNlQiiqAiVQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29uZmlnLlYxYgZwcm90bzM",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.config.v1.DeleteImageRequest
@@ -21,20 +25,19 @@ export type DeleteImageRequest = Message<"hagicode.config.v1.DeleteImageRequest"
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: string image_id = 2;
    */
-  imageId: string;
-};
+  imageId: string
+}
 
 /**
  * Describes the message hagicode.config.v1.DeleteImageRequest.
  * Use `create(DeleteImageRequestSchema)` to create a new message.
  */
-export const DeleteImageRequestSchema: GenMessage<DeleteImageRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 0);
+export const DeleteImageRequestSchema: GenMessage<DeleteImageRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 0)
 
 /**
  * @generated from message hagicode.config.v1.DeleteImageResponse
@@ -43,15 +46,14 @@ export type DeleteImageResponse = Message<"hagicode.config.v1.DeleteImageRespons
   /**
    * @generated from field: bool result = 1;
    */
-  result: boolean;
-};
+  result: boolean
+}
 
 /**
  * Describes the message hagicode.config.v1.DeleteImageResponse.
  * Use `create(DeleteImageResponseSchema)` to create a new message.
  */
-export const DeleteImageResponseSchema: GenMessage<DeleteImageResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 1);
+export const DeleteImageResponseSchema: GenMessage<DeleteImageResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 1)
 
 /**
  * @generated from message hagicode.config.v1.GetImageInfoRequest
@@ -60,20 +62,19 @@ export type GetImageInfoRequest = Message<"hagicode.config.v1.GetImageInfoReques
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: string image_id = 2;
    */
-  imageId: string;
-};
+  imageId: string
+}
 
 /**
  * Describes the message hagicode.config.v1.GetImageInfoRequest.
  * Use `create(GetImageInfoRequestSchema)` to create a new message.
  */
-export const GetImageInfoRequestSchema: GenMessage<GetImageInfoRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 2);
+export const GetImageInfoRequestSchema: GenMessage<GetImageInfoRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 2)
 
 /**
  * @generated from message hagicode.config.v1.GetImageInfoResponse
@@ -82,15 +83,14 @@ export type GetImageInfoResponse = Message<"hagicode.config.v1.GetImageInfoRespo
   /**
    * @generated from field: hagicode.config.v1.ImageInfoDto result = 1;
    */
-  result?: ImageInfoDto | undefined;
-};
+  result?: ImageInfoDto | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.GetImageInfoResponse.
  * Use `create(GetImageInfoResponseSchema)` to create a new message.
  */
-export const GetImageInfoResponseSchema: GenMessage<GetImageInfoResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 3);
+export const GetImageInfoResponseSchema: GenMessage<GetImageInfoResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 3)
 
 /**
  * @generated from message hagicode.config.v1.GetSessionImagesRequest
@@ -99,15 +99,14 @@ export type GetSessionImagesRequest = Message<"hagicode.config.v1.GetSessionImag
   /**
    * @generated from field: string session_id = 1;
    */
-  sessionId: string;
-};
+  sessionId: string
+}
 
 /**
  * Describes the message hagicode.config.v1.GetSessionImagesRequest.
  * Use `create(GetSessionImagesRequestSchema)` to create a new message.
  */
-export const GetSessionImagesRequestSchema: GenMessage<GetSessionImagesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 4);
+export const GetSessionImagesRequestSchema: GenMessage<GetSessionImagesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 4)
 
 /**
  * @generated from message hagicode.config.v1.GetSessionImagesResponse
@@ -116,15 +115,14 @@ export type GetSessionImagesResponse = Message<"hagicode.config.v1.GetSessionIma
   /**
    * @generated from field: repeated hagicode.config.v1.ImageInfoDto result = 1;
    */
-  result: ImageInfoDto[];
-};
+  result: ImageInfoDto[]
+}
 
 /**
  * Describes the message hagicode.config.v1.GetSessionImagesResponse.
  * Use `create(GetSessionImagesResponseSchema)` to create a new message.
  */
-export const GetSessionImagesResponseSchema: GenMessage<GetSessionImagesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 5);
+export const GetSessionImagesResponseSchema: GenMessage<GetSessionImagesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 5)
 
 /**
  * @generated from message hagicode.config.v1.ImageInfoDto
@@ -133,45 +131,44 @@ export type ImageInfoDto = Message<"hagicode.config.v1.ImageInfoDto"> & {
   /**
    * @generated from field: string image_id = 1;
    */
-  imageId: string;
+  imageId: string
 
   /**
    * @generated from field: string session_id = 2;
    */
-  sessionId: string;
+  sessionId: string
 
   /**
    * @generated from field: string file_name = 3;
    */
-  fileName: string;
+  fileName: string
 
   /**
    * @generated from field: int64 file_size = 4;
    */
-  fileSize: bigint;
+  fileSize: bigint
 
   /**
    * @generated from field: string content_type = 5;
    */
-  contentType: string;
+  contentType: string
 
   /**
    * @generated from field: string preview_url = 6;
    */
-  previewUrl: string;
+  previewUrl: string
 
   /**
    * @generated from field: google.protobuf.Timestamp uploaded_at = 7;
    */
-  uploadedAt?: Timestamp | undefined;
-};
+  uploadedAt?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.config.v1.ImageInfoDto.
  * Use `create(ImageInfoDtoSchema)` to create a new message.
  */
-export const ImageInfoDtoSchema: GenMessage<ImageInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_config_v1_images, 6);
+export const ImageInfoDtoSchema: GenMessage<ImageInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_config_v1_images, 6)
 
 /**
  * @generated from service hagicode.config.v1.ImagesService
@@ -183,30 +180,28 @@ export const ImagesService: GenService<{
    * @generated from rpc hagicode.config.v1.ImagesService.DeleteImage
    */
   deleteImage: {
-    methodKind: "unary";
-    input: typeof DeleteImageRequestSchema;
-    output: typeof DeleteImageResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof DeleteImageRequestSchema
+    output: typeof DeleteImageResponseSchema
+  }
   /**
    * Image information. NotFound when it does not exist.
    *
    * @generated from rpc hagicode.config.v1.ImagesService.GetImageInfo
    */
   getImageInfo: {
-    methodKind: "unary";
-    input: typeof GetImageInfoRequestSchema;
-    output: typeof GetImageInfoResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetImageInfoRequestSchema
+    output: typeof GetImageInfoResponseSchema
+  }
   /**
    * Images of an owner.
    *
    * @generated from rpc hagicode.config.v1.ImagesService.GetSessionImages
    */
   getSessionImages: {
-    methodKind: "unary";
-    input: typeof GetSessionImagesRequestSchema;
-    output: typeof GetSessionImagesResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_config_v1_images, 0);
-
+    methodKind: "unary"
+    input: typeof GetSessionImagesRequestSchema
+    output: typeof GetSessionImagesResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_config_v1_images, 0)

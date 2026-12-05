@@ -6,11 +6,11 @@
  * Structured installation result states shared by the catalog and install endpoint.
  */
 export enum PCode_Application_Contracts_Dto_HeroPrimaryProfessionInstallStatus {
-  NEVER_RUN = 'NeverRun',
-  SUCCEEDED = 'Succeeded',
-  FAILED = 'Failed',
-  PREREQUISITE_MISSING = 'PrerequisiteMissing',
-  ALREADY_INSTALLED = 'AlreadyInstalled',
-  UNSUPPORTED = 'Unsupported',
-  BUSY = 'Busy',
+  NEVER_RUN = "NeverRun",
+  SUCCEEDED = "Succeeded",
+  FAILED = "Failed",
+  PREREQUISITE_MISSING = "PrerequisiteMissing",
+  ALREADY_INSTALLED = "AlreadyInstalled",
+  UNSUPPORTED = "Unsupported",
+  BUSY = "Busy",
 }

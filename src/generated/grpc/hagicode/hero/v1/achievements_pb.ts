@@ -2,30 +2,32 @@
 // @generated from file hagicode/hero/v1/achievements.proto (package hagicode.hero.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/hero/v1/achievements.proto.
  */
-export const file_hagicode_hero_v1_achievements: GenFile = /*@__PURE__*/
-  fileDesc("CiNoYWdpY29kZS9oZXJvL3YxL2FjaGlldmVtZW50cy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSIdChtHZXREYWlseUFjaGlldmVtZW50c1JlcXVlc3QiXQocR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRTbmFwc2hvdER0byJbCh1Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBI6CgRib2R5GAEgASgLMiwuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0byJmCh5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvIh4KHEdldEdsb2JhbEFjaGlldmVtZW50c1JlcXVlc3QiXwodR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIhYKFEdldFVzZXJQb2ludHNSZXF1ZXN0IlAKFUdldFVzZXJQb2ludHNSZXNwb25zZRI3CgZyZXN1bHQYASABKAsyJy5oYWdpY29kZS5oZXJvLnYxLlVzZXJQb2ludHNTbmFwc2hvdER0byJ8CiJBY2hpZXZlbWVudFByb2R1Y3RCZWhhdmlvckdyb3VwRHRvEhEKCWdyb3VwX2tleRgBIAEoCRIUCgxjYXRlZ29yeV9rZXkYAiABKAkSEwoLZ3JvdXBfb3JkZXIYAyABKAUSGAoQYWNoaWV2ZW1lbnRfa2V5cxgEIAMoCSKRAgobQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRIUCgxjYXRlZ29yeV9rZXkYBCABKAkSFgoJdGhyZXNob2xkGAUgASgFSACIAQESFgoJbWlsZXN0b25lGAYgASgFSAGIAQESFQoNcmV3YXJkX2Ftb3VudBgHIAEoAxIzCg9vY2N1cnJlZF9hdF91dGMYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgwKCl90aHJlc2hvbGRCDAoKX21pbGVzdG9uZSJJCh1EYWlseUFjaGlldmVtZW50UmV3YXJkU3RlcER0bxIRCgl0aHJlc2hvbGQYASABKAUSFQoNcmV3YXJkX2Ftb3VudBgCIAEoAyKmBwoXRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8SGAoQYWNoaWV2ZW1lbnRfdHlwZRgBIAEoCRIVCg1jYW5vbmljYWxfa2V5GAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRITCgtncm91cF9vcmRlchgEIAEoBRISCgpzb3J0X29yZGVyGAUgASgFEhEKCWdvYWxfdHlwZRgGIAEoCRIQCghuYW1lX2tleRgHIAEoCRIQCghwcm9ncmVzcxgIIAEoBRIOCgZ0YXJnZXQYCSABKAUSFAoMaXNfY29tcGxldGVkGAogASgIEh8KEm5leHRfcmV3YXJkX2Ftb3VudBgLIAEoA0gAiAEBEiAKGGNvbXBsZXRpb25fcmV3YXJkX2Ftb3VudBgMIAEoAxIbChN0b3RhbF9yZXdhcmRfZWFybmVkGA0gASgDEh8KEmxhc3RfcmV3YXJkX2Ftb3VudBgOIAEoA0gBiAEBEjIKDnVwZGF0ZWRfYXRfdXRjGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChRjb21wbGV0ZWRfc3RlcF9jb3VudBgQIAEoBRIYChB0b3RhbF9zdGVwX2NvdW50GBEgASgFEhoKEmNsYWltZWRfdGhyZXNob2xkcxgSIAMoBRIeChFjdXJyZW50X3RocmVzaG9sZBgTIAEoBUgCiAEBEhsKDm5leHRfdGhyZXNob2xkGBQgASgFSAOIAQESRgoNcmV3YXJkX2xhZGRlchgVIAMoCzIvLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudFJld2FyZFN0ZXBEdG8SFgoObGVnYWN5X2FsaWFzZXMYFiADKAkSFAoMY2F0ZWdvcnlfa2V5GBcgASgJEhcKD3NvdXJjZV9oaW50X2tleRgYIAEoCRIVCg1pc19iYWRnZV9vbmx5GBkgASgIEh8KEmNvbXBsZXRpb25fY29udGV4dBgaIAEoCUgEiAEBEhAKCGlzX3N0YWxlGBsgASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GBwgASgJSAWIAQFCFQoTX25leHRfcmV3YXJkX2Ftb3VudEIVChNfbGFzdF9yZXdhcmRfYW1vdW50QhQKEl9jdXJyZW50X3RocmVzaG9sZEIRCg9fbmV4dF90aHJlc2hvbGRCFQoTX2NvbXBsZXRpb25fY29udGV4dEIUChJfZXJyb3JfbWVzc2FnZV9rZXkiwwUKH0RhaWx5QWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SFwoPbm90aWZpY2F0aW9uX2lkGAEgASgJEhMKC3NvdXJjZV9raW5kGAIgASgJEh0KEGFjaGlldmVtZW50X3R5cGUYAyABKAlIAIgBARIaCg1jYW5vbmljYWxfa2V5GAQgASgJSAGIAQESFgoJZ3JvdXBfa2V5GAUgASgJSAKIAQESFgoJZ29hbF90eXBlGAYgASgJSAOIAQESFwoPcHJvZ3Jlc3NfYmVmb3JlGAcgASgFEhYKDnByb2dyZXNzX2FmdGVyGAggASgFEg4KBnRhcmdldBgJIAEoBRIaChJwcm9ncmVzc19pbmNyZW1lbnQYCiABKAUSFQoNcmV3YXJkX2Ftb3VudBgLIAEoAxIUCgxpc19jb21wbGV0ZWQYDCABKAgSMwoPb2NjdXJyZWRfYXRfdXRjGA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIfChJuZXh0X3Jld2FyZF9hbW91bnQYESABKANIBIgBARIeChF0aHJlc2hvbGRfcmVhY2hlZBgSIAEoBUgFiAEBEhsKDm5leHRfdGhyZXNob2xkGBMgASgFSAaIAQESIwobY29tcGxldGVkX3N0ZXBfY291bnRfYmVmb3JlGBQgASgFEiIKGmNvbXBsZXRlZF9zdGVwX2NvdW50X2FmdGVyGBUgASgFEhgKEHRvdGFsX3N0ZXBfY291bnQYFiABKAVCEwoRX2FjaGlldmVtZW50X3R5cGVCEAoOX2Nhbm9uaWNhbF9rZXlCDAoKX2dyb3VwX2tleUIMCgpfZ29hbF90eXBlQhUKE19uZXh0X3Jld2FyZF9hbW91bnRCFAoSX3RocmVzaG9sZF9yZWFjaGVkQhEKD19uZXh0X3RocmVzaG9sZEoECA4QESLIBQobRGFpbHlBY2hpZXZlbWVudFNuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSEQoJY3ljbGVfa2V5GAIgASgJEjgKFGN5Y2xlX3N0YXJ0ZWRfYXRfdXRjGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0ChBsYXN0X3NlZW5fYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI3ChNuZXh0X3JlZnJlc2hfYXRfdXRjGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIyCg51cGRhdGVkX2F0X3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOdG90YWxfcHJvZ3Jlc3MYByABKAUSFAoMdG90YWxfdGFyZ2V0GAggASgFEj8KDGFjaGlldmVtZW50cxgJIAMoCzIpLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8STgoTbGF0ZXN0X25vdGlmaWNhdGlvbhgLIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudE5vdGlmaWNhdGlvbkR0bxJVChdwcm9kdWN0X2JlaGF2aW9yX2dyb3VwcxgMIAMoCzI0LmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRQcm9kdWN0QmVoYXZpb3JHcm91cER0bxJECg1sYXRlc3RfdW5sb2NrGA0gASgLMi0uaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudFVubG9ja0NvbnRleHREdG8SEAoIaXNfc3RhbGUYDiABKAgSHgoRZXJyb3JfbWVzc2FnZV9rZXkYDyABKAlIAIgBAUIUChJfZXJyb3JfbWVzc2FnZV9rZXlKBAgKEAsi2QMKIEdsb2JhbEFjaGlldmVtZW50Tm90aWZpY2F0aW9uRHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRITCgtzb3VyY2Vfa2luZBgCIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAMgASgJEhYKDmxpZmV0aW1lX2NvdW50GAQgASgFEhsKE2NvbXBsZXRlZF9taWxlc3RvbmUYBSABKAUSFQoNcmV3YXJkX2Ftb3VudBgGIAEoAxIbCg5uZXh0X21pbGVzdG9uZRgHIAEoBUgAiAEBEiAKGGNvbXBsZXRlZF9hbGxfbWlsZXN0b25lcxgIIAEoCBIzCg9vY2N1cnJlZF9hdF91dGMYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgKIAEoA0gBiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYCyABKANIAogBAUIRCg9fbmV4dF9taWxlc3RvbmVCFQoTX3Byb2dyZXNzX3VuaXRfc2l6ZUIrCilfcmVtYWluaW5nX3Jhd19wcm9ncmVzc190b19uZXh0X21pbGVzdG9uZSL/BgoZR2xvYmFsQWNoaWV2ZW1lbnRUcmFja0R0bxIYChBhY2hpZXZlbWVudF90eXBlGAEgASgJEhYKDmxpZmV0aW1lX2NvdW50GAIgASgFEiUKGGxhc3RfY29tcGxldGVkX21pbGVzdG9uZRgDIAEoBUgAiAEBEhsKDm5leHRfbWlsZXN0b25lGAQgASgFSAGIAQESHwoXY3VycmVudF9taWxlc3RvbmVfZmxvb3IYBSABKAUSJQodcHJvZ3Jlc3NfaW5fY3VycmVudF9taWxlc3RvbmUYBiABKAUSHAoPcHJvZ3Jlc3NfdGFyZ2V0GAcgASgFSAKIAQESIAoYY29tcGxldGVkX2FsbF9taWxlc3RvbmVzGAggASgIEhwKFHJld2FyZF9wZXJfbWlsZXN0b25lGAkgASgDEhsKE3RvdGFsX3Jld2FyZF9lYXJuZWQYCiABKAMSHwoSbGFzdF9yZXdhcmRfYW1vdW50GAsgASgDSAOIAQESMgoOdXBkYXRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnJhd19wcm9ncmVzc192YWx1ZRgNIAEoA0gEiAEBEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgOIAEoA0gFiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYDyABKANIBogBARIRCglncm91cF9rZXkYECABKAkSFAoMY2F0ZWdvcnlfa2V5GBEgASgJEhAKCG5hbWVfa2V5GBIgASgJEhcKD3NvdXJjZV9oaW50X2tleRgTIAEoCRI0ChBjb21wbGV0ZWRfYXRfdXRjGBQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbChNpc19maXJzdF9leHBlcmllbmNlGBUgASgIQhsKGV9sYXN0X2NvbXBsZXRlZF9taWxlc3RvbmVCEQoPX25leHRfbWlsZXN0b25lQhIKEF9wcm9ncmVzc190YXJnZXRCFQoTX2xhc3RfcmV3YXJkX2Ftb3VudEIVChNfcmF3X3Byb2dyZXNzX3ZhbHVlQhUKE19wcm9ncmVzc191bml0X3NpemVCKwopX3JlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUi8wMKHEdsb2JhbEFjaGlldmVtZW50U25hcHNob3REdG8SDwoHdXNlcl9pZBgBIAEoCRIyCg51cGRhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTdG90YWxfcmV3YXJkX2Vhcm5lZBgDIAEoAxI7CgZ0cmFja3MYBCADKAsyKy5oYWdpY29kZS5oZXJvLnYxLkdsb2JhbEFjaGlldmVtZW50VHJhY2tEdG8STwoTbGF0ZXN0X25vdGlmaWNhdGlvbhgFIAEoCzIyLmhhZ2ljb2RlLmhlcm8udjEuR2xvYmFsQWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SVQoXcHJvZHVjdF9iZWhhdmlvcl9ncm91cHMYBiADKAsyNC5oYWdpY29kZS5oZXJvLnYxLkFjaGlldmVtZW50UHJvZHVjdEJlaGF2aW9yR3JvdXBEdG8SRAoNbGF0ZXN0X3VubG9jaxgHIAEoCzItLmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhAKCGlzX3N0YWxlGAggASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GAkgASgJSACIAQFCFAoSX2Vycm9yX21lc3NhZ2Vfa2V5IqIBCiJBY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvEjwKBWRhaWx5GAEgASgLMi0uaGFnaWNvZGUuaGVyby52MS5EYWlseUFjaGlldmVtZW50U25hcHNob3REdG8SPgoGZ2xvYmFsGAIgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIpMDChpBY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0bxIRCgl2aWV3ZXJfaWQYASABKAkSFQoNc291cmNlX2FjdGlvbhgCIAEoCRIzCg9vY2N1cnJlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhkKEXNvdXJjZV9kZWR1cGVfa2V5GAQgASgJEhcKCnByb2plY3RfaWQYBSABKAlIAIgBARIaCg1yZXBvc2l0b3J5X2lkGAYgASgJSAGIAQESFwoKc2Vzc2lvbl9pZBgHIAEoCUgCiAEBEkwKCG1ldGFkYXRhGAggAygLMjouaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0by5NZXRhZGF0YUVudHJ5Gi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUINCgtfcHJvamVjdF9pZEIQCg5fcmVwb3NpdG9yeV9pZEINCgtfc2Vzc2lvbl9pZCKEAQoVVXNlclBvaW50c1NuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSDwoHYmFsYW5jZRgCIAEoAxIVCg1ydWxlc192ZXJzaW9uGAMgASgJEjIKDnVwZGF0ZWRfYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDLpAwoXSGVyb0FjaGlldmVtZW50c1NlcnZpY2USdQoUR2V0RGFpbHlBY2hpZXZlbWVudHMSLS5oYWdpY29kZS5oZXJvLnYxLkdldERhaWx5QWNoaWV2ZW1lbnRzUmVxdWVzdBouLmhhZ2ljb2RlLmhlcm8udjEuR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRJ7ChZJbmdlc3RBY2hpZXZlbWVudEV2ZW50Ei8uaGFnaWNvZGUuaGVyby52MS5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBowLmhhZ2ljb2RlLmhlcm8udjEuSW5nZXN0QWNoaWV2ZW1lbnRFdmVudFJlc3BvbnNlEngKFUdldEdsb2JhbEFjaGlldmVtZW50cxIuLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVxdWVzdBovLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USYAoNR2V0VXNlclBvaW50cxImLmhhZ2ljb2RlLmhlcm8udjEuR2V0VXNlclBvaW50c1JlcXVlc3QaJy5oYWdpY29kZS5oZXJvLnYxLkdldFVzZXJQb2ludHNSZXNwb25zZUImqgIjUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkhlcm8uVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+export const file_hagicode_hero_v1_achievements: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiNoYWdpY29kZS9oZXJvL3YxL2FjaGlldmVtZW50cy5wcm90bxIQaGFnaWNvZGUuaGVyby52MSIdChtHZXREYWlseUFjaGlldmVtZW50c1JlcXVlc3QiXQocR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5oZXJvLnYxLkRhaWx5QWNoaWV2ZW1lbnRTbmFwc2hvdER0byJbCh1Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBI6CgRib2R5GAEgASgLMiwuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0byJmCh5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVzcG9uc2USRAoGcmVzdWx0GAEgASgLMjQuaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvIh4KHEdldEdsb2JhbEFjaGlldmVtZW50c1JlcXVlc3QiXwodR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USPgoGcmVzdWx0GAEgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIhYKFEdldFVzZXJQb2ludHNSZXF1ZXN0IlAKFUdldFVzZXJQb2ludHNSZXNwb25zZRI3CgZyZXN1bHQYASABKAsyJy5oYWdpY29kZS5oZXJvLnYxLlVzZXJQb2ludHNTbmFwc2hvdER0byJ8CiJBY2hpZXZlbWVudFByb2R1Y3RCZWhhdmlvckdyb3VwRHRvEhEKCWdyb3VwX2tleRgBIAEoCRIUCgxjYXRlZ29yeV9rZXkYAiABKAkSEwoLZ3JvdXBfb3JkZXIYAyABKAUSGAoQYWNoaWV2ZW1lbnRfa2V5cxgEIAMoCSKRAgobQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRIUCgxjYXRlZ29yeV9rZXkYBCABKAkSFgoJdGhyZXNob2xkGAUgASgFSACIAQESFgoJbWlsZXN0b25lGAYgASgFSAGIAQESFQoNcmV3YXJkX2Ftb3VudBgHIAEoAxIzCg9vY2N1cnJlZF9hdF91dGMYCCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgwKCl90aHJlc2hvbGRCDAoKX21pbGVzdG9uZSJJCh1EYWlseUFjaGlldmVtZW50UmV3YXJkU3RlcER0bxIRCgl0aHJlc2hvbGQYASABKAUSFQoNcmV3YXJkX2Ftb3VudBgCIAEoAyKmBwoXRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8SGAoQYWNoaWV2ZW1lbnRfdHlwZRgBIAEoCRIVCg1jYW5vbmljYWxfa2V5GAIgASgJEhEKCWdyb3VwX2tleRgDIAEoCRITCgtncm91cF9vcmRlchgEIAEoBRISCgpzb3J0X29yZGVyGAUgASgFEhEKCWdvYWxfdHlwZRgGIAEoCRIQCghuYW1lX2tleRgHIAEoCRIQCghwcm9ncmVzcxgIIAEoBRIOCgZ0YXJnZXQYCSABKAUSFAoMaXNfY29tcGxldGVkGAogASgIEh8KEm5leHRfcmV3YXJkX2Ftb3VudBgLIAEoA0gAiAEBEiAKGGNvbXBsZXRpb25fcmV3YXJkX2Ftb3VudBgMIAEoAxIbChN0b3RhbF9yZXdhcmRfZWFybmVkGA0gASgDEh8KEmxhc3RfcmV3YXJkX2Ftb3VudBgOIAEoA0gBiAEBEjIKDnVwZGF0ZWRfYXRfdXRjGA8gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIcChRjb21wbGV0ZWRfc3RlcF9jb3VudBgQIAEoBRIYChB0b3RhbF9zdGVwX2NvdW50GBEgASgFEhoKEmNsYWltZWRfdGhyZXNob2xkcxgSIAMoBRIeChFjdXJyZW50X3RocmVzaG9sZBgTIAEoBUgCiAEBEhsKDm5leHRfdGhyZXNob2xkGBQgASgFSAOIAQESRgoNcmV3YXJkX2xhZGRlchgVIAMoCzIvLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudFJld2FyZFN0ZXBEdG8SFgoObGVnYWN5X2FsaWFzZXMYFiADKAkSFAoMY2F0ZWdvcnlfa2V5GBcgASgJEhcKD3NvdXJjZV9oaW50X2tleRgYIAEoCRIVCg1pc19iYWRnZV9vbmx5GBkgASgIEh8KEmNvbXBsZXRpb25fY29udGV4dBgaIAEoCUgEiAEBEhAKCGlzX3N0YWxlGBsgASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GBwgASgJSAWIAQFCFQoTX25leHRfcmV3YXJkX2Ftb3VudEIVChNfbGFzdF9yZXdhcmRfYW1vdW50QhQKEl9jdXJyZW50X3RocmVzaG9sZEIRCg9fbmV4dF90aHJlc2hvbGRCFQoTX2NvbXBsZXRpb25fY29udGV4dEIUChJfZXJyb3JfbWVzc2FnZV9rZXkiwwUKH0RhaWx5QWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SFwoPbm90aWZpY2F0aW9uX2lkGAEgASgJEhMKC3NvdXJjZV9raW5kGAIgASgJEh0KEGFjaGlldmVtZW50X3R5cGUYAyABKAlIAIgBARIaCg1jYW5vbmljYWxfa2V5GAQgASgJSAGIAQESFgoJZ3JvdXBfa2V5GAUgASgJSAKIAQESFgoJZ29hbF90eXBlGAYgASgJSAOIAQESFwoPcHJvZ3Jlc3NfYmVmb3JlGAcgASgFEhYKDnByb2dyZXNzX2FmdGVyGAggASgFEg4KBnRhcmdldBgJIAEoBRIaChJwcm9ncmVzc19pbmNyZW1lbnQYCiABKAUSFQoNcmV3YXJkX2Ftb3VudBgLIAEoAxIUCgxpc19jb21wbGV0ZWQYDCABKAgSMwoPb2NjdXJyZWRfYXRfdXRjGA0gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIfChJuZXh0X3Jld2FyZF9hbW91bnQYESABKANIBIgBARIeChF0aHJlc2hvbGRfcmVhY2hlZBgSIAEoBUgFiAEBEhsKDm5leHRfdGhyZXNob2xkGBMgASgFSAaIAQESIwobY29tcGxldGVkX3N0ZXBfY291bnRfYmVmb3JlGBQgASgFEiIKGmNvbXBsZXRlZF9zdGVwX2NvdW50X2FmdGVyGBUgASgFEhgKEHRvdGFsX3N0ZXBfY291bnQYFiABKAVCEwoRX2FjaGlldmVtZW50X3R5cGVCEAoOX2Nhbm9uaWNhbF9rZXlCDAoKX2dyb3VwX2tleUIMCgpfZ29hbF90eXBlQhUKE19uZXh0X3Jld2FyZF9hbW91bnRCFAoSX3RocmVzaG9sZF9yZWFjaGVkQhEKD19uZXh0X3RocmVzaG9sZEoECA4QESLIBQobRGFpbHlBY2hpZXZlbWVudFNuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSEQoJY3ljbGVfa2V5GAIgASgJEjgKFGN5Y2xlX3N0YXJ0ZWRfYXRfdXRjGAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0ChBsYXN0X3NlZW5fYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI3ChNuZXh0X3JlZnJlc2hfYXRfdXRjGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIyCg51cGRhdGVkX2F0X3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASFgoOdG90YWxfcHJvZ3Jlc3MYByABKAUSFAoMdG90YWxfdGFyZ2V0GAggASgFEj8KDGFjaGlldmVtZW50cxgJIAMoCzIpLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudEl0ZW1EdG8STgoTbGF0ZXN0X25vdGlmaWNhdGlvbhgLIAEoCzIxLmhhZ2ljb2RlLmhlcm8udjEuRGFpbHlBY2hpZXZlbWVudE5vdGlmaWNhdGlvbkR0bxJVChdwcm9kdWN0X2JlaGF2aW9yX2dyb3VwcxgMIAMoCzI0LmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRQcm9kdWN0QmVoYXZpb3JHcm91cER0bxJECg1sYXRlc3RfdW5sb2NrGA0gASgLMi0uaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudFVubG9ja0NvbnRleHREdG8SEAoIaXNfc3RhbGUYDiABKAgSHgoRZXJyb3JfbWVzc2FnZV9rZXkYDyABKAlIAIgBAUIUChJfZXJyb3JfbWVzc2FnZV9rZXlKBAgKEAsi2QMKIEdsb2JhbEFjaGlldmVtZW50Tm90aWZpY2F0aW9uRHRvEhcKD25vdGlmaWNhdGlvbl9pZBgBIAEoCRITCgtzb3VyY2Vfa2luZBgCIAEoCRIYChBhY2hpZXZlbWVudF90eXBlGAMgASgJEhYKDmxpZmV0aW1lX2NvdW50GAQgASgFEhsKE2NvbXBsZXRlZF9taWxlc3RvbmUYBSABKAUSFQoNcmV3YXJkX2Ftb3VudBgGIAEoAxIbCg5uZXh0X21pbGVzdG9uZRgHIAEoBUgAiAEBEiAKGGNvbXBsZXRlZF9hbGxfbWlsZXN0b25lcxgIIAEoCBIzCg9vY2N1cnJlZF9hdF91dGMYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgKIAEoA0gBiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYCyABKANIAogBAUIRCg9fbmV4dF9taWxlc3RvbmVCFQoTX3Byb2dyZXNzX3VuaXRfc2l6ZUIrCilfcmVtYWluaW5nX3Jhd19wcm9ncmVzc190b19uZXh0X21pbGVzdG9uZSL/BgoZR2xvYmFsQWNoaWV2ZW1lbnRUcmFja0R0bxIYChBhY2hpZXZlbWVudF90eXBlGAEgASgJEhYKDmxpZmV0aW1lX2NvdW50GAIgASgFEiUKGGxhc3RfY29tcGxldGVkX21pbGVzdG9uZRgDIAEoBUgAiAEBEhsKDm5leHRfbWlsZXN0b25lGAQgASgFSAGIAQESHwoXY3VycmVudF9taWxlc3RvbmVfZmxvb3IYBSABKAUSJQodcHJvZ3Jlc3NfaW5fY3VycmVudF9taWxlc3RvbmUYBiABKAUSHAoPcHJvZ3Jlc3NfdGFyZ2V0GAcgASgFSAKIAQESIAoYY29tcGxldGVkX2FsbF9taWxlc3RvbmVzGAggASgIEhwKFHJld2FyZF9wZXJfbWlsZXN0b25lGAkgASgDEhsKE3RvdGFsX3Jld2FyZF9lYXJuZWQYCiABKAMSHwoSbGFzdF9yZXdhcmRfYW1vdW50GAsgASgDSAOIAQESMgoOdXBkYXRlZF9hdF91dGMYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEnJhd19wcm9ncmVzc192YWx1ZRgNIAEoA0gEiAEBEh8KEnByb2dyZXNzX3VuaXRfc2l6ZRgOIAEoA0gFiAEBEjUKKHJlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUYDyABKANIBogBARIRCglncm91cF9rZXkYECABKAkSFAoMY2F0ZWdvcnlfa2V5GBEgASgJEhAKCG5hbWVfa2V5GBIgASgJEhcKD3NvdXJjZV9oaW50X2tleRgTIAEoCRI0ChBjb21wbGV0ZWRfYXRfdXRjGBQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbChNpc19maXJzdF9leHBlcmllbmNlGBUgASgIQhsKGV9sYXN0X2NvbXBsZXRlZF9taWxlc3RvbmVCEQoPX25leHRfbWlsZXN0b25lQhIKEF9wcm9ncmVzc190YXJnZXRCFQoTX2xhc3RfcmV3YXJkX2Ftb3VudEIVChNfcmF3X3Byb2dyZXNzX3ZhbHVlQhUKE19wcm9ncmVzc191bml0X3NpemVCKwopX3JlbWFpbmluZ19yYXdfcHJvZ3Jlc3NfdG9fbmV4dF9taWxlc3RvbmUi8wMKHEdsb2JhbEFjaGlldmVtZW50U25hcHNob3REdG8SDwoHdXNlcl9pZBgBIAEoCRIyCg51cGRhdGVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGwoTdG90YWxfcmV3YXJkX2Vhcm5lZBgDIAEoAxI7CgZ0cmFja3MYBCADKAsyKy5oYWdpY29kZS5oZXJvLnYxLkdsb2JhbEFjaGlldmVtZW50VHJhY2tEdG8STwoTbGF0ZXN0X25vdGlmaWNhdGlvbhgFIAEoCzIyLmhhZ2ljb2RlLmhlcm8udjEuR2xvYmFsQWNoaWV2ZW1lbnROb3RpZmljYXRpb25EdG8SVQoXcHJvZHVjdF9iZWhhdmlvcl9ncm91cHMYBiADKAsyNC5oYWdpY29kZS5oZXJvLnYxLkFjaGlldmVtZW50UHJvZHVjdEJlaGF2aW9yR3JvdXBEdG8SRAoNbGF0ZXN0X3VubG9jaxgHIAEoCzItLmhhZ2ljb2RlLmhlcm8udjEuQWNoaWV2ZW1lbnRVbmxvY2tDb250ZXh0RHRvEhAKCGlzX3N0YWxlGAggASgIEh4KEWVycm9yX21lc3NhZ2Vfa2V5GAkgASgJSACIAQFCFAoSX2Vycm9yX21lc3NhZ2Vfa2V5IqIBCiJBY2hpZXZlbWVudEV2ZW50SW5nZXN0aW9uUmVzdWx0RHRvEjwKBWRhaWx5GAEgASgLMi0uaGFnaWNvZGUuaGVyby52MS5EYWlseUFjaGlldmVtZW50U25hcHNob3REdG8SPgoGZ2xvYmFsGAIgASgLMi4uaGFnaWNvZGUuaGVyby52MS5HbG9iYWxBY2hpZXZlbWVudFNuYXBzaG90RHRvIpMDChpBY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0bxIRCgl2aWV3ZXJfaWQYASABKAkSFQoNc291cmNlX2FjdGlvbhgCIAEoCRIzCg9vY2N1cnJlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhkKEXNvdXJjZV9kZWR1cGVfa2V5GAQgASgJEhcKCnByb2plY3RfaWQYBSABKAlIAIgBARIaCg1yZXBvc2l0b3J5X2lkGAYgASgJSAGIAQESFwoKc2Vzc2lvbl9pZBgHIAEoCUgCiAEBEkwKCG1ldGFkYXRhGAggAygLMjouaGFnaWNvZGUuaGVyby52MS5BY2hpZXZlbWVudEV2ZW50UmVxdWVzdER0by5NZXRhZGF0YUVudHJ5Gi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUINCgtfcHJvamVjdF9pZEIQCg5fcmVwb3NpdG9yeV9pZEINCgtfc2Vzc2lvbl9pZCKEAQoVVXNlclBvaW50c1NuYXBzaG90RHRvEg8KB3VzZXJfaWQYASABKAkSDwoHYmFsYW5jZRgCIAEoAxIVCg1ydWxlc192ZXJzaW9uGAMgASgJEjIKDnVwZGF0ZWRfYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcDLpAwoXSGVyb0FjaGlldmVtZW50c1NlcnZpY2USdQoUR2V0RGFpbHlBY2hpZXZlbWVudHMSLS5oYWdpY29kZS5oZXJvLnYxLkdldERhaWx5QWNoaWV2ZW1lbnRzUmVxdWVzdBouLmhhZ2ljb2RlLmhlcm8udjEuR2V0RGFpbHlBY2hpZXZlbWVudHNSZXNwb25zZRJ7ChZJbmdlc3RBY2hpZXZlbWVudEV2ZW50Ei8uaGFnaWNvZGUuaGVyby52MS5Jbmdlc3RBY2hpZXZlbWVudEV2ZW50UmVxdWVzdBowLmhhZ2ljb2RlLmhlcm8udjEuSW5nZXN0QWNoaWV2ZW1lbnRFdmVudFJlc3BvbnNlEngKFUdldEdsb2JhbEFjaGlldmVtZW50cxIuLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVxdWVzdBovLmhhZ2ljb2RlLmhlcm8udjEuR2V0R2xvYmFsQWNoaWV2ZW1lbnRzUmVzcG9uc2USYAoNR2V0VXNlclBvaW50cxImLmhhZ2ljb2RlLmhlcm8udjEuR2V0VXNlclBvaW50c1JlcXVlc3QaJy5oYWdpY29kZS5oZXJvLnYxLkdldFVzZXJQb2ludHNSZXNwb25zZUImqgIjUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkhlcm8uVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.hero.v1.GetDailyAchievementsRequest
  */
-export type GetDailyAchievementsRequest = Message<"hagicode.hero.v1.GetDailyAchievementsRequest"> & {
-};
+export type GetDailyAchievementsRequest = Message<"hagicode.hero.v1.GetDailyAchievementsRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.GetDailyAchievementsRequest.
  * Use `create(GetDailyAchievementsRequestSchema)` to create a new message.
  */
-export const GetDailyAchievementsRequestSchema: GenMessage<GetDailyAchievementsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 0);
+export const GetDailyAchievementsRequestSchema: GenMessage<GetDailyAchievementsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 0)
 
 /**
  * @generated from message hagicode.hero.v1.GetDailyAchievementsResponse
@@ -34,15 +36,14 @@ export type GetDailyAchievementsResponse = Message<"hagicode.hero.v1.GetDailyAch
   /**
    * @generated from field: hagicode.hero.v1.DailyAchievementSnapshotDto result = 1;
    */
-  result?: DailyAchievementSnapshotDto | undefined;
-};
+  result?: DailyAchievementSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GetDailyAchievementsResponse.
  * Use `create(GetDailyAchievementsResponseSchema)` to create a new message.
  */
-export const GetDailyAchievementsResponseSchema: GenMessage<GetDailyAchievementsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 1);
+export const GetDailyAchievementsResponseSchema: GenMessage<GetDailyAchievementsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 1)
 
 /**
  * @generated from message hagicode.hero.v1.IngestAchievementEventRequest
@@ -51,15 +52,14 @@ export type IngestAchievementEventRequest = Message<"hagicode.hero.v1.IngestAchi
   /**
    * @generated from field: hagicode.hero.v1.AchievementEventRequestDto body = 1;
    */
-  body?: AchievementEventRequestDto | undefined;
-};
+  body?: AchievementEventRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.IngestAchievementEventRequest.
  * Use `create(IngestAchievementEventRequestSchema)` to create a new message.
  */
-export const IngestAchievementEventRequestSchema: GenMessage<IngestAchievementEventRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 2);
+export const IngestAchievementEventRequestSchema: GenMessage<IngestAchievementEventRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 2)
 
 /**
  * @generated from message hagicode.hero.v1.IngestAchievementEventResponse
@@ -68,28 +68,25 @@ export type IngestAchievementEventResponse = Message<"hagicode.hero.v1.IngestAch
   /**
    * @generated from field: hagicode.hero.v1.AchievementEventIngestionResultDto result = 1;
    */
-  result?: AchievementEventIngestionResultDto | undefined;
-};
+  result?: AchievementEventIngestionResultDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.IngestAchievementEventResponse.
  * Use `create(IngestAchievementEventResponseSchema)` to create a new message.
  */
-export const IngestAchievementEventResponseSchema: GenMessage<IngestAchievementEventResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 3);
+export const IngestAchievementEventResponseSchema: GenMessage<IngestAchievementEventResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 3)
 
 /**
  * @generated from message hagicode.hero.v1.GetGlobalAchievementsRequest
  */
-export type GetGlobalAchievementsRequest = Message<"hagicode.hero.v1.GetGlobalAchievementsRequest"> & {
-};
+export type GetGlobalAchievementsRequest = Message<"hagicode.hero.v1.GetGlobalAchievementsRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.GetGlobalAchievementsRequest.
  * Use `create(GetGlobalAchievementsRequestSchema)` to create a new message.
  */
-export const GetGlobalAchievementsRequestSchema: GenMessage<GetGlobalAchievementsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 4);
+export const GetGlobalAchievementsRequestSchema: GenMessage<GetGlobalAchievementsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 4)
 
 /**
  * @generated from message hagicode.hero.v1.GetGlobalAchievementsResponse
@@ -98,28 +95,25 @@ export type GetGlobalAchievementsResponse = Message<"hagicode.hero.v1.GetGlobalA
   /**
    * @generated from field: hagicode.hero.v1.GlobalAchievementSnapshotDto result = 1;
    */
-  result?: GlobalAchievementSnapshotDto | undefined;
-};
+  result?: GlobalAchievementSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GetGlobalAchievementsResponse.
  * Use `create(GetGlobalAchievementsResponseSchema)` to create a new message.
  */
-export const GetGlobalAchievementsResponseSchema: GenMessage<GetGlobalAchievementsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 5);
+export const GetGlobalAchievementsResponseSchema: GenMessage<GetGlobalAchievementsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 5)
 
 /**
  * @generated from message hagicode.hero.v1.GetUserPointsRequest
  */
-export type GetUserPointsRequest = Message<"hagicode.hero.v1.GetUserPointsRequest"> & {
-};
+export type GetUserPointsRequest = Message<"hagicode.hero.v1.GetUserPointsRequest"> & {}
 
 /**
  * Describes the message hagicode.hero.v1.GetUserPointsRequest.
  * Use `create(GetUserPointsRequestSchema)` to create a new message.
  */
-export const GetUserPointsRequestSchema: GenMessage<GetUserPointsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 6);
+export const GetUserPointsRequestSchema: GenMessage<GetUserPointsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 6)
 
 /**
  * @generated from message hagicode.hero.v1.GetUserPointsResponse
@@ -128,15 +122,14 @@ export type GetUserPointsResponse = Message<"hagicode.hero.v1.GetUserPointsRespo
   /**
    * @generated from field: hagicode.hero.v1.UserPointsSnapshotDto result = 1;
    */
-  result?: UserPointsSnapshotDto | undefined;
-};
+  result?: UserPointsSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GetUserPointsResponse.
  * Use `create(GetUserPointsResponseSchema)` to create a new message.
  */
-export const GetUserPointsResponseSchema: GenMessage<GetUserPointsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 7);
+export const GetUserPointsResponseSchema: GenMessage<GetUserPointsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 7)
 
 /**
  * @generated from message hagicode.hero.v1.AchievementProductBehaviorGroupDto
@@ -145,30 +138,29 @@ export type AchievementProductBehaviorGroupDto = Message<"hagicode.hero.v1.Achie
   /**
    * @generated from field: string group_key = 1;
    */
-  groupKey: string;
+  groupKey: string
 
   /**
    * @generated from field: string category_key = 2;
    */
-  categoryKey: string;
+  categoryKey: string
 
   /**
    * @generated from field: int32 group_order = 3;
    */
-  groupOrder: number;
+  groupOrder: number
 
   /**
    * @generated from field: repeated string achievement_keys = 4;
    */
-  achievementKeys: string[];
-};
+  achievementKeys: string[]
+}
 
 /**
  * Describes the message hagicode.hero.v1.AchievementProductBehaviorGroupDto.
  * Use `create(AchievementProductBehaviorGroupDtoSchema)` to create a new message.
  */
-export const AchievementProductBehaviorGroupDtoSchema: GenMessage<AchievementProductBehaviorGroupDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 8);
+export const AchievementProductBehaviorGroupDtoSchema: GenMessage<AchievementProductBehaviorGroupDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 8)
 
 /**
  * @generated from message hagicode.hero.v1.AchievementUnlockContextDto
@@ -177,50 +169,49 @@ export type AchievementUnlockContextDto = Message<"hagicode.hero.v1.AchievementU
   /**
    * @generated from field: string notification_id = 1;
    */
-  notificationId: string;
+  notificationId: string
 
   /**
    * @generated from field: string achievement_type = 2;
    */
-  achievementType: string;
+  achievementType: string
 
   /**
    * @generated from field: string group_key = 3;
    */
-  groupKey: string;
+  groupKey: string
 
   /**
    * @generated from field: string category_key = 4;
    */
-  categoryKey: string;
+  categoryKey: string
 
   /**
    * @generated from field: optional int32 threshold = 5;
    */
-  threshold?: number | undefined;
+  threshold?: number | undefined
 
   /**
    * @generated from field: optional int32 milestone = 6;
    */
-  milestone?: number | undefined;
+  milestone?: number | undefined
 
   /**
    * @generated from field: int64 reward_amount = 7;
    */
-  rewardAmount: bigint;
+  rewardAmount: bigint
 
   /**
    * @generated from field: google.protobuf.Timestamp occurred_at_utc = 8;
    */
-  occurredAtUtc?: Timestamp | undefined;
-};
+  occurredAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.AchievementUnlockContextDto.
  * Use `create(AchievementUnlockContextDtoSchema)` to create a new message.
  */
-export const AchievementUnlockContextDtoSchema: GenMessage<AchievementUnlockContextDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 9);
+export const AchievementUnlockContextDtoSchema: GenMessage<AchievementUnlockContextDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 9)
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementRewardStepDto
@@ -229,20 +220,19 @@ export type DailyAchievementRewardStepDto = Message<"hagicode.hero.v1.DailyAchie
   /**
    * @generated from field: int32 threshold = 1;
    */
-  threshold: number;
+  threshold: number
 
   /**
    * @generated from field: int64 reward_amount = 2;
    */
-  rewardAmount: bigint;
-};
+  rewardAmount: bigint
+}
 
 /**
  * Describes the message hagicode.hero.v1.DailyAchievementRewardStepDto.
  * Use `create(DailyAchievementRewardStepDtoSchema)` to create a new message.
  */
-export const DailyAchievementRewardStepDtoSchema: GenMessage<DailyAchievementRewardStepDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 10);
+export const DailyAchievementRewardStepDtoSchema: GenMessage<DailyAchievementRewardStepDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 10)
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementItemDto
@@ -251,150 +241,149 @@ export type DailyAchievementItemDto = Message<"hagicode.hero.v1.DailyAchievement
   /**
    * @generated from field: string achievement_type = 1;
    */
-  achievementType: string;
+  achievementType: string
 
   /**
    * @generated from field: string canonical_key = 2;
    */
-  canonicalKey: string;
+  canonicalKey: string
 
   /**
    * @generated from field: string group_key = 3;
    */
-  groupKey: string;
+  groupKey: string
 
   /**
    * @generated from field: int32 group_order = 4;
    */
-  groupOrder: number;
+  groupOrder: number
 
   /**
    * @generated from field: int32 sort_order = 5;
    */
-  sortOrder: number;
+  sortOrder: number
 
   /**
    * @generated from field: string goal_type = 6;
    */
-  goalType: string;
+  goalType: string
 
   /**
    * @generated from field: string name_key = 7;
    */
-  nameKey: string;
+  nameKey: string
 
   /**
    * @generated from field: int32 progress = 8;
    */
-  progress: number;
+  progress: number
 
   /**
    * @generated from field: int32 target = 9;
    */
-  target: number;
+  target: number
 
   /**
    * @generated from field: bool is_completed = 10;
    */
-  isCompleted: boolean;
+  isCompleted: boolean
 
   /**
    * @generated from field: optional int64 next_reward_amount = 11;
    */
-  nextRewardAmount?: bigint | undefined;
+  nextRewardAmount?: bigint | undefined
 
   /**
    * @generated from field: int64 completion_reward_amount = 12;
    */
-  completionRewardAmount: bigint;
+  completionRewardAmount: bigint
 
   /**
    * @generated from field: int64 total_reward_earned = 13;
    */
-  totalRewardEarned: bigint;
+  totalRewardEarned: bigint
 
   /**
    * @generated from field: optional int64 last_reward_amount = 14;
    */
-  lastRewardAmount?: bigint | undefined;
+  lastRewardAmount?: bigint | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 15;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int32 completed_step_count = 16;
    */
-  completedStepCount: number;
+  completedStepCount: number
 
   /**
    * @generated from field: int32 total_step_count = 17;
    */
-  totalStepCount: number;
+  totalStepCount: number
 
   /**
    * @generated from field: repeated int32 claimed_thresholds = 18;
    */
-  claimedThresholds: number[];
+  claimedThresholds: number[]
 
   /**
    * @generated from field: optional int32 current_threshold = 19;
    */
-  currentThreshold?: number | undefined;
+  currentThreshold?: number | undefined
 
   /**
    * @generated from field: optional int32 next_threshold = 20;
    */
-  nextThreshold?: number | undefined;
+  nextThreshold?: number | undefined
 
   /**
    * @generated from field: repeated hagicode.hero.v1.DailyAchievementRewardStepDto reward_ladder = 21;
    */
-  rewardLadder: DailyAchievementRewardStepDto[];
+  rewardLadder: DailyAchievementRewardStepDto[]
 
   /**
    * @generated from field: repeated string legacy_aliases = 22;
    */
-  legacyAliases: string[];
+  legacyAliases: string[]
 
   /**
    * @generated from field: string category_key = 23;
    */
-  categoryKey: string;
+  categoryKey: string
 
   /**
    * @generated from field: string source_hint_key = 24;
    */
-  sourceHintKey: string;
+  sourceHintKey: string
 
   /**
    * @generated from field: bool is_badge_only = 25;
    */
-  isBadgeOnly: boolean;
+  isBadgeOnly: boolean
 
   /**
    * @generated from field: optional string completion_context = 26;
    */
-  completionContext?: string | undefined;
+  completionContext?: string | undefined
 
   /**
    * @generated from field: bool is_stale = 27;
    */
-  isStale: boolean;
+  isStale: boolean
 
   /**
    * @generated from field: optional string error_message_key = 28;
    */
-  errorMessageKey?: string | undefined;
-};
+  errorMessageKey?: string | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.DailyAchievementItemDto.
  * Use `create(DailyAchievementItemDtoSchema)` to create a new message.
  */
-export const DailyAchievementItemDtoSchema: GenMessage<DailyAchievementItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 11);
+export const DailyAchievementItemDtoSchema: GenMessage<DailyAchievementItemDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 11)
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementNotificationDto
@@ -403,105 +392,104 @@ export type DailyAchievementNotificationDto = Message<"hagicode.hero.v1.DailyAch
   /**
    * @generated from field: string notification_id = 1;
    */
-  notificationId: string;
+  notificationId: string
 
   /**
    * @generated from field: string source_kind = 2;
    */
-  sourceKind: string;
+  sourceKind: string
 
   /**
    * @generated from field: optional string achievement_type = 3;
    */
-  achievementType?: string | undefined;
+  achievementType?: string | undefined
 
   /**
    * @generated from field: optional string canonical_key = 4;
    */
-  canonicalKey?: string | undefined;
+  canonicalKey?: string | undefined
 
   /**
    * @generated from field: optional string group_key = 5;
    */
-  groupKey?: string | undefined;
+  groupKey?: string | undefined
 
   /**
    * @generated from field: optional string goal_type = 6;
    */
-  goalType?: string | undefined;
+  goalType?: string | undefined
 
   /**
    * @generated from field: int32 progress_before = 7;
    */
-  progressBefore: number;
+  progressBefore: number
 
   /**
    * @generated from field: int32 progress_after = 8;
    */
-  progressAfter: number;
+  progressAfter: number
 
   /**
    * @generated from field: int32 target = 9;
    */
-  target: number;
+  target: number
 
   /**
    * @generated from field: int32 progress_increment = 10;
    */
-  progressIncrement: number;
+  progressIncrement: number
 
   /**
    * @generated from field: int64 reward_amount = 11;
    */
-  rewardAmount: bigint;
+  rewardAmount: bigint
 
   /**
    * @generated from field: bool is_completed = 12;
    */
-  isCompleted: boolean;
+  isCompleted: boolean
 
   /**
    * @generated from field: google.protobuf.Timestamp occurred_at_utc = 13;
    */
-  occurredAtUtc?: Timestamp | undefined;
+  occurredAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional int64 next_reward_amount = 17;
    */
-  nextRewardAmount?: bigint | undefined;
+  nextRewardAmount?: bigint | undefined
 
   /**
    * @generated from field: optional int32 threshold_reached = 18;
    */
-  thresholdReached?: number | undefined;
+  thresholdReached?: number | undefined
 
   /**
    * @generated from field: optional int32 next_threshold = 19;
    */
-  nextThreshold?: number | undefined;
+  nextThreshold?: number | undefined
 
   /**
    * @generated from field: int32 completed_step_count_before = 20;
    */
-  completedStepCountBefore: number;
+  completedStepCountBefore: number
 
   /**
    * @generated from field: int32 completed_step_count_after = 21;
    */
-  completedStepCountAfter: number;
+  completedStepCountAfter: number
 
   /**
    * @generated from field: int32 total_step_count = 22;
    */
-  totalStepCount: number;
-};
+  totalStepCount: number
+}
 
 /**
  * Describes the message hagicode.hero.v1.DailyAchievementNotificationDto.
  * Use `create(DailyAchievementNotificationDtoSchema)` to create a new message.
  */
-export const DailyAchievementNotificationDtoSchema: GenMessage<DailyAchievementNotificationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 12);
+export const DailyAchievementNotificationDtoSchema: GenMessage<DailyAchievementNotificationDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 12)
 
 /**
  * @generated from message hagicode.hero.v1.DailyAchievementSnapshotDto
@@ -510,80 +498,79 @@ export type DailyAchievementSnapshotDto = Message<"hagicode.hero.v1.DailyAchieve
   /**
    * @generated from field: string user_id = 1;
    */
-  userId: string;
+  userId: string
 
   /**
    * @generated from field: string cycle_key = 2;
    */
-  cycleKey: string;
+  cycleKey: string
 
   /**
    * @generated from field: google.protobuf.Timestamp cycle_started_at_utc = 3;
    */
-  cycleStartedAtUtc?: Timestamp | undefined;
+  cycleStartedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp last_seen_at_utc = 4;
    */
-  lastSeenAtUtc?: Timestamp | undefined;
+  lastSeenAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp next_refresh_at_utc = 5;
    */
-  nextRefreshAtUtc?: Timestamp | undefined;
+  nextRefreshAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 6;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int32 total_progress = 7;
    */
-  totalProgress: number;
+  totalProgress: number
 
   /**
    * @generated from field: int32 total_target = 8;
    */
-  totalTarget: number;
+  totalTarget: number
 
   /**
    * @generated from field: repeated hagicode.hero.v1.DailyAchievementItemDto achievements = 9;
    */
-  achievements: DailyAchievementItemDto[];
+  achievements: DailyAchievementItemDto[]
 
   /**
    * @generated from field: hagicode.hero.v1.DailyAchievementNotificationDto latest_notification = 11;
    */
-  latestNotification?: DailyAchievementNotificationDto | undefined;
+  latestNotification?: DailyAchievementNotificationDto | undefined
 
   /**
    * @generated from field: repeated hagicode.hero.v1.AchievementProductBehaviorGroupDto product_behavior_groups = 12;
    */
-  productBehaviorGroups: AchievementProductBehaviorGroupDto[];
+  productBehaviorGroups: AchievementProductBehaviorGroupDto[]
 
   /**
    * @generated from field: hagicode.hero.v1.AchievementUnlockContextDto latest_unlock = 13;
    */
-  latestUnlock?: AchievementUnlockContextDto | undefined;
+  latestUnlock?: AchievementUnlockContextDto | undefined
 
   /**
    * @generated from field: bool is_stale = 14;
    */
-  isStale: boolean;
+  isStale: boolean
 
   /**
    * @generated from field: optional string error_message_key = 15;
    */
-  errorMessageKey?: string | undefined;
-};
+  errorMessageKey?: string | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.DailyAchievementSnapshotDto.
  * Use `create(DailyAchievementSnapshotDtoSchema)` to create a new message.
  */
-export const DailyAchievementSnapshotDtoSchema: GenMessage<DailyAchievementSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 13);
+export const DailyAchievementSnapshotDtoSchema: GenMessage<DailyAchievementSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 13)
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementNotificationDto
@@ -592,65 +579,64 @@ export type GlobalAchievementNotificationDto = Message<"hagicode.hero.v1.GlobalA
   /**
    * @generated from field: string notification_id = 1;
    */
-  notificationId: string;
+  notificationId: string
 
   /**
    * @generated from field: string source_kind = 2;
    */
-  sourceKind: string;
+  sourceKind: string
 
   /**
    * @generated from field: string achievement_type = 3;
    */
-  achievementType: string;
+  achievementType: string
 
   /**
    * @generated from field: int32 lifetime_count = 4;
    */
-  lifetimeCount: number;
+  lifetimeCount: number
 
   /**
    * @generated from field: int32 completed_milestone = 5;
    */
-  completedMilestone: number;
+  completedMilestone: number
 
   /**
    * @generated from field: int64 reward_amount = 6;
    */
-  rewardAmount: bigint;
+  rewardAmount: bigint
 
   /**
    * @generated from field: optional int32 next_milestone = 7;
    */
-  nextMilestone?: number | undefined;
+  nextMilestone?: number | undefined
 
   /**
    * @generated from field: bool completed_all_milestones = 8;
    */
-  completedAllMilestones: boolean;
+  completedAllMilestones: boolean
 
   /**
    * @generated from field: google.protobuf.Timestamp occurred_at_utc = 9;
    */
-  occurredAtUtc?: Timestamp | undefined;
+  occurredAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional int64 progress_unit_size = 10;
    */
-  progressUnitSize?: bigint | undefined;
+  progressUnitSize?: bigint | undefined
 
   /**
    * @generated from field: optional int64 remaining_raw_progress_to_next_milestone = 11;
    */
-  remainingRawProgressToNextMilestone?: bigint | undefined;
-};
+  remainingRawProgressToNextMilestone?: bigint | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GlobalAchievementNotificationDto.
  * Use `create(GlobalAchievementNotificationDtoSchema)` to create a new message.
  */
-export const GlobalAchievementNotificationDtoSchema: GenMessage<GlobalAchievementNotificationDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 14);
+export const GlobalAchievementNotificationDtoSchema: GenMessage<GlobalAchievementNotificationDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 14)
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementTrackDto
@@ -659,115 +645,114 @@ export type GlobalAchievementTrackDto = Message<"hagicode.hero.v1.GlobalAchievem
   /**
    * @generated from field: string achievement_type = 1;
    */
-  achievementType: string;
+  achievementType: string
 
   /**
    * @generated from field: int32 lifetime_count = 2;
    */
-  lifetimeCount: number;
+  lifetimeCount: number
 
   /**
    * @generated from field: optional int32 last_completed_milestone = 3;
    */
-  lastCompletedMilestone?: number | undefined;
+  lastCompletedMilestone?: number | undefined
 
   /**
    * @generated from field: optional int32 next_milestone = 4;
    */
-  nextMilestone?: number | undefined;
+  nextMilestone?: number | undefined
 
   /**
    * @generated from field: int32 current_milestone_floor = 5;
    */
-  currentMilestoneFloor: number;
+  currentMilestoneFloor: number
 
   /**
    * @generated from field: int32 progress_in_current_milestone = 6;
    */
-  progressInCurrentMilestone: number;
+  progressInCurrentMilestone: number
 
   /**
    * @generated from field: optional int32 progress_target = 7;
    */
-  progressTarget?: number | undefined;
+  progressTarget?: number | undefined
 
   /**
    * @generated from field: bool completed_all_milestones = 8;
    */
-  completedAllMilestones: boolean;
+  completedAllMilestones: boolean
 
   /**
    * @generated from field: int64 reward_per_milestone = 9;
    */
-  rewardPerMilestone: bigint;
+  rewardPerMilestone: bigint
 
   /**
    * @generated from field: int64 total_reward_earned = 10;
    */
-  totalRewardEarned: bigint;
+  totalRewardEarned: bigint
 
   /**
    * @generated from field: optional int64 last_reward_amount = 11;
    */
-  lastRewardAmount?: bigint | undefined;
+  lastRewardAmount?: bigint | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 12;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: optional int64 raw_progress_value = 13;
    */
-  rawProgressValue?: bigint | undefined;
+  rawProgressValue?: bigint | undefined
 
   /**
    * @generated from field: optional int64 progress_unit_size = 14;
    */
-  progressUnitSize?: bigint | undefined;
+  progressUnitSize?: bigint | undefined
 
   /**
    * @generated from field: optional int64 remaining_raw_progress_to_next_milestone = 15;
    */
-  remainingRawProgressToNextMilestone?: bigint | undefined;
+  remainingRawProgressToNextMilestone?: bigint | undefined
 
   /**
    * @generated from field: string group_key = 16;
    */
-  groupKey: string;
+  groupKey: string
 
   /**
    * @generated from field: string category_key = 17;
    */
-  categoryKey: string;
+  categoryKey: string
 
   /**
    * @generated from field: string name_key = 18;
    */
-  nameKey: string;
+  nameKey: string
 
   /**
    * @generated from field: string source_hint_key = 19;
    */
-  sourceHintKey: string;
+  sourceHintKey: string
 
   /**
    * @generated from field: google.protobuf.Timestamp completed_at_utc = 20;
    */
-  completedAtUtc?: Timestamp | undefined;
+  completedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: bool is_first_experience = 21;
    */
-  isFirstExperience: boolean;
-};
+  isFirstExperience: boolean
+}
 
 /**
  * Describes the message hagicode.hero.v1.GlobalAchievementTrackDto.
  * Use `create(GlobalAchievementTrackDtoSchema)` to create a new message.
  */
-export const GlobalAchievementTrackDtoSchema: GenMessage<GlobalAchievementTrackDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 15);
+export const GlobalAchievementTrackDtoSchema: GenMessage<GlobalAchievementTrackDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 15)
 
 /**
  * @generated from message hagicode.hero.v1.GlobalAchievementSnapshotDto
@@ -776,55 +761,54 @@ export type GlobalAchievementSnapshotDto = Message<"hagicode.hero.v1.GlobalAchie
   /**
    * @generated from field: string user_id = 1;
    */
-  userId: string;
+  userId: string
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 2;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: int64 total_reward_earned = 3;
    */
-  totalRewardEarned: bigint;
+  totalRewardEarned: bigint
 
   /**
    * @generated from field: repeated hagicode.hero.v1.GlobalAchievementTrackDto tracks = 4;
    */
-  tracks: GlobalAchievementTrackDto[];
+  tracks: GlobalAchievementTrackDto[]
 
   /**
    * @generated from field: hagicode.hero.v1.GlobalAchievementNotificationDto latest_notification = 5;
    */
-  latestNotification?: GlobalAchievementNotificationDto | undefined;
+  latestNotification?: GlobalAchievementNotificationDto | undefined
 
   /**
    * @generated from field: repeated hagicode.hero.v1.AchievementProductBehaviorGroupDto product_behavior_groups = 6;
    */
-  productBehaviorGroups: AchievementProductBehaviorGroupDto[];
+  productBehaviorGroups: AchievementProductBehaviorGroupDto[]
 
   /**
    * @generated from field: hagicode.hero.v1.AchievementUnlockContextDto latest_unlock = 7;
    */
-  latestUnlock?: AchievementUnlockContextDto | undefined;
+  latestUnlock?: AchievementUnlockContextDto | undefined
 
   /**
    * @generated from field: bool is_stale = 8;
    */
-  isStale: boolean;
+  isStale: boolean
 
   /**
    * @generated from field: optional string error_message_key = 9;
    */
-  errorMessageKey?: string | undefined;
-};
+  errorMessageKey?: string | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.GlobalAchievementSnapshotDto.
  * Use `create(GlobalAchievementSnapshotDtoSchema)` to create a new message.
  */
-export const GlobalAchievementSnapshotDtoSchema: GenMessage<GlobalAchievementSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 16);
+export const GlobalAchievementSnapshotDtoSchema: GenMessage<GlobalAchievementSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 16)
 
 /**
  * @generated from message hagicode.hero.v1.AchievementEventIngestionResultDto
@@ -833,20 +817,19 @@ export type AchievementEventIngestionResultDto = Message<"hagicode.hero.v1.Achie
   /**
    * @generated from field: hagicode.hero.v1.DailyAchievementSnapshotDto daily = 1;
    */
-  daily?: DailyAchievementSnapshotDto | undefined;
+  daily?: DailyAchievementSnapshotDto | undefined
 
   /**
    * @generated from field: hagicode.hero.v1.GlobalAchievementSnapshotDto global = 2;
    */
-  global?: GlobalAchievementSnapshotDto | undefined;
-};
+  global?: GlobalAchievementSnapshotDto | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.AchievementEventIngestionResultDto.
  * Use `create(AchievementEventIngestionResultDtoSchema)` to create a new message.
  */
-export const AchievementEventIngestionResultDtoSchema: GenMessage<AchievementEventIngestionResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 17);
+export const AchievementEventIngestionResultDtoSchema: GenMessage<AchievementEventIngestionResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 17)
 
 /**
  * @generated from message hagicode.hero.v1.AchievementEventRequestDto
@@ -855,50 +838,49 @@ export type AchievementEventRequestDto = Message<"hagicode.hero.v1.AchievementEv
   /**
    * @generated from field: string viewer_id = 1;
    */
-  viewerId: string;
+  viewerId: string
 
   /**
    * @generated from field: string source_action = 2;
    */
-  sourceAction: string;
+  sourceAction: string
 
   /**
    * @generated from field: google.protobuf.Timestamp occurred_at_utc = 3;
    */
-  occurredAtUtc?: Timestamp | undefined;
+  occurredAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: string source_dedupe_key = 4;
    */
-  sourceDedupeKey: string;
+  sourceDedupeKey: string
 
   /**
    * @generated from field: optional string project_id = 5;
    */
-  projectId?: string | undefined;
+  projectId?: string | undefined
 
   /**
    * @generated from field: optional string repository_id = 6;
    */
-  repositoryId?: string | undefined;
+  repositoryId?: string | undefined
 
   /**
    * @generated from field: optional string session_id = 7;
    */
-  sessionId?: string | undefined;
+  sessionId?: string | undefined
 
   /**
    * @generated from field: map<string, string> metadata = 8;
    */
-  metadata: { [key: string]: string };
-};
+  metadata: { [key: string]: string }
+}
 
 /**
  * Describes the message hagicode.hero.v1.AchievementEventRequestDto.
  * Use `create(AchievementEventRequestDtoSchema)` to create a new message.
  */
-export const AchievementEventRequestDtoSchema: GenMessage<AchievementEventRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 18);
+export const AchievementEventRequestDtoSchema: GenMessage<AchievementEventRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 18)
 
 /**
  * @generated from message hagicode.hero.v1.UserPointsSnapshotDto
@@ -907,30 +889,29 @@ export type UserPointsSnapshotDto = Message<"hagicode.hero.v1.UserPointsSnapshot
   /**
    * @generated from field: string user_id = 1;
    */
-  userId: string;
+  userId: string
 
   /**
    * @generated from field: int64 balance = 2;
    */
-  balance: bigint;
+  balance: bigint
 
   /**
    * @generated from field: string rules_version = 3;
    */
-  rulesVersion: string;
+  rulesVersion: string
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 4;
    */
-  updatedAtUtc?: Timestamp | undefined;
-};
+  updatedAtUtc?: Timestamp | undefined
+}
 
 /**
  * Describes the message hagicode.hero.v1.UserPointsSnapshotDto.
  * Use `create(UserPointsSnapshotDtoSchema)` to create a new message.
  */
-export const UserPointsSnapshotDtoSchema: GenMessage<UserPointsSnapshotDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_hero_v1_achievements, 19);
+export const UserPointsSnapshotDtoSchema: GenMessage<UserPointsSnapshotDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v1_achievements, 19)
 
 /**
  * @generated from service hagicode.hero.v1.HeroAchievementsService
@@ -940,34 +921,32 @@ export const HeroAchievementsService: GenService<{
    * @generated from rpc hagicode.hero.v1.HeroAchievementsService.GetDailyAchievements
    */
   getDailyAchievements: {
-    methodKind: "unary";
-    input: typeof GetDailyAchievementsRequestSchema;
-    output: typeof GetDailyAchievementsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetDailyAchievementsRequestSchema
+    output: typeof GetDailyAchievementsResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroAchievementsService.IngestAchievementEvent
    */
   ingestAchievementEvent: {
-    methodKind: "unary";
-    input: typeof IngestAchievementEventRequestSchema;
-    output: typeof IngestAchievementEventResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof IngestAchievementEventRequestSchema
+    output: typeof IngestAchievementEventResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroAchievementsService.GetGlobalAchievements
    */
   getGlobalAchievements: {
-    methodKind: "unary";
-    input: typeof GetGlobalAchievementsRequestSchema;
-    output: typeof GetGlobalAchievementsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetGlobalAchievementsRequestSchema
+    output: typeof GetGlobalAchievementsResponseSchema
+  }
   /**
    * @generated from rpc hagicode.hero.v1.HeroAchievementsService.GetUserPoints
    */
   getUserPoints: {
-    methodKind: "unary";
-    input: typeof GetUserPointsRequestSchema;
-    output: typeof GetUserPointsResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_hero_v1_achievements, 0);
-
+    methodKind: "unary"
+    input: typeof GetUserPointsRequestSchema
+    output: typeof GetUserPointsResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_hero_v1_achievements, 0)

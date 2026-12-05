@@ -7,10 +7,9 @@
  * `Enabled` is the state the skill has after the call; after a failure it is the state from before the call.
  */
 export type PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityResultDto = {
-  slug?: string | null;
-  enabled?: boolean;
-  succeeded?: boolean;
-  userMessage?: string | null;
-  diagnosticMessage?: string | null;
-};
-
+  slug?: string | null
+  enabled?: boolean
+  succeeded?: boolean
+  userMessage?: string | null
+  diagnosticMessage?: string | null
+}

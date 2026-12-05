@@ -10,6 +10,5 @@ export type PCode_Application_Contracts_Dto_ArchiveSessionRequestDto = {
    * Optional hero override for this proposal archive request.
    * The hero must belong to the archive-stage script roster and be eligible.
    */
-  heroId?: string | null;
-};
-
+  heroId?: string | null
+}

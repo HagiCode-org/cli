@@ -2,17 +2,21 @@
 // @generated from file hagicode/platform/v1/version.proto (package hagicode.platform.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp, Value } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp, Value } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/platform/v1/version.proto.
  */
-export const file_hagicode_platform_v1_version: GenFile = /*@__PURE__*/
-  fileDesc("CiJoYWdpY29kZS9wbGF0Zm9ybS92MS92ZXJzaW9uLnByb3RvEhRoYWdpY29kZS5wbGF0Zm9ybS52MSI7ChdHZXRMYXRlc3RWZXJzaW9uUmVxdWVzdBIUCgdjaGFubmVsGAEgASgJSACIAQFCCgoIX2NoYW5uZWwiUwoYR2V0TGF0ZXN0VmVyc2lvblJlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNoYW5uZWxWZXJzaW9uRHRvIh0KG0dldEF2YWlsYWJsZUNoYW5uZWxzUmVxdWVzdCIuChxHZXRBdmFpbGFibGVDaGFubmVsc1Jlc3BvbnNlEg4KBnJlc3VsdBgBIAMoCSJAChxHZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXF1ZXN0EhQKB2NoYW5uZWwYASABKAlIAIgBAUIKCghfY2hhbm5lbCJYCh1HZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXNwb25zZRI3CgZyZXN1bHQYASADKAsyJy5oYWdpY29kZS5wbGF0Zm9ybS52MS5DaGFubmVsVmVyc2lvbkR0byIYChZHZXRWZXJzaW9uSW5kZXhSZXF1ZXN0IlAKF0dldFZlcnNpb25JbmRleFJlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25JbmRleER0byIxCh5WYWxpZGF0ZUNoYW5uZWxPcmRlcmluZ1JlcXVlc3QSDwoHY2hhbm5lbBgBIAEoCSIxCh9WYWxpZGF0ZUNoYW5uZWxPcmRlcmluZ1Jlc3BvbnNlEg4KBnJlc3VsdBgBIAEoCCIXChVHZXRWZXJzaW9uSW5mb1JlcXVlc3QiTgoWR2V0VmVyc2lvbkluZm9SZXNwb25zZRI0CgZyZXN1bHQYASABKAsyJC5oYWdpY29kZS5wbGF0Zm9ybS52MS5WZXJzaW9uSW5mb0R0byJSCg9WZXJzaW9uQXNzZXREdG8SDAoEbmFtZRgBIAEoCRIMCgRwYXRoGAIgASgJEgwKBHNpemUYAyABKAMSFQoNbGFzdF9tb2RpZmllZBgEIAEoCSKNAQoRQ2hhbm5lbFZlcnNpb25EdG8SDwoHdmVyc2lvbhgBIAEoCRIPCgdjaGFubmVsGAIgASgJEg0KBWZpbGVzGAMgAygJEjUKBmFzc2V0cxgEIAMoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25Bc3NldER0bxIQCghwb3NpdGlvbhgFIAEoBSLCAQoLQ2hhbm5lbHNEdG8SDgoGc3RhYmxlGAEgAygJEgwKBGJldGEYAiADKAkSDwoHcHJldmlldxgDIAMoCRI9CgZjdXN0b20YBCADKAsyLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5DaGFubmVsc0R0by5DdXN0b21FbnRyeRpFCgtDdXN0b21FbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29nbGUucHJvdG9idWYuVmFsdWU6AjgBIm0KFFZlcnNpb25JbmRleEVudHJ5RHRvEg8KB3ZlcnNpb24YASABKAkSDQoFZmlsZXMYAiADKAkSNQoGYXNzZXRzGAMgAygLMiUuaGFnaWNvZGUucGxhdGZvcm0udjEuVmVyc2lvbkFzc2V0RHRvIpgBCg9WZXJzaW9uSW5kZXhEdG8SEgoKdXBkYXRlZF9hdBgBIAEoCRI8Cgh2ZXJzaW9ucxgCIAMoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25JbmRleEVudHJ5RHRvEjMKCGNoYW5uZWxzGAMgASgLMiEuaGFnaWNvZGUucGxhdGZvcm0udjEuQ2hhbm5lbHNEdG8iugMKGkVudmlyb25tZW50Q2FwYWJpbGl0aWVzRHRvEhAKCHBsYXRmb3JtGAEgASgJEiEKFGNvbnRhaW5lcl9tb3VudF9wYXRoGAIgASgJSACIAQESKAobY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkGAMgASgISAGIAQESLQogaGFzX3dyaXRlX2FjY2Vzc190b19wcm9qZWN0X3Jvb3QYBCABKAhIAogBARIeChFoYXNfZ2l0X2luc3RhbGxlZBgFIAEoCEgDiAEBEiIKFWhhc192c19jb2RlX2luc3RhbGxlZBgGIAEoCEgEiAEBEiIKFWNhbl9sYXVuY2hfaG9zdF9wYXRocxgHIAEoCEgFiAEBQhcKFV9jb250YWluZXJfbW91bnRfcGF0aEIeChxfY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkQiMKIV9oYXNfd3JpdGVfYWNjZXNzX3RvX3Byb2plY3Rfcm9vdEIUChJfaGFzX2dpdF9pbnN0YWxsZWRCGAoWX2hhc192c19jb2RlX2luc3RhbGxlZEIYChZfY2FuX2xhdW5jaF9ob3N0X3BhdGhzIooBChFEZXBsb3ltZW50SW5mb0R0bxIXCg9kZXBsb3ltZW50X3R5cGUYASABKAkSFAoMaXNfY29udGFpbmVyGAIgASgIEkYKDGNhcGFiaWxpdGllcxgDIAEoCzIwLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkVudmlyb25tZW50Q2FwYWJpbGl0aWVzRHRvIpsBCg5WZXJzaW9uSW5mb0R0bxIXCg9wcm9kdWN0X3ZlcnNpb24YASABKAkSLgoKYnVpbGRfZGF0ZRgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAoPZGVwbG95bWVudF9pbmZvGAMgASgLMicuaGFnaWNvZGUucGxhdGZvcm0udjEuRGVwbG95bWVudEluZm9EdG8y/gQKDlZlcnNpb25TZXJ2aWNlEnEKEEdldExhdGVzdFZlcnNpb24SLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRMYXRlc3RWZXJzaW9uUmVxdWVzdBouLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldExhdGVzdFZlcnNpb25SZXNwb25zZRJ9ChRHZXRBdmFpbGFibGVDaGFubmVscxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEF2YWlsYWJsZUNoYW5uZWxzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEF2YWlsYWJsZUNoYW5uZWxzUmVzcG9uc2USgAEKFUdldFZlcnNpb25zRm9yQ2hhbm5lbBIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFZlcnNpb25zRm9yQ2hhbm5lbFJlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXNwb25zZRJuCg9HZXRWZXJzaW9uSW5kZXgSLC5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRWZXJzaW9uSW5kZXhSZXF1ZXN0Gi0uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZGV4UmVzcG9uc2UShgEKF1ZhbGlkYXRlQ2hhbm5lbE9yZGVyaW5nEjQuaGFnaWNvZGUucGxhdGZvcm0udjEuVmFsaWRhdGVDaGFubmVsT3JkZXJpbmdSZXF1ZXN0GjUuaGFnaWNvZGUucGxhdGZvcm0udjEuVmFsaWRhdGVDaGFubmVsT3JkZXJpbmdSZXNwb25zZTKBAQoSVmVyc2lvbkluZm9TZXJ2aWNlEmsKDkdldFZlcnNpb25JbmZvEisuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZm9SZXF1ZXN0GiwuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZm9SZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
+export const file_hagicode_platform_v1_version: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiJoYWdpY29kZS9wbGF0Zm9ybS92MS92ZXJzaW9uLnByb3RvEhRoYWdpY29kZS5wbGF0Zm9ybS52MSI7ChdHZXRMYXRlc3RWZXJzaW9uUmVxdWVzdBIUCgdjaGFubmVsGAEgASgJSACIAQFCCgoIX2NoYW5uZWwiUwoYR2V0TGF0ZXN0VmVyc2lvblJlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNoYW5uZWxWZXJzaW9uRHRvIh0KG0dldEF2YWlsYWJsZUNoYW5uZWxzUmVxdWVzdCIuChxHZXRBdmFpbGFibGVDaGFubmVsc1Jlc3BvbnNlEg4KBnJlc3VsdBgBIAMoCSJAChxHZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXF1ZXN0EhQKB2NoYW5uZWwYASABKAlIAIgBAUIKCghfY2hhbm5lbCJYCh1HZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXNwb25zZRI3CgZyZXN1bHQYASADKAsyJy5oYWdpY29kZS5wbGF0Zm9ybS52MS5DaGFubmVsVmVyc2lvbkR0byIYChZHZXRWZXJzaW9uSW5kZXhSZXF1ZXN0IlAKF0dldFZlcnNpb25JbmRleFJlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25JbmRleER0byIxCh5WYWxpZGF0ZUNoYW5uZWxPcmRlcmluZ1JlcXVlc3QSDwoHY2hhbm5lbBgBIAEoCSIxCh9WYWxpZGF0ZUNoYW5uZWxPcmRlcmluZ1Jlc3BvbnNlEg4KBnJlc3VsdBgBIAEoCCIXChVHZXRWZXJzaW9uSW5mb1JlcXVlc3QiTgoWR2V0VmVyc2lvbkluZm9SZXNwb25zZRI0CgZyZXN1bHQYASABKAsyJC5oYWdpY29kZS5wbGF0Zm9ybS52MS5WZXJzaW9uSW5mb0R0byJSCg9WZXJzaW9uQXNzZXREdG8SDAoEbmFtZRgBIAEoCRIMCgRwYXRoGAIgASgJEgwKBHNpemUYAyABKAMSFQoNbGFzdF9tb2RpZmllZBgEIAEoCSKNAQoRQ2hhbm5lbFZlcnNpb25EdG8SDwoHdmVyc2lvbhgBIAEoCRIPCgdjaGFubmVsGAIgASgJEg0KBWZpbGVzGAMgAygJEjUKBmFzc2V0cxgEIAMoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25Bc3NldER0bxIQCghwb3NpdGlvbhgFIAEoBSLCAQoLQ2hhbm5lbHNEdG8SDgoGc3RhYmxlGAEgAygJEgwKBGJldGEYAiADKAkSDwoHcHJldmlldxgDIAMoCRI9CgZjdXN0b20YBCADKAsyLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5DaGFubmVsc0R0by5DdXN0b21FbnRyeRpFCgtDdXN0b21FbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29nbGUucHJvdG9idWYuVmFsdWU6AjgBIm0KFFZlcnNpb25JbmRleEVudHJ5RHRvEg8KB3ZlcnNpb24YASABKAkSDQoFZmlsZXMYAiADKAkSNQoGYXNzZXRzGAMgAygLMiUuaGFnaWNvZGUucGxhdGZvcm0udjEuVmVyc2lvbkFzc2V0RHRvIpgBCg9WZXJzaW9uSW5kZXhEdG8SEgoKdXBkYXRlZF9hdBgBIAEoCRI8Cgh2ZXJzaW9ucxgCIAMoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlZlcnNpb25JbmRleEVudHJ5RHRvEjMKCGNoYW5uZWxzGAMgASgLMiEuaGFnaWNvZGUucGxhdGZvcm0udjEuQ2hhbm5lbHNEdG8iugMKGkVudmlyb25tZW50Q2FwYWJpbGl0aWVzRHRvEhAKCHBsYXRmb3JtGAEgASgJEiEKFGNvbnRhaW5lcl9tb3VudF9wYXRoGAIgASgJSACIAQESKAobY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkGAMgASgISAGIAQESLQogaGFzX3dyaXRlX2FjY2Vzc190b19wcm9qZWN0X3Jvb3QYBCABKAhIAogBARIeChFoYXNfZ2l0X2luc3RhbGxlZBgFIAEoCEgDiAEBEiIKFWhhc192c19jb2RlX2luc3RhbGxlZBgGIAEoCEgEiAEBEiIKFWNhbl9sYXVuY2hfaG9zdF9wYXRocxgHIAEoCEgFiAEBQhcKFV9jb250YWluZXJfbW91bnRfcGF0aEIeChxfY29udGFpbmVyX2ZpcnN0X3J1bl9lbmFibGVkQiMKIV9oYXNfd3JpdGVfYWNjZXNzX3RvX3Byb2plY3Rfcm9vdEIUChJfaGFzX2dpdF9pbnN0YWxsZWRCGAoWX2hhc192c19jb2RlX2luc3RhbGxlZEIYChZfY2FuX2xhdW5jaF9ob3N0X3BhdGhzIooBChFEZXBsb3ltZW50SW5mb0R0bxIXCg9kZXBsb3ltZW50X3R5cGUYASABKAkSFAoMaXNfY29udGFpbmVyGAIgASgIEkYKDGNhcGFiaWxpdGllcxgDIAEoCzIwLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkVudmlyb25tZW50Q2FwYWJpbGl0aWVzRHRvIpsBCg5WZXJzaW9uSW5mb0R0bxIXCg9wcm9kdWN0X3ZlcnNpb24YASABKAkSLgoKYnVpbGRfZGF0ZRgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQAoPZGVwbG95bWVudF9pbmZvGAMgASgLMicuaGFnaWNvZGUucGxhdGZvcm0udjEuRGVwbG95bWVudEluZm9EdG8y/gQKDlZlcnNpb25TZXJ2aWNlEnEKEEdldExhdGVzdFZlcnNpb24SLS5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRMYXRlc3RWZXJzaW9uUmVxdWVzdBouLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldExhdGVzdFZlcnNpb25SZXNwb25zZRJ9ChRHZXRBdmFpbGFibGVDaGFubmVscxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEF2YWlsYWJsZUNoYW5uZWxzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEF2YWlsYWJsZUNoYW5uZWxzUmVzcG9uc2USgAEKFUdldFZlcnNpb25zRm9yQ2hhbm5lbBIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFZlcnNpb25zRm9yQ2hhbm5lbFJlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRWZXJzaW9uc0ZvckNoYW5uZWxSZXNwb25zZRJuCg9HZXRWZXJzaW9uSW5kZXgSLC5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRWZXJzaW9uSW5kZXhSZXF1ZXN0Gi0uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZGV4UmVzcG9uc2UShgEKF1ZhbGlkYXRlQ2hhbm5lbE9yZGVyaW5nEjQuaGFnaWNvZGUucGxhdGZvcm0udjEuVmFsaWRhdGVDaGFubmVsT3JkZXJpbmdSZXF1ZXN0GjUuaGFnaWNvZGUucGxhdGZvcm0udjEuVmFsaWRhdGVDaGFubmVsT3JkZXJpbmdSZXNwb25zZTKBAQoSVmVyc2lvbkluZm9TZXJ2aWNlEmsKDkdldFZlcnNpb25JbmZvEisuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZm9SZXF1ZXN0GiwuaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0VmVyc2lvbkluZm9SZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM",
+    [file_google_protobuf_struct, file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.platform.v1.GetLatestVersionRequest
@@ -21,15 +25,14 @@ export type GetLatestVersionRequest = Message<"hagicode.platform.v1.GetLatestVer
   /**
    * @generated from field: optional string channel = 1;
    */
-  channel?: string | undefined;
-};
+  channel?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetLatestVersionRequest.
  * Use `create(GetLatestVersionRequestSchema)` to create a new message.
  */
-export const GetLatestVersionRequestSchema: GenMessage<GetLatestVersionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 0);
+export const GetLatestVersionRequestSchema: GenMessage<GetLatestVersionRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 0)
 
 /**
  * @generated from message hagicode.platform.v1.GetLatestVersionResponse
@@ -38,28 +41,25 @@ export type GetLatestVersionResponse = Message<"hagicode.platform.v1.GetLatestVe
   /**
    * @generated from field: hagicode.platform.v1.ChannelVersionDto result = 1;
    */
-  result?: ChannelVersionDto | undefined;
-};
+  result?: ChannelVersionDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetLatestVersionResponse.
  * Use `create(GetLatestVersionResponseSchema)` to create a new message.
  */
-export const GetLatestVersionResponseSchema: GenMessage<GetLatestVersionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 1);
+export const GetLatestVersionResponseSchema: GenMessage<GetLatestVersionResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 1)
 
 /**
  * @generated from message hagicode.platform.v1.GetAvailableChannelsRequest
  */
-export type GetAvailableChannelsRequest = Message<"hagicode.platform.v1.GetAvailableChannelsRequest"> & {
-};
+export type GetAvailableChannelsRequest = Message<"hagicode.platform.v1.GetAvailableChannelsRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetAvailableChannelsRequest.
  * Use `create(GetAvailableChannelsRequestSchema)` to create a new message.
  */
-export const GetAvailableChannelsRequestSchema: GenMessage<GetAvailableChannelsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 2);
+export const GetAvailableChannelsRequestSchema: GenMessage<GetAvailableChannelsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 2)
 
 /**
  * @generated from message hagicode.platform.v1.GetAvailableChannelsResponse
@@ -68,15 +68,14 @@ export type GetAvailableChannelsResponse = Message<"hagicode.platform.v1.GetAvai
   /**
    * @generated from field: repeated string result = 1;
    */
-  result: string[];
-};
+  result: string[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetAvailableChannelsResponse.
  * Use `create(GetAvailableChannelsResponseSchema)` to create a new message.
  */
-export const GetAvailableChannelsResponseSchema: GenMessage<GetAvailableChannelsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 3);
+export const GetAvailableChannelsResponseSchema: GenMessage<GetAvailableChannelsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 3)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionsForChannelRequest
@@ -85,15 +84,14 @@ export type GetVersionsForChannelRequest = Message<"hagicode.platform.v1.GetVers
   /**
    * @generated from field: optional string channel = 1;
    */
-  channel?: string | undefined;
-};
+  channel?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionsForChannelRequest.
  * Use `create(GetVersionsForChannelRequestSchema)` to create a new message.
  */
-export const GetVersionsForChannelRequestSchema: GenMessage<GetVersionsForChannelRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 4);
+export const GetVersionsForChannelRequestSchema: GenMessage<GetVersionsForChannelRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 4)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionsForChannelResponse
@@ -102,28 +100,25 @@ export type GetVersionsForChannelResponse = Message<"hagicode.platform.v1.GetVer
   /**
    * @generated from field: repeated hagicode.platform.v1.ChannelVersionDto result = 1;
    */
-  result: ChannelVersionDto[];
-};
+  result: ChannelVersionDto[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionsForChannelResponse.
  * Use `create(GetVersionsForChannelResponseSchema)` to create a new message.
  */
-export const GetVersionsForChannelResponseSchema: GenMessage<GetVersionsForChannelResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 5);
+export const GetVersionsForChannelResponseSchema: GenMessage<GetVersionsForChannelResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 5)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionIndexRequest
  */
-export type GetVersionIndexRequest = Message<"hagicode.platform.v1.GetVersionIndexRequest"> & {
-};
+export type GetVersionIndexRequest = Message<"hagicode.platform.v1.GetVersionIndexRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionIndexRequest.
  * Use `create(GetVersionIndexRequestSchema)` to create a new message.
  */
-export const GetVersionIndexRequestSchema: GenMessage<GetVersionIndexRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 6);
+export const GetVersionIndexRequestSchema: GenMessage<GetVersionIndexRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 6)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionIndexResponse
@@ -132,15 +127,14 @@ export type GetVersionIndexResponse = Message<"hagicode.platform.v1.GetVersionIn
   /**
    * @generated from field: hagicode.platform.v1.VersionIndexDto result = 1;
    */
-  result?: VersionIndexDto | undefined;
-};
+  result?: VersionIndexDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionIndexResponse.
  * Use `create(GetVersionIndexResponseSchema)` to create a new message.
  */
-export const GetVersionIndexResponseSchema: GenMessage<GetVersionIndexResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 7);
+export const GetVersionIndexResponseSchema: GenMessage<GetVersionIndexResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 7)
 
 /**
  * @generated from message hagicode.platform.v1.ValidateChannelOrderingRequest
@@ -149,15 +143,14 @@ export type ValidateChannelOrderingRequest = Message<"hagicode.platform.v1.Valid
   /**
    * @generated from field: string channel = 1;
    */
-  channel: string;
-};
+  channel: string
+}
 
 /**
  * Describes the message hagicode.platform.v1.ValidateChannelOrderingRequest.
  * Use `create(ValidateChannelOrderingRequestSchema)` to create a new message.
  */
-export const ValidateChannelOrderingRequestSchema: GenMessage<ValidateChannelOrderingRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 8);
+export const ValidateChannelOrderingRequestSchema: GenMessage<ValidateChannelOrderingRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 8)
 
 /**
  * @generated from message hagicode.platform.v1.ValidateChannelOrderingResponse
@@ -166,28 +159,25 @@ export type ValidateChannelOrderingResponse = Message<"hagicode.platform.v1.Vali
   /**
    * @generated from field: bool result = 1;
    */
-  result: boolean;
-};
+  result: boolean
+}
 
 /**
  * Describes the message hagicode.platform.v1.ValidateChannelOrderingResponse.
  * Use `create(ValidateChannelOrderingResponseSchema)` to create a new message.
  */
-export const ValidateChannelOrderingResponseSchema: GenMessage<ValidateChannelOrderingResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 9);
+export const ValidateChannelOrderingResponseSchema: GenMessage<ValidateChannelOrderingResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 9)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionInfoRequest
  */
-export type GetVersionInfoRequest = Message<"hagicode.platform.v1.GetVersionInfoRequest"> & {
-};
+export type GetVersionInfoRequest = Message<"hagicode.platform.v1.GetVersionInfoRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionInfoRequest.
  * Use `create(GetVersionInfoRequestSchema)` to create a new message.
  */
-export const GetVersionInfoRequestSchema: GenMessage<GetVersionInfoRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 10);
+export const GetVersionInfoRequestSchema: GenMessage<GetVersionInfoRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 10)
 
 /**
  * @generated from message hagicode.platform.v1.GetVersionInfoResponse
@@ -196,15 +186,14 @@ export type GetVersionInfoResponse = Message<"hagicode.platform.v1.GetVersionInf
   /**
    * @generated from field: hagicode.platform.v1.VersionInfoDto result = 1;
    */
-  result?: VersionInfoDto | undefined;
-};
+  result?: VersionInfoDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetVersionInfoResponse.
  * Use `create(GetVersionInfoResponseSchema)` to create a new message.
  */
-export const GetVersionInfoResponseSchema: GenMessage<GetVersionInfoResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 11);
+export const GetVersionInfoResponseSchema: GenMessage<GetVersionInfoResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 11)
 
 /**
  * @generated from message hagicode.platform.v1.VersionAssetDto
@@ -213,30 +202,29 @@ export type VersionAssetDto = Message<"hagicode.platform.v1.VersionAssetDto"> & 
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string path = 2;
    */
-  path: string;
+  path: string
 
   /**
    * @generated from field: int64 size = 3;
    */
-  size: bigint;
+  size: bigint
 
   /**
    * @generated from field: string last_modified = 4;
    */
-  lastModified: string;
-};
+  lastModified: string
+}
 
 /**
  * Describes the message hagicode.platform.v1.VersionAssetDto.
  * Use `create(VersionAssetDtoSchema)` to create a new message.
  */
-export const VersionAssetDtoSchema: GenMessage<VersionAssetDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 12);
+export const VersionAssetDtoSchema: GenMessage<VersionAssetDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 12)
 
 /**
  * @generated from message hagicode.platform.v1.ChannelVersionDto
@@ -245,35 +233,34 @@ export type ChannelVersionDto = Message<"hagicode.platform.v1.ChannelVersionDto"
   /**
    * @generated from field: string version = 1;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: string channel = 2;
    */
-  channel: string;
+  channel: string
 
   /**
    * @generated from field: repeated string files = 3;
    */
-  files: string[];
+  files: string[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.VersionAssetDto assets = 4;
    */
-  assets: VersionAssetDto[];
+  assets: VersionAssetDto[]
 
   /**
    * @generated from field: int32 position = 5;
    */
-  position: number;
-};
+  position: number
+}
 
 /**
  * Describes the message hagicode.platform.v1.ChannelVersionDto.
  * Use `create(ChannelVersionDtoSchema)` to create a new message.
  */
-export const ChannelVersionDtoSchema: GenMessage<ChannelVersionDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 13);
+export const ChannelVersionDtoSchema: GenMessage<ChannelVersionDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 13)
 
 /**
  * @generated from message hagicode.platform.v1.ChannelsDto
@@ -282,30 +269,29 @@ export type ChannelsDto = Message<"hagicode.platform.v1.ChannelsDto"> & {
   /**
    * @generated from field: repeated string stable = 1;
    */
-  stable: string[];
+  stable: string[]
 
   /**
    * @generated from field: repeated string beta = 2;
    */
-  beta: string[];
+  beta: string[]
 
   /**
    * @generated from field: repeated string preview = 3;
    */
-  preview: string[];
+  preview: string[]
 
   /**
    * @generated from field: map<string, google.protobuf.Value> custom = 4;
    */
-  custom: { [key: string]: Value };
-};
+  custom: { [key: string]: Value }
+}
 
 /**
  * Describes the message hagicode.platform.v1.ChannelsDto.
  * Use `create(ChannelsDtoSchema)` to create a new message.
  */
-export const ChannelsDtoSchema: GenMessage<ChannelsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 14);
+export const ChannelsDtoSchema: GenMessage<ChannelsDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 14)
 
 /**
  * @generated from message hagicode.platform.v1.VersionIndexEntryDto
@@ -314,25 +300,24 @@ export type VersionIndexEntryDto = Message<"hagicode.platform.v1.VersionIndexEnt
   /**
    * @generated from field: string version = 1;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: repeated string files = 2;
    */
-  files: string[];
+  files: string[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.VersionAssetDto assets = 3;
    */
-  assets: VersionAssetDto[];
-};
+  assets: VersionAssetDto[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.VersionIndexEntryDto.
  * Use `create(VersionIndexEntryDtoSchema)` to create a new message.
  */
-export const VersionIndexEntryDtoSchema: GenMessage<VersionIndexEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 15);
+export const VersionIndexEntryDtoSchema: GenMessage<VersionIndexEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 15)
 
 /**
  * @generated from message hagicode.platform.v1.VersionIndexDto
@@ -341,25 +326,24 @@ export type VersionIndexDto = Message<"hagicode.platform.v1.VersionIndexDto"> & 
   /**
    * @generated from field: string updated_at = 1;
    */
-  updatedAt: string;
+  updatedAt: string
 
   /**
    * @generated from field: repeated hagicode.platform.v1.VersionIndexEntryDto versions = 2;
    */
-  versions: VersionIndexEntryDto[];
+  versions: VersionIndexEntryDto[]
 
   /**
    * @generated from field: hagicode.platform.v1.ChannelsDto channels = 3;
    */
-  channels?: ChannelsDto | undefined;
-};
+  channels?: ChannelsDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.VersionIndexDto.
  * Use `create(VersionIndexDtoSchema)` to create a new message.
  */
-export const VersionIndexDtoSchema: GenMessage<VersionIndexDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 16);
+export const VersionIndexDtoSchema: GenMessage<VersionIndexDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 16)
 
 /**
  * @generated from message hagicode.platform.v1.EnvironmentCapabilitiesDto
@@ -368,45 +352,44 @@ export type EnvironmentCapabilitiesDto = Message<"hagicode.platform.v1.Environme
   /**
    * @generated from field: string platform = 1;
    */
-  platform: string;
+  platform: string
 
   /**
    * @generated from field: optional string container_mount_path = 2;
    */
-  containerMountPath?: string | undefined;
+  containerMountPath?: string | undefined
 
   /**
    * @generated from field: optional bool container_first_run_enabled = 3;
    */
-  containerFirstRunEnabled?: boolean | undefined;
+  containerFirstRunEnabled?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_write_access_to_project_root = 4;
    */
-  hasWriteAccessToProjectRoot?: boolean | undefined;
+  hasWriteAccessToProjectRoot?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_git_installed = 5;
    */
-  hasGitInstalled?: boolean | undefined;
+  hasGitInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool has_vs_code_installed = 6;
    */
-  hasVsCodeInstalled?: boolean | undefined;
+  hasVsCodeInstalled?: boolean | undefined
 
   /**
    * @generated from field: optional bool can_launch_host_paths = 7;
    */
-  canLaunchHostPaths?: boolean | undefined;
-};
+  canLaunchHostPaths?: boolean | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.EnvironmentCapabilitiesDto.
  * Use `create(EnvironmentCapabilitiesDtoSchema)` to create a new message.
  */
-export const EnvironmentCapabilitiesDtoSchema: GenMessage<EnvironmentCapabilitiesDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 17);
+export const EnvironmentCapabilitiesDtoSchema: GenMessage<EnvironmentCapabilitiesDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 17)
 
 /**
  * @generated from message hagicode.platform.v1.DeploymentInfoDto
@@ -415,25 +398,24 @@ export type DeploymentInfoDto = Message<"hagicode.platform.v1.DeploymentInfoDto"
   /**
    * @generated from field: string deployment_type = 1;
    */
-  deploymentType: string;
+  deploymentType: string
 
   /**
    * @generated from field: bool is_container = 2;
    */
-  isContainer: boolean;
+  isContainer: boolean
 
   /**
    * @generated from field: hagicode.platform.v1.EnvironmentCapabilitiesDto capabilities = 3;
    */
-  capabilities?: EnvironmentCapabilitiesDto | undefined;
-};
+  capabilities?: EnvironmentCapabilitiesDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.DeploymentInfoDto.
  * Use `create(DeploymentInfoDtoSchema)` to create a new message.
  */
-export const DeploymentInfoDtoSchema: GenMessage<DeploymentInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 18);
+export const DeploymentInfoDtoSchema: GenMessage<DeploymentInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 18)
 
 /**
  * @generated from message hagicode.platform.v1.VersionInfoDto
@@ -442,25 +424,24 @@ export type VersionInfoDto = Message<"hagicode.platform.v1.VersionInfoDto"> & {
   /**
    * @generated from field: string product_version = 1;
    */
-  productVersion: string;
+  productVersion: string
 
   /**
    * @generated from field: google.protobuf.Timestamp build_date = 2;
    */
-  buildDate?: Timestamp | undefined;
+  buildDate?: Timestamp | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.DeploymentInfoDto deployment_info = 3;
    */
-  deploymentInfo?: DeploymentInfoDto | undefined;
-};
+  deploymentInfo?: DeploymentInfoDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.VersionInfoDto.
  * Use `create(VersionInfoDtoSchema)` to create a new message.
  */
-export const VersionInfoDtoSchema: GenMessage<VersionInfoDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_version, 19);
+export const VersionInfoDtoSchema: GenMessage<VersionInfoDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_version, 19)
 
 /**
  * @generated from service hagicode.platform.v1.VersionService
@@ -472,52 +453,51 @@ export const VersionService: GenService<{
    * @generated from rpc hagicode.platform.v1.VersionService.GetLatestVersion
    */
   getLatestVersion: {
-    methodKind: "unary";
-    input: typeof GetLatestVersionRequestSchema;
-    output: typeof GetLatestVersionResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetLatestVersionRequestSchema
+    output: typeof GetLatestVersionResponseSchema
+  }
   /**
    * Channel names.
    *
    * @generated from rpc hagicode.platform.v1.VersionService.GetAvailableChannels
    */
   getAvailableChannels: {
-    methodKind: "unary";
-    input: typeof GetAvailableChannelsRequestSchema;
-    output: typeof GetAvailableChannelsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetAvailableChannelsRequestSchema
+    output: typeof GetAvailableChannelsResponseSchema
+  }
   /**
    * All versions of a channel. NotFound when the channel is empty.
    *
    * @generated from rpc hagicode.platform.v1.VersionService.GetVersionsForChannel
    */
   getVersionsForChannel: {
-    methodKind: "unary";
-    input: typeof GetVersionsForChannelRequestSchema;
-    output: typeof GetVersionsForChannelResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetVersionsForChannelRequestSchema
+    output: typeof GetVersionsForChannelResponseSchema
+  }
   /**
    * The version index. NotFound when it is not available.
    *
    * @generated from rpc hagicode.platform.v1.VersionService.GetVersionIndex
    */
   getVersionIndex: {
-    methodKind: "unary";
-    input: typeof GetVersionIndexRequestSchema;
-    output: typeof GetVersionIndexResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetVersionIndexRequestSchema
+    output: typeof GetVersionIndexResponseSchema
+  }
   /**
    * Whether the versions of a channel are in order.
    *
    * @generated from rpc hagicode.platform.v1.VersionService.ValidateChannelOrdering
    */
   validateChannelOrdering: {
-    methodKind: "unary";
-    input: typeof ValidateChannelOrderingRequestSchema;
-    output: typeof ValidateChannelOrderingResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_platform_v1_version, 0);
+    methodKind: "unary"
+    input: typeof ValidateChannelOrderingRequestSchema
+    output: typeof ValidateChannelOrderingResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_platform_v1_version, 0)
 
 /**
  * @generated from service hagicode.platform.v1.VersionInfoService
@@ -529,10 +509,8 @@ export const VersionInfoService: GenService<{
    * @generated from rpc hagicode.platform.v1.VersionInfoService.GetVersionInfo
    */
   getVersionInfo: {
-    methodKind: "unary";
-    input: typeof GetVersionInfoRequestSchema;
-    output: typeof GetVersionInfoResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_platform_v1_version, 1);
-
+    methodKind: "unary"
+    input: typeof GetVersionInfoRequestSchema
+    output: typeof GetVersionInfoResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_platform_v1_version, 1)

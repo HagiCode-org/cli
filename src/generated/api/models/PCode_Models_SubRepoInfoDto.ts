@@ -3,8 +3,7 @@
 /* tslint:disable */
 /* eslint-disable */
 export type PCode_Models_SubRepoInfoDto = {
-  name?: string | null;
-  path?: string | null;
-  hasAgents?: boolean;
-};
-
+  name?: string | null
+  path?: string | null
+  hasAgents?: boolean
+}

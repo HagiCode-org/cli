@@ -2,28 +2,29 @@
 // @generated from file hagicode/project/v1/git_config.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/git_config.proto.
  */
-export const file_hagicode_project_v1_git_config: GenFile = /*@__PURE__*/
-  fileDesc("CiRoYWdpY29kZS9wcm9qZWN0L3YxL2dpdF9jb25maWcucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiFQoTR2V0R2l0Q29uZmlnUmVxdWVzdCJRChRHZXRHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIlYKFlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QSPAoEYm9keRgBIAEoCzIuLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnVXBkYXRlUmVxdWVzdER0byJUChdVcGRhdGVHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIkUKGEdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0bxIMCgRtb2RlGAEgASgJEgwKBG5hbWUYAiABKAkSDQoFZW1haWwYAyABKAki3QEKFEdpdENvbmZpZ0FpQ29tbWl0RHRvEhgKEGRlZmF1bHRfYmVoYXZpb3IYASABKAkSFAoMZGVmYXVsdF9wdXNoGAIgASgIEicKH2RlZmF1bHRfcHVsbF9yZWJhc2VfYmVmb3JlX3B1c2gYAyABKAgSHQoVZGVmYXVsdF9zaWduZWRfb2ZmX2J5GAQgASgIEk0KFmRlZmF1bHRfY29fYXV0aG9yZWRfYnkYBSABKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0byJaChZHaXRDb25maWdNb25pdG9yaW5nRHRvEhwKFGF1dG9fcmVmcmVzaF9lbmFibGVkGAEgASgIEiIKGm1heF9tb25pdG9yZWRfcmVwb3NpdG9yaWVzGAIgASgFIj4KE0dpdENvbmZpZ1Byb2ZpbGVEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVlbWFpbBgDIAEoCSKDAQoUR2l0Q29uZmlnUHJvZmlsZXNEdG8SNwoFaXRlbXMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVEdG8SHQoQbGFzdF9zZWxlY3RlZF9pZBgCIAEoCUgAiAEBQhMKEV9sYXN0X3NlbGVjdGVkX2lkIuoBChRHaXRDb25maWdEb2N1bWVudER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRI/Cgptb25pdG9yaW5nGAIgASgLMisuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdNb25pdG9yaW5nRHRvEjsKCHByb2ZpbGVzGAMgASgLMikuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdQcm9maWxlc0R0bxI8CglhaV9jb21taXQYBCABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0FpQ29tbWl0RHRvItcBChlHaXRDb25maWdVcGRhdGVSZXF1ZXN0RHRvEj8KCm1vbml0b3JpbmcYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ01vbml0b3JpbmdEdG8SOwoIcHJvZmlsZXMYAiABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVzRHRvEjwKCWFpX2NvbW1pdBgDIAEoCzIpLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnQWlDb21taXREdG8y5QEKEEdpdENvbmZpZ1NlcnZpY2USYwoMR2V0R2l0Q29uZmlnEiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXF1ZXN0GikuaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXNwb25zZRJsCg9VcGRhdGVHaXRDb25maWcSKy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QaLC5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z");
+export const file_hagicode_project_v1_git_config: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiRoYWdpY29kZS9wcm9qZWN0L3YxL2dpdF9jb25maWcucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiFQoTR2V0R2l0Q29uZmlnUmVxdWVzdCJRChRHZXRHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIlYKFlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QSPAoEYm9keRgBIAEoCzIuLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnVXBkYXRlUmVxdWVzdER0byJUChdVcGRhdGVHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIkUKGEdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0bxIMCgRtb2RlGAEgASgJEgwKBG5hbWUYAiABKAkSDQoFZW1haWwYAyABKAki3QEKFEdpdENvbmZpZ0FpQ29tbWl0RHRvEhgKEGRlZmF1bHRfYmVoYXZpb3IYASABKAkSFAoMZGVmYXVsdF9wdXNoGAIgASgIEicKH2RlZmF1bHRfcHVsbF9yZWJhc2VfYmVmb3JlX3B1c2gYAyABKAgSHQoVZGVmYXVsdF9zaWduZWRfb2ZmX2J5GAQgASgIEk0KFmRlZmF1bHRfY29fYXV0aG9yZWRfYnkYBSABKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0byJaChZHaXRDb25maWdNb25pdG9yaW5nRHRvEhwKFGF1dG9fcmVmcmVzaF9lbmFibGVkGAEgASgIEiIKGm1heF9tb25pdG9yZWRfcmVwb3NpdG9yaWVzGAIgASgFIj4KE0dpdENvbmZpZ1Byb2ZpbGVEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVlbWFpbBgDIAEoCSKDAQoUR2l0Q29uZmlnUHJvZmlsZXNEdG8SNwoFaXRlbXMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVEdG8SHQoQbGFzdF9zZWxlY3RlZF9pZBgCIAEoCUgAiAEBQhMKEV9sYXN0X3NlbGVjdGVkX2lkIuoBChRHaXRDb25maWdEb2N1bWVudER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRI/Cgptb25pdG9yaW5nGAIgASgLMisuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdNb25pdG9yaW5nRHRvEjsKCHByb2ZpbGVzGAMgASgLMikuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdQcm9maWxlc0R0bxI8CglhaV9jb21taXQYBCABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0FpQ29tbWl0RHRvItcBChlHaXRDb25maWdVcGRhdGVSZXF1ZXN0RHRvEj8KCm1vbml0b3JpbmcYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ01vbml0b3JpbmdEdG8SOwoIcHJvZmlsZXMYAiABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVzRHRvEjwKCWFpX2NvbW1pdBgDIAEoCzIpLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnQWlDb21taXREdG8y5QEKEEdpdENvbmZpZ1NlcnZpY2USYwoMR2V0R2l0Q29uZmlnEiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXF1ZXN0GikuaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXNwb25zZRJsCg9VcGRhdGVHaXRDb25maWcSKy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QaLC5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z",
+  )
 
 /**
  * @generated from message hagicode.project.v1.GetGitConfigRequest
  */
-export type GetGitConfigRequest = Message<"hagicode.project.v1.GetGitConfigRequest"> & {
-};
+export type GetGitConfigRequest = Message<"hagicode.project.v1.GetGitConfigRequest"> & {}
 
 /**
  * Describes the message hagicode.project.v1.GetGitConfigRequest.
  * Use `create(GetGitConfigRequestSchema)` to create a new message.
  */
-export const GetGitConfigRequestSchema: GenMessage<GetGitConfigRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 0);
+export const GetGitConfigRequestSchema: GenMessage<GetGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 0)
 
 /**
  * @generated from message hagicode.project.v1.GetGitConfigResponse
@@ -32,15 +33,14 @@ export type GetGitConfigResponse = Message<"hagicode.project.v1.GetGitConfigResp
   /**
    * @generated from field: hagicode.project.v1.GitConfigDocumentDto result = 1;
    */
-  result?: GitConfigDocumentDto | undefined;
-};
+  result?: GitConfigDocumentDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GetGitConfigResponse.
  * Use `create(GetGitConfigResponseSchema)` to create a new message.
  */
-export const GetGitConfigResponseSchema: GenMessage<GetGitConfigResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 1);
+export const GetGitConfigResponseSchema: GenMessage<GetGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 1)
 
 /**
  * @generated from message hagicode.project.v1.UpdateGitConfigRequest
@@ -49,15 +49,14 @@ export type UpdateGitConfigRequest = Message<"hagicode.project.v1.UpdateGitConfi
   /**
    * @generated from field: hagicode.project.v1.GitConfigUpdateRequestDto body = 1;
    */
-  body?: GitConfigUpdateRequestDto | undefined;
-};
+  body?: GitConfigUpdateRequestDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.UpdateGitConfigRequest.
  * Use `create(UpdateGitConfigRequestSchema)` to create a new message.
  */
-export const UpdateGitConfigRequestSchema: GenMessage<UpdateGitConfigRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 2);
+export const UpdateGitConfigRequestSchema: GenMessage<UpdateGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 2)
 
 /**
  * @generated from message hagicode.project.v1.UpdateGitConfigResponse
@@ -66,15 +65,14 @@ export type UpdateGitConfigResponse = Message<"hagicode.project.v1.UpdateGitConf
   /**
    * @generated from field: hagicode.project.v1.GitConfigDocumentDto result = 1;
    */
-  result?: GitConfigDocumentDto | undefined;
-};
+  result?: GitConfigDocumentDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.UpdateGitConfigResponse.
  * Use `create(UpdateGitConfigResponseSchema)` to create a new message.
  */
-export const UpdateGitConfigResponseSchema: GenMessage<UpdateGitConfigResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 3);
+export const UpdateGitConfigResponseSchema: GenMessage<UpdateGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 3)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigCoAuthoredByDto
@@ -83,25 +81,24 @@ export type GitConfigCoAuthoredByDto = Message<"hagicode.project.v1.GitConfigCoA
   /**
    * @generated from field: string mode = 1;
    */
-  mode: string;
+  mode: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string email = 3;
    */
-  email: string;
-};
+  email: string
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigCoAuthoredByDto.
  * Use `create(GitConfigCoAuthoredByDtoSchema)` to create a new message.
  */
-export const GitConfigCoAuthoredByDtoSchema: GenMessage<GitConfigCoAuthoredByDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 4);
+export const GitConfigCoAuthoredByDtoSchema: GenMessage<GitConfigCoAuthoredByDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 4)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigAiCommitDto
@@ -110,35 +107,34 @@ export type GitConfigAiCommitDto = Message<"hagicode.project.v1.GitConfigAiCommi
   /**
    * @generated from field: string default_behavior = 1;
    */
-  defaultBehavior: string;
+  defaultBehavior: string
 
   /**
    * @generated from field: bool default_push = 2;
    */
-  defaultPush: boolean;
+  defaultPush: boolean
 
   /**
    * @generated from field: bool default_pull_rebase_before_push = 3;
    */
-  defaultPullRebaseBeforePush: boolean;
+  defaultPullRebaseBeforePush: boolean
 
   /**
    * @generated from field: bool default_signed_off_by = 4;
    */
-  defaultSignedOffBy: boolean;
+  defaultSignedOffBy: boolean
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigCoAuthoredByDto default_co_authored_by = 5;
    */
-  defaultCoAuthoredBy?: GitConfigCoAuthoredByDto | undefined;
-};
+  defaultCoAuthoredBy?: GitConfigCoAuthoredByDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigAiCommitDto.
  * Use `create(GitConfigAiCommitDtoSchema)` to create a new message.
  */
-export const GitConfigAiCommitDtoSchema: GenMessage<GitConfigAiCommitDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 5);
+export const GitConfigAiCommitDtoSchema: GenMessage<GitConfigAiCommitDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 5)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigMonitoringDto
@@ -147,20 +143,19 @@ export type GitConfigMonitoringDto = Message<"hagicode.project.v1.GitConfigMonit
   /**
    * @generated from field: bool auto_refresh_enabled = 1;
    */
-  autoRefreshEnabled: boolean;
+  autoRefreshEnabled: boolean
 
   /**
    * @generated from field: int32 max_monitored_repositories = 2;
    */
-  maxMonitoredRepositories: number;
-};
+  maxMonitoredRepositories: number
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigMonitoringDto.
  * Use `create(GitConfigMonitoringDtoSchema)` to create a new message.
  */
-export const GitConfigMonitoringDtoSchema: GenMessage<GitConfigMonitoringDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 6);
+export const GitConfigMonitoringDtoSchema: GenMessage<GitConfigMonitoringDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 6)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigProfileDto
@@ -169,25 +164,24 @@ export type GitConfigProfileDto = Message<"hagicode.project.v1.GitConfigProfileD
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string email = 3;
    */
-  email: string;
-};
+  email: string
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigProfileDto.
  * Use `create(GitConfigProfileDtoSchema)` to create a new message.
  */
-export const GitConfigProfileDtoSchema: GenMessage<GitConfigProfileDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 7);
+export const GitConfigProfileDtoSchema: GenMessage<GitConfigProfileDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 7)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigProfilesDto
@@ -196,20 +190,19 @@ export type GitConfigProfilesDto = Message<"hagicode.project.v1.GitConfigProfile
   /**
    * @generated from field: repeated hagicode.project.v1.GitConfigProfileDto items = 1;
    */
-  items: GitConfigProfileDto[];
+  items: GitConfigProfileDto[]
 
   /**
    * @generated from field: optional string last_selected_id = 2;
    */
-  lastSelectedId?: string | undefined;
-};
+  lastSelectedId?: string | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigProfilesDto.
  * Use `create(GitConfigProfilesDtoSchema)` to create a new message.
  */
-export const GitConfigProfilesDtoSchema: GenMessage<GitConfigProfilesDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 8);
+export const GitConfigProfilesDtoSchema: GenMessage<GitConfigProfilesDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 8)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigDocumentDto
@@ -218,30 +211,29 @@ export type GitConfigDocumentDto = Message<"hagicode.project.v1.GitConfigDocumen
   /**
    * @generated from field: string schema_version = 1;
    */
-  schemaVersion: string;
+  schemaVersion: string
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigMonitoringDto monitoring = 2;
    */
-  monitoring?: GitConfigMonitoringDto | undefined;
+  monitoring?: GitConfigMonitoringDto | undefined
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigProfilesDto profiles = 3;
    */
-  profiles?: GitConfigProfilesDto | undefined;
+  profiles?: GitConfigProfilesDto | undefined
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigAiCommitDto ai_commit = 4;
    */
-  aiCommit?: GitConfigAiCommitDto | undefined;
-};
+  aiCommit?: GitConfigAiCommitDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigDocumentDto.
  * Use `create(GitConfigDocumentDtoSchema)` to create a new message.
  */
-export const GitConfigDocumentDtoSchema: GenMessage<GitConfigDocumentDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 9);
+export const GitConfigDocumentDtoSchema: GenMessage<GitConfigDocumentDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 9)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigUpdateRequestDto
@@ -250,25 +242,24 @@ export type GitConfigUpdateRequestDto = Message<"hagicode.project.v1.GitConfigUp
   /**
    * @generated from field: hagicode.project.v1.GitConfigMonitoringDto monitoring = 1;
    */
-  monitoring?: GitConfigMonitoringDto | undefined;
+  monitoring?: GitConfigMonitoringDto | undefined
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigProfilesDto profiles = 2;
    */
-  profiles?: GitConfigProfilesDto | undefined;
+  profiles?: GitConfigProfilesDto | undefined
 
   /**
    * @generated from field: hagicode.project.v1.GitConfigAiCommitDto ai_commit = 3;
    */
-  aiCommit?: GitConfigAiCommitDto | undefined;
-};
+  aiCommit?: GitConfigAiCommitDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.GitConfigUpdateRequestDto.
  * Use `create(GitConfigUpdateRequestDtoSchema)` to create a new message.
  */
-export const GitConfigUpdateRequestDtoSchema: GenMessage<GitConfigUpdateRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_git_config, 10);
+export const GitConfigUpdateRequestDtoSchema: GenMessage<GitConfigUpdateRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 10)
 
 /**
  * @generated from service hagicode.project.v1.GitConfigService
@@ -278,18 +269,16 @@ export const GitConfigService: GenService<{
    * @generated from rpc hagicode.project.v1.GitConfigService.GetGitConfig
    */
   getGitConfig: {
-    methodKind: "unary";
-    input: typeof GetGitConfigRequestSchema;
-    output: typeof GetGitConfigResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetGitConfigRequestSchema
+    output: typeof GetGitConfigResponseSchema
+  }
   /**
    * @generated from rpc hagicode.project.v1.GitConfigService.UpdateGitConfig
    */
   updateGitConfig: {
-    methodKind: "unary";
-    input: typeof UpdateGitConfigRequestSchema;
-    output: typeof UpdateGitConfigResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_git_config, 0);
-
+    methodKind: "unary"
+    input: typeof UpdateGitConfigRequestSchema
+    output: typeof UpdateGitConfigResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_git_config, 0)

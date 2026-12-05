@@ -2,34 +2,36 @@
 // @generated from file hagicode/platform/v1/system.proto (package hagicode.platform.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp, Value } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { DeploymentInfoDto } from "./version_pb";
-import { file_hagicode_platform_v1_version } from "./version_pb";
-import type { MagpieModelCatalogEntryDto } from "../../config/v1/magpie_pb";
-import { file_hagicode_config_v1_magpie } from "../../config/v1/magpie_pb";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp, Value } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_struct, file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { DeploymentInfoDto } from "./version_pb"
+import { file_hagicode_platform_v1_version } from "./version_pb"
+import type { MagpieModelCatalogEntryDto } from "../../config/v1/magpie_pb"
+import { file_hagicode_config_v1_magpie } from "../../config/v1/magpie_pb"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/platform/v1/system.proto.
  */
-export const file_hagicode_platform_v1_system: GenFile = /*@__PURE__*/
-  fileDesc("CiFoYWdpY29kZS9wbGF0Zm9ybS92MS9zeXN0ZW0ucHJvdG8SFGhhZ2ljb2RlLnBsYXRmb3JtLnYxIh0KG0dldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdCJaChxHZXRDb250YWluZXJTZXR0aW5nc1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbnRhaW5lclNldHRpbmdzRHRvIhoKGEdldERlcGxveW1lbnRJbmZvUmVxdWVzdCJUChlHZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkRlcGxveW1lbnRJbmZvRHRvIjAKDkdldFRpcHNSZXF1ZXN0EhMKBmxvY2FsZRgBIAEoCUgAiAEBQgkKB19sb2NhbGUiSAoPR2V0VGlwc1Jlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlRpcHNSZXNwb25zZUR0byI0ChJHZXRQcm9tb3Rlc1JlcXVlc3QSEwoGbG9jYWxlGAEgASgJSACIAQFCCQoHX2xvY2FsZSJQChNHZXRQcm9tb3Rlc1Jlc3BvbnNlEjkKBnJlc3VsdBgBIAEoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlByb21vdGVzUmVzcG9uc2VEdG8iHgocR2V0SGVyb1N5c3RlbVNldHRpbmdzUmVxdWVzdCJcCh1HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8iXQoUQ29udGFpbmVyU2V0dGluZ3NEdG8SEAoIZGF0YV9kaXIYASABKAkSEgoKbW91bnRfcGF0aBgCIAEoCRIfChdmaXJzdF9ydW5fY2hlY2tfZW5hYmxlZBgDIAEoCCI5CgtUaXBFbnRyeUR0bxIKCgJpZBgBIAEoCRIMCgR0ZXh0GAIgASgJEhAKCGNhdGVnb3J5GAMgASgJIn4KD1RpcHNSZXNwb25zZUR0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRIOCgZsb2NhbGUYAiABKAkSEgoKdXBkYXRlZF9hdBgDIAEoCRIvCgR0aXBzGAQgAygLMiEuaGFnaWNvZGUucGxhdGZvcm0udjEuVGlwRW50cnlEdG8iPQoPUHJvbW90ZUltYWdlRHRvEgsKA3VybBgBIAEoCRINCgV3aWR0aBgCIAEoBRIOCgZoZWlnaHQYAyABKAUiqgEKDlByb21vdGVJdGVtRHRvEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhYKCWN0YV9sYWJlbBgEIAEoCUgAiAEBEgwKBGxpbmsYBSABKAkSNAoFaW1hZ2UYBiABKAsyJS5oYWdpY29kZS5wbGF0Zm9ybS52MS5Qcm9tb3RlSW1hZ2VEdG9CDAoKX2N0YV9sYWJlbCJuChNQcm9tb3Rlc1Jlc3BvbnNlRHRvEg4KBmxvY2FsZRgBIAEoCRISCgp1cGRhdGVkX2F0GAIgASgJEjMKBWl0ZW1zGAMgAygLMiQuaGFnaWNvZGUucGxhdGZvcm0udjEuUHJvbW90ZUl0ZW1EdG8i7gEKD0FnZW50Q2xpSWNvbkR0bxIRCglhdmF0YXJfaWQYASABKAkSMgoOdXBkYXRlZF9hdF91dGMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEloKFHByZXZpZXdfdXJsc19ieV9zaXplGAMgAygLMjwuaGFnaWNvZGUucGxhdGZvcm0udjEuQWdlbnRDbGlJY29uRHRvLlByZXZpZXdVcmxzQnlTaXplRW50cnkaOAoWUHJldmlld1VybHNCeVNpemVFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIpUGChZIZXJvQWdlbnRDbGlTZXR0aW5nRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDgoGZmFtaWx5GAMgASgJEhEKBGljb24YBCABKAlIAIgBARIUCgxzb3VyY2VfbGFiZWwYBSABKAkSFQoNcHJvdmlkZXJfdHlwZRgGIAEoCRISCgpzb3J0X29yZGVyGAcgASgFEhQKDGlzX3JlYWRfb25seRgIIAEoCBJfChJkZWZhdWx0X3BhcmFtZXRlcnMYCSADKAsyQy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSEgoKaXNfZW5hYmxlZBgKIAEoCBIPCgdpc19iZXRhGAsgASgIEhgKEGlzX2NsaV9hdmFpbGFibGUYDCABKAgSGAoLY2xpX3ZlcnNpb24YDSABKAlIAYgBARI6CgtjdXN0b21faWNvbhgOIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkFnZW50Q2xpSWNvbkR0bxIaChJzdXBwb3J0ZWRfZmVhdHVyZXMYDyADKAkSKAobYnVpbHRfaW5fc2tpbGxzX3JlYXNvbl9jb2RlGBAgASgJSAKIAQESJAoXaW1hZ2VfaW5wdXRfcmVhc29uX2NvZGUYESABKAlIA4gBARIkChxtb2RlbF9pbWFnZV9pbnB1dHNfYXZhaWxhYmxlGBIgASgIElAKEm1vZGVsX2ltYWdlX2lucHV0cxgTIAMoCzI0LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCBwoFX2ljb25CDgoMX2NsaV92ZXJzaW9uQh4KHF9idWlsdF9pbl9za2lsbHNfcmVhc29uX2NvZGVCGgoYX2ltYWdlX2lucHV0X3JlYXNvbl9jb2RlIn0KHkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxIQCghwcm92aWRlchgBIAEoCRIQCghtb2RlbF9pZBgCIAEoCRINCgVpbnB1dBgDIAEoCRIYCgtyZWFzb25fY29kZRgEIAEoCUgAiAEBQg4KDF9yZWFzb25fY29kZSJ/ChtIZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SCwoDa2V5GAEgASgJEhMKC2lzX3JlcXVpcmVkGAIgASgIEhQKDGlzX3JlYWRfb25seRgDIAEoCBIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBQg4KDF9kZXNjcmlwdGlvbiKeBQoTSGVyb01vZGVsU2V0dGluZ0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmZhbWlseRgDIAEoCRIUCgxhZ2VudF9jbGlfaWQYBCABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgFIAEoCRIUCgdzdW1tYXJ5GAYgASgJSACIAQESEQoEaWNvbhgHIAEoCUgBiAEBEhQKDHNvdXJjZV9sYWJlbBgIIAEoCRISCgpzb3J0X29yZGVyGAkgASgFEhYKDnN1cHBvcnRzX2ltYWdlGAogASgIEhQKDGlzX3JlYWRfb25seRgLIAEoCBITCgtpc19lZGl0YWJsZRgMIAEoCBIOCgZzb3VyY2UYDSABKAkSGgoSc291cmNlX3RlbXBsYXRlX2lkGA4gASgJEiMKG2NvbXBhdGlibGVfcHJpbWFyeV9mYW1pbGllcxgPIAMoCRJcChJkZWZhdWx0X3BhcmFtZXRlcnMYECADKAsyQC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSTAoRZmllbGRfY29uc3RyYWludHMYESADKAsyMS5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SSwoTbWFncGllX2NhcGFiaWxpdGllcxgSIAEoCzIuLmhhZ2ljb2RlLmNvbmZpZy52MS5NYWdwaWVNb2RlbENhdGFsb2dFbnRyeUR0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3N1bW1hcnlCBwoFX2ljb24iyQIKEkhlcm9Nb2RlbEJyYW5jaER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSFgoOYWdlbnRfY2xpX25hbWUYAiABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgDIAEoCRJHChRzeXN0ZW1fZGVmYXVsdF9pdGVtcxgEIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SPwoMY3VzdG9tX2l0ZW1zGAUgAygLMikuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsU2V0dGluZ0R0bxIcChRtb2RlbF9jYXRhbG9nX3NvdXJjZRgHIAEoCUoECAYQB0oECAgQCVIcdXNlX29tbmlfcm91dGVfbW9kZWxfY2F0YWxvZ1IZb21uaV9yb3V0ZV9jYXRhbG9nX3N0YXR1cyKRAQoRSGVyb1NvdWxQcmVzZXREdG8SCgoCaWQYASABKAkSFgoJbGFiZWxfa2V5GAIgASgJSACIAQESGAoLc3VtbWFyeV9rZXkYAyABKAlIAYgBARIMCgRzb3VsGAQgASgJEhIKCnNvcnRfb3JkZXIYBSABKAVCDAoKX2xhYmVsX2tleUIOCgxfc3VtbWFyeV9rZXkidAoSSGVyb1RyYWl0UHJlc2V0RHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSFAoHc3VtbWFyeRgDIAEoCUgAiAEBEg4KBnByb21wdBgEIAEoCRISCgpzb3J0X29yZGVyGAUgASgFQgoKCF9zdW1tYXJ5ItMBChVNb2RlbENhdGFsb2dTdGF0dXNEdG8SDgoGc291cmNlGAEgASgJEg8KB3ZlcnNpb24YAiABKAkSMAoMcHVibGlzaGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglsb2FkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGlzX3N0YWxlGAUgASgIEhcKCmxhc3RfZXJyb3IYBiABKAlIAIgBAUINCgtfbGFzdF9lcnJvciJhChxPcGVuQ29kZU1vZGVsQ2F0YWxvZ0VudHJ5RHRvEhMKC3Byb3ZpZGVyX2lkGAEgASgJEhAKCG1vZGVsX2lkGAIgASgJEhoKEnF1YWxpZmllZF9tb2RlbF9pZBgDIAEoCSLfAgodT3BlbkNvZGVNb2RlbENhdGFsb2dTdGF0dXNEdG8SQwoHZW50cmllcxgBIAMoCzIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nRW50cnlEdG8SNQoRbGFzdF9hdHRlbXB0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEj4KGmxhc3Rfc3VjY2Vzc2Z1bF9yZWZyZXNoX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghpc19zdGFsZRgEIAEoCBIOCgZzb3VyY2UYBSABKAkSFwoKbGFzdF9lcnJvchgGIAEoCUgAiAEBEiAKE3JlZnJlc2hfZHVyYXRpb25fbXMYByABKAVIAYgBAUINCgtfbGFzdF9lcnJvckIWChRfcmVmcmVzaF9kdXJhdGlvbl9tcyL9BQoVSGVyb1N5c3RlbVNldHRpbmdzRHRvEkAKCmFnZW50X2NsaXMYASADKAsyLC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvEjkKBm1vZGVscxgCIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SQAoObW9kZWxfYnJhbmNoZXMYAyADKAsyKC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxCcmFuY2hEdG8SYgoUY29tcGF0aWJpbGl0eV9tYXRyaXgYBCADKAsyRC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8uQ29tcGF0aWJpbGl0eU1hdHJpeEVudHJ5Ej8KDXRyYWl0X3ByZXNldHMYBSADKAsyKC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvVHJhaXRQcmVzZXREdG8SPQoMc291bF9wcmVzZXRzGAYgAygLMicuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb1NvdWxQcmVzZXREdG8SQgoNbW9kZWxfY2F0YWxvZxgHIAEoCzIrLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxJUChdvcGVuX2NvZGVfbW9kZWxfY2F0YWxvZxgIIAEoCzIzLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nU3RhdHVzRHRvGlIKGENvbXBhdGliaWxpdHlNYXRyaXhFbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29nbGUucHJvdG9idWYuVmFsdWU6AjgBSgQICRAKSgQIChALSgQICxAMUhNvbW5pX3JvdXRlX3NldHRpbmdzUhJvbW5pX3JvdXRlX3J1bnRpbWVSGG9tbmlfcm91dGVfbW9kZWxfY2F0YWxvZzLDBAoNU3lzdGVtU2VydmljZRJ9ChRHZXRDb250YWluZXJTZXR0aW5ncxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVzcG9uc2USdAoRR2V0RGVwbG95bWVudEluZm8SLi5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1JlcXVlc3QaLy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlElYKB0dldFRpcHMSJC5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRUaXBzUmVxdWVzdBolLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFRpcHNSZXNwb25zZRJiCgtHZXRQcm9tb3RlcxIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVxdWVzdBopLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVzcG9uc2USgAEKFUdldEhlcm9TeXN0ZW1TZXR0aW5ncxIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEhlcm9TeXN0ZW1TZXR0aW5nc1JlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_platform_v1_version, file_hagicode_config_v1_magpie]);
+export const file_hagicode_platform_v1_system: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiFoYWdpY29kZS9wbGF0Zm9ybS92MS9zeXN0ZW0ucHJvdG8SFGhhZ2ljb2RlLnBsYXRmb3JtLnYxIh0KG0dldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdCJaChxHZXRDb250YWluZXJTZXR0aW5nc1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbnRhaW5lclNldHRpbmdzRHRvIhoKGEdldERlcGxveW1lbnRJbmZvUmVxdWVzdCJUChlHZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkRlcGxveW1lbnRJbmZvRHRvIjAKDkdldFRpcHNSZXF1ZXN0EhMKBmxvY2FsZRgBIAEoCUgAiAEBQgkKB19sb2NhbGUiSAoPR2V0VGlwc1Jlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlRpcHNSZXNwb25zZUR0byI0ChJHZXRQcm9tb3Rlc1JlcXVlc3QSEwoGbG9jYWxlGAEgASgJSACIAQFCCQoHX2xvY2FsZSJQChNHZXRQcm9tb3Rlc1Jlc3BvbnNlEjkKBnJlc3VsdBgBIAEoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlByb21vdGVzUmVzcG9uc2VEdG8iHgocR2V0SGVyb1N5c3RlbVNldHRpbmdzUmVxdWVzdCJcCh1HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8iXQoUQ29udGFpbmVyU2V0dGluZ3NEdG8SEAoIZGF0YV9kaXIYASABKAkSEgoKbW91bnRfcGF0aBgCIAEoCRIfChdmaXJzdF9ydW5fY2hlY2tfZW5hYmxlZBgDIAEoCCI5CgtUaXBFbnRyeUR0bxIKCgJpZBgBIAEoCRIMCgR0ZXh0GAIgASgJEhAKCGNhdGVnb3J5GAMgASgJIn4KD1RpcHNSZXNwb25zZUR0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRIOCgZsb2NhbGUYAiABKAkSEgoKdXBkYXRlZF9hdBgDIAEoCRIvCgR0aXBzGAQgAygLMiEuaGFnaWNvZGUucGxhdGZvcm0udjEuVGlwRW50cnlEdG8iPQoPUHJvbW90ZUltYWdlRHRvEgsKA3VybBgBIAEoCRINCgV3aWR0aBgCIAEoBRIOCgZoZWlnaHQYAyABKAUiqgEKDlByb21vdGVJdGVtRHRvEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhYKCWN0YV9sYWJlbBgEIAEoCUgAiAEBEgwKBGxpbmsYBSABKAkSNAoFaW1hZ2UYBiABKAsyJS5oYWdpY29kZS5wbGF0Zm9ybS52MS5Qcm9tb3RlSW1hZ2VEdG9CDAoKX2N0YV9sYWJlbCJuChNQcm9tb3Rlc1Jlc3BvbnNlRHRvEg4KBmxvY2FsZRgBIAEoCRISCgp1cGRhdGVkX2F0GAIgASgJEjMKBWl0ZW1zGAMgAygLMiQuaGFnaWNvZGUucGxhdGZvcm0udjEuUHJvbW90ZUl0ZW1EdG8i7gEKD0FnZW50Q2xpSWNvbkR0bxIRCglhdmF0YXJfaWQYASABKAkSMgoOdXBkYXRlZF9hdF91dGMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEloKFHByZXZpZXdfdXJsc19ieV9zaXplGAMgAygLMjwuaGFnaWNvZGUucGxhdGZvcm0udjEuQWdlbnRDbGlJY29uRHRvLlByZXZpZXdVcmxzQnlTaXplRW50cnkaOAoWUHJldmlld1VybHNCeVNpemVFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIpUGChZIZXJvQWdlbnRDbGlTZXR0aW5nRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDgoGZmFtaWx5GAMgASgJEhEKBGljb24YBCABKAlIAIgBARIUCgxzb3VyY2VfbGFiZWwYBSABKAkSFQoNcHJvdmlkZXJfdHlwZRgGIAEoCRISCgpzb3J0X29yZGVyGAcgASgFEhQKDGlzX3JlYWRfb25seRgIIAEoCBJfChJkZWZhdWx0X3BhcmFtZXRlcnMYCSADKAsyQy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSEgoKaXNfZW5hYmxlZBgKIAEoCBIPCgdpc19iZXRhGAsgASgIEhgKEGlzX2NsaV9hdmFpbGFibGUYDCABKAgSGAoLY2xpX3ZlcnNpb24YDSABKAlIAYgBARI6CgtjdXN0b21faWNvbhgOIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkFnZW50Q2xpSWNvbkR0bxIaChJzdXBwb3J0ZWRfZmVhdHVyZXMYDyADKAkSKAobYnVpbHRfaW5fc2tpbGxzX3JlYXNvbl9jb2RlGBAgASgJSAKIAQESJAoXaW1hZ2VfaW5wdXRfcmVhc29uX2NvZGUYESABKAlIA4gBARIkChxtb2RlbF9pbWFnZV9pbnB1dHNfYXZhaWxhYmxlGBIgASgIElAKEm1vZGVsX2ltYWdlX2lucHV0cxgTIAMoCzI0LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCBwoFX2ljb25CDgoMX2NsaV92ZXJzaW9uQh4KHF9idWlsdF9pbl9za2lsbHNfcmVhc29uX2NvZGVCGgoYX2ltYWdlX2lucHV0X3JlYXNvbl9jb2RlIn0KHkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxIQCghwcm92aWRlchgBIAEoCRIQCghtb2RlbF9pZBgCIAEoCRINCgVpbnB1dBgDIAEoCRIYCgtyZWFzb25fY29kZRgEIAEoCUgAiAEBQg4KDF9yZWFzb25fY29kZSJ/ChtIZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SCwoDa2V5GAEgASgJEhMKC2lzX3JlcXVpcmVkGAIgASgIEhQKDGlzX3JlYWRfb25seRgDIAEoCBIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBQg4KDF9kZXNjcmlwdGlvbiKeBQoTSGVyb01vZGVsU2V0dGluZ0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmZhbWlseRgDIAEoCRIUCgxhZ2VudF9jbGlfaWQYBCABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgFIAEoCRIUCgdzdW1tYXJ5GAYgASgJSACIAQESEQoEaWNvbhgHIAEoCUgBiAEBEhQKDHNvdXJjZV9sYWJlbBgIIAEoCRISCgpzb3J0X29yZGVyGAkgASgFEhYKDnN1cHBvcnRzX2ltYWdlGAogASgIEhQKDGlzX3JlYWRfb25seRgLIAEoCBITCgtpc19lZGl0YWJsZRgMIAEoCBIOCgZzb3VyY2UYDSABKAkSGgoSc291cmNlX3RlbXBsYXRlX2lkGA4gASgJEiMKG2NvbXBhdGlibGVfcHJpbWFyeV9mYW1pbGllcxgPIAMoCRJcChJkZWZhdWx0X3BhcmFtZXRlcnMYECADKAsyQC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSTAoRZmllbGRfY29uc3RyYWludHMYESADKAsyMS5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SSwoTbWFncGllX2NhcGFiaWxpdGllcxgSIAEoCzIuLmhhZ2ljb2RlLmNvbmZpZy52MS5NYWdwaWVNb2RlbENhdGFsb2dFbnRyeUR0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3N1bW1hcnlCBwoFX2ljb24iyQIKEkhlcm9Nb2RlbEJyYW5jaER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSFgoOYWdlbnRfY2xpX25hbWUYAiABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgDIAEoCRJHChRzeXN0ZW1fZGVmYXVsdF9pdGVtcxgEIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SPwoMY3VzdG9tX2l0ZW1zGAUgAygLMikuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsU2V0dGluZ0R0bxIcChRtb2RlbF9jYXRhbG9nX3NvdXJjZRgHIAEoCUoECAYQB0oECAgQCVIcdXNlX29tbmlfcm91dGVfbW9kZWxfY2F0YWxvZ1IZb21uaV9yb3V0ZV9jYXRhbG9nX3N0YXR1cyKRAQoRSGVyb1NvdWxQcmVzZXREdG8SCgoCaWQYASABKAkSFgoJbGFiZWxfa2V5GAIgASgJSACIAQESGAoLc3VtbWFyeV9rZXkYAyABKAlIAYgBARIMCgRzb3VsGAQgASgJEhIKCnNvcnRfb3JkZXIYBSABKAVCDAoKX2xhYmVsX2tleUIOCgxfc3VtbWFyeV9rZXkidAoSSGVyb1RyYWl0UHJlc2V0RHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSFAoHc3VtbWFyeRgDIAEoCUgAiAEBEg4KBnByb21wdBgEIAEoCRISCgpzb3J0X29yZGVyGAUgASgFQgoKCF9zdW1tYXJ5ItMBChVNb2RlbENhdGFsb2dTdGF0dXNEdG8SDgoGc291cmNlGAEgASgJEg8KB3ZlcnNpb24YAiABKAkSMAoMcHVibGlzaGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglsb2FkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGlzX3N0YWxlGAUgASgIEhcKCmxhc3RfZXJyb3IYBiABKAlIAIgBAUINCgtfbGFzdF9lcnJvciJhChxPcGVuQ29kZU1vZGVsQ2F0YWxvZ0VudHJ5RHRvEhMKC3Byb3ZpZGVyX2lkGAEgASgJEhAKCG1vZGVsX2lkGAIgASgJEhoKEnF1YWxpZmllZF9tb2RlbF9pZBgDIAEoCSLfAgodT3BlbkNvZGVNb2RlbENhdGFsb2dTdGF0dXNEdG8SQwoHZW50cmllcxgBIAMoCzIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nRW50cnlEdG8SNQoRbGFzdF9hdHRlbXB0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEj4KGmxhc3Rfc3VjY2Vzc2Z1bF9yZWZyZXNoX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghpc19zdGFsZRgEIAEoCBIOCgZzb3VyY2UYBSABKAkSFwoKbGFzdF9lcnJvchgGIAEoCUgAiAEBEiAKE3JlZnJlc2hfZHVyYXRpb25fbXMYByABKAVIAYgBAUINCgtfbGFzdF9lcnJvckIWChRfcmVmcmVzaF9kdXJhdGlvbl9tcyL9BQoVSGVyb1N5c3RlbVNldHRpbmdzRHRvEkAKCmFnZW50X2NsaXMYASADKAsyLC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvEjkKBm1vZGVscxgCIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SQAoObW9kZWxfYnJhbmNoZXMYAyADKAsyKC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxCcmFuY2hEdG8SYgoUY29tcGF0aWJpbGl0eV9tYXRyaXgYBCADKAsyRC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8uQ29tcGF0aWJpbGl0eU1hdHJpeEVudHJ5Ej8KDXRyYWl0X3ByZXNldHMYBSADKAsyKC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvVHJhaXRQcmVzZXREdG8SPQoMc291bF9wcmVzZXRzGAYgAygLMicuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb1NvdWxQcmVzZXREdG8SQgoNbW9kZWxfY2F0YWxvZxgHIAEoCzIrLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxJUChdvcGVuX2NvZGVfbW9kZWxfY2F0YWxvZxgIIAEoCzIzLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nU3RhdHVzRHRvGlIKGENvbXBhdGliaWxpdHlNYXRyaXhFbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29nbGUucHJvdG9idWYuVmFsdWU6AjgBSgQICRAKSgQIChALSgQICxAMUhNvbW5pX3JvdXRlX3NldHRpbmdzUhJvbW5pX3JvdXRlX3J1bnRpbWVSGG9tbmlfcm91dGVfbW9kZWxfY2F0YWxvZzLDBAoNU3lzdGVtU2VydmljZRJ9ChRHZXRDb250YWluZXJTZXR0aW5ncxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVzcG9uc2USdAoRR2V0RGVwbG95bWVudEluZm8SLi5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1JlcXVlc3QaLy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlElYKB0dldFRpcHMSJC5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRUaXBzUmVxdWVzdBolLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFRpcHNSZXNwb25zZRJiCgtHZXRQcm9tb3RlcxIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVxdWVzdBopLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVzcG9uc2USgAEKFUdldEhlcm9TeXN0ZW1TZXR0aW5ncxIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEhlcm9TeXN0ZW1TZXR0aW5nc1JlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM",
+    [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_platform_v1_version, file_hagicode_config_v1_magpie],
+  )
 
 /**
  * @generated from message hagicode.platform.v1.GetContainerSettingsRequest
  */
-export type GetContainerSettingsRequest = Message<"hagicode.platform.v1.GetContainerSettingsRequest"> & {
-};
+export type GetContainerSettingsRequest = Message<"hagicode.platform.v1.GetContainerSettingsRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetContainerSettingsRequest.
  * Use `create(GetContainerSettingsRequestSchema)` to create a new message.
  */
-export const GetContainerSettingsRequestSchema: GenMessage<GetContainerSettingsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 0);
+export const GetContainerSettingsRequestSchema: GenMessage<GetContainerSettingsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 0)
 
 /**
  * @generated from message hagicode.platform.v1.GetContainerSettingsResponse
@@ -38,28 +40,25 @@ export type GetContainerSettingsResponse = Message<"hagicode.platform.v1.GetCont
   /**
    * @generated from field: hagicode.platform.v1.ContainerSettingsDto result = 1;
    */
-  result?: ContainerSettingsDto | undefined;
-};
+  result?: ContainerSettingsDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetContainerSettingsResponse.
  * Use `create(GetContainerSettingsResponseSchema)` to create a new message.
  */
-export const GetContainerSettingsResponseSchema: GenMessage<GetContainerSettingsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 1);
+export const GetContainerSettingsResponseSchema: GenMessage<GetContainerSettingsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 1)
 
 /**
  * @generated from message hagicode.platform.v1.GetDeploymentInfoRequest
  */
-export type GetDeploymentInfoRequest = Message<"hagicode.platform.v1.GetDeploymentInfoRequest"> & {
-};
+export type GetDeploymentInfoRequest = Message<"hagicode.platform.v1.GetDeploymentInfoRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetDeploymentInfoRequest.
  * Use `create(GetDeploymentInfoRequestSchema)` to create a new message.
  */
-export const GetDeploymentInfoRequestSchema: GenMessage<GetDeploymentInfoRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 2);
+export const GetDeploymentInfoRequestSchema: GenMessage<GetDeploymentInfoRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 2)
 
 /**
  * @generated from message hagicode.platform.v1.GetDeploymentInfoResponse
@@ -68,15 +67,14 @@ export type GetDeploymentInfoResponse = Message<"hagicode.platform.v1.GetDeploym
   /**
    * @generated from field: hagicode.platform.v1.DeploymentInfoDto result = 1;
    */
-  result?: DeploymentInfoDto | undefined;
-};
+  result?: DeploymentInfoDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetDeploymentInfoResponse.
  * Use `create(GetDeploymentInfoResponseSchema)` to create a new message.
  */
-export const GetDeploymentInfoResponseSchema: GenMessage<GetDeploymentInfoResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 3);
+export const GetDeploymentInfoResponseSchema: GenMessage<GetDeploymentInfoResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 3)
 
 /**
  * @generated from message hagicode.platform.v1.GetTipsRequest
@@ -85,15 +83,14 @@ export type GetTipsRequest = Message<"hagicode.platform.v1.GetTipsRequest"> & {
   /**
    * @generated from field: optional string locale = 1;
    */
-  locale?: string | undefined;
-};
+  locale?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetTipsRequest.
  * Use `create(GetTipsRequestSchema)` to create a new message.
  */
-export const GetTipsRequestSchema: GenMessage<GetTipsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 4);
+export const GetTipsRequestSchema: GenMessage<GetTipsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 4)
 
 /**
  * @generated from message hagicode.platform.v1.GetTipsResponse
@@ -102,15 +99,14 @@ export type GetTipsResponse = Message<"hagicode.platform.v1.GetTipsResponse"> & 
   /**
    * @generated from field: hagicode.platform.v1.TipsResponseDto result = 1;
    */
-  result?: TipsResponseDto | undefined;
-};
+  result?: TipsResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetTipsResponse.
  * Use `create(GetTipsResponseSchema)` to create a new message.
  */
-export const GetTipsResponseSchema: GenMessage<GetTipsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 5);
+export const GetTipsResponseSchema: GenMessage<GetTipsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 5)
 
 /**
  * @generated from message hagicode.platform.v1.GetPromotesRequest
@@ -119,15 +115,14 @@ export type GetPromotesRequest = Message<"hagicode.platform.v1.GetPromotesReques
   /**
    * @generated from field: optional string locale = 1;
    */
-  locale?: string | undefined;
-};
+  locale?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetPromotesRequest.
  * Use `create(GetPromotesRequestSchema)` to create a new message.
  */
-export const GetPromotesRequestSchema: GenMessage<GetPromotesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 6);
+export const GetPromotesRequestSchema: GenMessage<GetPromotesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 6)
 
 /**
  * @generated from message hagicode.platform.v1.GetPromotesResponse
@@ -136,28 +131,25 @@ export type GetPromotesResponse = Message<"hagicode.platform.v1.GetPromotesRespo
   /**
    * @generated from field: hagicode.platform.v1.PromotesResponseDto result = 1;
    */
-  result?: PromotesResponseDto | undefined;
-};
+  result?: PromotesResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetPromotesResponse.
  * Use `create(GetPromotesResponseSchema)` to create a new message.
  */
-export const GetPromotesResponseSchema: GenMessage<GetPromotesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 7);
+export const GetPromotesResponseSchema: GenMessage<GetPromotesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 7)
 
 /**
  * @generated from message hagicode.platform.v1.GetHeroSystemSettingsRequest
  */
-export type GetHeroSystemSettingsRequest = Message<"hagicode.platform.v1.GetHeroSystemSettingsRequest"> & {
-};
+export type GetHeroSystemSettingsRequest = Message<"hagicode.platform.v1.GetHeroSystemSettingsRequest"> & {}
 
 /**
  * Describes the message hagicode.platform.v1.GetHeroSystemSettingsRequest.
  * Use `create(GetHeroSystemSettingsRequestSchema)` to create a new message.
  */
-export const GetHeroSystemSettingsRequestSchema: GenMessage<GetHeroSystemSettingsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 8);
+export const GetHeroSystemSettingsRequestSchema: GenMessage<GetHeroSystemSettingsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 8)
 
 /**
  * @generated from message hagicode.platform.v1.GetHeroSystemSettingsResponse
@@ -166,15 +158,14 @@ export type GetHeroSystemSettingsResponse = Message<"hagicode.platform.v1.GetHer
   /**
    * @generated from field: hagicode.platform.v1.HeroSystemSettingsDto result = 1;
    */
-  result?: HeroSystemSettingsDto | undefined;
-};
+  result?: HeroSystemSettingsDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.GetHeroSystemSettingsResponse.
  * Use `create(GetHeroSystemSettingsResponseSchema)` to create a new message.
  */
-export const GetHeroSystemSettingsResponseSchema: GenMessage<GetHeroSystemSettingsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 9);
+export const GetHeroSystemSettingsResponseSchema: GenMessage<GetHeroSystemSettingsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 9)
 
 /**
  * @generated from message hagicode.platform.v1.ContainerSettingsDto
@@ -183,25 +174,24 @@ export type ContainerSettingsDto = Message<"hagicode.platform.v1.ContainerSettin
   /**
    * @generated from field: string data_dir = 1;
    */
-  dataDir: string;
+  dataDir: string
 
   /**
    * @generated from field: string mount_path = 2;
    */
-  mountPath: string;
+  mountPath: string
 
   /**
    * @generated from field: bool first_run_check_enabled = 3;
    */
-  firstRunCheckEnabled: boolean;
-};
+  firstRunCheckEnabled: boolean
+}
 
 /**
  * Describes the message hagicode.platform.v1.ContainerSettingsDto.
  * Use `create(ContainerSettingsDtoSchema)` to create a new message.
  */
-export const ContainerSettingsDtoSchema: GenMessage<ContainerSettingsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 10);
+export const ContainerSettingsDtoSchema: GenMessage<ContainerSettingsDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 10)
 
 /**
  * @generated from message hagicode.platform.v1.TipEntryDto
@@ -210,25 +200,24 @@ export type TipEntryDto = Message<"hagicode.platform.v1.TipEntryDto"> & {
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string text = 2;
    */
-  text: string;
+  text: string
 
   /**
    * @generated from field: string category = 3;
    */
-  category: string;
-};
+  category: string
+}
 
 /**
  * Describes the message hagicode.platform.v1.TipEntryDto.
  * Use `create(TipEntryDtoSchema)` to create a new message.
  */
-export const TipEntryDtoSchema: GenMessage<TipEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 11);
+export const TipEntryDtoSchema: GenMessage<TipEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 11)
 
 /**
  * @generated from message hagicode.platform.v1.TipsResponseDto
@@ -237,30 +226,29 @@ export type TipsResponseDto = Message<"hagicode.platform.v1.TipsResponseDto"> & 
   /**
    * @generated from field: string schema_version = 1;
    */
-  schemaVersion: string;
+  schemaVersion: string
 
   /**
    * @generated from field: string locale = 2;
    */
-  locale: string;
+  locale: string
 
   /**
    * @generated from field: string updated_at = 3;
    */
-  updatedAt: string;
+  updatedAt: string
 
   /**
    * @generated from field: repeated hagicode.platform.v1.TipEntryDto tips = 4;
    */
-  tips: TipEntryDto[];
-};
+  tips: TipEntryDto[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.TipsResponseDto.
  * Use `create(TipsResponseDtoSchema)` to create a new message.
  */
-export const TipsResponseDtoSchema: GenMessage<TipsResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 12);
+export const TipsResponseDtoSchema: GenMessage<TipsResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 12)
 
 /**
  * @generated from message hagicode.platform.v1.PromoteImageDto
@@ -269,25 +257,24 @@ export type PromoteImageDto = Message<"hagicode.platform.v1.PromoteImageDto"> & 
   /**
    * @generated from field: string url = 1;
    */
-  url: string;
+  url: string
 
   /**
    * @generated from field: int32 width = 2;
    */
-  width: number;
+  width: number
 
   /**
    * @generated from field: int32 height = 3;
    */
-  height: number;
-};
+  height: number
+}
 
 /**
  * Describes the message hagicode.platform.v1.PromoteImageDto.
  * Use `create(PromoteImageDtoSchema)` to create a new message.
  */
-export const PromoteImageDtoSchema: GenMessage<PromoteImageDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 13);
+export const PromoteImageDtoSchema: GenMessage<PromoteImageDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 13)
 
 /**
  * @generated from message hagicode.platform.v1.PromoteItemDto
@@ -296,40 +283,39 @@ export type PromoteItemDto = Message<"hagicode.platform.v1.PromoteItemDto"> & {
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string title = 2;
    */
-  title: string;
+  title: string
 
   /**
    * @generated from field: string description = 3;
    */
-  description: string;
+  description: string
 
   /**
    * @generated from field: optional string cta_label = 4;
    */
-  ctaLabel?: string | undefined;
+  ctaLabel?: string | undefined
 
   /**
    * @generated from field: string link = 5;
    */
-  link: string;
+  link: string
 
   /**
    * @generated from field: hagicode.platform.v1.PromoteImageDto image = 6;
    */
-  image?: PromoteImageDto | undefined;
-};
+  image?: PromoteImageDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.PromoteItemDto.
  * Use `create(PromoteItemDtoSchema)` to create a new message.
  */
-export const PromoteItemDtoSchema: GenMessage<PromoteItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 14);
+export const PromoteItemDtoSchema: GenMessage<PromoteItemDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 14)
 
 /**
  * @generated from message hagicode.platform.v1.PromotesResponseDto
@@ -338,25 +324,24 @@ export type PromotesResponseDto = Message<"hagicode.platform.v1.PromotesResponse
   /**
    * @generated from field: string locale = 1;
    */
-  locale: string;
+  locale: string
 
   /**
    * @generated from field: string updated_at = 2;
    */
-  updatedAt: string;
+  updatedAt: string
 
   /**
    * @generated from field: repeated hagicode.platform.v1.PromoteItemDto items = 3;
    */
-  items: PromoteItemDto[];
-};
+  items: PromoteItemDto[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.PromotesResponseDto.
  * Use `create(PromotesResponseDtoSchema)` to create a new message.
  */
-export const PromotesResponseDtoSchema: GenMessage<PromotesResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 15);
+export const PromotesResponseDtoSchema: GenMessage<PromotesResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 15)
 
 /**
  * @generated from message hagicode.platform.v1.AgentCliIconDto
@@ -365,25 +350,24 @@ export type AgentCliIconDto = Message<"hagicode.platform.v1.AgentCliIconDto"> & 
   /**
    * @generated from field: string avatar_id = 1;
    */
-  avatarId: string;
+  avatarId: string
 
   /**
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 2;
    */
-  updatedAtUtc?: Timestamp | undefined;
+  updatedAtUtc?: Timestamp | undefined
 
   /**
    * @generated from field: map<string, string> preview_urls_by_size = 3;
    */
-  previewUrlsBySize: { [key: string]: string };
-};
+  previewUrlsBySize: { [key: string]: string }
+}
 
 /**
  * Describes the message hagicode.platform.v1.AgentCliIconDto.
  * Use `create(AgentCliIconDtoSchema)` to create a new message.
  */
-export const AgentCliIconDtoSchema: GenMessage<AgentCliIconDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 16);
+export const AgentCliIconDtoSchema: GenMessage<AgentCliIconDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 16)
 
 /**
  * @generated from message hagicode.platform.v1.HeroAgentCliSettingDto
@@ -392,105 +376,104 @@ export type HeroAgentCliSettingDto = Message<"hagicode.platform.v1.HeroAgentCliS
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string family = 3;
    */
-  family: string;
+  family: string
 
   /**
    * @generated from field: optional string icon = 4;
    */
-  icon?: string | undefined;
+  icon?: string | undefined
 
   /**
    * @generated from field: string source_label = 5;
    */
-  sourceLabel: string;
+  sourceLabel: string
 
   /**
    * @generated from field: string provider_type = 6;
    */
-  providerType: string;
+  providerType: string
 
   /**
    * @generated from field: int32 sort_order = 7;
    */
-  sortOrder: number;
+  sortOrder: number
 
   /**
    * @generated from field: bool is_read_only = 8;
    */
-  isReadOnly: boolean;
+  isReadOnly: boolean
 
   /**
    * @generated from field: map<string, string> default_parameters = 9;
    */
-  defaultParameters: { [key: string]: string };
+  defaultParameters: { [key: string]: string }
 
   /**
    * @generated from field: bool is_enabled = 10;
    */
-  isEnabled: boolean;
+  isEnabled: boolean
 
   /**
    * @generated from field: bool is_beta = 11;
    */
-  isBeta: boolean;
+  isBeta: boolean
 
   /**
    * @generated from field: bool is_cli_available = 12;
    */
-  isCliAvailable: boolean;
+  isCliAvailable: boolean
 
   /**
    * @generated from field: optional string cli_version = 13;
    */
-  cliVersion?: string | undefined;
+  cliVersion?: string | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.AgentCliIconDto custom_icon = 14;
    */
-  customIcon?: AgentCliIconDto | undefined;
+  customIcon?: AgentCliIconDto | undefined
 
   /**
    * @generated from field: repeated string supported_features = 15;
    */
-  supportedFeatures: string[];
+  supportedFeatures: string[]
 
   /**
    * @generated from field: optional string built_in_skills_reason_code = 16;
    */
-  builtInSkillsReasonCode?: string | undefined;
+  builtInSkillsReasonCode?: string | undefined
 
   /**
    * @generated from field: optional string image_input_reason_code = 17;
    */
-  imageInputReasonCode?: string | undefined;
+  imageInputReasonCode?: string | undefined
 
   /**
    * @generated from field: bool model_image_inputs_available = 18;
    */
-  modelImageInputsAvailable: boolean;
+  modelImageInputsAvailable: boolean
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroAgentCliModelImageInputDto model_image_inputs = 19;
    */
-  modelImageInputs: HeroAgentCliModelImageInputDto[];
-};
+  modelImageInputs: HeroAgentCliModelImageInputDto[]
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroAgentCliSettingDto.
  * Use `create(HeroAgentCliSettingDtoSchema)` to create a new message.
  */
-export const HeroAgentCliSettingDtoSchema: GenMessage<HeroAgentCliSettingDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 17);
+export const HeroAgentCliSettingDtoSchema: GenMessage<HeroAgentCliSettingDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 17)
 
 /**
  * The image input of one model in the user's Pi model configuration. Clients treat a model that is not listed as unknown.
@@ -501,30 +484,29 @@ export type HeroAgentCliModelImageInputDto = Message<"hagicode.platform.v1.HeroA
   /**
    * @generated from field: string provider = 1;
    */
-  provider: string;
+  provider: string
 
   /**
    * @generated from field: string model_id = 2;
    */
-  modelId: string;
+  modelId: string
 
   /**
    * @generated from field: string input = 3;
    */
-  input: string;
+  input: string
 
   /**
    * @generated from field: optional string reason_code = 4;
    */
-  reasonCode?: string | undefined;
-};
+  reasonCode?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroAgentCliModelImageInputDto.
  * Use `create(HeroAgentCliModelImageInputDtoSchema)` to create a new message.
  */
-export const HeroAgentCliModelImageInputDtoSchema: GenMessage<HeroAgentCliModelImageInputDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 18);
+export const HeroAgentCliModelImageInputDtoSchema: GenMessage<HeroAgentCliModelImageInputDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 18)
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelFieldConstraintDto
@@ -533,30 +515,29 @@ export type HeroModelFieldConstraintDto = Message<"hagicode.platform.v1.HeroMode
   /**
    * @generated from field: string key = 1;
    */
-  key: string;
+  key: string
 
   /**
    * @generated from field: bool is_required = 2;
    */
-  isRequired: boolean;
+  isRequired: boolean
 
   /**
    * @generated from field: bool is_read_only = 3;
    */
-  isReadOnly: boolean;
+  isReadOnly: boolean
 
   /**
    * @generated from field: optional string description = 4;
    */
-  description?: string | undefined;
-};
+  description?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroModelFieldConstraintDto.
  * Use `create(HeroModelFieldConstraintDtoSchema)` to create a new message.
  */
-export const HeroModelFieldConstraintDtoSchema: GenMessage<HeroModelFieldConstraintDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 19);
+export const HeroModelFieldConstraintDtoSchema: GenMessage<HeroModelFieldConstraintDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 19)
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelSettingDto
@@ -565,100 +546,99 @@ export type HeroModelSettingDto = Message<"hagicode.platform.v1.HeroModelSetting
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: string family = 3;
    */
-  family: string;
+  family: string
 
   /**
    * @generated from field: string agent_cli_id = 4;
    */
-  agentCliId: string;
+  agentCliId: string
 
   /**
    * @generated from field: string agent_cli_family = 5;
    */
-  agentCliFamily: string;
+  agentCliFamily: string
 
   /**
    * @generated from field: optional string summary = 6;
    */
-  summary?: string | undefined;
+  summary?: string | undefined
 
   /**
    * @generated from field: optional string icon = 7;
    */
-  icon?: string | undefined;
+  icon?: string | undefined
 
   /**
    * @generated from field: string source_label = 8;
    */
-  sourceLabel: string;
+  sourceLabel: string
 
   /**
    * @generated from field: int32 sort_order = 9;
    */
-  sortOrder: number;
+  sortOrder: number
 
   /**
    * @generated from field: bool supports_image = 10;
    */
-  supportsImage: boolean;
+  supportsImage: boolean
 
   /**
    * @generated from field: bool is_read_only = 11;
    */
-  isReadOnly: boolean;
+  isReadOnly: boolean
 
   /**
    * @generated from field: bool is_editable = 12;
    */
-  isEditable: boolean;
+  isEditable: boolean
 
   /**
    * @generated from field: string source = 13;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string source_template_id = 14;
    */
-  sourceTemplateId: string;
+  sourceTemplateId: string
 
   /**
    * @generated from field: repeated string compatible_primary_families = 15;
    */
-  compatiblePrimaryFamilies: string[];
+  compatiblePrimaryFamilies: string[]
 
   /**
    * @generated from field: map<string, string> default_parameters = 16;
    */
-  defaultParameters: { [key: string]: string };
+  defaultParameters: { [key: string]: string }
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroModelFieldConstraintDto field_constraints = 17;
    */
-  fieldConstraints: HeroModelFieldConstraintDto[];
+  fieldConstraints: HeroModelFieldConstraintDto[]
 
   /**
    * @generated from field: hagicode.config.v1.MagpieModelCatalogEntryDto magpie_capabilities = 18;
    */
-  magpieCapabilities?: MagpieModelCatalogEntryDto | undefined;
-};
+  magpieCapabilities?: MagpieModelCatalogEntryDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroModelSettingDto.
  * Use `create(HeroModelSettingDtoSchema)` to create a new message.
  */
-export const HeroModelSettingDtoSchema: GenMessage<HeroModelSettingDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 20);
+export const HeroModelSettingDtoSchema: GenMessage<HeroModelSettingDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 20)
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelBranchDto
@@ -667,40 +647,39 @@ export type HeroModelBranchDto = Message<"hagicode.platform.v1.HeroModelBranchDt
   /**
    * @generated from field: string agent_cli_id = 1;
    */
-  agentCliId: string;
+  agentCliId: string
 
   /**
    * @generated from field: string agent_cli_name = 2;
    */
-  agentCliName: string;
+  agentCliName: string
 
   /**
    * @generated from field: string agent_cli_family = 3;
    */
-  agentCliFamily: string;
+  agentCliFamily: string
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroModelSettingDto system_default_items = 4;
    */
-  systemDefaultItems: HeroModelSettingDto[];
+  systemDefaultItems: HeroModelSettingDto[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroModelSettingDto custom_items = 5;
    */
-  customItems: HeroModelSettingDto[];
+  customItems: HeroModelSettingDto[]
 
   /**
    * @generated from field: string model_catalog_source = 7;
    */
-  modelCatalogSource: string;
-};
+  modelCatalogSource: string
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroModelBranchDto.
  * Use `create(HeroModelBranchDtoSchema)` to create a new message.
  */
-export const HeroModelBranchDtoSchema: GenMessage<HeroModelBranchDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 21);
+export const HeroModelBranchDtoSchema: GenMessage<HeroModelBranchDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 21)
 
 /**
  * @generated from message hagicode.platform.v1.HeroSoulPresetDto
@@ -709,35 +688,34 @@ export type HeroSoulPresetDto = Message<"hagicode.platform.v1.HeroSoulPresetDto"
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: optional string label_key = 2;
    */
-  labelKey?: string | undefined;
+  labelKey?: string | undefined
 
   /**
    * @generated from field: optional string summary_key = 3;
    */
-  summaryKey?: string | undefined;
+  summaryKey?: string | undefined
 
   /**
    * @generated from field: string soul = 4;
    */
-  soul: string;
+  soul: string
 
   /**
    * @generated from field: int32 sort_order = 5;
    */
-  sortOrder: number;
-};
+  sortOrder: number
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroSoulPresetDto.
  * Use `create(HeroSoulPresetDtoSchema)` to create a new message.
  */
-export const HeroSoulPresetDtoSchema: GenMessage<HeroSoulPresetDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 22);
+export const HeroSoulPresetDtoSchema: GenMessage<HeroSoulPresetDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 22)
 
 /**
  * @generated from message hagicode.platform.v1.HeroTraitPresetDto
@@ -746,35 +724,34 @@ export type HeroTraitPresetDto = Message<"hagicode.platform.v1.HeroTraitPresetDt
   /**
    * @generated from field: string id = 1;
    */
-  id: string;
+  id: string
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: optional string summary = 3;
    */
-  summary?: string | undefined;
+  summary?: string | undefined
 
   /**
    * @generated from field: string prompt = 4;
    */
-  prompt: string;
+  prompt: string
 
   /**
    * @generated from field: int32 sort_order = 5;
    */
-  sortOrder: number;
-};
+  sortOrder: number
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroTraitPresetDto.
  * Use `create(HeroTraitPresetDtoSchema)` to create a new message.
  */
-export const HeroTraitPresetDtoSchema: GenMessage<HeroTraitPresetDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 23);
+export const HeroTraitPresetDtoSchema: GenMessage<HeroTraitPresetDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 23)
 
 /**
  * @generated from message hagicode.platform.v1.ModelCatalogStatusDto
@@ -783,40 +760,39 @@ export type ModelCatalogStatusDto = Message<"hagicode.platform.v1.ModelCatalogSt
   /**
    * @generated from field: string source = 1;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: string version = 2;
    */
-  version: string;
+  version: string
 
   /**
    * @generated from field: google.protobuf.Timestamp published_at = 3;
    */
-  publishedAt?: Timestamp | undefined;
+  publishedAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp loaded_at = 4;
    */
-  loadedAt?: Timestamp | undefined;
+  loadedAt?: Timestamp | undefined
 
   /**
    * @generated from field: bool is_stale = 5;
    */
-  isStale: boolean;
+  isStale: boolean
 
   /**
    * @generated from field: optional string last_error = 6;
    */
-  lastError?: string | undefined;
-};
+  lastError?: string | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.ModelCatalogStatusDto.
  * Use `create(ModelCatalogStatusDtoSchema)` to create a new message.
  */
-export const ModelCatalogStatusDtoSchema: GenMessage<ModelCatalogStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 24);
+export const ModelCatalogStatusDtoSchema: GenMessage<ModelCatalogStatusDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 24)
 
 /**
  * @generated from message hagicode.platform.v1.OpenCodeModelCatalogEntryDto
@@ -825,25 +801,24 @@ export type OpenCodeModelCatalogEntryDto = Message<"hagicode.platform.v1.OpenCod
   /**
    * @generated from field: string provider_id = 1;
    */
-  providerId: string;
+  providerId: string
 
   /**
    * @generated from field: string model_id = 2;
    */
-  modelId: string;
+  modelId: string
 
   /**
    * @generated from field: string qualified_model_id = 3;
    */
-  qualifiedModelId: string;
-};
+  qualifiedModelId: string
+}
 
 /**
  * Describes the message hagicode.platform.v1.OpenCodeModelCatalogEntryDto.
  * Use `create(OpenCodeModelCatalogEntryDtoSchema)` to create a new message.
  */
-export const OpenCodeModelCatalogEntryDtoSchema: GenMessage<OpenCodeModelCatalogEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 25);
+export const OpenCodeModelCatalogEntryDtoSchema: GenMessage<OpenCodeModelCatalogEntryDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 25)
 
 /**
  * @generated from message hagicode.platform.v1.OpenCodeModelCatalogStatusDto
@@ -852,45 +827,44 @@ export type OpenCodeModelCatalogStatusDto = Message<"hagicode.platform.v1.OpenCo
   /**
    * @generated from field: repeated hagicode.platform.v1.OpenCodeModelCatalogEntryDto entries = 1;
    */
-  entries: OpenCodeModelCatalogEntryDto[];
+  entries: OpenCodeModelCatalogEntryDto[]
 
   /**
    * @generated from field: google.protobuf.Timestamp last_attempted_at = 2;
    */
-  lastAttemptedAt?: Timestamp | undefined;
+  lastAttemptedAt?: Timestamp | undefined
 
   /**
    * @generated from field: google.protobuf.Timestamp last_successful_refresh_at = 3;
    */
-  lastSuccessfulRefreshAt?: Timestamp | undefined;
+  lastSuccessfulRefreshAt?: Timestamp | undefined
 
   /**
    * @generated from field: bool is_stale = 4;
    */
-  isStale: boolean;
+  isStale: boolean
 
   /**
    * @generated from field: string source = 5;
    */
-  source: string;
+  source: string
 
   /**
    * @generated from field: optional string last_error = 6;
    */
-  lastError?: string | undefined;
+  lastError?: string | undefined
 
   /**
    * @generated from field: optional int32 refresh_duration_ms = 7;
    */
-  refreshDurationMs?: number | undefined;
-};
+  refreshDurationMs?: number | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.OpenCodeModelCatalogStatusDto.
  * Use `create(OpenCodeModelCatalogStatusDtoSchema)` to create a new message.
  */
-export const OpenCodeModelCatalogStatusDtoSchema: GenMessage<OpenCodeModelCatalogStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 26);
+export const OpenCodeModelCatalogStatusDtoSchema: GenMessage<OpenCodeModelCatalogStatusDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 26)
 
 /**
  * @generated from message hagicode.platform.v1.HeroSystemSettingsDto
@@ -899,50 +873,49 @@ export type HeroSystemSettingsDto = Message<"hagicode.platform.v1.HeroSystemSett
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroAgentCliSettingDto agent_clis = 1;
    */
-  agentClis: HeroAgentCliSettingDto[];
+  agentClis: HeroAgentCliSettingDto[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroModelSettingDto models = 2;
    */
-  models: HeroModelSettingDto[];
+  models: HeroModelSettingDto[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroModelBranchDto model_branches = 3;
    */
-  modelBranches: HeroModelBranchDto[];
+  modelBranches: HeroModelBranchDto[]
 
   /**
    * @generated from field: map<string, google.protobuf.Value> compatibility_matrix = 4;
    */
-  compatibilityMatrix: { [key: string]: Value };
+  compatibilityMatrix: { [key: string]: Value }
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroTraitPresetDto trait_presets = 5;
    */
-  traitPresets: HeroTraitPresetDto[];
+  traitPresets: HeroTraitPresetDto[]
 
   /**
    * @generated from field: repeated hagicode.platform.v1.HeroSoulPresetDto soul_presets = 6;
    */
-  soulPresets: HeroSoulPresetDto[];
+  soulPresets: HeroSoulPresetDto[]
 
   /**
    * @generated from field: hagicode.platform.v1.ModelCatalogStatusDto model_catalog = 7;
    */
-  modelCatalog?: ModelCatalogStatusDto | undefined;
+  modelCatalog?: ModelCatalogStatusDto | undefined
 
   /**
    * @generated from field: hagicode.platform.v1.OpenCodeModelCatalogStatusDto open_code_model_catalog = 8;
    */
-  openCodeModelCatalog?: OpenCodeModelCatalogStatusDto | undefined;
-};
+  openCodeModelCatalog?: OpenCodeModelCatalogStatusDto | undefined
+}
 
 /**
  * Describes the message hagicode.platform.v1.HeroSystemSettingsDto.
  * Use `create(HeroSystemSettingsDtoSchema)` to create a new message.
  */
-export const HeroSystemSettingsDtoSchema: GenMessage<HeroSystemSettingsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 27);
+export const HeroSystemSettingsDtoSchema: GenMessage<HeroSystemSettingsDto> = /*@__PURE__*/ messageDesc(file_hagicode_platform_v1_system, 27)
 
 /**
  * @generated from service hagicode.platform.v1.SystemService
@@ -954,50 +927,48 @@ export const SystemService: GenService<{
    * @generated from rpc hagicode.platform.v1.SystemService.GetContainerSettings
    */
   getContainerSettings: {
-    methodKind: "unary";
-    input: typeof GetContainerSettingsRequestSchema;
-    output: typeof GetContainerSettingsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetContainerSettingsRequestSchema
+    output: typeof GetContainerSettingsResponseSchema
+  }
   /**
    * Deployment information.
    *
    * @generated from rpc hagicode.platform.v1.SystemService.GetDeploymentInfo
    */
   getDeploymentInfo: {
-    methodKind: "unary";
-    input: typeof GetDeploymentInfoRequestSchema;
-    output: typeof GetDeploymentInfoResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetDeploymentInfoRequestSchema
+    output: typeof GetDeploymentInfoResponseSchema
+  }
   /**
    * Tips for a locale (zh-CN when omitted).
    *
    * @generated from rpc hagicode.platform.v1.SystemService.GetTips
    */
   getTips: {
-    methodKind: "unary";
-    input: typeof GetTipsRequestSchema;
-    output: typeof GetTipsResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetTipsRequestSchema
+    output: typeof GetTipsResponseSchema
+  }
   /**
    * Promotions for a locale (zh-CN when omitted).
    *
    * @generated from rpc hagicode.platform.v1.SystemService.GetPromotes
    */
   getPromotes: {
-    methodKind: "unary";
-    input: typeof GetPromotesRequestSchema;
-    output: typeof GetPromotesResponseSchema;
-  },
+    methodKind: "unary"
+    input: typeof GetPromotesRequestSchema
+    output: typeof GetPromotesResponseSchema
+  }
   /**
    * Hero system settings (agent CLIs, models, presets).
    *
    * @generated from rpc hagicode.platform.v1.SystemService.GetHeroSystemSettings
    */
   getHeroSystemSettings: {
-    methodKind: "unary";
-    input: typeof GetHeroSystemSettingsRequestSchema;
-    output: typeof GetHeroSystemSettingsResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_platform_v1_system, 0);
-
+    methodKind: "unary"
+    input: typeof GetHeroSystemSettingsRequestSchema
+    output: typeof GetHeroSystemSettingsResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_platform_v1_system, 0)

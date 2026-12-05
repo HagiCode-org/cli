@@ -2,17 +2,21 @@
 // @generated from file hagicode/project/v1/openspec.proto (package hagicode.project.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
-import type { Timestamp } from "@bufbuild/protobuf/wkt";
-import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt";
-import type { Message } from "@bufbuild/protobuf";
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
+import type { Timestamp } from "@bufbuild/protobuf/wkt"
+import { file_google_protobuf_timestamp } from "@bufbuild/protobuf/wkt"
+import type { Message } from "@bufbuild/protobuf"
 
 /**
  * Describes the file hagicode/project/v1/openspec.proto.
  */
-export const file_hagicode_project_v1_openspec: GenFile = /*@__PURE__*/
-  fileDesc("CiJoYWdpY29kZS9wcm9qZWN0L3YxL29wZW5zcGVjLnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIooBChpMaXN0T3BlblNwZWNDaGFuZ2VzUmVxdWVzdBIXCgpwcm9qZWN0X2lkGAEgASgJSACIAQESGQoMcHJvamVjdF9wYXRoGAIgASgJSAGIAQESGAoQaW5jbHVkZV9hcmNoaXZlZBgDIAEoCEINCgtfcHJvamVjdF9pZEIPCg1fcHJvamVjdF9wYXRoImIKG0xpc3RPcGVuU3BlY0NoYW5nZXNSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5wcm9qZWN0LnYxLk9wZW5TcGVjQ2hhbmdlc0xpc3RSZXNwb25zZUR0byKUAQoXT3BlblNwZWNDaGFuZ2VGb2xkZXJEdG8SDAoEbmFtZRgBIAEoCRIuCgpjcmVhdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgtpc19hcmNoaXZlZBgDIAEoCBIXCgpmaWxlX2NvdW50GAQgASgFSACIAQFCDQoLX2ZpbGVfY291bnQiXwoeT3BlblNwZWNDaGFuZ2VzTGlzdFJlc3BvbnNlRHRvEj0KB2ZvbGRlcnMYASADKAsyLC5oYWdpY29kZS5wcm9qZWN0LnYxLk9wZW5TcGVjQ2hhbmdlRm9sZGVyRHRvMosBCg9PcGVuU3BlY1NlcnZpY2USeAoTTGlzdE9wZW5TcGVjQ2hhbmdlcxIvLmhhZ2ljb2RlLnByb2plY3QudjEuTGlzdE9wZW5TcGVjQ2hhbmdlc1JlcXVlc3QaMC5oYWdpY29kZS5wcm9qZWN0LnYxLkxpc3RPcGVuU3BlY0NoYW5nZXNSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+export const file_hagicode_project_v1_openspec: GenFile =
+  /*@__PURE__*/
+  fileDesc(
+    "CiJoYWdpY29kZS9wcm9qZWN0L3YxL29wZW5zcGVjLnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIooBChpMaXN0T3BlblNwZWNDaGFuZ2VzUmVxdWVzdBIXCgpwcm9qZWN0X2lkGAEgASgJSACIAQESGQoMcHJvamVjdF9wYXRoGAIgASgJSAGIAQESGAoQaW5jbHVkZV9hcmNoaXZlZBgDIAEoCEINCgtfcHJvamVjdF9pZEIPCg1fcHJvamVjdF9wYXRoImIKG0xpc3RPcGVuU3BlY0NoYW5nZXNSZXNwb25zZRJDCgZyZXN1bHQYASABKAsyMy5oYWdpY29kZS5wcm9qZWN0LnYxLk9wZW5TcGVjQ2hhbmdlc0xpc3RSZXNwb25zZUR0byKUAQoXT3BlblNwZWNDaGFuZ2VGb2xkZXJEdG8SDAoEbmFtZRgBIAEoCRIuCgpjcmVhdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBITCgtpc19hcmNoaXZlZBgDIAEoCBIXCgpmaWxlX2NvdW50GAQgASgFSACIAQFCDQoLX2ZpbGVfY291bnQiXwoeT3BlblNwZWNDaGFuZ2VzTGlzdFJlc3BvbnNlRHRvEj0KB2ZvbGRlcnMYASADKAsyLC5oYWdpY29kZS5wcm9qZWN0LnYxLk9wZW5TcGVjQ2hhbmdlRm9sZGVyRHRvMosBCg9PcGVuU3BlY1NlcnZpY2USeAoTTGlzdE9wZW5TcGVjQ2hhbmdlcxIvLmhhZ2ljb2RlLnByb2plY3QudjEuTGlzdE9wZW5TcGVjQ2hhbmdlc1JlcXVlc3QaMC5oYWdpY29kZS5wcm9qZWN0LnYxLkxpc3RPcGVuU3BlY0NoYW5nZXNSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw",
+    [file_google_protobuf_timestamp],
+  )
 
 /**
  * @generated from message hagicode.project.v1.ListOpenSpecChangesRequest
@@ -21,25 +25,24 @@ export type ListOpenSpecChangesRequest = Message<"hagicode.project.v1.ListOpenSp
   /**
    * @generated from field: optional string project_id = 1;
    */
-  projectId?: string | undefined;
+  projectId?: string | undefined
 
   /**
    * @generated from field: optional string project_path = 2;
    */
-  projectPath?: string | undefined;
+  projectPath?: string | undefined
 
   /**
    * @generated from field: bool include_archived = 3;
    */
-  includeArchived: boolean;
-};
+  includeArchived: boolean
+}
 
 /**
  * Describes the message hagicode.project.v1.ListOpenSpecChangesRequest.
  * Use `create(ListOpenSpecChangesRequestSchema)` to create a new message.
  */
-export const ListOpenSpecChangesRequestSchema: GenMessage<ListOpenSpecChangesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_openspec, 0);
+export const ListOpenSpecChangesRequestSchema: GenMessage<ListOpenSpecChangesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_openspec, 0)
 
 /**
  * @generated from message hagicode.project.v1.ListOpenSpecChangesResponse
@@ -48,15 +51,14 @@ export type ListOpenSpecChangesResponse = Message<"hagicode.project.v1.ListOpenS
   /**
    * @generated from field: hagicode.project.v1.OpenSpecChangesListResponseDto result = 1;
    */
-  result?: OpenSpecChangesListResponseDto | undefined;
-};
+  result?: OpenSpecChangesListResponseDto | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.ListOpenSpecChangesResponse.
  * Use `create(ListOpenSpecChangesResponseSchema)` to create a new message.
  */
-export const ListOpenSpecChangesResponseSchema: GenMessage<ListOpenSpecChangesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_openspec, 1);
+export const ListOpenSpecChangesResponseSchema: GenMessage<ListOpenSpecChangesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_openspec, 1)
 
 /**
  * @generated from message hagicode.project.v1.OpenSpecChangeFolderDto
@@ -65,30 +67,29 @@ export type OpenSpecChangeFolderDto = Message<"hagicode.project.v1.OpenSpecChang
   /**
    * @generated from field: string name = 1;
    */
-  name: string;
+  name: string
 
   /**
    * @generated from field: google.protobuf.Timestamp created_at = 2;
    */
-  createdAt?: Timestamp | undefined;
+  createdAt?: Timestamp | undefined
 
   /**
    * @generated from field: bool is_archived = 3;
    */
-  isArchived: boolean;
+  isArchived: boolean
 
   /**
    * @generated from field: optional int32 file_count = 4;
    */
-  fileCount?: number | undefined;
-};
+  fileCount?: number | undefined
+}
 
 /**
  * Describes the message hagicode.project.v1.OpenSpecChangeFolderDto.
  * Use `create(OpenSpecChangeFolderDtoSchema)` to create a new message.
  */
-export const OpenSpecChangeFolderDtoSchema: GenMessage<OpenSpecChangeFolderDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_openspec, 2);
+export const OpenSpecChangeFolderDtoSchema: GenMessage<OpenSpecChangeFolderDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_openspec, 2)
 
 /**
  * @generated from message hagicode.project.v1.OpenSpecChangesListResponseDto
@@ -97,15 +98,14 @@ export type OpenSpecChangesListResponseDto = Message<"hagicode.project.v1.OpenSp
   /**
    * @generated from field: repeated hagicode.project.v1.OpenSpecChangeFolderDto folders = 1;
    */
-  folders: OpenSpecChangeFolderDto[];
-};
+  folders: OpenSpecChangeFolderDto[]
+}
 
 /**
  * Describes the message hagicode.project.v1.OpenSpecChangesListResponseDto.
  * Use `create(OpenSpecChangesListResponseDtoSchema)` to create a new message.
  */
-export const OpenSpecChangesListResponseDtoSchema: GenMessage<OpenSpecChangesListResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_openspec, 3);
+export const OpenSpecChangesListResponseDtoSchema: GenMessage<OpenSpecChangesListResponseDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_openspec, 3)
 
 /**
  * @generated from service hagicode.project.v1.OpenSpecService
@@ -115,10 +115,8 @@ export const OpenSpecService: GenService<{
    * @generated from rpc hagicode.project.v1.OpenSpecService.ListOpenSpecChanges
    */
   listOpenSpecChanges: {
-    methodKind: "unary";
-    input: typeof ListOpenSpecChangesRequestSchema;
-    output: typeof ListOpenSpecChangesResponseSchema;
-  },
-}> = /*@__PURE__*/
-  serviceDesc(file_hagicode_project_v1_openspec, 0);
-
+    methodKind: "unary"
+    input: typeof ListOpenSpecChangesRequestSchema
+    output: typeof ListOpenSpecChangesResponseSchema
+  }
+}> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_openspec, 0)
