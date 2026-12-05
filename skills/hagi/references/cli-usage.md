@@ -1,35 +1,31 @@
 # CLI Usage
 
-Use the published package contract first.
-The repository exists to build and maintain `@hagicode/cli`, but normal command execution should start from the package surface rather than the source tree.
+Use the built-in `hagi` first: it has the server's version. The repository builds and maintains it, but normal command execution should start from the built-in command rather than the source tree.
+
+The CLI needs Node.js 24 or newer. On an older Node it exits with code `37` and a message that names the detected and required versions.
 
 ## Installation paths
 
-### Zero-install
+The server package carries `bin/hagi`, built from this repository with the server's version. In a HagiCode session `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`. Nothing is published to npm or attached to a release.
+
+### Built-in
 
 ```bash
-npx @hagicode/cli --help
-npx @hagicode/cli project list --json
-```
-
-### Project-local install
-
-```bash
-npm install @hagicode/cli
-npx @hagicode/cli proposal list --json
-```
-
-### Optional global install
-
-```bash
-npm install -g @hagicode/cli
 hagi --help
+"$HAGI_CLI_PATH" project list --json
+```
+
+### Source checkout
+
+```bash
+cd repos/cli && pnpm install
+./dev-bin/hagi --help      # runs src/cli.ts with tsx; a server run from source reports it as HAGI_CLI_PATH
+pnpm run build:single      # dist-single/hagi, one self-contained file
 ```
 
 ## Quick start
 
-When `@hagicode/cli` is already available on `PATH`, these examples work as `hagi ...`.
-For one-off execution, replace `hagi` with `npx @hagicode/cli`.
+These examples use `hagi ...`, the built-in command (`HAGI_CLI_PATH`, directory first on `PATH` in a HagiCode session).
 
 ```bash
 hagi --help
@@ -136,16 +132,14 @@ hagi saga session create --saga demo --path "./My Project" --title "T1 implement
 `saga session create` takes its execution token from `SAGA_EXECUTION_TOKEN` only; `--token` is refused. It creates a Worker
 chat session and records it in `runtime/sessions.md`. See [`saga.md`](saga.md#worker-sessions) for its metadata, record and exit codes.
 
-For offline use, invoke an installed package or a package already present in the `npx` cache. An uncached
-`npx @hagicode/cli` command may need network access to download the package; the local `--path` operation itself does not
-need backend access.
+For offline use, the built-in `hagi` needs no download; the local `--path` operation itself does not need backend access.
 
 ## Project repositories
 
 `project repositories --id <project-id>` is read-only. It reads the same aggregation snapshot as `project list` and prints one project's repositories: name, path relative to the project root (for example `repos/cli`), display name, type and branch, with the project's MonoSpecs flag. The `path` values are the ones a proposal's `Repository scope` names.
 
 ```bash
-npx @hagicode/cli project repositories --id <project-id> --json
+hagi project repositories --id <project-id> --json
 ```
 
 An unknown project id exits with code `24` and prints no list.
@@ -220,7 +214,7 @@ hagi proposal messages --session-id <session-id> --page 2 --page-size 50 --order
 - `--last <n>` requests one descending page of n newest messages, subject to the backend's 200-message cap. It cannot mix with any explicit `--page`, `--page-size`, or `--order`, even their default values. Invalid/conflicting options fail before a backend call.
 - JSON retains every returned message and actual `page`, `pageSize`, `totalCount`, and `totalPages`, including clamping. No automatic page merging or complete-history guarantee. `--pending-question` still searches only the requested page with the same read.
 
-For fresh-thread recovery, pass the explicit existing HagiCode session ID, not a provider thread ID or an assumed `HAGI_SESSION_ID`. Use the session's `chat` or `proposal` get/messages commands and older pages to recover the task, decisions, latest instructions, and remaining authorized work. Reuse the existing connection; use `hagi` on PATH or `npx @hagicode/cli` only with Node.js 24+. Report exact retrieval blockers without guessing context, credentials, or a backend address. Do not create another session, self-send, answer, or trigger a lifecycle action just to continue. Stay within the current stage and repository authorization; report readiness when no authorized work remains. See [session-data.md](session-data.md#recovering-context-in-a-fresh-provider-thread).
+For fresh-thread recovery, pass the explicit existing HagiCode session ID, not a provider thread ID or an assumed `HAGI_SESSION_ID`. Use the session's `chat` or `proposal` get/messages commands and older pages to recover the task, decisions, latest instructions, and remaining authorized work. Reuse the existing connection; use `hagi` on PATH or `"$HAGI_CLI_PATH"`. Report exact retrieval blockers without guessing context, credentials, or a backend address. Do not create another session, self-send, answer, or trigger a lifecycle action just to continue. Stay within the current stage and repository authorization; report readiness when no authorized work remains. See [session-data.md](session-data.md#recovering-context-in-a-fresh-provider-thread).
 
 ## Session metadata
 
@@ -504,6 +498,7 @@ Stable non-zero exits used by the CLI. The CLI talks gRPC-Web only; the HTTP num
 | `34` | Quota unavailable: `hagi usage limits` could not read a usable figure, either on a plain read or after a wait's retries. Nothing is known about the quota, so none is claimed. Low quota is not this code: it exits `0` |
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, by its own checks or by the backend (`invalid`, with its reason). Nothing was changed |
 | `36` | Question already answered or no longer open: `proposal answer` or `hagitask answer` found it answered or cancelled. Nothing was changed by this call |
+| `37` | Node.js older than the minimum (24): the CLI stops before any command runs, prints the detected and required versions on standard error, and sends no request |
 | `40` | Other HTTP 4xx |
 | `50` | HTTP 5xx |
 | `60` | Transport or connection failure |

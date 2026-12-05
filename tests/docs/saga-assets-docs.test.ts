@@ -64,13 +64,14 @@ describe('Saga asset maintenance guidance', () => {
     expect(validation).toContain('`install/gitignore.template`');
   });
 
-  it('documents selector syntax, offline behavior, host-local paths, and npx caching in both user guides', () => {
+  it('documents selector syntax, offline behavior, host-local paths, and no download in both user guides', () => {
     for (const documentation of [readme, cliUsage]) {
       expect(documentation).toContain('exactly one');
       expect(documentation).toContain('--path <directory>');
       expect(documentation).toContain('--project-id <id>');
       expect(documentation).toContain('machine running the CLI');
-      expect(documentation).toContain('uncached');
+      expect(documentation).toContain('needs no download');
+      expect(documentation).not.toContain('npx @hagicode/cli');
       for (const command of [
         'hagi saga init --path "./My Project"',
         'hagi saga new demo --path "./My Project" --json',
@@ -318,12 +319,14 @@ describe('Saga asset maintenance guidance', () => {
 });
 
 describe('HAGI_SESSION_ID and project variables in the reference docs', () => {
-  it('lists the nine runtime variables in session-data.md', () => {
+  it('lists the eleven runtime variables in session-data.md', () => {
     for (const variable of [
       'HAGI_API_BASE_URL',
       'HAGI_VERSION',
       'HAGI_DEPLOYMENT_TYPE',
       'HAGI_API_LANG',
+      'HAGI_CLI_PATH',
+      'HAGI_CLI_DIR',
       'HAGI_SESSION_ID',
       'HAGI_PROJECT_ID',
       'HAGI_PROJECT_NAME',
@@ -332,7 +335,7 @@ describe('HAGI_SESSION_ID and project variables in the reference docs', () => {
     ]) {
       expect(sessionData).toContain(`\`${variable}\``);
     }
-    expect(sessionData).toContain('nine variables');
+    expect(sessionData).toContain('eleven variables');
   });
 
   it('no longer ties injection to the skill being enabled or to five providers, or says no path is ever carried', () => {

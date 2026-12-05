@@ -1,5 +1,7 @@
 #!/usr/bin/env node
 
+// Keep this the first import: it refuses a Node older than the minimum before any application module loads.
+import './runtime/node-version-guard';
 import { runCli } from './main';
 import { EXIT_CODES } from './runtime/errors';
 

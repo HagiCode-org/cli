@@ -1,6 +1,6 @@
 ---
 name: hagi
-description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, scheduled plans, installed skills, local Saga initialization, creation, checks, writes, or read-only queries, the personal Scrum (Backlog, Sprint), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、HagiCode 环境。"
+description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, scheduled plans, installed skills, local Saga initialization, creation, checks, writes, or read-only queries, the personal Scrum (Backlog, Sprint), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、HagiCode 环境。"
 ---
 
 # Hagi
@@ -9,8 +9,8 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 
 ## Quick start in a HagiCode session
 
-1. **Check where you are.** Look for `HAGI_SESSION_ID`, `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH` and `HAGI_API_BASE_URL` in the environment. If any is set, you are inside HagiCode. Report an absent variable as absent; do not guess a value.
-2. **Choose the runner.** Use `hagi` when it is on `PATH`; otherwise `npx @hagicode/cli`.
+1. **Check where you are.** Look for `HAGI_SESSION_ID`, `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH` and `HAGI_API_BASE_URL` in the environment (`HAGI_CLI_PATH` and `HAGI_CLI_DIR` name the built-in `hagi`). If any is set, you are inside HagiCode. Report an absent variable as absent; do not guess a value.
+2. **Choose the runner.** The server bundles `hagi` in the same version as itself. Run `hagi` (its directory, `HAGI_CLI_DIR`, is first on `PATH`), or `"$HAGI_CLI_PATH"` when `hagi` is not found. Search for the built-in copy only through those two variables; do not install a CLI. Outside HagiCode, use a `hagi` on `PATH`.
 3. **Read before you change.** Start with the read-only command that matches the question, for example `hagi project repositories --id "$HAGI_PROJECT_ID" --json` or `hagi scrum brief`. Read [`references/session-data.md`](references/session-data.md) first for any question about the user's own data.
 4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions and plan `confirm` or `cancel-trigger` all need an explicit request.
 
@@ -28,12 +28,12 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
 | The user asks to commit or publish uncommitted changes (提交代码) | Super Commit through `hagitask create --prompt-id auto-compose-commit.<locale>` |
 | The user asks to enable or disable a built-in skill | `hagi skills local enable` or `disable`; see Core rules |
-| You are asked to run, verify or change the CLI itself | Package-first usage, or `repos/cli` for source work |
+| You are asked to run, verify or change the CLI itself | Built-in `hagi`, or `repos/cli` for source work |
 
 ## Core rules
 
-- Prefer `npx @hagicode/cli ...` for normal usage and package-level verification.
-- Use `hagi ...` only when `@hagicode/cli` is already installed and on `PATH`.
+- Inside a HagiCode session, use the built-in `hagi` (`HAGI_CLI_PATH`, directory `HAGI_CLI_DIR`, first on `PATH`). Its version equals `HAGI_VERSION`, the server version.
+- Outside HagiCode, use `hagi ...` from `PATH`.
 - Run repository-local install, build, and test commands with the working directory set to `repos/cli`.
 - Never run `pnpm install`, `pnpm run`, or other build commands at the monorepo root.
 - Prioritize API invocation guidance over codebase tours unless the user explicitly wants implementation work.
@@ -76,7 +76,7 @@ A base URL can also come from `"baseUrl"` in `$XDG_CONFIG_HOME/hagi/config.json`
 
 Precedence: flag, then `HAGI_API_BASE_URL`, then the config file. The base URL has no default. When none of the three is set, the CLI exits with code `2`.
 
-Inside a HagiCode session, the server can add four runtime variables to an agent run. They are present only while the built-in `hagi` skill is installed and enabled, and only on Claude Code, Pi, OpenCode, GitHub Copilot and omp:
+Inside a HagiCode session, the server adds runtime variables to an agent run. The first four describe the server; the last two locate the built-in `hagi`, which is built with the server and has its version:
 
 | Variable | Carries |
 | --- | --- |
@@ -84,6 +84,8 @@ Inside a HagiCode session, the server can add four runtime variables to an agent
 | `HAGI_VERSION` | Version of the HagiCode server |
 | `HAGI_DEPLOYMENT_TYPE` | Deployment type of the server |
 | `HAGI_API_LANG` | Effective AI language: `zh-CN` or `en-US`, sent as `Accept-Language` |
+| `HAGI_CLI_PATH` | Full path of the built-in `hagi` launcher; it has the server's version (`HAGI_VERSION`) |
+| `HAGI_CLI_DIR` | Directory of the built-in `hagi`, already first on `PATH` |
 
 A variable the server cannot determine is left out, and the run still starts. Report an absent variable as absent; do not guess a value. Conditions and the rest of the session rules are in [`references/session-data.md`](references/session-data.md).
 
@@ -135,7 +137,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 
 ## References
 
-- [`references/cli-usage.md`](references/cli-usage.md) - package-first installation, quick start, runtime flags, and exit codes
+- [`references/cli-usage.md`](references/cli-usage.md) - built-in installation, quick start, runtime flags, and exit codes
 - [`references/session-data.md`](references/session-data.md) - inside a HagiCode session: read-only data commands, state-changing actions that need an explicit request, and failure handling
 - [`references/proposal-flow.md`](references/proposal-flow.md) - explicit proposal lifecycle sequence and command examples
 - [`references/openspec-workflow.md`](references/openspec-workflow.md) - the OpenSpec stage each proposal command starts, stage boundaries, who drives each step, and the monitoring rule

@@ -26,7 +26,10 @@
     "src/runtime/**/*.ts",
     "src/formatters/**/*.ts",
     "src/generated/api/models/**/*.ts",
-    "vite.config.ts"
+    "vite.config.ts",
+    "vite.single.config.ts",
+    "buildTools/vite-cli-shared.ts",
+    "buildTools/vite-saga-embed.ts"
   ],
   "exclude": [
     "dist",

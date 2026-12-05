@@ -153,8 +153,8 @@ describe('scrum docs match the CLI help', () => {
   it('tells the agent what to do on `unknown command`', () => {
     expect(reference).toContain('scrum brief');
     expect(reference).toContain('unknown command');
-    expect(reference).toContain('npx @hagicode/cli@latest');
-    expect(reference).toMatch(/npm install -g @hagicode\/cli@latest/);
+    expect(reference).toContain('"$HAGI_CLI_PATH" scrum brief');
+    expect(reference).not.toContain('npx @hagicode/cli');
   });
 
   it('links only to anchors that exist', () => {

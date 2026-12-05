@@ -1,36 +1,15 @@
 import { readFileSync } from 'node:fs';
-import { builtinModules } from 'node:module';
 import path from 'node:path';
 import { defineConfig } from 'vite';
+import { assertNodeContract, NODE_BUILTINS, preserveCliShebang, resolveCliVersion } from './buildTools/vite-cli-shared';
+import { CLI_NODE_TARGET } from './src/runtime/node-version';
 
-const packageJson = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as { version: string };
-
-const NODE_BUILTINS = new Set([
-  ...builtinModules,
-  ...builtinModules.map(moduleName => `node:${moduleName}`),
-]);
-
-function preserveCliShebang() {
-  const shebang = '#!/usr/bin/env node';
-
-  return {
-    name: 'preserve-cli-shebang',
-    renderChunk(code: string, chunk: { isEntry: boolean; name: string }) {
-      if (!chunk.isEntry || chunk.name !== 'cli') {
-        return null;
-      }
-
-      return {
-        code: `${shebang}\n${code.replace(/^#!.*\n/, '')}`,
-        map: null,
-      };
-    },
-  };
-}
+const packageJson = JSON.parse(readFileSync(path.resolve(__dirname, 'package.json'), 'utf8')) as { version: string; engines?: { node?: string } };
+assertNodeContract(packageJson);
 
 export default defineConfig({
   define: {
-    __HAGI_CLI_VERSION__: JSON.stringify(packageJson.version),
+    __HAGI_CLI_VERSION__: JSON.stringify(resolveCliVersion(packageJson)),
   },
   build: {
     lib: {
@@ -45,7 +24,7 @@ export default defineConfig({
     outDir: 'dist',
     reportCompressedSize: false,
     sourcemap: false,
-    target: 'node20',
+    target: CLI_NODE_TARGET,
     rollupOptions: {
       external: source => NODE_BUILTINS.has(source),
       output: {

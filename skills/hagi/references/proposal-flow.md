@@ -44,7 +44,7 @@ Every proposal names the repositories it may edit (writable) and the repositorie
 1. Run `project repositories` for the proposal's project first:
 
    ```bash
-   npx @hagicode/cli project repositories --id <project-id> --json
+   hagi project repositories --id <project-id> --json
    ```
 
    Every `path` in that output (for example `repos/cli`) is a candidate. The human-readable output prints the same paths in its Path column.
@@ -84,7 +84,7 @@ Worked example. The project has three repositories, and the user asks for a chan
 ```
 
 ```bash
-npx @hagicode/cli proposal create \
+hagi proposal create \
   --project-id proj-1 \
   --chief-complaint "Repository scope
 Writable repositories:
@@ -100,7 +100,7 @@ Add CLI completion for session workflows" \
 When the change touches only one repository and reads nothing else, the read-only list is written as `none`:
 
 ```bash
-npx @hagicode/cli proposal create \
+hagi proposal create \
   --project-id proj-1 \
   --chief-complaint "Repository scope
 Writable repositories:
@@ -118,13 +118,13 @@ Tighten the settings page copy" \
 List sessions:
 
 ```bash
-npx @hagicode/cli proposal list --json
+hagi proposal list --json
 ```
 
 Create a proposal session. The chief complaint begins with the `Repository scope` section; see [Repository scope](#repository-scope):
 
 ```bash
-npx @hagicode/cli proposal create \
+hagi proposal create \
   --project-id <project-id> \
   --chief-complaint "Repository scope
 Writable repositories:
@@ -140,7 +140,7 @@ Add CLI completion for session workflows" \
 Optimize the description explicitly:
 
 ```bash
-npx @hagicode/cli proposal optimize-description \
+hagi proposal optimize-description \
   --session-id <session-id> \
   --description "Improve the proposal framing" \
   --optimization-direction "Focus on implementation risk" \
@@ -150,7 +150,7 @@ npx @hagicode/cli proposal optimize-description \
 Generate the proposal body:
 
 ```bash
-npx @hagicode/cli proposal generate \
+hagi proposal generate \
   --session-id <session-id> \
   --enable-explore-mode \
   --json
@@ -159,18 +159,18 @@ npx @hagicode/cli proposal generate \
 Submit annotations from a file or stdin:
 
 ```bash
-npx @hagicode/cli proposal annotate --session-id <session-id> --input annotations.json
-cat annotations.json | npx @hagicode/cli proposal annotate --session-id <session-id> --input - --json
+hagi proposal annotate --session-id <session-id> --input annotations.json
+cat annotations.json | hagi proposal annotate --session-id <session-id> --input - --json
 ```
 
 Execute, archive, complete, or continue the session:
 
 ```bash
-npx @hagicode/cli proposal execute --session-id <session-id> --json
-npx @hagicode/cli proposal archive --session-id <session-id> --hero-id <hero-id>
-npx @hagicode/cli proposal status --session-id <session-id> --status Reviewing
-npx @hagicode/cli proposal complete --session-id <session-id>
-npx @hagicode/cli proposal send --session-id <session-id> --content "Please continue"
+hagi proposal execute --session-id <session-id> --json
+hagi proposal archive --session-id <session-id> --hero-id <hero-id>
+hagi proposal status --session-id <session-id> --status Reviewing
+hagi proposal complete --session-id <session-id>
+hagi proposal send --session-id <session-id> --content "Please continue"
 ```
 
 ## Session metadata

@@ -2,7 +2,7 @@
 
 `hagi scrum` is the personal Scrum: a backlog of items grouped by initiatives and planned into sprints, with an event feed that records who made each change, a human or an agent. Every command goes through the backend over gRPC, and every write is recorded. Agents and people have the same rights: an agent may create an initiative, create or change an item, change its status, start and close a sprint, close and archive. Nothing is hidden from either side.
 
-Every command is `hagi scrum <family> <verb>`. When the package is not installed, replace `hagi` with `npx @hagicode/cli`.
+Every command is `hagi scrum <family> <verb>`. Use the built-in `hagi` (`HAGI_CLI_PATH`; its directory is first on `PATH` in a HagiCode session).
 
 ## When to use Scrum
 
@@ -146,9 +146,9 @@ Scrum has no delete verb for items, initiatives or sprints anywhere in its comma
 
 ## If `hagi scrum` says `unknown command`
 
-An `error: unknown command` from `hagi scrum` means the installed CLI is older than this reference. Update it first, then run the command again:
+An `error: unknown command` from `hagi scrum` means the `hagi` that ran is older than this reference, for example an old copy earlier on `PATH`. Run the built-in one instead, then run the command again:
 
-- `npx @hagicode/cli@latest scrum brief` runs the latest release without changing the installed version.
-- Or upgrade the installed `hagi` with `npm install -g @hagicode/cli@latest`.
+- `"$HAGI_CLI_PATH" scrum brief` runs the built-in `hagi`, which has the server's version.
+- If `HAGI_CLI_PATH` is not set, you are outside a HagiCode session: use the `hagi` from the server package (`<package-root>/bin/hagi`) or `./dev-bin/hagi` in a source checkout.
 
 Do not work around it by editing the Scrum files or by writing a different command.

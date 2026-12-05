@@ -5,7 +5,7 @@ Read-only inspection comes first. Change state only when the user asked for that
 
 ## Runtime variables
 
-A HagiCode session can give you nine variables. Each one is defined here, once:
+A HagiCode session can give you eleven variables. Each one is defined here, once:
 
 | Variable | Carries |
 | --- | --- |
@@ -13,6 +13,8 @@ A HagiCode session can give you nine variables. Each one is defined here, once:
 | `HAGI_VERSION` | Version of the HagiCode server that started the session. |
 | `HAGI_DEPLOYMENT_TYPE` | Deployment type of that server. |
 | `HAGI_API_LANG` | The user's effective AI language, `zh-CN` or `en-US`. `hagi` sends it as `Accept-Language`. |
+| `HAGI_CLI_PATH` | Full path of the built-in `hagi` launcher (`hagi` on Linux and macOS, `hagi.cmd` on Windows). It is built from source together with the server, so its version is `HAGI_VERSION`. When the server runs from source (Local 0, a development run), it is `repos/cli/dev-bin/hagi`, which runs the CLI source of that checkout with tsx and needs `pnpm install` there. |
+| `HAGI_CLI_DIR` | Directory of the built-in `hagi`. The server puts it first on `PATH`, so it wins over an older install. |
 | `HAGI_SESSION_ID` | The HagiCode session ID of this run. It is your own session ID: `hagi saga claim` and `hagi saga session create` use it when `--session` or `--master` is absent. |
 | `HAGI_PROJECT_ID` | ID of the project this session belongs to. |
 | `HAGI_PROJECT_NAME` | Name of that project. |
@@ -43,8 +45,8 @@ Run `hagi` with no `--base-url` flag and no token when `HAGI_API_BASE_URL` is se
 
 ## Choosing the runner
 
-1. If `hagi` is on `PATH`, run `hagi ...`.
-2. Otherwise, if `node --version` reports 24 or newer, run `npx @hagicode/cli ...`.
+1. If `hagi` is on `PATH`, run `hagi ...`. Inside HagiCode this is the built-in copy: its directory, `HAGI_CLI_DIR`, is first on `PATH`.
+2. Otherwise, if `HAGI_CLI_PATH` is set, run `"$HAGI_CLI_PATH" ...`. This is the only place to look for the built-in copy.
 3. If neither is available, say that the CLI cannot run here and why. Continue without inventing data, and do not install Node.js or the CLI unless the user asks.
 
 ## Read-only commands
@@ -105,7 +107,7 @@ hagi proposal messages --session-id <session-id> --json
 hagi proposal messages --session-id <session-id> --page 2 --page-size 50 --order desc --json
 ```
 
-Use `chat` for chats and `proposal` for proposals, not both. Recover the task, decisions, latest user instructions, and remaining authorized work before acting. Reuse the existing connection configuration and the runner rules above (`hagi` on PATH, otherwise `npx @hagicode/cli` with Node.js 24+). If a required read fails or the runtime/configuration is absent, report the exact blocker. Never invent context, credentials, or a backend address or install tools as a workaround.
+Use `chat` for chats and `proposal` for proposals, not both. Recover the task, decisions, latest user instructions, and remaining authorized work before acting. Reuse the existing connection configuration and the runner rules above (`hagi` on PATH, otherwise `"$HAGI_CLI_PATH"`). If a required read fails or the runtime/configuration is absent, report the exact blocker. Never invent context, credentials, or a backend address or install tools as a workaround.
 
 All three message readers (`chat`, `proposal`, `hagitask`) default to page 1, descending, with page size omitted: backend default **50**, maximum **200**. `--page` and `--page-size` must be positive safe integers; `--order` accepts `asc` or `desc`. `--last <n>` requests one descending page subject to the 200-message cap, not complete history, and cannot mix with any explicit paging option. JSON preserves the returned messages and actual `page`, `pageSize`, `totalCount`, and `totalPages`, including clamping. Read further pages only as needed; the CLI does not merge them or promise a snapshot while history changes. `--pending-question` searches only the requested page.
 

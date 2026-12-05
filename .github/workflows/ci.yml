@@ -1,0 +1,63 @@
+name: CI
+
+# Pull requests and pushes to main run the CLI checks, including the single-file verification on the minimum and the
+# newest supported Node.js. The released single file is built by hagibuild from this checkout, not by this repository.
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Verify on Node.js ${{ matrix.node-version }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        # 24 is the minimum (engines.node and src/runtime/node-version.ts); 26 is the newest major tested here.
+        node-version: ['24', '26']
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Registry neutrality
+        run: pnpm run check:registry
+
+      - name: Build package
+        run: pnpm run build
+
+      - name: Typecheck package
+        run: pnpm run typecheck
+
+      - name: Run tests
+        run: pnpm test
+
+      - name: Verify packed files
+        run: pnpm run pack:check
+
+      - name: Verify the single file against dist
+        run: pnpm run verify:single

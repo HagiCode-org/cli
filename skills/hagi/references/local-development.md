@@ -2,7 +2,7 @@
 
 This document is maintainer-only.
 Use it when you are editing or validating the CLI source tree inside `repos/cli`.
-Normal users should stay on the published package path.
+Normal users should use the built-in `hagi`, not the source tree.
 
 ## Working directory rule
 
@@ -80,17 +80,15 @@ ignore file appears in the bundle.
 After editing a prompt, update its digest in `manifest.json`. `tests/runtime/saga/assets.test.ts` fails on any mismatch
 between the files and the manifest, and `pnpm run pack:check` verifies the published contents.
 
-## Release automation
+## Release
 
-GitHub workflows under `.github/workflows/` handle release drafting and npm publishing.
-For a stable release dry run, use:
+This repository has no release workflow and publishes nothing to npm. `.github/workflows/ci.yml` only checks pull requests and pushes. The released `hagi` is built by `repos/hagibuild` from this checkout with `pnpm run build:single`, with the server release version in `HAGI_CLI_VERSION`, and is bundled into the server package. To check a change before then:
 
 ```bash
 cd repos/cli
-version="$(pnpm run --silent publish:verify-release -- v0.1.0)"
-npm version --no-git-tag-version "$version"
 pnpm run build
 pnpm run typecheck
 pnpm test
 pnpm run pack:check
+pnpm run verify:single
 ```

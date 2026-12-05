@@ -1,45 +1,35 @@
 # HagiCode CLI
 
-[![npm version](https://img.shields.io/npm/v/%40hagicode%2Fcli?logo=npm&color=cb3837)](https://www.npmjs.com/package/@hagicode/cli)
-[![npm downloads](https://img.shields.io/npm/dm/%40hagicode%2Fcli?logo=npm&color=2d8cf0)](https://www.npmjs.com/package/@hagicode/cli)
-[![license](https://img.shields.io/npm/l/%40hagicode%2Fcli?color=ffd43b)](https://www.npmjs.com/package/@hagicode/cli)
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 
-`@hagicode/cli` provides the published `hagi` command, which lets you drive a HagiCode backend from a terminal, scripts, or an AI agent without opening the app. Manage projects, proposals (generate, execute, archive, and send), local Sagas, vaults and their files, chat sessions, HagiTasks, scheduled plans, and built-in and Self Evolution skills (local list, enable and disable). Every command supports a shared `--json` output for scripting, and an embedded Hagi skill under [`skills/`](skills/) guides agent workflows.
+The HagiCode CLI provides the `hagi` command, built into the HagiCode server package and versioned with the server. It lets you drive a HagiCode backend from a terminal, scripts, or an AI agent without opening the app. Manage projects, proposals (generate, execute, archive, and send), local Sagas, vaults and their files, chat sessions, HagiTasks, scheduled plans, and built-in and Self Evolution skills (local list, enable and disable). Every command supports a shared `--json` output for scripting, and an embedded Hagi skill under [`skills/`](skills/) guides agent workflows.
 
 ## Requirements
 
-- Node.js 24+
+- Node.js 24 or newer. The minimum is one constant (`src/runtime/node-version.ts`) that also sets `engines.node` and the build target. On an older Node the CLI prints the detected and required versions and exits with code `37` before any command runs. The single-file check (`pnpm run verify:single`) passes on Node.js 24 and 26, the two majors checked here; older majors are not supported.
 - Access to a HagiCode backend API for backend-selected commands; Saga commands with `--path` work locally without one, except `saga session create`, which needs the backend to find the registered project
 
 ## Installation
 
-Use the published npm package for normal CLI usage. You do not need to clone this repository to run `hagi`.
+The HagiCode server ships `hagi`. Its package carries a single-file `bin/hagi` (`bin/hagi.cmd` on Windows) that is built from this repository together with the server, so it always has the server's version. Inside a HagiCode agent session the server reports it as `HAGI_CLI_PATH` (its directory is `HAGI_CLI_DIR`, already first on `PATH`). This repository does not publish to npm or attach release files: `@hagicode/cli` versions already on npm are not updated, so do not rely on them.
 
-### Zero-install usage
+### Built-in (server package)
 
 ```bash
-npx @hagicode/cli --help
-npx @hagicode/cli project list --json
+<package-root>/bin/hagi --help
 ```
 
-### Project-local install
+### From this repository (source checkout, Local 0)
 
 ```bash
-npm install @hagicode/cli
-npx @hagicode/cli proposal list --json
-```
-
-### Optional global install
-
-```bash
-npm install -g @hagicode/cli
-hagi --help
+pnpm install
+./dev-bin/hagi --help    # runs src/cli.ts with tsx, no build; a server run from source finds it as HAGI_CLI_PATH
+pnpm run build:single    # one self-contained file: dist-single/hagi
 ```
 
 ## Quick Start
 
-The examples below use `hagi ...` after the package is available on your `PATH`. For one-off execution, replace `hagi` with `npx @hagicode/cli`.
+The examples below use `hagi ...` with the built-in `hagi` on your `PATH` (inside a HagiCode session the server puts it there; otherwise use `<package-root>/bin/hagi` or `./dev-bin/hagi`).
 
 ```bash
 hagi --help
@@ -126,8 +116,7 @@ against its manifest, with `--json` returning `{ name, sha256, content }`. `free
 refuses redirected or unsafe targets and leaves identical resources untouched on repeat runs. See the
 [Saga command reference](skills/hagi/references/saga.md) for outcomes, safety behavior, and JSON details.
 
-For offline use, install the package or use a cached `npx` package. An uncached `npx @hagicode/cli` invocation may need
-network access to download the package even though `saga ... --path` itself does not use a backend, except `saga session create`, which does.
+For offline use, the built-in `hagi` needs no download: `saga ... --path` itself does not use a backend, except `saga session create`, which does.
 
 ## Connection Setup
 
@@ -466,7 +455,7 @@ hagi chat delete --session-id "$CHAT_ID"
 
 `chat messages`, `proposal messages`, and `hagitask messages` share `--page`, `--page-size`, and `--order asc|desc`. Defaults remain page 1, descending, with page size omitted (backend default **50**, maximum **200**). Page and page size must be positive safe integers. `--last <n>` requests one descending page of the n newest messages, capped by the backend; it cannot be combined with any explicit paging option, even a default value. JSON preserves the returned messages and actual `page`, `pageSize`, `totalCount`, and `totalPages`, including clamping. Pages are not fetched or merged automatically.
 
-For a replacement hero, use the explicit existing **HagiCode session ID**, not a provider thread ID or an assumed `HAGI_SESSION_ID`. Read `get` and `messages` for that session's family (`chat` or `proposal`), then older pages until the task, decisions, latest instructions, and remaining authorized work are clear. Reuse the existing connection configuration. If `hagi` is unavailable, use `npx @hagicode/cli` only with Node.js 24+; if context cannot be retrieved, report the exact blocker without guessing context, credentials, or a backend address. Continue only the current authorized stage and repository scope; report readiness if no authorized work remains. Do not create another session, send to this session, answer questions, or invoke lifecycle commands merely to resume.
+For a replacement hero, use the explicit existing **HagiCode session ID**, not a provider thread ID or an assumed `HAGI_SESSION_ID`. Read `get` and `messages` for that session's family (`chat` or `proposal`), then older pages until the task, decisions, latest instructions, and remaining authorized work are clear. Reuse the existing connection configuration. If `hagi` is unavailable, use `"$HAGI_CLI_PATH"` when it is set; if context cannot be retrieved, report the exact blocker without guessing context, credentials, or a backend address. Continue only the current authorized stage and repository scope; report readiness if no authorized work remains. Do not create another session, send to this session, answer questions, or invoke lifecycle commands merely to resume.
 
 ### Session Metadata
 
@@ -851,7 +840,7 @@ hagi scrum check --json
 
 The brief's Attention section shows a blocked item with its block reason (`blocked longest: <reason>`), and ends with `To triage: N` when bugs in draft are waiting. `item close` and `item set-status` print a `Note: held by <kind>:<id> (was <status>).` line when another party holds the item and it is in progress or in review; the change still happens. `sprint report <id|number>` prints a closed sprint's report. Repeated `item rank --top` moves make rank keys longer; there is no limit, and that is accepted.
 
-Writes take `--actor human|agent`, `--session <id>`, `--agent <name>` and `--reason <text>`. An agent is recorded by its name (`--agent`, else the short name of its session's executor, such as `claude`) and its session; without `--actor`, `--session` or `--agent`, `HAGI_SESSION_ID` marks an agent and its absence marks `human`. Run `hagi scrum --help` for every command. If `hagi scrum` reports `unknown command`, update the CLI first (`npx @hagicode/cli@latest`, or upgrade the installed `hagi`).
+Writes take `--actor human|agent`, `--session <id>`, `--agent <name>` and `--reason <text>`. An agent is recorded by its name (`--agent`, else the short name of its session's executor, such as `claude`) and its session; without `--actor`, `--session` or `--agent`, `HAGI_SESSION_ID` marks an agent and its absence marks `human`. Run `hagi scrum --help` for every command. If `hagi scrum` reports `unknown command`, run the built-in `hagi` instead (`"$HAGI_CLI_PATH"`), because the one that ran is older than this reference.
 
 ## Agent Lock Commands
 
@@ -959,6 +948,7 @@ Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of t
 | `32` | Lock lost: a `hagi agent lock` command learned that the owner no longer holds the lock (expired, taken back at the 24-hour cap, stale epoch, requisitioned). Stop using the resource. Distinct from `31` |
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, either by its own checks (unknown option, too many values, custom answer not allowed, too long) or by the backend (`invalid`, with its reason). Nothing was changed |
 | `36` | Question already answered or no longer open: `proposal answer` or `hagitask answer` found the question answered or cancelled. Nothing was changed by this call |
+| `37` | Node.js older than the minimum (24): the CLI stops before any command runs, prints the detected and required versions on standard error, and sends no request |
 | `40` | Other HTTP 4xx |
 | `50` | HTTP 5xx |
 | `60` | Transport or connection failure |

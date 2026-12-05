@@ -1,0 +1,19 @@
+#!/bin/sh
+# Development launcher for `hagi`: runs the CLI from this checkout's source with tsx, so a Local 0 or other source-run
+# server finds the CLI without a build. The released package has its own launcher in bin/ (made by hagibuild).
+# It is not part of the npm package (package.json "files") and it is never bundled into a server package.
+self="$0"
+while [ -h "$self" ]; do
+  target="$(readlink "$self")"
+  case "$target" in
+    /*) self="$target" ;;
+    *) self="$(dirname "$self")/$target" ;;
+  esac
+done
+root="$(cd "$(dirname "$self")/.." && pwd -P)"
+tsx="$root/node_modules/.bin/tsx"
+if [ ! -x "$tsx" ]; then
+  echo "hagi (source launcher): dependencies are not installed in $root. Run 'pnpm install' there." >&2
+  exit 127
+fi
+exec "$tsx" "$root/src/cli.ts" "$@"

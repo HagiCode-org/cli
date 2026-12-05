@@ -1,22 +1,18 @@
 # Embedded Skills
 
 `repos/cli/skills/` is the repository-level discovery entrypoint for Hagi CLI skills.
-Use this directory when you need the canonical agent-facing contract for the published `@hagicode/cli` package and the installed `hagi` command.
+Use this directory when you need the canonical agent-facing contract for the built-in `hagi` command.
 
-## Package-first usage
+## Built-in first usage
 
-Treat the published package as the default execution path:
-
-```bash
-npx @hagicode/cli --help
-npx @hagicode/cli proposal list --json
-```
-
-If `@hagicode/cli` is already installed, the same contract is available through:
+Treat the built-in `hagi` as the default execution path. The HagiCode server ships it in its package, built from this repository with the server's version; in an agent session `HAGI_CLI_PATH` is its full path and its directory is first on `PATH`:
 
 ```bash
 hagi --help
+hagi proposal list --json
 ```
+
+From a source checkout, `repos/cli/dev-bin/hagi` runs the same commands from source. Nothing is published to npm.
 
 Repository-local commands under `repos/cli` are maintainer workflows only.
 
@@ -24,7 +20,7 @@ Repository-local commands under `repos/cli` are maintainer workflows only.
 
 - [`hagi/SKILL.md`](hagi/SKILL.md) - canonical Hagi CLI skill entrypoint
 - [`hagi/agents/openai.yaml`](hagi/agents/openai.yaml) - agent display and invocation metadata
-- [`hagi/references/cli-usage.md`](hagi/references/cli-usage.md) - published package usage and runtime flags
+- [`hagi/references/cli-usage.md`](hagi/references/cli-usage.md) - built-in `hagi` usage and runtime flags
 - [`hagi/references/session-data.md`](hagi/references/session-data.md) - inside a HagiCode session: read-only data commands and the actions that need an explicit request
 - [`hagi/references/proposal-flow.md`](hagi/references/proposal-flow.md) - explicit proposal lifecycle guidance
 - [`hagi/references/openspec-workflow.md`](hagi/references/openspec-workflow.md) - the OpenSpec stage each proposal command starts and how to follow a run
@@ -51,4 +47,4 @@ Start discovery from this README, then open `repos/cli/skills/hagi/SKILL.md`.
 ## Maintainer note
 
 When you are editing the CLI itself, use the maintainer-only workflows in `hagi/references/local-development.md`.
-For normal usage and automation, stay package-first.
+For normal usage and automation, use the built-in `hagi`.

@@ -28,8 +28,47 @@ export type SagaAssets = {
   methods: ReadonlyMap<string, Buffer>;
 };
 
+/**
+ * Saga resources embedded by the single-file build (buildTools/vite-saga-embed.ts): relative path to base64 bytes.
+ * The build replaces the identifier with an object; in every other build it is undeclared, so `typeof` reads undefined.
+ */
+declare const __HAGI_SAGA_EMBEDDED__: Record<string, string> | undefined;
+
+/** Where the bytes of one bundled resource come from: the embedded copy of the single file, or `resources/saga` on disk. */
+type ResourceSource = {
+  /** Display root for messages, and the disk directory when the resources come from disk. */
+  label: string;
+  read(relativePath: string, description: string): Buffer;
+};
+
 function defaultModuleUrl(): string {
   return typeof __filename === 'string' ? pathToFileURL(__filename).href : import.meta.url;
+}
+
+function embeddedResourceMap(): Record<string, string> | undefined {
+  return typeof __HAGI_SAGA_EMBEDDED__ === 'undefined' ? undefined : __HAGI_SAGA_EMBEDDED__;
+}
+
+function embeddedSource(resources: Record<string, string>): ResourceSource {
+  return {
+    label: 'embedded resources/saga',
+    read(relativePath, description) {
+      const encoded = Object.prototype.hasOwnProperty.call(resources, relativePath) ? resources[relativePath] : undefined;
+      if (encoded === undefined) {
+        throw new CliOperationFailedError(`Unable to read ${description}: it is not part of this build`);
+      }
+      return Buffer.from(encoded, 'base64');
+    },
+  };
+}
+
+function diskSource(directory: string): ResourceSource {
+  return {
+    label: directory,
+    read(relativePath, description) {
+      return readRegularFile(path.join(directory, ...relativePath.split('/')), description);
+    },
+  };
 }
 
 function findAssetDirectory(moduleUrl: string): string {
@@ -110,8 +149,8 @@ function parseManifest(bytes: Buffer, manifestPath: string): SagaAssetManifest {
   };
 }
 
-function verifiedBytes(directory: string, relativePath: string, expectedHash: string): Buffer {
-  const bytes = readRegularFile(path.join(directory, ...relativePath.split('/')), `Saga asset ${relativePath}`);
+function verifiedBytes(source: ResourceSource, relativePath: string, expectedHash: string): Buffer {
+  const bytes = source.read(relativePath, `Saga asset ${relativePath}`);
   if (!/^[0-9a-f]{64}$/.test(expectedHash) || createHash('sha256').update(bytes).digest('hex') !== expectedHash) {
     throw new CliOperationFailedError(`Saga asset integrity check failed for ${relativePath}`);
   }
@@ -119,23 +158,25 @@ function verifiedBytes(directory: string, relativePath: string, expectedHash: st
 }
 
 /**
- * Loads and verifies every bundled Saga resource. Any missing, unreadable or mismatched file fails before the caller
- * receives any bytes, so a tampered package never yields content.
+ * Loads and verifies every bundled Saga resource. The embedded copy is used first when the build carries one (the
+ * single file); otherwise `resources/saga` is read from disk, found from the module location. Any missing, unreadable or
+ * mismatched file fails before the caller receives any bytes, so a tampered package never yields content.
  */
 export function loadSagaAssets(moduleUrl = defaultModuleUrl()): SagaAssets {
-  const directory = findAssetDirectory(moduleUrl);
-  const manifestPath = path.join(directory, 'manifest.json');
-  const manifest = parseManifest(readRegularFile(manifestPath, 'Saga asset manifest'), manifestPath);
+  const embedded = embeddedResourceMap();
+  const source = embedded === undefined ? diskSource(findAssetDirectory(moduleUrl)) : embeddedSource(embedded);
+  const manifestPath = path.join(source.label, 'manifest.json');
+  const manifest = parseManifest(source.read('manifest.json', 'Saga asset manifest'), manifestPath);
 
   const install = new Map<string, Buffer>();
   for (const [sourcePath, expectedHash] of Object.entries(manifest.install)) {
-    install.set(INSTALL_TARGET, verifiedBytes(directory, sourcePath, expectedHash));
+    install.set(INSTALL_TARGET, verifiedBytes(source, sourcePath, expectedHash));
   }
 
   const methods = new Map<string, Buffer>();
   for (const name of SAGA_METHOD_NAMES) {
-    methods.set(name, verifiedBytes(directory, `prompts/${name}.md`, manifest.methods[name]));
+    methods.set(name, verifiedBytes(source, `prompts/${name}.md`, manifest.methods[name]));
   }
 
-  return { directory, install, methods };
+  return { directory: source.label, install, methods };
 }

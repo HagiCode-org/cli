@@ -1,5 +1,6 @@
 import { Code, ConnectError } from '@connectrpc/connect';
 import { ErrorDetailSchema } from '../generated/grpc/hagicode/common/v1/error_detail_pb';
+import { NODE_VERSION_EXIT_CODE } from './node-version';
 
 export const EXIT_CODES = {
   /** A Saga write or check was refused, or a check failed; the reasons are printed and nothing was changed. */
@@ -22,6 +23,8 @@ export const EXIT_CODES = {
   QUESTION_INVALID_ANSWER: 35,
   /** `answer` found the question already answered, or closed (cancelled). Nothing was changed by this call. */
   QUESTION_ALREADY_ANSWERED: 36,
+  /** The Node.js running the CLI is older than the minimum. Printed by the entry guard before any command runs. */
+  NODE_VERSION_UNSUPPORTED: NODE_VERSION_EXIT_CODE,
   HTTP_CLIENT_ERROR: 40,
   HTTP_SERVER_ERROR: 50,
   TRANSPORT: 60,

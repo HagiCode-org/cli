@@ -29,12 +29,13 @@ Requires Node.js 24+.
 
 ## Release & Publishing
 
-- `.github/workflows/npm-publish.yml`: pushes to `main` publish a dev build to the `dev` dist-tag (version resolved by `scripts/resolve-dev-version.mjs`); published (non-draft, non-prerelease) GitHub releases publish to `latest`, with the version taken from the stable `vX.Y.Z` tag checked by `scripts/verify-release-version.mjs`. The package version is stamped in CI, not hand-bumped for releases.
-- `.github/workflows/release-draft-action.yml`: on push to `main` (or manual dispatch with an optional stable `X.Y.Z`) drafts the next stable release; publishing the draft stays manual.
-- Both paths run build, typecheck, test and `pack:check` first; keep them green. Release scripts are covered by `tests/release/`.
+- Nothing is published to npm from this repository: `npm-publish.yml` (dev builds and `latest`) was removed.
+- This repository no longer drafts or publishes its own releases (`release-draft-action.yml` and `release-publish-scheduled.yml` were removed). The CLI version is the server version: `hagibuild` (`../hagibuild`, `pybuild/hagi_cli.py`) builds the single-file `hagi` from this checkout with `pnpm run build:single`, sets `HAGI_CLI_VERSION` to the server release version (read by `resolveCliVersion` in `buildTools/vite-cli-shared.ts`), bundles it into the server package, and tags this repository `v<version>` through `versionTagSync`. `package.json` `version` is only the local and CI fallback.
+- `.github/workflows/ci.yml` runs build, typecheck, test, `pack:check` and the single-file verification on every pull request and push to `main`; keep it green.
 
 ## Key Paths
 
+- `dev-bin/hagi`, `dev-bin/hagi.cmd`: source launchers (tsx on `src/cli.ts`). A server run from source (Local 0) finds them through `BundledHagiLocator` in `repos/hagicode-core` and reports `HAGI_CLI_PATH`; they are not in the npm package and not bundled into a server package.
 - `src/`: CLI source (bin entry: `dist/cli.js`)
 - `src/commands/`: one command family per file/dir (agent, chat, hagitask, hero, plan, project, proposal, saga, session, skills, usage, vault)
 - `src/formatters/`: human table and deterministic `--json` output
