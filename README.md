@@ -164,6 +164,7 @@ hagi
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger
 |-- skills    local list | enable | disable
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset
 |-- scrum     brief | backlog | initiative create | set-status | archive | unarchive | item show | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | sprint show | plan | update | add | remove | start | close | archive | unarchive | feed | check
 `-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>]
 ```
@@ -814,6 +815,17 @@ hagi usage limits --provider claude --wait-until-above 10 --max-wait 480 --json
 ```
 
 Low quota is a successful reading: `ready` and `low` both exit `0`. Exit `34` means no usable figure could be read. `--max-wait` (at most `21600`) and `--jitter-seconds` (at most `3600`) are refused without `--wait-until-above`, and `--wait-until-above` needs `--provider`. See the [CLI usage reference](skills/hagi/references/cli-usage.md#usage-commands) for the output fields and exit codes.
+
+## Hero Commands
+
+`hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`. `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
+
+```bash
+hagi hero list --all --json
+hagi hero equipment list --json
+hagi hero skills list --hero "Reviewer" --json
+hagi hero delete --hero "Reviewer" --yes
+```
 
 ## Scrum Commands
 
