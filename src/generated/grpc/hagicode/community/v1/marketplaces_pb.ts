@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf"
 export const file_hagicode_community_v1_marketplaces: GenFile =
   /*@__PURE__*/
   fileDesc(
-    "CihoYWdpY29kZS9jb21tdW5pdHkvdjEvbWFya2V0cGxhY2VzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiIQofTGlzdFNvdWxNYXJrZXRwbGFjZUl0ZW1zUmVxdWVzdCIiCiBMaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXNwb25zZSI4Ch1HZXRTb3VsTWFya2V0cGxhY2VJdGVtUmVxdWVzdBIXCg9zb3VsX2NhdGFsb2dfaWQYASABKAkiIAoeR2V0U291bE1hcmtldHBsYWNlSXRlbVJlc3BvbnNlIiUKI0xpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXF1ZXN0IiYKJExpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXNwb25zZSI/CiRUb2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlcXVlc3QSFwoPc291bF9jYXRhbG9nX2lkGAEgASgJIicKJVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVzcG9uc2UiIgogTGlzdFRyYWl0TWFya2V0cGxhY2VJdGVtc1JlcXVlc3QiIwohTGlzdFRyYWl0TWFya2V0cGxhY2VJdGVtc1Jlc3BvbnNlIjoKHkdldFRyYWl0TWFya2V0cGxhY2VJdGVtUmVxdWVzdBIYChB0cmFpdF9jYXRhbG9nX2lkGAEgASgJIiEKH0dldFRyYWl0TWFya2V0cGxhY2VJdGVtUmVzcG9uc2Uy5QQKFlNvdWxNYXJrZXRwbGFjZVNlcnZpY2USiwEKGExpc3RTb3VsTWFya2V0cGxhY2VJdGVtcxI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXF1ZXN0GjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RTb3VsTWFya2V0cGxhY2VJdGVtc1Jlc3BvbnNlEoUBChZHZXRTb3VsTWFya2V0cGxhY2VJdGVtEjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXF1ZXN0GjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXNwb25zZRKXAQocTGlzdFNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlcxI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVzcG9uc2USmgEKHVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlEjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVxdWVzdBo8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Ub2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlc3BvbnNlMrUCChdUcmFpdE1hcmtldHBsYWNlU2VydmljZRKOAQoZTGlzdFRyYWl0TWFya2V0cGxhY2VJdGVtcxI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0VHJhaXRNYXJrZXRwbGFjZUl0ZW1zUmVxdWVzdBo4LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0VHJhaXRNYXJrZXRwbGFjZUl0ZW1zUmVzcG9uc2USiAEKF0dldFRyYWl0TWFya2V0cGxhY2VJdGVtEjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFRyYWl0TWFya2V0cGxhY2VJdGVtUmVxdWVzdBo2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5HZXRUcmFpdE1hcmtldHBsYWNlSXRlbVJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM",
+    "CihoYWdpY29kZS9jb21tdW5pdHkvdjEvbWFya2V0cGxhY2VzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiIQofTGlzdFNvdWxNYXJrZXRwbGFjZUl0ZW1zUmVxdWVzdCIiCiBMaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXNwb25zZSI4Ch1HZXRTb3VsTWFya2V0cGxhY2VJdGVtUmVxdWVzdBIXCg9zb3VsX2NhdGFsb2dfaWQYASABKAkiIAoeR2V0U291bE1hcmtldHBsYWNlSXRlbVJlc3BvbnNlIiUKI0xpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXF1ZXN0IiYKJExpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXNwb25zZSI/CiRUb2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlcXVlc3QSFwoPc291bF9jYXRhbG9nX2lkGAEgASgJIicKJVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVzcG9uc2Uy5QQKFlNvdWxNYXJrZXRwbGFjZVNlcnZpY2USiwEKGExpc3RTb3VsTWFya2V0cGxhY2VJdGVtcxI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXF1ZXN0GjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RTb3VsTWFya2V0cGxhY2VJdGVtc1Jlc3BvbnNlEoUBChZHZXRTb3VsTWFya2V0cGxhY2VJdGVtEjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXF1ZXN0GjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXNwb25zZRKXAQocTGlzdFNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlcxI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVzcG9uc2USmgEKHVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlEjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVxdWVzdBo8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Ub2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM",
   )
 
 /**
@@ -114,55 +114,6 @@ export type ToggleSoulMarketplaceFavoriteResponse = Message<"hagicode.community.
 export const ToggleSoulMarketplaceFavoriteResponseSchema: GenMessage<ToggleSoulMarketplaceFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 7)
 
 /**
- * @generated from message hagicode.community.v1.ListTraitMarketplaceItemsRequest
- */
-export type ListTraitMarketplaceItemsRequest = Message<"hagicode.community.v1.ListTraitMarketplaceItemsRequest"> & {}
-
-/**
- * Describes the message hagicode.community.v1.ListTraitMarketplaceItemsRequest.
- * Use `create(ListTraitMarketplaceItemsRequestSchema)` to create a new message.
- */
-export const ListTraitMarketplaceItemsRequestSchema: GenMessage<ListTraitMarketplaceItemsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 8)
-
-/**
- * @generated from message hagicode.community.v1.ListTraitMarketplaceItemsResponse
- */
-export type ListTraitMarketplaceItemsResponse = Message<"hagicode.community.v1.ListTraitMarketplaceItemsResponse"> & {}
-
-/**
- * Describes the message hagicode.community.v1.ListTraitMarketplaceItemsResponse.
- * Use `create(ListTraitMarketplaceItemsResponseSchema)` to create a new message.
- */
-export const ListTraitMarketplaceItemsResponseSchema: GenMessage<ListTraitMarketplaceItemsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 9)
-
-/**
- * @generated from message hagicode.community.v1.GetTraitMarketplaceItemRequest
- */
-export type GetTraitMarketplaceItemRequest = Message<"hagicode.community.v1.GetTraitMarketplaceItemRequest"> & {
-  /**
-   * @generated from field: string trait_catalog_id = 1;
-   */
-  traitCatalogId: string
-}
-
-/**
- * Describes the message hagicode.community.v1.GetTraitMarketplaceItemRequest.
- * Use `create(GetTraitMarketplaceItemRequestSchema)` to create a new message.
- */
-export const GetTraitMarketplaceItemRequestSchema: GenMessage<GetTraitMarketplaceItemRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 10)
-
-/**
- * @generated from message hagicode.community.v1.GetTraitMarketplaceItemResponse
- */
-export type GetTraitMarketplaceItemResponse = Message<"hagicode.community.v1.GetTraitMarketplaceItemResponse"> & {}
-
-/**
- * Describes the message hagicode.community.v1.GetTraitMarketplaceItemResponse.
- * Use `create(GetTraitMarketplaceItemResponseSchema)` to create a new message.
- */
-export const GetTraitMarketplaceItemResponseSchema: GenMessage<GetTraitMarketplaceItemResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 11)
-
-/**
  * @generated from service hagicode.community.v1.SoulMarketplaceService
  */
 export const SoulMarketplaceService: GenService<{
@@ -199,25 +150,3 @@ export const SoulMarketplaceService: GenService<{
     output: typeof ToggleSoulMarketplaceFavoriteResponseSchema
   }
 }> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_marketplaces, 0)
-
-/**
- * @generated from service hagicode.community.v1.TraitMarketplaceService
- */
-export const TraitMarketplaceService: GenService<{
-  /**
-   * @generated from rpc hagicode.community.v1.TraitMarketplaceService.ListTraitMarketplaceItems
-   */
-  listTraitMarketplaceItems: {
-    methodKind: "unary"
-    input: typeof ListTraitMarketplaceItemsRequestSchema
-    output: typeof ListTraitMarketplaceItemsResponseSchema
-  }
-  /**
-   * @generated from rpc hagicode.community.v1.TraitMarketplaceService.GetTraitMarketplaceItem
-   */
-  getTraitMarketplaceItem: {
-    methodKind: "unary"
-    input: typeof GetTraitMarketplaceItemRequestSchema
-    output: typeof GetTraitMarketplaceItemResponseSchema
-  }
-}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_marketplaces, 1)

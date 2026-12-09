@@ -46,7 +46,7 @@ describe("hero request bodies on the wire", () => {
     })
   })
 
-  it("converts the echoed update body with its skill map, traits and nulls intact", () => {
+  it("converts the echoed update body with its skill map and nulls intact", () => {
     const body = heroWriteBodyFrom(createHeroRecord("hero-1", "Coder"))
     body.name = "Builder"
 
@@ -60,7 +60,6 @@ describe("hero request bodies on the wire", () => {
       sortOrder: 3,
       configuration: {
         builtInSkills: { humanizer: "disabled", impeccable: "enabled" },
-        traits: [{ name: "Careful", prompt: "Check twice.", sortOrder: 1 }],
       },
     })
   })
@@ -76,7 +75,6 @@ describe("hero request bodies on the wire", () => {
       modelEquipmentId: "sonnet",
       configuration: {
         builtInSkillsOmitted: true,
-        traits: [{ name: "Careful", prompt: "Check twice.", sortOrder: 1 }],
       },
     })
     expect(message.configuration).not.toHaveProperty("builtInSkills")
