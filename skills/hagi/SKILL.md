@@ -26,7 +26,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
 | You are about to start work that may span sessions (待办、迭代) | `hagi scrum brief` first; claim and link an item only when the work is worth tracking |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
-| The user asks to commit or publish uncommitted changes (提交代码) | Super Commit through `hagitask create --prompt-id auto-compose-commit.<locale>` |
+| The user asks to commit or publish uncommitted changes (提交代码) | `hagi commit plan`, then `hagi commit apply` with your grouping and messages (cheapest), or `hagi commit auto` to let the backend model write them; or Super Commit through `hagitask create --prompt-id auto-compose-commit.<locale>` |
 | The user asks to enable or disable a built-in skill | `hagi skills local enable` or `disable`; see Core rules |
 | You are asked to run, verify or change the CLI itself | Built-in `hagi`, or `repos/cli` for source work |
 
@@ -141,7 +141,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/session-data.md`](references/session-data.md) - inside a HagiCode session: read-only data commands, state-changing actions that need an explicit request, and failure handling
 - [`references/proposal-flow.md`](references/proposal-flow.md) - explicit proposal lifecycle sequence and command examples
 - [`references/openspec-workflow.md`](references/openspec-workflow.md) - the OpenSpec stage each proposal command starts, stage boundaries, who drives each step, and the monitoring rule
-- [`references/super-commit.md`](references/super-commit.md) - Super Commit: starting it by prompt id, its options, result reading and the explicit-request rule
+- [`references/super-commit.md`](references/super-commit.md) - Super Commit: `hagi commit plan`, `apply` and `auto` without a session, starting a session by prompt id, its options, result reading and the explicit-request rule
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
 - [`references/scrum.md`](references/scrum.md) - the personal Scrum: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi scrum` command
 - [`references/saga.md`](references/saga.md) - local initialization, creation, ownership, checks, Saga writes, Saga Worker sessions (`session create`), and read-only queries

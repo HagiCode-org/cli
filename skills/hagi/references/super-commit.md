@@ -12,6 +12,26 @@ Before you start a Super Commit, and before you choose `--need-push`, `--pull-re
 
 If the repository has no `metadata.workflow`, the name is not a known form, or the Git state contradicts the form, ask the user before you start. The user's explicit instruction for this run still wins, but tell them when it differs from the form. This check changes nothing by itself: start a Super Commit only when the user asked for one (see "Explicit request").
 
+## Commit without a session: `hagi commit`
+
+A Super Commit session runs a whole AI run inside the backend. When you are already running and can group files and write messages yourself, use `hagi commit` instead: it does the Git work and checks, and you write only the grouping and the messages. It costs far fewer tokens than a session, and it makes the same kind of commits.
+
+1. Read the changes: `hagi commit plan --repository-path <path> --json`. It makes no backend call and changes nothing. Read `files` (status, additions, deletions, a budgeted `diff`), `groups` (a suggestion from path rules, not an answer), `recentSubjects` and `style` (follow its language and scope habit), and `branch`, `upstream`, `ahead`, `behind`.
+2. Decide the groups and write the commits: one object per commit with `files`, `type`, optional `scope`, `subject` and `description`. A file goes in exactly one commit. Do not put everything in one commit: configuration, lock files, documentation and generated files each get their own commit, and tests stay with the code they test, as in the Super Commit prompt. Start from `groups` and merge or split it by meaning. Read a file yourself only when its diff was cut or omitted and you cannot tell what it does.
+   - `subject`: imperative, one line, no period; the header `type(scope): subject` is at most 72 characters.
+   - `description`: two or three plain sentences on what changed and why, at most 140 characters, no list, heading or code block.
+3. Apply the plan: `hagi commit apply --repository-path <path> --commits <file|-> [--need-push] [--pull-rebase] [--target-branch-mode new-custom --target-branch-name <name>]`. Pass a push option only when the user asked for it, exactly as for a session.
+
+Read `findings` and `config` in the plan before you group. `findings` lists what the changes hold that probably should not be committed, found from content, size and type and not only from paths; a `block` finding stops `apply` (exit code `2`, nothing committed) and a `warn` finding is printed. Open the file at the named line and decide: leave a real problem out of the plan (the run reports it as uncommitted; never pass `--allow` for a real secret), or pass `--allow <id>` for one false positive. `config.notes` are the repository's own rules from `.hagicode/git.yaml`; follow them. The same file sets the allowed types, the scope habit, the length limits, paths that are never committed and extra groups, and `apply` enforces it.
+
+`apply` checks the whole plan before it changes anything and prints every problem. A session started from the Super Commit prompt runs `hagi commit plan` and `hagi commit apply` itself and passes the identity and trailers the user picked with `--author-name`, `--author-email`, `--trailer-block` or `--no-trailers`; you do not pass these yourself. It takes the Git identity, the co-author trailer and the sign-off from the saved server settings, so do not write a trailer or an author into the plan. Other staged files stay staged. It never resets, stashes or force-pushes. Use `--dry-run` to see what it would do, and `--allow-partial` only when the user wants some changed files left uncommitted.
+
+Read the result as for a session: `## Commits Created` or `## Commits Incomplete` with `**Commits:**`, `**Push:**` and the numbered list; `--json` adds the hashes. Exit code `30` is `## Commits Incomplete`, or no saved Git profile (nothing was committed). Report what was left undone and do not say the commit succeeded. A rejected plan exits `2` and changes nothing: fix the plan and run it again.
+
+To commit with no agent writing the plan, run `hagi commit auto --repository-path <path> [--locale en-US|zh-CN]` plus the same push and branch options. The backend asks the model once, with no tools, for the grouping and the messages, and the CLI then checks and commits them exactly as `apply` does; it prints the tokens it used to stderr. Use it only when you do not want to group the files yourself. Exit code `2` means the generated plan was invalid and nothing was committed.
+
+`ai-generated-new` is not available in `hagi commit apply`: choose the branch name yourself and use `new-custom`. The same workflow-form check applies before you commit or push (see "Check the workflow form first"), and the explicit-request rule below applies too.
+
 ## Start it: a prompt, not a preset task
 
 Super Commit is started with a prompt id:
