@@ -73,14 +73,15 @@ async function verifyCommits(root: string, count: number, identity: CommitIdenti
   return problems
 }
 
-async function pushBranch(root: string, branch: string, pullRebase: boolean, allowPull: boolean): Promise<{ outcome: string; pushed: boolean }> {
+async function pushBranch(root: string, branch: string, pullRebase: boolean, allowPull: boolean, identity: CommitIdentityDto): Promise<{ outcome: string; pushed: boolean }> {
   const remotes = (await runGit(root, ["remote"])).stdout.split("\n").filter(Boolean)
   if (!remotes.includes("origin")) {
     return { outcome: "skipped (no remote named origin)", pushed: false }
   }
 
   if (pullRebase && allowPull) {
-    const pull = await runGit(root, ["pull", "--rebase", "origin", branch])
+    // A rebase replays our commits and needs a committer identity; a clone without one configured (a CI runner) would fail.
+    const pull = await runGit(root, [...identityArgs(identity), "pull", "--rebase", "origin", branch])
     if (pull.code !== 0) {
       const detail = (pull.stderr || pull.stdout).trim().split("\n").slice(-1)[0]
       return { outcome: `skipped (git pull --rebase failed: ${detail})`, pushed: false }
@@ -158,7 +159,7 @@ export async function executeCommits(options: ExecuteOptions, changedPaths: read
     } else if (!branch) {
       push = { requested: true, outcome: "skipped (HEAD is detached)", pushed: false }
     } else {
-      const pushed = await pushBranch(root, branch, pullRebase, branchMode === "current")
+      const pushed = await pushBranch(root, branch, pullRebase, branchMode === "current", identity)
       push = { requested: true, ...pushed }
     }
   }
