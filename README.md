@@ -164,6 +164,7 @@ hagi
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger
 |-- skills    local list | enable | disable
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|-- commit    plan | apply | auto
 |-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset
 |-- scrum     brief | backlog | initiative create | set-status | archive | unarchive | item show | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | sprint show | plan | update | add | remove | start | close | archive | unarchive | feed | check
 `-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>]
@@ -854,6 +855,71 @@ The brief's Attention section shows a blocked item with its block reason (`block
 
 Writes take `--actor human|agent`, `--session <id>`, `--agent <name>` and `--reason <text>`. An agent is recorded by its name (`--agent`, else the short name of its session's executor, such as `claude`) and its session; without `--actor`, `--session` or `--agent`, `HAGI_SESSION_ID` marks an agent and its absence marks `human`. Run `hagi scrum --help` for every command. If `hagi scrum` reports `unknown command`, run the built-in `hagi` instead (`"$HAGI_CLI_PATH"`), because the one that ran is older than this reference.
 
+## Commit Commands
+
+`hagi commit` does the Git work of a Super Commit without starting a backend session, so an agent that is already running writes only the grouping and the messages. It is two steps:
+
+```bash
+# 1. Read the uncommitted changes: files with stats and budgeted diffs, suggested groups, recent subjects and style.
+hagi commit plan --repository-path repos/cli --json
+
+# 2. Write the plan (the grouping and the messages), then let the CLI make, check and push the commits.
+hagi commit apply --repository-path repos/cli --commits plan.json --need-push
+```
+
+`plan` reads only the local repository: no backend call, nothing is changed. `--max-diff-bytes` (default 24000) limits the diff text; lock files, generated files, assets and binaries never carry a diff. The suggested groups come from path rules (configuration, documentation, OpenSpec, lock files and CI each alone; a test with the code it is named after) and are a starting point.
+
+`apply` takes the plan as JSON, `{ "commits": [{ "files": [...], "type": "feat", "scope": "cli", "subject": "...", "description": "..." }] }`, from a file or `-` for stdin. It checks the whole plan before it changes anything and lists every problem: each file must be an uncommitted change and in one commit only, `type` is a Conventional Commits type, the header `type(scope): subject` is at most 72 characters and does not end with a period, and the description is plain sentences of at most 140 characters. It then asks the backend for the Git identity and trailer block (the saved default Git profile, sign-off on, and the co-author setting), makes the optional branch (`--target-branch-mode new-custom --target-branch-name <name>`), commits each group by its own paths only (other staged files stay staged), reads the commits back to check author, committer and the trailer paragraph, and with `--need-push` pushes to `origin` after a fast-forward check (`--pull-rebase` first when asked). It never resets, stashes or force-pushes. `--dry-run` prints the commits it would make; `--allow-partial` leaves changed files that are not in the plan uncommitted without calling the run incomplete.
+
+### What must not be committed, and the repository's own settings
+
+`plan` and `apply` read what the changes hold, not only where they are, and report it as `findings`. A **blocking** finding stops `apply` before the first commit (exit code `2`, nothing committed): a private key block, a credential in a known token format (AWS, GitHub, Slack, Google, Stripe, npm, OpenAI-style keys), merge conflict markers, an environment file (`.env`, `.env.local`, not `.env.example`) that holds values, a directory that is itself a Git repository, a file over 10 MiB. A **warning** is printed on stderr and listed in `--json` under `findings.warnings`: a secret-looking value assigned to a password or token, a file over 1 MiB, a binary that is not a known asset type, build output or editor state (`node_modules`, `*.log`, `.DS_Store`), a machine-local setting (`*.local.*`), a debugger statement or a focused test (`it.only`), a tracked file that `.gitignore` says to ignore (it was added with `--force`), 20 or more files deleted from one directory, and a submodule pointer that moves. Path-only rules only warn; content decides what blocks.
+
+Every finding has an id, `<rule>:<path>`. The caller reads the file and decides: leave it out of the plan (the run then reports it as uncommitted), fix it, or, for a false positive such as a test fixture, pass `--allow <id>` for that one finding. An `--allow` id that matches no blocking finding is an error, so a typo is never consent. `auto` stops before the backend call when a blocking finding is not allowed.
+
+A repository sets its own rules in `.hagicode/git.yaml`, read from the root of the working tree. Every key is optional; an unknown key or a bad value is an error that lists all problems, so a typo cannot switch a protection off.
+
+```yaml
+version: 1
+notes: # shown to whoever writes the commits, as rules of this repository
+  - Commit messages are in Chinese.
+  - Generated files under src/generated are committed on their own.
+commit:
+  language: zh # zh | en, overrides what the recent commits suggest
+  scope: optional # required | optional | none
+  types: [feat, fix, docs, refactor, test, build, ci, chore] # allowed commit types
+  headerMaxLength: 72
+  descriptionMaxLength: 140
+files:
+  never: ["secrets/**", "*.local.json"] # block, unless the caller allows the finding
+  warn: ["legacy/**"] # warn
+  allow: ["tests/fixtures/**"] # exempt from the built-in content, size and path checks
+  largeFileBytes: 1048576 # warn above this
+  hugeFileBytes: 10485760 # block above this
+  massDeleteCount: 20 # warn when this many files are deleted from one directory
+rules: # per rule: block | warn | off
+  secret-assignment: block
+  debug-leftover: off
+groups: # suggested groups, tried before the built-in path rules
+  - id: protos
+    match: ["protos/**", "**/*_pb.ts"]
+    type: build
+```
+
+The rules are `secret-private-key`, `secret-token`, `secret-assignment`, `env-file`, `conflict-marker`, `nested-repository`, `huge-file`, `large-file`, `binary-file`, `build-output`, `local-config`, `debug-leftover`, `ignored-tracked`, `mass-deletion` and `submodule-pointer`. Patterns are gitignore-like: one without a slash matches a name at any depth, one with a slash is anchored at the repository root, `**` crosses directories. `plan --json` shows what was read under `config`.
+
+A caller that already decided who the commits are by (the Super Commit prompt of a session, which was told the Git profile the user picked) passes it instead of asking the backend: `--author-name <name> --author-email <email>` (or `--repository-identity` for the repository's own Git user) together with `--trailer-block <text>` (the complete trailer paragraph, one `Token: value` line per trailer) or `--no-trailers`. The identity and the trailers are then used verbatim and no backend call is made. `--result-language en-US|zh-CN` sets the language of the result block's headings and labels.
+
+The output is the Super Commit result block: `## Commits Created` or `## Commits Incomplete`, then `**Commits:**`, `**Push:**` and the numbered commits; `--json` adds the commit hashes. Exit code `30` means `## Commits Incomplete`. No Git profile saved is also exit code `30`, before any commit is made.
+
+`hagi commit auto` needs no agent at all: it sends the same snapshot as `plan` to the backend, which asks the model once, with no tools, for the grouping and the messages, and then runs the same checks and commits as `apply`.
+
+```bash
+hagi commit auto --repository-path repos/cli --locale en-US --need-push
+```
+
+It takes `--locale en-US|zh-CN` (the language of the messages; without it the language of the recent commits is used), `--max-diff-bytes`, and every option of `apply` (`--need-push`, `--pull-rebase`, `--target-branch-mode`, `--target-branch-name`, `--allow-partial`, `--dry-run`). The input and output tokens of the one model call are printed to stderr, and `--json` adds them as `generation`. A clean working tree stops before any call (exit `30`). A generated plan that fails the checks of `apply` exits `2` and nothing is committed; run it again, or write the plan yourself. It needs a backend that has the `GenerateCommitPlan` call.
+
 ## Agent Lock Commands
 
 `hagi agent lock` lets several agents take turns on one shared resource, such as a game server that only one agent may use at a time. The backend keeps a fair queue per lock; the lock is cooperative and cannot stop an action already running on the remote resource. There is no top-level `hagi lock`. The agent-facing protocol is in [`skills/hagi/references/resource-lock.md`](skills/hagi/references/resource-lock.md).
@@ -955,7 +1021,7 @@ Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of t
 | `23` | HTTP 403 |
 | `24` | HTTP 404 |
 | `29` | HTTP 409 |
-| `30` | Operation failed: the backend returned a refusal, for example `skills local enable` or `disable` on a name that is neither a built-in nor a Self Evolution skill, an invalid MonoSpecs configuration from `project monospecs validate`, or a failed clone from `project monospecs clone` or `set --clone` |
+| `30` | Operation failed: `commit apply` ended with `## Commits Incomplete` or found no saved Git profile; the backend returned a refusal, for example `skills local enable` or `disable` on a name that is neither a built-in nor a Self Evolution skill, an invalid MonoSpecs configuration from `project monospecs validate`, or a failed clone from `project monospecs clone` or `set --clone` |
 | `31` | Wait timed out: `--wait` on `proposal get`, `hagitask get` or `agent lock acquire` reached `--timeout` before the session settled. The last status is printed. Not a success, and not a backend error |
 | `32` | Lock lost: a `hagi agent lock` command learned that the owner no longer holds the lock (expired, taken back at the 24-hour cap, stale epoch, requisitioned). Stop using the resource. Distinct from `31` |
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, either by its own checks (unknown option, too many values, custom answer not allowed, too long) or by the backend (`invalid`, with its reason). Nothing was changed |
