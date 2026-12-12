@@ -12,8 +12,163 @@ import type { Message } from "@bufbuild/protobuf"
 export const file_hagicode_project_v1_git_config: GenFile =
   /*@__PURE__*/
   fileDesc(
-    "CiRoYWdpY29kZS9wcm9qZWN0L3YxL2dpdF9jb25maWcucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiFQoTR2V0R2l0Q29uZmlnUmVxdWVzdCJRChRHZXRHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIlYKFlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QSPAoEYm9keRgBIAEoCzIuLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnVXBkYXRlUmVxdWVzdER0byJUChdVcGRhdGVHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIkUKGEdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0bxIMCgRtb2RlGAEgASgJEgwKBG5hbWUYAiABKAkSDQoFZW1haWwYAyABKAki3QEKFEdpdENvbmZpZ0FpQ29tbWl0RHRvEhgKEGRlZmF1bHRfYmVoYXZpb3IYASABKAkSFAoMZGVmYXVsdF9wdXNoGAIgASgIEicKH2RlZmF1bHRfcHVsbF9yZWJhc2VfYmVmb3JlX3B1c2gYAyABKAgSHQoVZGVmYXVsdF9zaWduZWRfb2ZmX2J5GAQgASgIEk0KFmRlZmF1bHRfY29fYXV0aG9yZWRfYnkYBSABKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0byJaChZHaXRDb25maWdNb25pdG9yaW5nRHRvEhwKFGF1dG9fcmVmcmVzaF9lbmFibGVkGAEgASgIEiIKGm1heF9tb25pdG9yZWRfcmVwb3NpdG9yaWVzGAIgASgFIj4KE0dpdENvbmZpZ1Byb2ZpbGVEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVlbWFpbBgDIAEoCSKDAQoUR2l0Q29uZmlnUHJvZmlsZXNEdG8SNwoFaXRlbXMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVEdG8SHQoQbGFzdF9zZWxlY3RlZF9pZBgCIAEoCUgAiAEBQhMKEV9sYXN0X3NlbGVjdGVkX2lkIuoBChRHaXRDb25maWdEb2N1bWVudER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRI/Cgptb25pdG9yaW5nGAIgASgLMisuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdNb25pdG9yaW5nRHRvEjsKCHByb2ZpbGVzGAMgASgLMikuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdQcm9maWxlc0R0bxI8CglhaV9jb21taXQYBCABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0FpQ29tbWl0RHRvItcBChlHaXRDb25maWdVcGRhdGVSZXF1ZXN0RHRvEj8KCm1vbml0b3JpbmcYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ01vbml0b3JpbmdEdG8SOwoIcHJvZmlsZXMYAiABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVzRHRvEjwKCWFpX2NvbW1pdBgDIAEoCzIpLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnQWlDb21taXREdG8y5QEKEEdpdENvbmZpZ1NlcnZpY2USYwoMR2V0R2l0Q29uZmlnEiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXF1ZXN0GikuaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXNwb25zZRJsCg9VcGRhdGVHaXRDb25maWcSKy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QaLC5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z",
+    "CiRoYWdpY29kZS9wcm9qZWN0L3YxL2dpdF9jb25maWcucHJvdG8SE2hhZ2ljb2RlLnByb2plY3QudjEiQgoZR2VuZXJhdGVDb21taXRQbGFuUmVxdWVzdBIVCg1zbmFwc2hvdF9qc29uGAEgASgJEg4KBmxvY2FsZRgCIAEoCSJZChpHZW5lcmF0ZUNvbW1pdFBsYW5SZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkdlbmVyYXRlZENvbW1pdFBsYW5EdG8iWwoWR2VuZXJhdGVkQ29tbWl0UGxhbkR0bxIUCgxjb21taXRzX2pzb24YASABKAkSFAoMaW5wdXRfdG9rZW5zGAIgASgDEhUKDW91dHB1dF90b2tlbnMYAyABKAMiNwocUmVzb2x2ZUNvbW1pdElkZW50aXR5UmVxdWVzdBIXCg9yZXBvc2l0b3J5X3BhdGgYASABKAkiVwodUmVzb2x2ZUNvbW1pdElkZW50aXR5UmVzcG9uc2USNgoGcmVzdWx0GAEgASgLMiYuaGFnaWNvZGUucHJvamVjdC52MS5Db21taXRJZGVudGl0eUR0byKsAQoRQ29tbWl0SWRlbnRpdHlEdG8SEwoLaGFzX3Byb2ZpbGUYASABKAgSEgoKcHJvZmlsZV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEg0KBWVtYWlsGAQgASgJEh0KFXNpZ25lZF9vZmZfYnlfZW5hYmxlZBgFIAEoCBIbChNjb19hdXRob3JlZF9ieV9tb2RlGAYgASgJEhUKDXRyYWlsZXJfYmxvY2sYByABKAkiFQoTR2V0R2l0Q29uZmlnUmVxdWVzdCJRChRHZXRHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIlYKFlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QSPAoEYm9keRgBIAEoCzIuLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnVXBkYXRlUmVxdWVzdER0byJUChdVcGRhdGVHaXRDb25maWdSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0RvY3VtZW50RHRvIkUKGEdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0bxIMCgRtb2RlGAEgASgJEgwKBG5hbWUYAiABKAkSDQoFZW1haWwYAyABKAki3QEKFEdpdENvbmZpZ0FpQ29tbWl0RHRvEhgKEGRlZmF1bHRfYmVoYXZpb3IYASABKAkSFAoMZGVmYXVsdF9wdXNoGAIgASgIEicKH2RlZmF1bHRfcHVsbF9yZWJhc2VfYmVmb3JlX3B1c2gYAyABKAgSHQoVZGVmYXVsdF9zaWduZWRfb2ZmX2J5GAQgASgIEk0KFmRlZmF1bHRfY29fYXV0aG9yZWRfYnkYBSABKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0NvQXV0aG9yZWRCeUR0byJaChZHaXRDb25maWdNb25pdG9yaW5nRHRvEhwKFGF1dG9fcmVmcmVzaF9lbmFibGVkGAEgASgIEiIKGm1heF9tb25pdG9yZWRfcmVwb3NpdG9yaWVzGAIgASgFIj4KE0dpdENvbmZpZ1Byb2ZpbGVEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRINCgVlbWFpbBgDIAEoCSKDAQoUR2l0Q29uZmlnUHJvZmlsZXNEdG8SNwoFaXRlbXMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVEdG8SHQoQbGFzdF9zZWxlY3RlZF9pZBgCIAEoCUgAiAEBQhMKEV9sYXN0X3NlbGVjdGVkX2lkIuoBChRHaXRDb25maWdEb2N1bWVudER0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRI/Cgptb25pdG9yaW5nGAIgASgLMisuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdNb25pdG9yaW5nRHRvEjsKCHByb2ZpbGVzGAMgASgLMikuaGFnaWNvZGUucHJvamVjdC52MS5HaXRDb25maWdQcm9maWxlc0R0bxI8CglhaV9jb21taXQYBCABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ0FpQ29tbWl0RHRvItcBChlHaXRDb25maWdVcGRhdGVSZXF1ZXN0RHRvEj8KCm1vbml0b3JpbmcYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ01vbml0b3JpbmdEdG8SOwoIcHJvZmlsZXMYAiABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdpdENvbmZpZ1Byb2ZpbGVzRHRvEjwKCWFpX2NvbW1pdBgDIAEoCzIpLmhhZ2ljb2RlLnByb2plY3QudjEuR2l0Q29uZmlnQWlDb21taXREdG8y3AMKEEdpdENvbmZpZ1NlcnZpY2USYwoMR2V0R2l0Q29uZmlnEiguaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXF1ZXN0GikuaGFnaWNvZGUucHJvamVjdC52MS5HZXRHaXRDb25maWdSZXNwb25zZRJsCg9VcGRhdGVHaXRDb25maWcSKy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1JlcXVlc3QaLC5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZUdpdENvbmZpZ1Jlc3BvbnNlEn4KFVJlc29sdmVDb21taXRJZGVudGl0eRIxLmhhZ2ljb2RlLnByb2plY3QudjEuUmVzb2x2ZUNvbW1pdElkZW50aXR5UmVxdWVzdBoyLmhhZ2ljb2RlLnByb2plY3QudjEuUmVzb2x2ZUNvbW1pdElkZW50aXR5UmVzcG9uc2USdQoSR2VuZXJhdGVDb21taXRQbGFuEi4uaGFnaWNvZGUucHJvamVjdC52MS5HZW5lcmF0ZUNvbW1pdFBsYW5SZXF1ZXN0Gi8uaGFnaWNvZGUucHJvamVjdC52MS5HZW5lcmF0ZUNvbW1pdFBsYW5SZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw",
   )
+
+/**
+ * @generated from message hagicode.project.v1.GenerateCommitPlanRequest
+ */
+export type GenerateCommitPlanRequest = Message<"hagicode.project.v1.GenerateCommitPlanRequest"> & {
+  /**
+   * The snapshot as JSON, exactly as `hagi commit plan --json` prints it.
+   *
+   * @generated from field: string snapshot_json = 1;
+   */
+  snapshotJson: string
+
+  /**
+   * Language of the subjects and descriptions: en-US or zh-CN. Empty follows the snapshot's recent commit style.
+   *
+   * @generated from field: string locale = 2;
+   */
+  locale: string
+}
+
+/**
+ * Describes the message hagicode.project.v1.GenerateCommitPlanRequest.
+ * Use `create(GenerateCommitPlanRequestSchema)` to create a new message.
+ */
+export const GenerateCommitPlanRequestSchema: GenMessage<GenerateCommitPlanRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 0)
+
+/**
+ * @generated from message hagicode.project.v1.GenerateCommitPlanResponse
+ */
+export type GenerateCommitPlanResponse = Message<"hagicode.project.v1.GenerateCommitPlanResponse"> & {
+  /**
+   * @generated from field: hagicode.project.v1.GeneratedCommitPlanDto result = 1;
+   */
+  result?: GeneratedCommitPlanDto | undefined
+}
+
+/**
+ * Describes the message hagicode.project.v1.GenerateCommitPlanResponse.
+ * Use `create(GenerateCommitPlanResponseSchema)` to create a new message.
+ */
+export const GenerateCommitPlanResponseSchema: GenMessage<GenerateCommitPlanResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 1)
+
+/**
+ * @generated from message hagicode.project.v1.GeneratedCommitPlanDto
+ */
+export type GeneratedCommitPlanDto = Message<"hagicode.project.v1.GeneratedCommitPlanDto"> & {
+  /**
+   * The plan as JSON: { "commits": [{ "files", "type", "scope", "subject", "description" }] }. The caller validates it.
+   *
+   * @generated from field: string commits_json = 1;
+   */
+  commitsJson: string
+
+  /**
+   * @generated from field: int64 input_tokens = 2;
+   */
+  inputTokens: bigint
+
+  /**
+   * @generated from field: int64 output_tokens = 3;
+   */
+  outputTokens: bigint
+}
+
+/**
+ * Describes the message hagicode.project.v1.GeneratedCommitPlanDto.
+ * Use `create(GeneratedCommitPlanDtoSchema)` to create a new message.
+ */
+export const GeneratedCommitPlanDtoSchema: GenMessage<GeneratedCommitPlanDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 2)
+
+/**
+ * @generated from message hagicode.project.v1.ResolveCommitIdentityRequest
+ */
+export type ResolveCommitIdentityRequest = Message<"hagicode.project.v1.ResolveCommitIdentityRequest"> & {
+  /**
+   * Absolute path of the repository whose co-author configuration applies. Empty uses the built-in default.
+   *
+   * @generated from field: string repository_path = 1;
+   */
+  repositoryPath: string
+}
+
+/**
+ * Describes the message hagicode.project.v1.ResolveCommitIdentityRequest.
+ * Use `create(ResolveCommitIdentityRequestSchema)` to create a new message.
+ */
+export const ResolveCommitIdentityRequestSchema: GenMessage<ResolveCommitIdentityRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 3)
+
+/**
+ * @generated from message hagicode.project.v1.ResolveCommitIdentityResponse
+ */
+export type ResolveCommitIdentityResponse = Message<"hagicode.project.v1.ResolveCommitIdentityResponse"> & {
+  /**
+   * @generated from field: hagicode.project.v1.CommitIdentityDto result = 1;
+   */
+  result?: CommitIdentityDto | undefined
+}
+
+/**
+ * Describes the message hagicode.project.v1.ResolveCommitIdentityResponse.
+ * Use `create(ResolveCommitIdentityResponseSchema)` to create a new message.
+ */
+export const ResolveCommitIdentityResponseSchema: GenMessage<ResolveCommitIdentityResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 4)
+
+/**
+ * @generated from message hagicode.project.v1.CommitIdentityDto
+ */
+export type CommitIdentityDto = Message<"hagicode.project.v1.CommitIdentityDto"> & {
+  /**
+   * False when no Git profile is saved; name, email and sign-off are then empty and no commit can be made.
+   *
+   * @generated from field: bool has_profile = 1;
+   */
+  hasProfile: boolean
+
+  /**
+   * @generated from field: string profile_id = 2;
+   */
+  profileId: string
+
+  /**
+   * @generated from field: string name = 3;
+   */
+  name: string
+
+  /**
+   * @generated from field: string email = 4;
+   */
+  email: string
+
+  /**
+   * @generated from field: bool signed_off_by_enabled = 5;
+   */
+  signedOffByEnabled: boolean
+
+  /**
+   * The co-author mode that applied: default, custom or none.
+   *
+   * @generated from field: string co_authored_by_mode = 6;
+   */
+  coAuthoredByMode: string
+
+  /**
+   * The last paragraph every commit message must end with. Empty when the run adds no trailers.
+   *
+   * @generated from field: string trailer_block = 7;
+   */
+  trailerBlock: string
+}
+
+/**
+ * Describes the message hagicode.project.v1.CommitIdentityDto.
+ * Use `create(CommitIdentityDtoSchema)` to create a new message.
+ */
+export const CommitIdentityDtoSchema: GenMessage<CommitIdentityDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 5)
 
 /**
  * @generated from message hagicode.project.v1.GetGitConfigRequest
@@ -24,7 +179,7 @@ export type GetGitConfigRequest = Message<"hagicode.project.v1.GetGitConfigReque
  * Describes the message hagicode.project.v1.GetGitConfigRequest.
  * Use `create(GetGitConfigRequestSchema)` to create a new message.
  */
-export const GetGitConfigRequestSchema: GenMessage<GetGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 0)
+export const GetGitConfigRequestSchema: GenMessage<GetGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 6)
 
 /**
  * @generated from message hagicode.project.v1.GetGitConfigResponse
@@ -40,7 +195,7 @@ export type GetGitConfigResponse = Message<"hagicode.project.v1.GetGitConfigResp
  * Describes the message hagicode.project.v1.GetGitConfigResponse.
  * Use `create(GetGitConfigResponseSchema)` to create a new message.
  */
-export const GetGitConfigResponseSchema: GenMessage<GetGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 1)
+export const GetGitConfigResponseSchema: GenMessage<GetGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 7)
 
 /**
  * @generated from message hagicode.project.v1.UpdateGitConfigRequest
@@ -56,7 +211,7 @@ export type UpdateGitConfigRequest = Message<"hagicode.project.v1.UpdateGitConfi
  * Describes the message hagicode.project.v1.UpdateGitConfigRequest.
  * Use `create(UpdateGitConfigRequestSchema)` to create a new message.
  */
-export const UpdateGitConfigRequestSchema: GenMessage<UpdateGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 2)
+export const UpdateGitConfigRequestSchema: GenMessage<UpdateGitConfigRequest> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 8)
 
 /**
  * @generated from message hagicode.project.v1.UpdateGitConfigResponse
@@ -72,7 +227,7 @@ export type UpdateGitConfigResponse = Message<"hagicode.project.v1.UpdateGitConf
  * Describes the message hagicode.project.v1.UpdateGitConfigResponse.
  * Use `create(UpdateGitConfigResponseSchema)` to create a new message.
  */
-export const UpdateGitConfigResponseSchema: GenMessage<UpdateGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 3)
+export const UpdateGitConfigResponseSchema: GenMessage<UpdateGitConfigResponse> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 9)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigCoAuthoredByDto
@@ -98,7 +253,7 @@ export type GitConfigCoAuthoredByDto = Message<"hagicode.project.v1.GitConfigCoA
  * Describes the message hagicode.project.v1.GitConfigCoAuthoredByDto.
  * Use `create(GitConfigCoAuthoredByDtoSchema)` to create a new message.
  */
-export const GitConfigCoAuthoredByDtoSchema: GenMessage<GitConfigCoAuthoredByDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 4)
+export const GitConfigCoAuthoredByDtoSchema: GenMessage<GitConfigCoAuthoredByDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 10)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigAiCommitDto
@@ -134,7 +289,7 @@ export type GitConfigAiCommitDto = Message<"hagicode.project.v1.GitConfigAiCommi
  * Describes the message hagicode.project.v1.GitConfigAiCommitDto.
  * Use `create(GitConfigAiCommitDtoSchema)` to create a new message.
  */
-export const GitConfigAiCommitDtoSchema: GenMessage<GitConfigAiCommitDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 5)
+export const GitConfigAiCommitDtoSchema: GenMessage<GitConfigAiCommitDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 11)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigMonitoringDto
@@ -155,7 +310,7 @@ export type GitConfigMonitoringDto = Message<"hagicode.project.v1.GitConfigMonit
  * Describes the message hagicode.project.v1.GitConfigMonitoringDto.
  * Use `create(GitConfigMonitoringDtoSchema)` to create a new message.
  */
-export const GitConfigMonitoringDtoSchema: GenMessage<GitConfigMonitoringDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 6)
+export const GitConfigMonitoringDtoSchema: GenMessage<GitConfigMonitoringDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 12)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigProfileDto
@@ -181,7 +336,7 @@ export type GitConfigProfileDto = Message<"hagicode.project.v1.GitConfigProfileD
  * Describes the message hagicode.project.v1.GitConfigProfileDto.
  * Use `create(GitConfigProfileDtoSchema)` to create a new message.
  */
-export const GitConfigProfileDtoSchema: GenMessage<GitConfigProfileDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 7)
+export const GitConfigProfileDtoSchema: GenMessage<GitConfigProfileDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 13)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigProfilesDto
@@ -202,7 +357,7 @@ export type GitConfigProfilesDto = Message<"hagicode.project.v1.GitConfigProfile
  * Describes the message hagicode.project.v1.GitConfigProfilesDto.
  * Use `create(GitConfigProfilesDtoSchema)` to create a new message.
  */
-export const GitConfigProfilesDtoSchema: GenMessage<GitConfigProfilesDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 8)
+export const GitConfigProfilesDtoSchema: GenMessage<GitConfigProfilesDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 14)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigDocumentDto
@@ -233,7 +388,7 @@ export type GitConfigDocumentDto = Message<"hagicode.project.v1.GitConfigDocumen
  * Describes the message hagicode.project.v1.GitConfigDocumentDto.
  * Use `create(GitConfigDocumentDtoSchema)` to create a new message.
  */
-export const GitConfigDocumentDtoSchema: GenMessage<GitConfigDocumentDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 9)
+export const GitConfigDocumentDtoSchema: GenMessage<GitConfigDocumentDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 15)
 
 /**
  * @generated from message hagicode.project.v1.GitConfigUpdateRequestDto
@@ -259,7 +414,7 @@ export type GitConfigUpdateRequestDto = Message<"hagicode.project.v1.GitConfigUp
  * Describes the message hagicode.project.v1.GitConfigUpdateRequestDto.
  * Use `create(GitConfigUpdateRequestDtoSchema)` to create a new message.
  */
-export const GitConfigUpdateRequestDtoSchema: GenMessage<GitConfigUpdateRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 10)
+export const GitConfigUpdateRequestDtoSchema: GenMessage<GitConfigUpdateRequestDto> = /*@__PURE__*/ messageDesc(file_hagicode_project_v1_git_config, 16)
 
 /**
  * @generated from service hagicode.project.v1.GitConfigService
@@ -280,5 +435,27 @@ export const GitConfigService: GenService<{
     methodKind: "unary"
     input: typeof UpdateGitConfigRequestSchema
     output: typeof UpdateGitConfigResponseSchema
+  }
+  /**
+   * Read only. The identity and trailer block a Super Commit commit would carry for a repository, resolved from the
+   * saved default Git profile and the co-author setting. Lets a client create the commits itself.
+   *
+   * @generated from rpc hagicode.project.v1.GitConfigService.ResolveCommitIdentity
+   */
+  resolveCommitIdentity: {
+    methodKind: "unary"
+    input: typeof ResolveCommitIdentityRequestSchema
+    output: typeof ResolveCommitIdentityResponseSchema
+  }
+  /**
+   * One AI call with no tools: turns a repository snapshot (the output of `hagi commit plan --json`) into the commit plan
+   * (the grouping and the messages). It reads and changes nothing in any repository.
+   *
+   * @generated from rpc hagicode.project.v1.GitConfigService.GenerateCommitPlan
+   */
+  generateCommitPlan: {
+    methodKind: "unary"
+    input: typeof GenerateCommitPlanRequestSchema
+    output: typeof GenerateCommitPlanResponseSchema
   }
 }> = /*@__PURE__*/ serviceDesc(file_hagicode_project_v1_git_config, 0)
