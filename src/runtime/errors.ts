@@ -88,6 +88,20 @@ export class CliSagaRefusalError extends Error {
   }
 }
 
+/**
+ * `commit apply` finished with the result block `## Commits Incomplete`: a commit failed, files were left uncommitted, a check
+ * of the commits failed, or a requested push did not happen. The block is printed first, so `reported` is set; exit code 30.
+ */
+export class CliCommitIncompleteError extends Error {
+  reported: boolean
+
+  constructor(message: string, options: { reported?: boolean } = {}) {
+    super(message)
+    this.name = "CliCommitIncompleteError"
+    this.reported = options.reported ?? false
+  }
+}
+
 /** `usage limits` read no usable quota figure. The payload is printed first; this sets exit code 34. Low quota is not an error. */
 export class CliQuotaUnknownError extends Error {
   constructor(message: string) {
@@ -349,6 +363,13 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
   if (error instanceof SagaResourceConflictError) {
     return {
       exitCode: EXIT_CODES.SAGA_RESOURCE_CONFLICT,
+      message: error.message,
+    }
+  }
+
+  if (error instanceof CliCommitIncompleteError) {
+    return {
+      exitCode: EXIT_CODES.OPERATION_FAILED,
       message: error.message,
     }
   }

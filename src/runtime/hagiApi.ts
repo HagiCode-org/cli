@@ -93,6 +93,7 @@ import {
   StartHagiTaskSessionResponseSchema,
   UpdateSessionRequestSchema,
 } from "../generated/grpc/hagicode/session/v1/sessions_pb"
+import { GitConfigService } from "../generated/grpc/hagicode/project/v1/git_config_pb"
 import { ResourceLockService, type ListLocksResponse, type LockStatus, type LockSummary } from "../generated/grpc/hagicode/coordination/v1/resource_lock_pb"
 import {
   BatchCreateHeroDtoSchema,
@@ -388,6 +389,29 @@ export type LockWindowDto = {
 }
 
 /**
+ * The identity and trailer block a commit carries, as the server resolved them from the saved default Git profile and the
+ * co-author setting. `hasProfile` is false when no profile is saved; the other fields are then empty and no commit can be made.
+ */
+export type CommitIdentityDto = {
+  hasProfile: boolean
+  profileId: string
+  name: string
+  email: string
+  signedOffByEnabled: boolean
+  /** default | custom | none */
+  coAuthoredByMode: string
+  /** The last paragraph of every commit message, verbatim. Empty when the run adds no trailers. */
+  trailerBlock: string
+}
+
+/** The commit plan one backend AI call produced from a snapshot, and what the call used. `commitsJson` is `{ "commits": [...] }` and is not yet validated. */
+export type GeneratedCommitPlanDto = {
+  commitsJson: string
+  inputTokens: number
+  outputTokens: number
+}
+
+/**
  * One owner's state on one lock, as the CLI shows it. Times are ISO-8601 UTC text, absent values are null.
  * `leaseExpiresAt` is the valid-until time without a heartbeat and `maxHoldExpiresAt` is the hard cap. `myTurn` is true only
  * for `Holding`.
@@ -669,6 +693,10 @@ export interface HagiApi {
   /** Turns one Self Evolution Skill on or off by slug. A failed result is returned with `succeeded` false. */
   setSelfEvolutionSkillAvailability(requestBody: SelfEvolutionSkillAvailabilityRequestDto): Promise<SelfEvolutionSkillAvailabilityResultDto>
   /** Takes a free lock or joins the queue. A repeated acquire by the holder changes nothing. */
+  /** Read only. The commit identity and trailer block for a repository; `repositoryPath` is the absolute path whose co-author setting applies. */
+  resolveCommitIdentity(repositoryPath?: string): Promise<CommitIdentityDto>
+  /** One AI call with no tools: turns a `commit plan --json` snapshot into the commits to make. Reads and changes nothing in any repository. `locale` is en-US or zh-CN; empty follows the snapshot's style. */
+  generateCommitPlan(snapshotJson: string, locale?: string): Promise<GeneratedCommitPlanDto>
   acquireLock(input: AcquireLockInput): Promise<LockStatusDto>
   /** Reads the owner's lock state; `waitSeconds` long-polls. `signal` cancels the call. */
   getLockStatus(input: LockStatusInput, signal?: AbortSignal): Promise<LockStatusDto>
@@ -745,6 +773,7 @@ const sessions = () => createClient(SessionsService, getGrpcTransport())
 const sessionMessaging = () => createClient(SessionMessagingService, getGrpcTransport())
 const sessionProposal = () => createClient(SessionProposalService, getGrpcTransport())
 const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport())
+const gitConfig = () => createClient(GitConfigService, getGrpcTransport())
 const scrum = () => createClient(ScrumService, getGrpcTransport())
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
@@ -1004,6 +1033,27 @@ export function createGrpcHagiApi(): HagiApi {
         sessionId: input.sessionId,
       })
       return mapLockStatus(response.result!)
+    },
+    resolveCommitIdentity: async (repositoryPath) => {
+      const response = await gitConfig().resolveCommitIdentity({ repositoryPath: repositoryPath ?? "" })
+      const identity = response.result
+      return {
+        hasProfile: identity?.hasProfile ?? false,
+        profileId: identity?.profileId ?? "",
+        name: identity?.name ?? "",
+        email: identity?.email ?? "",
+        signedOffByEnabled: identity?.signedOffByEnabled ?? false,
+        coAuthoredByMode: identity?.coAuthoredByMode ?? "",
+        trailerBlock: identity?.trailerBlock ?? "",
+      }
+    },
+    generateCommitPlan: async (snapshotJson, locale) => {
+      const response = await gitConfig().generateCommitPlan({ snapshotJson, locale: locale ?? "" })
+      return {
+        commitsJson: response.result?.commitsJson ?? "",
+        inputTokens: Number(response.result?.inputTokens ?? 0n),
+        outputTokens: Number(response.result?.outputTokens ?? 0n),
+      }
     },
     listLocks: async (prefix) => mapLockList(await resourceLocks().listLocks({ prefix })),
 

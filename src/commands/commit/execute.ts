@@ -1,0 +1,176 @@
+import type { CommitIdentityDto } from "../../runtime/hagiApi"
+import { CliOperationFailedError } from "../../runtime/errors"
+import type { PlannedCommit } from "./validate"
+import { currentBranch, runGit } from "./git"
+
+export type BranchMode = "current" | "new-custom"
+
+export type ExecuteOptions = {
+  root: string
+  identity: CommitIdentityDto
+  commits: PlannedCommit[]
+  needPush: boolean
+  pullRebase: boolean
+  branchMode: BranchMode
+  branchName?: string
+}
+
+export type CreatedCommit = { hash: string; header: string; description: string; trailers: string[] }
+
+export type CommitRunResult = {
+  status: "created" | "incomplete"
+  branch: string | null
+  planned: number
+  commits: CreatedCommit[]
+  push: { requested: boolean; outcome: string; pushed: boolean } | null
+  /** Files that were changed but are not in any created commit. */
+  uncommitted: string[]
+  problems: string[]
+}
+
+function identityArgs(identity: CommitIdentityDto): string[] {
+  return ["-c", `user.name=${identity.name}`, "-c", `user.email=${identity.email}`]
+}
+
+/** The last paragraph of a stored message, which must be the trailer block. */
+function lastParagraph(message: string): string {
+  const paragraphs = message.trimEnd().split(/\n\s*\n/)
+  return paragraphs[paragraphs.length - 1]?.trim() ?? ""
+}
+
+/** Reads back the new commits and compares author, committer and trailer paragraph with what the server resolved. */
+async function verifyCommits(root: string, count: number, identity: CommitIdentityDto): Promise<string[]> {
+  const result = await runGit(root, ["log", "-n", String(count), "--format=%H%x1f%an%x1f%ae%x1f%cn%x1f%ce%x1f%B%x1e"])
+  if (result.code !== 0) {
+    return [`Could not read the new commits back: ${result.stderr.trim()}`]
+  }
+  const problems: string[] = []
+  for (const record of result.stdout
+    .split("\x1e")
+    .map((value) => value.trim())
+    .filter(Boolean)) {
+    const [hash, authorName, authorEmail, committerName, committerEmail, ...rest] = record.split("\x1f")
+    const message = rest.join("\x1f")
+    const short = hash.slice(0, 7)
+    if (authorName !== identity.name || authorEmail !== identity.email) {
+      problems.push(`${short}: the author is ${authorName} <${authorEmail}>, not ${identity.name} <${identity.email}>.`)
+    }
+    if (committerName !== identity.name || committerEmail !== identity.email) {
+      problems.push(`${short}: the committer is ${committerName} <${committerEmail}>, not ${identity.name} <${identity.email}>.`)
+    }
+    if (identity.trailerBlock) {
+      if (lastParagraph(message) !== identity.trailerBlock.trim()) {
+        problems.push(`${short}: the last paragraph of the message is not the trailer block.`)
+      }
+      const copies = message.split(identity.trailerBlock.trim().split("\n")[0]).length - 1
+      if (copies > 1) {
+        problems.push(`${short}: the trailer block appears more than once.`)
+      }
+    } else if (/^(Co-Authored-By|Signed-off-by):/im.test(message)) {
+      problems.push(`${short}: the message carries a trailer, but this run adds none.`)
+    }
+  }
+  return problems
+}
+
+async function pushBranch(root: string, branch: string, pullRebase: boolean, allowPull: boolean): Promise<{ outcome: string; pushed: boolean }> {
+  const remotes = (await runGit(root, ["remote"])).stdout.split("\n").filter(Boolean)
+  if (!remotes.includes("origin")) {
+    return { outcome: "skipped (no remote named origin)", pushed: false }
+  }
+
+  if (pullRebase && allowPull) {
+    const pull = await runGit(root, ["pull", "--rebase", "origin", branch])
+    if (pull.code !== 0) {
+      const detail = (pull.stderr || pull.stdout).trim().split("\n").slice(-1)[0]
+      return { outcome: `skipped (git pull --rebase failed: ${detail})`, pushed: false }
+    }
+  } else {
+    // Without a pull, the remote branch must still be known locally for the fast-forward check.
+    await runGit(root, ["fetch", "origin", branch])
+  }
+
+  const remoteRef = `refs/remotes/origin/${branch}`
+  const known = (await runGit(root, ["rev-parse", "--verify", "--quiet", remoteRef])).code === 0
+  if (!known) {
+    const push = await runGit(root, ["push", "--set-upstream", "origin", branch])
+    return push.code === 0
+      ? { outcome: `pushed to origin/${branch} (new branch)`, pushed: true }
+      : { outcome: `skipped (push failed: ${(push.stderr || push.stdout).trim().split("\n").slice(-1)[0]})`, pushed: false }
+  }
+
+  const fastForward = await runGit(root, ["merge-base", "--is-ancestor", remoteRef, "HEAD"])
+  if (fastForward.code !== 0) {
+    return { outcome: `skipped (origin/${branch} has commits that are not in this branch; not a fast-forward)`, pushed: false }
+  }
+  const push = await runGit(root, ["push", "origin", branch])
+  return push.code === 0
+    ? { outcome: `pushed to origin/${branch}`, pushed: true }
+    : { outcome: `skipped (push failed: ${(push.stderr || push.stdout).trim().split("\n").slice(-1)[0]})`, pushed: false }
+}
+
+/**
+ * Makes the commits of an already validated plan: the branch, one commit per group with the server's identity and trailer
+ * block, a read-back check, and the push. It never resets, stashes or discards anything. A failure stops the run and is
+ * reported in the result; files that were not committed are listed.
+ */
+export async function executeCommits(options: ExecuteOptions, changedPaths: readonly string[]): Promise<CommitRunResult> {
+  const { root, identity, commits, needPush, pullRebase, branchMode, branchName } = options
+  const problems: string[] = []
+  const created: CreatedCommit[] = []
+  const trailers = identity.trailerBlock ? identity.trailerBlock.split("\n").filter(Boolean) : []
+
+  if (branchMode === "new-custom") {
+    const switched = await runGit(root, ["switch", "-c", branchName!])
+    if (switched.code !== 0) {
+      throw new CliOperationFailedError(`Could not create the branch ${branchName}: ${(switched.stderr || switched.stdout).trim()}`)
+    }
+  }
+
+  for (const commit of commits) {
+    const staged = await runGit(root, ["add", "-A", "--", ...commit.stagePaths])
+    if (staged.code !== 0) {
+      problems.push(`${commit.header}: git add failed: ${staged.stderr.trim()}`)
+      break
+    }
+    const messages = ["-m", commit.header, "-m", commit.description, ...(identity.trailerBlock ? ["-m", identity.trailerBlock] : [])]
+    const made = await runGit(root, [...identityArgs(identity), "commit", `--author=${identity.name} <${identity.email}>`, ...messages, "--", ...commit.stagePaths])
+    if (made.code !== 0) {
+      problems.push(`${commit.header}: git commit failed: ${(made.stderr || made.stdout).trim()}`)
+      break
+    }
+    const hash = (await runGit(root, ["rev-parse", "HEAD"])).stdout.trim()
+    created.push({ hash, header: commit.header, description: commit.description, trailers })
+  }
+
+  if (created.length > 0) {
+    problems.push(...(await verifyCommits(root, created.length, identity)))
+  }
+
+  const committedPaths = new Set(commits.slice(0, created.length).flatMap((commit) => commit.files))
+  const uncommitted = changedPaths.filter((filePath) => !committedPaths.has(filePath))
+  const branch = (await currentBranch(root)) ?? null
+
+  let push: CommitRunResult["push"] = null
+  if (needPush) {
+    if (problems.length > 0) {
+      push = { requested: true, outcome: "skipped (the commits are not complete)", pushed: false }
+    } else if (!branch) {
+      push = { requested: true, outcome: "skipped (HEAD is detached)", pushed: false }
+    } else {
+      const pushed = await pushBranch(root, branch, pullRebase, branchMode === "current")
+      push = { requested: true, ...pushed }
+    }
+  }
+
+  const complete = problems.length === 0 && created.length === commits.length && (push === null || push.pushed)
+  return {
+    status: complete ? "created" : "incomplete",
+    branch,
+    planned: commits.length,
+    commits: created,
+    push,
+    uncommitted,
+    problems,
+  }
+}

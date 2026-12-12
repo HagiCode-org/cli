@@ -1,6 +1,7 @@
 import { Command, CommanderError } from "commander"
 import { registerAgentCommands } from "./commands/agent"
 import { registerChatCommands } from "./commands/chat"
+import { registerCommitCommands } from "./commands/commit"
 import { registerHagiTaskCommands } from "./commands/hagitask"
 import { registerPlanCommands } from "./commands/plan"
 import { registerProjectCommands } from "./commands/project"
@@ -13,7 +14,7 @@ import { registerUsageCommands } from "./commands/usage"
 import { registerVaultCommands } from "./commands/vault"
 import { createDefaultDependencies, addGlobalApiOptions, type AppDependencies } from "./runtime/commandContext"
 import { getActiveBaseUrl } from "./runtime/apiRuntime"
-import { CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
+import { CliCommitIncompleteError, CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
 
 function inferJsonMode(argv: readonly string[]): boolean {
   return argv.includes("--json")
@@ -54,6 +55,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerHeroCommands(program, dependencies)
   registerUsageCommands(program, dependencies)
   registerScrumCommands(program, dependencies)
+  registerCommitCommands(program, dependencies)
 
   return program
 }
@@ -92,7 +94,7 @@ export async function runCli(argv: readonly string[] = process.argv, dependencie
 
     const cliError = normalizeCliError(error, { baseUrl: getActiveBaseUrl() })
     // A lock command that already printed its own reason line (the heartbeat watcher) is not reported a second time.
-    const alreadyReported = (error instanceof CliLockLostError || error instanceof CliSagaRefusalError) && error.reported
+    const alreadyReported = (error instanceof CliLockLostError || error instanceof CliSagaRefusalError || error instanceof CliCommitIncompleteError) && error.reported
     if (!alreadyReported) {
       dependencies.io.stderr(renderCliError(cliError, { json: jsonMode }))
     }
