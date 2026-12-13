@@ -87,18 +87,25 @@ settings do not affect that local operation. The one exception is `saga session 
 
 ```text
 hagi
-|-- project   list | repositories | create | update | delete
+|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
-|-- proposal  list | create | optimize-description | generate | annotate | execute | archive | status | complete | send | get | messages | answer
-|-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append
+|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|openspec | switch-agent
+|-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
-|-- chat      list | get | messages | create | archive | delete | send
-|-- hagitask  list | schema | create | send | get | messages | answer
-|-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger
-|-- skills    local list | enable | disable
-|-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset
-|-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>]
+|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | cession-id | convert-prompt
+|-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | source | gallery
+|-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
+|-- skills    local list | enable | disable | detail
+|   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
+|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | evolution get | set | reset
+|   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
+|-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar
+|-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
+|-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
+|-- magpie    config get|save | test | status | catalog | refresh
+|-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | doubao | images | hagi-input
+|-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
 
@@ -396,12 +403,34 @@ The README's `## Plan Commands` section has a recurring HagiTask example and the
 
 ```bash
 hagi skills local list
-hagi skills local list --json
+hagi skills local list --skill-kit "Backend Team" --json
 hagi skills local enable --skill-name hagi
 hagi skills local disable --skill-name hagi --json
+hagi skills local disable --skill-name evolved-skill --skill-kit "Backend Team"
 ```
 
-- `enable` and `disable` take `--skill-name` and change one built-in or Self Evolution skill. A built-in skill with the same name is changed first, and the output then says the Self Evolution skill is in conflict. A name that is neither exits with `30`. They apply to agent runs that start afterwards, and they never delete or edit the skill's files.
+- `enable` and `disable` take `--skill-name` and change one built-in or Self Evolution skill. Without `--skill-kit`, a built-in skill with the same name is changed first, and the output then says the Self Evolution skill is in conflict. With `--skill-kit <name-or-id>`, `list`, `enable` and `disable` target that custom Skill Kit's Self Evolution skills. A name that is neither exits with `30`. They apply to agent runs that start afterwards, and they never delete or edit the skill's files.
+
+`skills kit` manages Skill Kits (`default` is the Global Skill Kit, followed by custom kits), their manual base skills, and their Self Evolution review settings:
+
+```bash
+hagi skills kit list --json
+hagi skills kit get --kit "Backend Team"
+hagi skills kit create --name "Backend Team"
+hagi skills kit rename --kit "Backend Team" --name "Platform Team"
+hagi skills kit base-skills list --kit "Platform Team"
+hagi skills kit base-skills set --kit "Platform Team" --built-in hagi --exclusive-installed base-1/review
+hagi skills kit base-skills add --kit "Platform Team" --installed base-1/lint
+hagi skills kit base-skills remove --kit "Platform Team" --built-in hagi
+hagi skills kit evolution get --kit "Platform Team"
+hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
+hagi skills kit evolution reset --kit "Platform Team"
+hagi skills kit delete --kit "Platform Team" --yes
+```
+
+- `skills kit delete` requires `--yes`; if Heroes are bound to the kit, pass `--confirmed-bound-heroes <n>` matching the current bound Hero count (otherwise the backend refuses with exit `29`).
+- `skills kit base-skills set` also accepts `--input <path-or->` (a JSON array or `{ baseSkills: [...] }`) or `--clear`. `add` and `remove` preserve existing manual base skills without re-sending rule-only members.
+- `skills kit evolution get` and `set` default to the Global Skill Kit when `--kit` is omitted (`--window-days` 1-90, `--max-sessions` 1-1000, `--dry-run` / `--no-dry-run`). `reset` clears a custom kit's override back to inheritance.
 
 ## Agent lock commands
 
@@ -435,14 +464,14 @@ Every command supports `--json`. In `--json` mode stdout is one JSON document an
 
 - `hero list` lists the Heroes a chat can run with: enabled, and neither built in nor read only. These are the Heroes `--hero` accepts for a chat. `--json` prints `{ heroes: [{ heroId, name, executorType }] }`. An empty list means no Hero can run a chat right now; do not pick a Hero for the user in that case.
 - `hero list --all` lists every Hero the backend returns. `--json` prints `{ heroes: [{ heroId, name, executorType, isEnabled, isBuiltIn, isReadOnly }] }`.
-- `hero get --hero <ref>` prints one Hero: its id, executor type, enabled, built-in and read-only flags, sort order, AgentCLI and model equipment, style, soul, description, and its own skill states. `--json` prints `{ hero: {...} }`.
+- `hero get --hero <ref>` prints one Hero: its id, executor type, enabled, built-in and read-only flags, sort order, AgentCLI and model equipment, style, soul, bound Skill Kit, description, and its own skill states. `--json` prints `{ hero: {...} }`.
 - `hero equipment list` prints the AgentCLIs and, under each, the models the Hero system settings offer. The `--cli` and `--model` values that `create` takes are the ids printed here. `--json` prints `{ agentClis: [{ id, name, family, providerType, isEnabled, isCliAvailable, models: [...] }] }`.
 
 ### Writing
 
-- `hero create --name <name> --cli <equipment-id> --model <equipment-id> [--description <text>] [--disabled] [--sort-order <n>] [--soul-catalog-id <id>]` creates one Hero. The three required options are checked before any backend call; the command never invents equipment ids. The executor type comes from the chosen AgentCLI in the settings, so an `--cli` id the settings do not list is exit `2` with the ids to use. A Hero is enabled unless `--disabled` is given. `--json` prints `{ created: { heroId, name } }`.
+- `hero create --name <name> --cli <equipment-id> --model <equipment-id> [--description <text>] [--disabled] [--sort-order <n>] [--soul-catalog-id <id>] [--skill-kit <name-or-id>]` creates one Hero. The three required options are checked before any backend call; the command never invents equipment ids. The executor type comes from the chosen AgentCLI in the settings, so an `--cli` id the settings do not list is exit `2` with the ids to use. A Hero is enabled unless `--disabled` is given. `--json` prints `{ created: { heroId, name } }`.
 - `hero batch-create --count <n> --cli <equipment-id> --model <equipment-id> [--name <name>]...` creates `n` Heroes, from `1` to `10`, one line per Hero. Repeat `--name` to pass names; without it the backend picks them. `--json` prints `{ created: [{ heroId, name }] }`.
-- `hero update --hero <ref> [--name <name>] [--description <text>] [--enable | --disable] [--sort-order <n>] [--cli <equipment-id>] [--model <equipment-id>]` changes only the fields you pass. The CLI reads the Hero first and sends every other field back unchanged, so its skill states, traits, soul and avatar stay as they are. With no change option it is exit `2` and nothing is read or sent. `--cli` also sets the executor type. `--json` prints `{ hero: {...} }`.
+- `hero update --hero <ref> [--name <name>] [--description <text>] [--enable | --disable] [--sort-order <n>] [--cli <equipment-id>] [--model <equipment-id>] [--skill-kit <name-or-id> | --clear-skill-kit]` changes only the fields you pass. The CLI reads the Hero first and sends every other field back unchanged, so its skill states, traits, soul, Skill Kit binding (unless changed) and avatar stay as they are. With no change option it is exit `2` and nothing is read or sent. `--cli` also sets the executor type. `--json` prints `{ hero: {...} }`.
 - `hero clone --hero <ref>` asks the backend to clone the Hero. `--json` prints `{ cloned: { heroId, name } }`.
 - `hero delete --hero <ref> --yes` deletes the Hero. The Hero's persona files and scenario membership go with it, so `--yes` is required: without it the command exits `2`, prints the Hero's name and id, and deletes nothing. A built-in or read-only Hero is refused by the backend (exit `29`). `--json` prints `{ deleted: { heroId, name } }`.
 

@@ -102,6 +102,7 @@ There is no command that lists initiatives. To find an initiative's ID, read `ha
 | `hagi scrum item reopen <item-id>` | Reopen a closed item. Optional `--status` for the status it returns to; without it, the item returns to `todo`. An archived item is refused (exit `29`): unarchive it first. |
 | `hagi scrum item archive <item-id>` / `unarchive <item-id>` | Archive a closed item, or bring it back. |
 | `hagi scrum item link <item-id> --kind <kind> --id <id>` / `unlink` | Record, or remove the record of, a relation to a `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
+| `hagi scrum item by-ref --kind <kind> --id <id>` | Find Scrum items linked to or responsible through a referenced `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
 | `hagi scrum item adopt <proposal-id>` | Make a proposal that Scrum does not know yet into a task item linked to it. Option: `--initiative`. |
 | `hagi scrum item hand-to-agent <item-id> --target proposal\|session --project <project-id>` | Create a proposal or a session for an agent to work on the item, and make that agent responsible. Optional convenience. |
 

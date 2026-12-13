@@ -23,6 +23,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | Which proposals are in progress, and their state (进行中的提案) | `hagi proposal list --project-id "$HAGI_PROJECT_ID" --active-only --json`; do not infer it from `openspec/changes/` or `git log` |
 | Which scheduled plans exist and when they fire (计划任务什么时候触发) | `hagi plan list --json`, then `hagi plan get --id <id> --json`; do not read `.hagicode/plans/*.yaml`, crontab or systemd timers |
 | Which skills are installed, user versus built-in (装了哪些技能) | `hagi skills local list --json`; read `origin` and `builtIn.enabled`; do not scan skill folders |
+| Skill Kits, their base skills, or Self Evolution settings (技能套件) | `hagi skills kit list --json` and `hagi skills kit get --kit <name-or-id> --json`; `hagi skills kit evolution get --json` |
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
 | You are about to start work that may span sessions (待办、迭代) | `hagi scrum brief` first; claim and link an item only when the work is worth tracking |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
@@ -37,7 +38,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 - Run repository-local install, build, and test commands with the working directory set to `repos/cli`.
 - Never run `pnpm install`, `pnpm run`, or other build commands at the monorepo root.
 - Prioritize API invocation guidance over codebase tours unless the user explicitly wants implementation work.
-- Built-in and Self Evolution skills can be enabled or disabled per skill with `hagi skills local enable --skill-name <name>` and `hagi skills local disable --skill-name <name>`. A built-in skill with the same name is changed first. They cannot be uninstalled, updated, edited or deleted through the CLI. A change applies to agent runs that start afterwards; a run already in progress keeps the skills it started with.
+- Built-in and Self Evolution skills can be enabled or disabled per skill with `hagi skills local enable --skill-name <name>` and `hagi skills local disable --skill-name <name>` (add `--skill-kit <name-or-id>` to target a custom Skill Kit's Self Evolution skills). A built-in skill with the same name is changed first when no `--skill-kit` is passed. They cannot be uninstalled, updated, edited or deleted through the CLI. A change applies to agent runs that start afterwards; a run already in progress keeps the skills it started with. Custom Skill Kits, their base skills, and their Self Evolution review settings are managed with `hagi skills kit ...`.
 - Every proposal names its writable repositories and its read-only repositories, in a `Repository scope` section at the start of `--chief-complaint`. Both lists are always present, and an empty list is written as `none`. Take the paths from `hagi project repositories --id <project-id> --json`. When neither the user's request nor the session gives the scope, ask the user and offer those repositories as the choices; never guess a scope or widen the writable list. Details: [`references/proposal-flow.md`](references/proposal-flow.md#repository-scope).
 - Pass `--skip-optimization` to `proposal create` only when the text is already optimized and its title, language and scope are final. The flag then requires `--proposal-name <name>`, since a skipped session gets no name otherwise. When unsure, omit the flag so optimization runs. The criteria and examples are in [`references/proposal-flow.md`](references/proposal-flow.md#skipping-optimization).
 
@@ -102,9 +103,16 @@ The current top-level command families are:
 - `skills`
 - `agent`
 - `saga`
+- `hero`
+- `usage`
 - `scrum`
+- `commit`
+- `git`
+- `magpie`
+- `config`
+- `system`
 
-`hagi saga` works on host-local Saga files: `saga init`, `saga new`, `saga list`, `saga status`, or `saga items`, and `saga method <name>`, plus `mark`, the ownership, check and write commands (`claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, `archive`), `session create`, `session list` and `log append`. With `--path` they need no backend, except `session create`. Creating a Worker changes state: run `session create` only when the user or a Saga run explicitly asks for it. Read [`references/saga.md`](references/saga.md) before the first Saga write; it has the full command overview, tokens, offline behavior and read-only query guarantees.
+`hagi saga` works on host-local Saga files: `saga init`, `saga new`, `saga list`, `saga status`, or `saga items`, and `saga method <name>`, plus `mark`, the ownership, check and write commands (`claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, `archive`), `session create`, `session list`, `log append`, and backend read queries `remote list|summary|file`. With `--path` they need no backend, except `session create` and `remote`. Creating a Worker changes state: run `session create` only when the user or a Saga run explicitly asks for it. Read [`references/saga.md`](references/saga.md) before the first Saga write; it has the full command overview, tokens, offline behavior and read-only query guarantees.
 
 `hagi scrum` runs the personal Scrum: `brief`, `backlog`, `initiative`, `item`, `sprint`, `settings`, `feed` and `check`. Read the brief (`hagi scrum brief`) before starting work; the reads never change anything, and every write goes through the backend and is recorded in the feed with the actor. Scrum has no delete command. See [`references/scrum.md`](references/scrum.md) for when to use it, the item, proposal and Saga split, and the command reference.
 
