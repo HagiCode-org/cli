@@ -15,4 +15,11 @@ export enum PCode_Models_AIProviderType {
   KIMI_CLI = "KimiCli",
   GEMINI_CLI = "GeminiCli",
   DEEP_AGENTS_CLI = "DeepAgentsCli",
+  REASONIX_CLI = "ReasonixCli",
+  PI_CLI = "PiCli",
+  OMP_CLI = "OmpCli",
+  JUNIE_CLI = "JunieCli",
+  DSH_CLI = "DshCli",
+  ANTIGRAVITY_CLI = "AntigravityCli",
+  GROK_CLI = "GrokCli",
 }
