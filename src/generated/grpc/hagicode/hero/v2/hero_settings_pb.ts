@@ -2,27 +2,23 @@
 // @generated from file hagicode/hero/v2/hero_settings.proto (package hagicode.hero.v2, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
-import type { Value } from "@bufbuild/protobuf/wkt"
-import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt"
-import type { MagpieModelCatalogEntryDto } from "../../config/v1/magpie_pb"
-import { file_hagicode_config_v1_magpie } from "../../config/v1/magpie_pb"
-import type { HeroModelFieldConstraintDto } from "../v1/hero_pb"
-import { file_hagicode_hero_v1_hero } from "../v1/hero_pb"
-import type { HeroAgentCliSettingDto, HeroSoulPresetDto, ModelCatalogStatusDto, OpenCodeModelCatalogStatusDto } from "../v1/hero_settings_pb"
-import { file_hagicode_hero_v1_hero_settings } from "../v1/hero_settings_pb"
-import type { Message } from "@bufbuild/protobuf"
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Value } from "@bufbuild/protobuf/wkt";
+import { file_google_protobuf_struct } from "@bufbuild/protobuf/wkt";
+import type { MagpieModelCatalogEntryDto } from "../../config/v1/magpie_pb";
+import { file_hagicode_config_v1_magpie } from "../../config/v1/magpie_pb";
+import type { HeroModelFieldConstraintDto } from "../v1/hero_pb";
+import { file_hagicode_hero_v1_hero } from "../v1/hero_pb";
+import type { HeroAgentCliSettingDto, HeroSoulPresetDto, ModelCatalogStatusDto, OpenCodeModelCatalogStatusDto } from "../v1/hero_settings_pb";
+import { file_hagicode_hero_v1_hero_settings } from "../v1/hero_settings_pb";
+import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file hagicode/hero/v2/hero_settings.proto.
  */
-export const file_hagicode_hero_v2_hero_settings: GenFile =
-  /*@__PURE__*/
-  fileDesc(
-    "CiRoYWdpY29kZS9oZXJvL3YyL2hlcm9fc2V0dGluZ3MucHJvdG8SEGhhZ2ljb2RlLmhlcm8udjIi+gUKE0hlcm9Nb2RlbFNldHRpbmdEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZmYW1pbHkYAyABKAkSFAoMYWdlbnRfY2xpX2lkGAQgASgJEhgKEGFnZW50X2NsaV9mYW1pbHkYBSABKAkSFAoHc3VtbWFyeRgGIAEoCUgAiAEBEhEKBGljb24YByABKAlIAYgBARIUCgxzb3VyY2VfbGFiZWwYCCABKAkSEgoKc29ydF9vcmRlchgJIAEoBRIUCgxpc19yZWFkX29ubHkYCyABKAgSEwoLaXNfZWRpdGFibGUYDCABKAgSDgoGc291cmNlGA0gASgJEhoKEnNvdXJjZV90ZW1wbGF0ZV9pZBgOIAEoCRIjChtjb21wYXRpYmxlX3ByaW1hcnlfZmFtaWxpZXMYDyADKAkSWAoSZGVmYXVsdF9wYXJhbWV0ZXJzGBAgAygLMjwuaGFnaWNvZGUuaGVyby52Mi5IZXJvTW9kZWxTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSSAoRZmllbGRfY29uc3RyYWludHMYESADKAsyLS5oYWdpY29kZS5oZXJvLnYxLkhlcm9Nb2RlbEZpZWxkQ29uc3RyYWludER0bxJLChNtYWdwaWVfY2FwYWJpbGl0aWVzGBIgASgLMi4uaGFnaWNvZGUuY29uZmlnLnYxLk1hZ3BpZU1vZGVsQ2F0YWxvZ0VudHJ5RHRvEh0KEHByZWZlcmVuY2VfZ3JvdXAYEyABKAlIAogBARIcCg9wcmVmZXJlbmNlX3JhbmsYFCABKAVIA4gBARo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3N1bW1hcnlCBwoFX2ljb25CEwoRX3ByZWZlcmVuY2VfZ3JvdXBCEgoQX3ByZWZlcmVuY2VfcmFua0oECAoQC1IOc3VwcG9ydHNfaW1hZ2UiwQIKEkhlcm9Nb2RlbEJyYW5jaER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSFgoOYWdlbnRfY2xpX25hbWUYAiABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgDIAEoCRJDChRzeXN0ZW1fZGVmYXVsdF9pdGVtcxgEIAMoCzIlLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsU2V0dGluZ0R0bxI7CgxjdXN0b21faXRlbXMYBSADKAsyJS5oYWdpY29kZS5oZXJvLnYyLkhlcm9Nb2RlbFNldHRpbmdEdG8SHAoUbW9kZWxfY2F0YWxvZ19zb3VyY2UYByABKAlKBAgGEAdKBAgIEAlSHHVzZV9vbW5pX3JvdXRlX21vZGVsX2NhdGFsb2dSGW9tbmlfcm91dGVfY2F0YWxvZ19zdGF0dXMitQUKFUhlcm9TeXN0ZW1TZXR0aW5nc0R0bxI8CgphZ2VudF9jbGlzGAEgAygLMiguaGFnaWNvZGUuaGVyby52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvEjUKBm1vZGVscxgCIAMoCzIlLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsU2V0dGluZ0R0bxI8Cg5tb2RlbF9icmFuY2hlcxgDIAMoCzIkLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsQnJhbmNoRHRvEl4KFGNvbXBhdGliaWxpdHlfbWF0cml4GAQgAygLMkAuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8uQ29tcGF0aWJpbGl0eU1hdHJpeEVudHJ5EjkKDHNvdWxfcHJlc2V0cxgGIAMoCzIjLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NvdWxQcmVzZXREdG8SPgoNbW9kZWxfY2F0YWxvZxgHIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuTW9kZWxDYXRhbG9nU3RhdHVzRHRvElAKF29wZW5fY29kZV9tb2RlbF9jYXRhbG9nGAggASgLMi8uaGFnaWNvZGUuaGVyby52MS5PcGVuQ29kZU1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxpSChhDb21wYXRpYmlsaXR5TWF0cml4RW50cnkSCwoDa2V5GAEgASgJEiUKBXZhbHVlGAIgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlOgI4AUoECAUQBkoECAkQCkoECAoQC0oECAsQDFINdHJhaXRfcHJlc2V0c1ITb21uaV9yb3V0ZV9zZXR0aW5nc1ISb21uaV9yb3V0ZV9ydW50aW1lUhhvbW5pX3JvdXRlX21vZGVsX2NhdGFsb2ci9QMKEkNyZWF0ZUhlcm9Nb2RlbER0bxIPCgJpZBgBIAEoCUgAiAEBEhQKDGFnZW50X2NsaV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEhMKBmZhbWlseRgEIAEoCUgBiAEBEhQKB3N1bW1hcnkYBSABKAlIAogBARIRCgRpY29uGAYgASgJSAOIAQESGQoMc291cmNlX2xhYmVsGAcgASgJSASIAQESFwoKc29ydF9vcmRlchgIIAEoBUgFiAEBElcKEmRlZmF1bHRfcGFyYW1ldGVycxgKIAMoCzI7LmhhZ2ljb2RlLmhlcm8udjIuQ3JlYXRlSGVyb01vZGVsRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSSAoRZmllbGRfY29uc3RyYWludHMYCyADKAsyLS5oYWdpY29kZS5oZXJvLnYxLkhlcm9Nb2RlbEZpZWxkQ29uc3RyYWludER0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCBQoDX2lkQgkKB19mYW1pbHlCCgoIX3N1bW1hcnlCBwoFX2ljb25CDwoNX3NvdXJjZV9sYWJlbEINCgtfc29ydF9vcmRlckoECAkQClIOc3VwcG9ydHNfaW1hZ2UivAEKFkhlcm9Nb2RlbFN5bmNJbXBhY3REdG8SEAoIbW9kZWxfaWQYASABKAkSFAoMYWdlbnRfY2xpX2lkGAIgASgJEhsKE2FmZmVjdGVkX2hlcm9fY291bnQYAyABKAUSGgoSc2tpcHBlZF9oZXJvX2NvdW50GAQgASgFEhkKEXNhbXBsZV9oZXJvX25hbWVzGAUgAygJEhcKCnN5bmNfdG9rZW4YBiABKAlIAIgBAUINCgtfc3luY190b2tlbiKUAQoYVXBkYXRlSGVyb01vZGVsUmVzdWx0RHRvEjkKCHNldHRpbmdzGAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8SPQoLc3luY19pbXBhY3QYAiABKAsyKC5oYWdpY29kZS5oZXJvLnYyLkhlcm9Nb2RlbFN5bmNJbXBhY3REdG8i3QMKElVwZGF0ZUhlcm9Nb2RlbER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgZmYW1pbHkYAyABKAlIAIgBARIUCgdzdW1tYXJ5GAQgASgJSAGIAQESEQoEaWNvbhgFIAEoCUgCiAEBEhkKDHNvdXJjZV9sYWJlbBgGIAEoCUgDiAEBEhcKCnNvcnRfb3JkZXIYByABKAVIBIgBARJXChJkZWZhdWx0X3BhcmFtZXRlcnMYCSADKAsyOy5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbER0by5EZWZhdWx0UGFyYW1ldGVyc0VudHJ5EkgKEWZpZWxkX2NvbnN0cmFpbnRzGAogAygLMi0uaGFnaWNvZGUuaGVyby52MS5IZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8aOAoWRGVmYXVsdFBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgkKB19mYW1pbHlCCgoIX3N1bW1hcnlCBwoFX2ljb25CDwoNX3NvdXJjZV9sYWJlbEINCgtfc29ydF9vcmRlckoECAgQCVIOc3VwcG9ydHNfaW1hZ2UiTAoWQ3JlYXRlSGVyb01vZGVsUmVxdWVzdBIyCgRib2R5GAEgASgLMiQuaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxEdG8iUgoXQ3JlYXRlSGVyb01vZGVsUmVzcG9uc2USNwoGcmVzdWx0GAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8iXgoWVXBkYXRlSGVyb01vZGVsUmVxdWVzdBIQCghtb2RlbF9pZBgBIAEoCRIyCgRib2R5GAIgASgLMiQuaGFnaWNvZGUuaGVyby52Mi5VcGRhdGVIZXJvTW9kZWxEdG8iVQoXVXBkYXRlSGVyb01vZGVsUmVzcG9uc2USOgoGcmVzdWx0GAEgASgLMiouaGFnaWNvZGUuaGVyby52Mi5VcGRhdGVIZXJvTW9kZWxSZXN1bHREdG8iQAoWRGVsZXRlSGVyb01vZGVsUmVxdWVzdBIQCghtb2RlbF9pZBgBIAEoCRIUCgxhZ2VudF9jbGlfaWQYAiABKAkiUgoXRGVsZXRlSGVyb01vZGVsUmVzcG9uc2USNwoGcmVzdWx0GAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8yzQIKE0hlcm9TZXR0aW5nc1NlcnZpY2USZgoPQ3JlYXRlSGVyb01vZGVsEiguaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxSZXF1ZXN0GikuaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxSZXNwb25zZRJmCg9VcGRhdGVIZXJvTW9kZWwSKC5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbFJlcXVlc3QaKS5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbFJlc3BvbnNlEmYKD0RlbGV0ZUhlcm9Nb2RlbBIoLmhhZ2ljb2RlLmhlcm8udjIuRGVsZXRlSGVyb01vZGVsUmVxdWVzdBopLmhhZ2ljb2RlLmhlcm8udjIuRGVsZXRlSGVyb01vZGVsUmVzcG9uc2VCJqoCI1BDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5IZXJvLlYyYgZwcm90bzM",
-    [file_google_protobuf_struct, file_hagicode_config_v1_magpie, file_hagicode_hero_v1_hero, file_hagicode_hero_v1_hero_settings],
-  )
+export const file_hagicode_hero_v2_hero_settings: GenFile = /*@__PURE__*/
+  fileDesc("CiRoYWdpY29kZS9oZXJvL3YyL2hlcm9fc2V0dGluZ3MucHJvdG8SEGhhZ2ljb2RlLmhlcm8udjIi+gUKE0hlcm9Nb2RlbFNldHRpbmdEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZmYW1pbHkYAyABKAkSFAoMYWdlbnRfY2xpX2lkGAQgASgJEhgKEGFnZW50X2NsaV9mYW1pbHkYBSABKAkSFAoHc3VtbWFyeRgGIAEoCUgAiAEBEhEKBGljb24YByABKAlIAYgBARIUCgxzb3VyY2VfbGFiZWwYCCABKAkSEgoKc29ydF9vcmRlchgJIAEoBRIUCgxpc19yZWFkX29ubHkYCyABKAgSEwoLaXNfZWRpdGFibGUYDCABKAgSDgoGc291cmNlGA0gASgJEhoKEnNvdXJjZV90ZW1wbGF0ZV9pZBgOIAEoCRIjChtjb21wYXRpYmxlX3ByaW1hcnlfZmFtaWxpZXMYDyADKAkSWAoSZGVmYXVsdF9wYXJhbWV0ZXJzGBAgAygLMjwuaGFnaWNvZGUuaGVyby52Mi5IZXJvTW9kZWxTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSSAoRZmllbGRfY29uc3RyYWludHMYESADKAsyLS5oYWdpY29kZS5oZXJvLnYxLkhlcm9Nb2RlbEZpZWxkQ29uc3RyYWludER0bxJLChNtYWdwaWVfY2FwYWJpbGl0aWVzGBIgASgLMi4uaGFnaWNvZGUuY29uZmlnLnYxLk1hZ3BpZU1vZGVsQ2F0YWxvZ0VudHJ5RHRvEh0KEHByZWZlcmVuY2VfZ3JvdXAYEyABKAlIAogBARIcCg9wcmVmZXJlbmNlX3JhbmsYFCABKAVIA4gBARo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3N1bW1hcnlCBwoFX2ljb25CEwoRX3ByZWZlcmVuY2VfZ3JvdXBCEgoQX3ByZWZlcmVuY2VfcmFua0oECAoQC1IOc3VwcG9ydHNfaW1hZ2UiwQIKEkhlcm9Nb2RlbEJyYW5jaER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSFgoOYWdlbnRfY2xpX25hbWUYAiABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgDIAEoCRJDChRzeXN0ZW1fZGVmYXVsdF9pdGVtcxgEIAMoCzIlLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsU2V0dGluZ0R0bxI7CgxjdXN0b21faXRlbXMYBSADKAsyJS5oYWdpY29kZS5oZXJvLnYyLkhlcm9Nb2RlbFNldHRpbmdEdG8SHAoUbW9kZWxfY2F0YWxvZ19zb3VyY2UYByABKAlKBAgGEAdKBAgIEAlSHHVzZV9vbW5pX3JvdXRlX21vZGVsX2NhdGFsb2dSGW9tbmlfcm91dGVfY2F0YWxvZ19zdGF0dXMitQUKFUhlcm9TeXN0ZW1TZXR0aW5nc0R0bxI8CgphZ2VudF9jbGlzGAEgAygLMiguaGFnaWNvZGUuaGVyby52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvEjUKBm1vZGVscxgCIAMoCzIlLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsU2V0dGluZ0R0bxI8Cg5tb2RlbF9icmFuY2hlcxgDIAMoCzIkLmhhZ2ljb2RlLmhlcm8udjIuSGVyb01vZGVsQnJhbmNoRHRvEl4KFGNvbXBhdGliaWxpdHlfbWF0cml4GAQgAygLMkAuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8uQ29tcGF0aWJpbGl0eU1hdHJpeEVudHJ5EjkKDHNvdWxfcHJlc2V0cxgGIAMoCzIjLmhhZ2ljb2RlLmhlcm8udjEuSGVyb1NvdWxQcmVzZXREdG8SPgoNbW9kZWxfY2F0YWxvZxgHIAEoCzInLmhhZ2ljb2RlLmhlcm8udjEuTW9kZWxDYXRhbG9nU3RhdHVzRHRvElAKF29wZW5fY29kZV9tb2RlbF9jYXRhbG9nGAggASgLMi8uaGFnaWNvZGUuaGVyby52MS5PcGVuQ29kZU1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxpSChhDb21wYXRpYmlsaXR5TWF0cml4RW50cnkSCwoDa2V5GAEgASgJEiUKBXZhbHVlGAIgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlOgI4AUoECAUQBkoECAkQCkoECAoQC0oECAsQDFINdHJhaXRfcHJlc2V0c1ITb21uaV9yb3V0ZV9zZXR0aW5nc1ISb21uaV9yb3V0ZV9ydW50aW1lUhhvbW5pX3JvdXRlX21vZGVsX2NhdGFsb2ci9QMKEkNyZWF0ZUhlcm9Nb2RlbER0bxIPCgJpZBgBIAEoCUgAiAEBEhQKDGFnZW50X2NsaV9pZBgCIAEoCRIMCgRuYW1lGAMgASgJEhMKBmZhbWlseRgEIAEoCUgBiAEBEhQKB3N1bW1hcnkYBSABKAlIAogBARIRCgRpY29uGAYgASgJSAOIAQESGQoMc291cmNlX2xhYmVsGAcgASgJSASIAQESFwoKc29ydF9vcmRlchgIIAEoBUgFiAEBElcKEmRlZmF1bHRfcGFyYW1ldGVycxgKIAMoCzI7LmhhZ2ljb2RlLmhlcm8udjIuQ3JlYXRlSGVyb01vZGVsRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSSAoRZmllbGRfY29uc3RyYWludHMYCyADKAsyLS5oYWdpY29kZS5oZXJvLnYxLkhlcm9Nb2RlbEZpZWxkQ29uc3RyYWludER0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCBQoDX2lkQgkKB19mYW1pbHlCCgoIX3N1bW1hcnlCBwoFX2ljb25CDwoNX3NvdXJjZV9sYWJlbEINCgtfc29ydF9vcmRlckoECAkQClIOc3VwcG9ydHNfaW1hZ2UivAEKFkhlcm9Nb2RlbFN5bmNJbXBhY3REdG8SEAoIbW9kZWxfaWQYASABKAkSFAoMYWdlbnRfY2xpX2lkGAIgASgJEhsKE2FmZmVjdGVkX2hlcm9fY291bnQYAyABKAUSGgoSc2tpcHBlZF9oZXJvX2NvdW50GAQgASgFEhkKEXNhbXBsZV9oZXJvX25hbWVzGAUgAygJEhcKCnN5bmNfdG9rZW4YBiABKAlIAIgBAUINCgtfc3luY190b2tlbiKUAQoYVXBkYXRlSGVyb01vZGVsUmVzdWx0RHRvEjkKCHNldHRpbmdzGAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8SPQoLc3luY19pbXBhY3QYAiABKAsyKC5oYWdpY29kZS5oZXJvLnYyLkhlcm9Nb2RlbFN5bmNJbXBhY3REdG8i3QMKElVwZGF0ZUhlcm9Nb2RlbER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSDAoEbmFtZRgCIAEoCRITCgZmYW1pbHkYAyABKAlIAIgBARIUCgdzdW1tYXJ5GAQgASgJSAGIAQESEQoEaWNvbhgFIAEoCUgCiAEBEhkKDHNvdXJjZV9sYWJlbBgGIAEoCUgDiAEBEhcKCnNvcnRfb3JkZXIYByABKAVIBIgBARJXChJkZWZhdWx0X3BhcmFtZXRlcnMYCSADKAsyOy5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbER0by5EZWZhdWx0UGFyYW1ldGVyc0VudHJ5EkgKEWZpZWxkX2NvbnN0cmFpbnRzGAogAygLMi0uaGFnaWNvZGUuaGVyby52MS5IZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8aOAoWRGVmYXVsdFBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgkKB19mYW1pbHlCCgoIX3N1bW1hcnlCBwoFX2ljb25CDwoNX3NvdXJjZV9sYWJlbEINCgtfc29ydF9vcmRlckoECAgQCVIOc3VwcG9ydHNfaW1hZ2UiTAoWQ3JlYXRlSGVyb01vZGVsUmVxdWVzdBIyCgRib2R5GAEgASgLMiQuaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxEdG8iUgoXQ3JlYXRlSGVyb01vZGVsUmVzcG9uc2USNwoGcmVzdWx0GAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8iXgoWVXBkYXRlSGVyb01vZGVsUmVxdWVzdBIQCghtb2RlbF9pZBgBIAEoCRIyCgRib2R5GAIgASgLMiQuaGFnaWNvZGUuaGVyby52Mi5VcGRhdGVIZXJvTW9kZWxEdG8iVQoXVXBkYXRlSGVyb01vZGVsUmVzcG9uc2USOgoGcmVzdWx0GAEgASgLMiouaGFnaWNvZGUuaGVyby52Mi5VcGRhdGVIZXJvTW9kZWxSZXN1bHREdG8iQAoWRGVsZXRlSGVyb01vZGVsUmVxdWVzdBIQCghtb2RlbF9pZBgBIAEoCRIUCgxhZ2VudF9jbGlfaWQYAiABKAkiUgoXRGVsZXRlSGVyb01vZGVsUmVzcG9uc2USNwoGcmVzdWx0GAEgASgLMicuaGFnaWNvZGUuaGVyby52Mi5IZXJvU3lzdGVtU2V0dGluZ3NEdG8yzQIKE0hlcm9TZXR0aW5nc1NlcnZpY2USZgoPQ3JlYXRlSGVyb01vZGVsEiguaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxSZXF1ZXN0GikuaGFnaWNvZGUuaGVyby52Mi5DcmVhdGVIZXJvTW9kZWxSZXNwb25zZRJmCg9VcGRhdGVIZXJvTW9kZWwSKC5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbFJlcXVlc3QaKS5oYWdpY29kZS5oZXJvLnYyLlVwZGF0ZUhlcm9Nb2RlbFJlc3BvbnNlEmYKD0RlbGV0ZUhlcm9Nb2RlbBIoLmhhZ2ljb2RlLmhlcm8udjIuRGVsZXRlSGVyb01vZGVsUmVxdWVzdBopLmhhZ2ljb2RlLmhlcm8udjIuRGVsZXRlSGVyb01vZGVsUmVzcG9uc2VCJqoCI1BDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5IZXJvLlYyYgZwcm90bzM", [file_google_protobuf_struct, file_hagicode_config_v1_magpie, file_hagicode_hero_v1_hero, file_hagicode_hero_v1_hero_settings]);
 
 /**
  * @generated from message hagicode.hero.v2.HeroModelSettingDto
@@ -31,104 +27,105 @@ export type HeroModelSettingDto = Message<"hagicode.hero.v2.HeroModelSettingDto"
   /**
    * @generated from field: string id = 1;
    */
-  id: string
+  id: string;
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string
+  name: string;
 
   /**
    * @generated from field: string family = 3;
    */
-  family: string
+  family: string;
 
   /**
    * @generated from field: string agent_cli_id = 4;
    */
-  agentCliId: string
+  agentCliId: string;
 
   /**
    * @generated from field: string agent_cli_family = 5;
    */
-  agentCliFamily: string
+  agentCliFamily: string;
 
   /**
    * @generated from field: optional string summary = 6;
    */
-  summary?: string | undefined
+  summary?: string | undefined;
 
   /**
    * @generated from field: optional string icon = 7;
    */
-  icon?: string | undefined
+  icon?: string | undefined;
 
   /**
    * @generated from field: string source_label = 8;
    */
-  sourceLabel: string
+  sourceLabel: string;
 
   /**
    * @generated from field: int32 sort_order = 9;
    */
-  sortOrder: number
+  sortOrder: number;
 
   /**
    * @generated from field: bool is_read_only = 11;
    */
-  isReadOnly: boolean
+  isReadOnly: boolean;
 
   /**
    * @generated from field: bool is_editable = 12;
    */
-  isEditable: boolean
+  isEditable: boolean;
 
   /**
    * @generated from field: string source = 13;
    */
-  source: string
+  source: string;
 
   /**
    * @generated from field: string source_template_id = 14;
    */
-  sourceTemplateId: string
+  sourceTemplateId: string;
 
   /**
    * @generated from field: repeated string compatible_primary_families = 15;
    */
-  compatiblePrimaryFamilies: string[]
+  compatiblePrimaryFamilies: string[];
 
   /**
    * @generated from field: map<string, string> default_parameters = 16;
    */
-  defaultParameters: { [key: string]: string }
+  defaultParameters: { [key: string]: string };
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroModelFieldConstraintDto field_constraints = 17;
    */
-  fieldConstraints: HeroModelFieldConstraintDto[]
+  fieldConstraints: HeroModelFieldConstraintDto[];
 
   /**
    * @generated from field: hagicode.config.v1.MagpieModelCatalogEntryDto magpie_capabilities = 18;
    */
-  magpieCapabilities?: MagpieModelCatalogEntryDto | undefined
+  magpieCapabilities?: MagpieModelCatalogEntryDto | undefined;
 
   /**
    * @generated from field: optional string preference_group = 19;
    */
-  preferenceGroup?: string | undefined
+  preferenceGroup?: string | undefined;
 
   /**
    * @generated from field: optional int32 preference_rank = 20;
    */
-  preferenceRank?: number | undefined
-}
+  preferenceRank?: number | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.HeroModelSettingDto.
  * Use `create(HeroModelSettingDtoSchema)` to create a new message.
  */
-export const HeroModelSettingDtoSchema: GenMessage<HeroModelSettingDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 0)
+export const HeroModelSettingDtoSchema: GenMessage<HeroModelSettingDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 0);
 
 /**
  * @generated from message hagicode.hero.v2.HeroModelBranchDto
@@ -137,39 +134,40 @@ export type HeroModelBranchDto = Message<"hagicode.hero.v2.HeroModelBranchDto"> 
   /**
    * @generated from field: string agent_cli_id = 1;
    */
-  agentCliId: string
+  agentCliId: string;
 
   /**
    * @generated from field: string agent_cli_name = 2;
    */
-  agentCliName: string
+  agentCliName: string;
 
   /**
    * @generated from field: string agent_cli_family = 3;
    */
-  agentCliFamily: string
+  agentCliFamily: string;
 
   /**
    * @generated from field: repeated hagicode.hero.v2.HeroModelSettingDto system_default_items = 4;
    */
-  systemDefaultItems: HeroModelSettingDto[]
+  systemDefaultItems: HeroModelSettingDto[];
 
   /**
    * @generated from field: repeated hagicode.hero.v2.HeroModelSettingDto custom_items = 5;
    */
-  customItems: HeroModelSettingDto[]
+  customItems: HeroModelSettingDto[];
 
   /**
    * @generated from field: string model_catalog_source = 7;
    */
-  modelCatalogSource: string
-}
+  modelCatalogSource: string;
+};
 
 /**
  * Describes the message hagicode.hero.v2.HeroModelBranchDto.
  * Use `create(HeroModelBranchDtoSchema)` to create a new message.
  */
-export const HeroModelBranchDtoSchema: GenMessage<HeroModelBranchDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 1)
+export const HeroModelBranchDtoSchema: GenMessage<HeroModelBranchDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 1);
 
 /**
  * @generated from message hagicode.hero.v2.HeroSystemSettingsDto
@@ -178,44 +176,45 @@ export type HeroSystemSettingsDto = Message<"hagicode.hero.v2.HeroSystemSettings
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroAgentCliSettingDto agent_clis = 1;
    */
-  agentClis: HeroAgentCliSettingDto[]
+  agentClis: HeroAgentCliSettingDto[];
 
   /**
    * @generated from field: repeated hagicode.hero.v2.HeroModelSettingDto models = 2;
    */
-  models: HeroModelSettingDto[]
+  models: HeroModelSettingDto[];
 
   /**
    * @generated from field: repeated hagicode.hero.v2.HeroModelBranchDto model_branches = 3;
    */
-  modelBranches: HeroModelBranchDto[]
+  modelBranches: HeroModelBranchDto[];
 
   /**
    * @generated from field: map<string, google.protobuf.Value> compatibility_matrix = 4;
    */
-  compatibilityMatrix: { [key: string]: Value }
+  compatibilityMatrix: { [key: string]: Value };
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroSoulPresetDto soul_presets = 6;
    */
-  soulPresets: HeroSoulPresetDto[]
+  soulPresets: HeroSoulPresetDto[];
 
   /**
    * @generated from field: hagicode.hero.v1.ModelCatalogStatusDto model_catalog = 7;
    */
-  modelCatalog?: ModelCatalogStatusDto | undefined
+  modelCatalog?: ModelCatalogStatusDto | undefined;
 
   /**
    * @generated from field: hagicode.hero.v1.OpenCodeModelCatalogStatusDto open_code_model_catalog = 8;
    */
-  openCodeModelCatalog?: OpenCodeModelCatalogStatusDto | undefined
-}
+  openCodeModelCatalog?: OpenCodeModelCatalogStatusDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.HeroSystemSettingsDto.
  * Use `create(HeroSystemSettingsDtoSchema)` to create a new message.
  */
-export const HeroSystemSettingsDtoSchema: GenMessage<HeroSystemSettingsDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 2)
+export const HeroSystemSettingsDtoSchema: GenMessage<HeroSystemSettingsDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 2);
 
 /**
  * @generated from message hagicode.hero.v2.CreateHeroModelDto
@@ -224,59 +223,60 @@ export type CreateHeroModelDto = Message<"hagicode.hero.v2.CreateHeroModelDto"> 
   /**
    * @generated from field: optional string id = 1;
    */
-  id?: string | undefined
+  id?: string | undefined;
 
   /**
    * @generated from field: string agent_cli_id = 2;
    */
-  agentCliId: string
+  agentCliId: string;
 
   /**
    * @generated from field: string name = 3;
    */
-  name: string
+  name: string;
 
   /**
    * @generated from field: optional string family = 4;
    */
-  family?: string | undefined
+  family?: string | undefined;
 
   /**
    * @generated from field: optional string summary = 5;
    */
-  summary?: string | undefined
+  summary?: string | undefined;
 
   /**
    * @generated from field: optional string icon = 6;
    */
-  icon?: string | undefined
+  icon?: string | undefined;
 
   /**
    * @generated from field: optional string source_label = 7;
    */
-  sourceLabel?: string | undefined
+  sourceLabel?: string | undefined;
 
   /**
    * @generated from field: optional int32 sort_order = 8;
    */
-  sortOrder?: number | undefined
+  sortOrder?: number | undefined;
 
   /**
    * @generated from field: map<string, string> default_parameters = 10;
    */
-  defaultParameters: { [key: string]: string }
+  defaultParameters: { [key: string]: string };
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroModelFieldConstraintDto field_constraints = 11;
    */
-  fieldConstraints: HeroModelFieldConstraintDto[]
-}
+  fieldConstraints: HeroModelFieldConstraintDto[];
+};
 
 /**
  * Describes the message hagicode.hero.v2.CreateHeroModelDto.
  * Use `create(CreateHeroModelDtoSchema)` to create a new message.
  */
-export const CreateHeroModelDtoSchema: GenMessage<CreateHeroModelDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 3)
+export const CreateHeroModelDtoSchema: GenMessage<CreateHeroModelDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 3);
 
 /**
  * @generated from message hagicode.hero.v2.HeroModelSyncImpactDto
@@ -285,39 +285,40 @@ export type HeroModelSyncImpactDto = Message<"hagicode.hero.v2.HeroModelSyncImpa
   /**
    * @generated from field: string model_id = 1;
    */
-  modelId: string
+  modelId: string;
 
   /**
    * @generated from field: string agent_cli_id = 2;
    */
-  agentCliId: string
+  agentCliId: string;
 
   /**
    * @generated from field: int32 affected_hero_count = 3;
    */
-  affectedHeroCount: number
+  affectedHeroCount: number;
 
   /**
    * @generated from field: int32 skipped_hero_count = 4;
    */
-  skippedHeroCount: number
+  skippedHeroCount: number;
 
   /**
    * @generated from field: repeated string sample_hero_names = 5;
    */
-  sampleHeroNames: string[]
+  sampleHeroNames: string[];
 
   /**
    * @generated from field: optional string sync_token = 6;
    */
-  syncToken?: string | undefined
-}
+  syncToken?: string | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.HeroModelSyncImpactDto.
  * Use `create(HeroModelSyncImpactDtoSchema)` to create a new message.
  */
-export const HeroModelSyncImpactDtoSchema: GenMessage<HeroModelSyncImpactDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 4)
+export const HeroModelSyncImpactDtoSchema: GenMessage<HeroModelSyncImpactDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 4);
 
 /**
  * @generated from message hagicode.hero.v2.UpdateHeroModelResultDto
@@ -326,19 +327,20 @@ export type UpdateHeroModelResultDto = Message<"hagicode.hero.v2.UpdateHeroModel
   /**
    * @generated from field: hagicode.hero.v2.HeroSystemSettingsDto settings = 1;
    */
-  settings?: HeroSystemSettingsDto | undefined
+  settings?: HeroSystemSettingsDto | undefined;
 
   /**
    * @generated from field: hagicode.hero.v2.HeroModelSyncImpactDto sync_impact = 2;
    */
-  syncImpact?: HeroModelSyncImpactDto | undefined
-}
+  syncImpact?: HeroModelSyncImpactDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.UpdateHeroModelResultDto.
  * Use `create(UpdateHeroModelResultDtoSchema)` to create a new message.
  */
-export const UpdateHeroModelResultDtoSchema: GenMessage<UpdateHeroModelResultDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 5)
+export const UpdateHeroModelResultDtoSchema: GenMessage<UpdateHeroModelResultDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 5);
 
 /**
  * @generated from message hagicode.hero.v2.UpdateHeroModelDto
@@ -347,54 +349,55 @@ export type UpdateHeroModelDto = Message<"hagicode.hero.v2.UpdateHeroModelDto"> 
   /**
    * @generated from field: string agent_cli_id = 1;
    */
-  agentCliId: string
+  agentCliId: string;
 
   /**
    * @generated from field: string name = 2;
    */
-  name: string
+  name: string;
 
   /**
    * @generated from field: optional string family = 3;
    */
-  family?: string | undefined
+  family?: string | undefined;
 
   /**
    * @generated from field: optional string summary = 4;
    */
-  summary?: string | undefined
+  summary?: string | undefined;
 
   /**
    * @generated from field: optional string icon = 5;
    */
-  icon?: string | undefined
+  icon?: string | undefined;
 
   /**
    * @generated from field: optional string source_label = 6;
    */
-  sourceLabel?: string | undefined
+  sourceLabel?: string | undefined;
 
   /**
    * @generated from field: optional int32 sort_order = 7;
    */
-  sortOrder?: number | undefined
+  sortOrder?: number | undefined;
 
   /**
    * @generated from field: map<string, string> default_parameters = 9;
    */
-  defaultParameters: { [key: string]: string }
+  defaultParameters: { [key: string]: string };
 
   /**
    * @generated from field: repeated hagicode.hero.v1.HeroModelFieldConstraintDto field_constraints = 10;
    */
-  fieldConstraints: HeroModelFieldConstraintDto[]
-}
+  fieldConstraints: HeroModelFieldConstraintDto[];
+};
 
 /**
  * Describes the message hagicode.hero.v2.UpdateHeroModelDto.
  * Use `create(UpdateHeroModelDtoSchema)` to create a new message.
  */
-export const UpdateHeroModelDtoSchema: GenMessage<UpdateHeroModelDto> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 6)
+export const UpdateHeroModelDtoSchema: GenMessage<UpdateHeroModelDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 6);
 
 /**
  * @generated from message hagicode.hero.v2.CreateHeroModelRequest
@@ -403,14 +406,15 @@ export type CreateHeroModelRequest = Message<"hagicode.hero.v2.CreateHeroModelRe
   /**
    * @generated from field: hagicode.hero.v2.CreateHeroModelDto body = 1;
    */
-  body?: CreateHeroModelDto | undefined
-}
+  body?: CreateHeroModelDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.CreateHeroModelRequest.
  * Use `create(CreateHeroModelRequestSchema)` to create a new message.
  */
-export const CreateHeroModelRequestSchema: GenMessage<CreateHeroModelRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 7)
+export const CreateHeroModelRequestSchema: GenMessage<CreateHeroModelRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 7);
 
 /**
  * @generated from message hagicode.hero.v2.CreateHeroModelResponse
@@ -419,14 +423,15 @@ export type CreateHeroModelResponse = Message<"hagicode.hero.v2.CreateHeroModelR
   /**
    * @generated from field: hagicode.hero.v2.HeroSystemSettingsDto result = 1;
    */
-  result?: HeroSystemSettingsDto | undefined
-}
+  result?: HeroSystemSettingsDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.CreateHeroModelResponse.
  * Use `create(CreateHeroModelResponseSchema)` to create a new message.
  */
-export const CreateHeroModelResponseSchema: GenMessage<CreateHeroModelResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 8)
+export const CreateHeroModelResponseSchema: GenMessage<CreateHeroModelResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 8);
 
 /**
  * @generated from message hagicode.hero.v2.UpdateHeroModelRequest
@@ -435,19 +440,20 @@ export type UpdateHeroModelRequest = Message<"hagicode.hero.v2.UpdateHeroModelRe
   /**
    * @generated from field: string model_id = 1;
    */
-  modelId: string
+  modelId: string;
 
   /**
    * @generated from field: hagicode.hero.v2.UpdateHeroModelDto body = 2;
    */
-  body?: UpdateHeroModelDto | undefined
-}
+  body?: UpdateHeroModelDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.UpdateHeroModelRequest.
  * Use `create(UpdateHeroModelRequestSchema)` to create a new message.
  */
-export const UpdateHeroModelRequestSchema: GenMessage<UpdateHeroModelRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 9)
+export const UpdateHeroModelRequestSchema: GenMessage<UpdateHeroModelRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 9);
 
 /**
  * @generated from message hagicode.hero.v2.UpdateHeroModelResponse
@@ -456,14 +462,15 @@ export type UpdateHeroModelResponse = Message<"hagicode.hero.v2.UpdateHeroModelR
   /**
    * @generated from field: hagicode.hero.v2.UpdateHeroModelResultDto result = 1;
    */
-  result?: UpdateHeroModelResultDto | undefined
-}
+  result?: UpdateHeroModelResultDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.UpdateHeroModelResponse.
  * Use `create(UpdateHeroModelResponseSchema)` to create a new message.
  */
-export const UpdateHeroModelResponseSchema: GenMessage<UpdateHeroModelResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 10)
+export const UpdateHeroModelResponseSchema: GenMessage<UpdateHeroModelResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 10);
 
 /**
  * @generated from message hagicode.hero.v2.DeleteHeroModelRequest
@@ -472,19 +479,20 @@ export type DeleteHeroModelRequest = Message<"hagicode.hero.v2.DeleteHeroModelRe
   /**
    * @generated from field: string model_id = 1;
    */
-  modelId: string
+  modelId: string;
 
   /**
    * @generated from field: string agent_cli_id = 2;
    */
-  agentCliId: string
-}
+  agentCliId: string;
+};
 
 /**
  * Describes the message hagicode.hero.v2.DeleteHeroModelRequest.
  * Use `create(DeleteHeroModelRequestSchema)` to create a new message.
  */
-export const DeleteHeroModelRequestSchema: GenMessage<DeleteHeroModelRequest> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 11)
+export const DeleteHeroModelRequestSchema: GenMessage<DeleteHeroModelRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 11);
 
 /**
  * @generated from message hagicode.hero.v2.DeleteHeroModelResponse
@@ -493,14 +501,15 @@ export type DeleteHeroModelResponse = Message<"hagicode.hero.v2.DeleteHeroModelR
   /**
    * @generated from field: hagicode.hero.v2.HeroSystemSettingsDto result = 1;
    */
-  result?: HeroSystemSettingsDto | undefined
-}
+  result?: HeroSystemSettingsDto | undefined;
+};
 
 /**
  * Describes the message hagicode.hero.v2.DeleteHeroModelResponse.
  * Use `create(DeleteHeroModelResponseSchema)` to create a new message.
  */
-export const DeleteHeroModelResponseSchema: GenMessage<DeleteHeroModelResponse> = /*@__PURE__*/ messageDesc(file_hagicode_hero_v2_hero_settings, 12)
+export const DeleteHeroModelResponseSchema: GenMessage<DeleteHeroModelResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_hero_v2_hero_settings, 12);
 
 /**
  * @generated from service hagicode.hero.v2.HeroSettingsService
@@ -510,24 +519,26 @@ export const HeroSettingsService: GenService<{
    * @generated from rpc hagicode.hero.v2.HeroSettingsService.CreateHeroModel
    */
   createHeroModel: {
-    methodKind: "unary"
-    input: typeof CreateHeroModelRequestSchema
-    output: typeof CreateHeroModelResponseSchema
-  }
+    methodKind: "unary";
+    input: typeof CreateHeroModelRequestSchema;
+    output: typeof CreateHeroModelResponseSchema;
+  },
   /**
    * @generated from rpc hagicode.hero.v2.HeroSettingsService.UpdateHeroModel
    */
   updateHeroModel: {
-    methodKind: "unary"
-    input: typeof UpdateHeroModelRequestSchema
-    output: typeof UpdateHeroModelResponseSchema
-  }
+    methodKind: "unary";
+    input: typeof UpdateHeroModelRequestSchema;
+    output: typeof UpdateHeroModelResponseSchema;
+  },
   /**
    * @generated from rpc hagicode.hero.v2.HeroSettingsService.DeleteHeroModel
    */
   deleteHeroModel: {
-    methodKind: "unary"
-    input: typeof DeleteHeroModelRequestSchema
-    output: typeof DeleteHeroModelResponseSchema
-  }
-}> = /*@__PURE__*/ serviceDesc(file_hagicode_hero_v2_hero_settings, 0)
+    methodKind: "unary";
+    input: typeof DeleteHeroModelRequestSchema;
+    output: typeof DeleteHeroModelResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_hagicode_hero_v2_hero_settings, 0);
+

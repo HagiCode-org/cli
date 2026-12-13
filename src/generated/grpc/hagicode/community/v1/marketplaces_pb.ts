@@ -2,40 +2,41 @@
 // @generated from file hagicode/community/v1/marketplaces.proto (package hagicode.community.v1, syntax proto3)
 /* eslint-disable */
 
-import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2"
-import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2"
-import type { Message } from "@bufbuild/protobuf"
+import type { GenFile, GenMessage, GenService } from "@bufbuild/protobuf/codegenv2";
+import { fileDesc, messageDesc, serviceDesc } from "@bufbuild/protobuf/codegenv2";
+import type { Message } from "@bufbuild/protobuf";
 
 /**
  * Describes the file hagicode/community/v1/marketplaces.proto.
  */
-export const file_hagicode_community_v1_marketplaces: GenFile =
-  /*@__PURE__*/
-  fileDesc(
-    "CihoYWdpY29kZS9jb21tdW5pdHkvdjEvbWFya2V0cGxhY2VzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiIQofTGlzdFNvdWxNYXJrZXRwbGFjZUl0ZW1zUmVxdWVzdCIiCiBMaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXNwb25zZSI4Ch1HZXRTb3VsTWFya2V0cGxhY2VJdGVtUmVxdWVzdBIXCg9zb3VsX2NhdGFsb2dfaWQYASABKAkiIAoeR2V0U291bE1hcmtldHBsYWNlSXRlbVJlc3BvbnNlIiUKI0xpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXF1ZXN0IiYKJExpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXNwb25zZSI/CiRUb2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlcXVlc3QSFwoPc291bF9jYXRhbG9nX2lkGAEgASgJIicKJVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVzcG9uc2Uy5QQKFlNvdWxNYXJrZXRwbGFjZVNlcnZpY2USiwEKGExpc3RTb3VsTWFya2V0cGxhY2VJdGVtcxI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXF1ZXN0GjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RTb3VsTWFya2V0cGxhY2VJdGVtc1Jlc3BvbnNlEoUBChZHZXRTb3VsTWFya2V0cGxhY2VJdGVtEjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXF1ZXN0GjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXNwb25zZRKXAQocTGlzdFNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlcxI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVzcG9uc2USmgEKHVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlEjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVxdWVzdBo8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Ub2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM",
-  )
+export const file_hagicode_community_v1_marketplaces: GenFile = /*@__PURE__*/
+  fileDesc("CihoYWdpY29kZS9jb21tdW5pdHkvdjEvbWFya2V0cGxhY2VzLnByb3RvEhVoYWdpY29kZS5jb21tdW5pdHkudjEiIQofTGlzdFNvdWxNYXJrZXRwbGFjZUl0ZW1zUmVxdWVzdCIiCiBMaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXNwb25zZSI4Ch1HZXRTb3VsTWFya2V0cGxhY2VJdGVtUmVxdWVzdBIXCg9zb3VsX2NhdGFsb2dfaWQYASABKAkiIAoeR2V0U291bE1hcmtldHBsYWNlSXRlbVJlc3BvbnNlIiUKI0xpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXF1ZXN0IiYKJExpc3RTb3VsTWFya2V0cGxhY2VGYXZvcml0ZXNSZXNwb25zZSI/CiRUb2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlcXVlc3QSFwoPc291bF9jYXRhbG9nX2lkGAEgASgJIicKJVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVzcG9uc2Uy5QQKFlNvdWxNYXJrZXRwbGFjZVNlcnZpY2USiwEKGExpc3RTb3VsTWFya2V0cGxhY2VJdGVtcxI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlSXRlbXNSZXF1ZXN0GjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RTb3VsTWFya2V0cGxhY2VJdGVtc1Jlc3BvbnNlEoUBChZHZXRTb3VsTWFya2V0cGxhY2VJdGVtEjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXF1ZXN0GjUuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkdldFNvdWxNYXJrZXRwbGFjZUl0ZW1SZXNwb25zZRKXAQocTGlzdFNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlcxI6LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbW11bml0eS52MS5MaXN0U291bE1hcmtldHBsYWNlRmF2b3JpdGVzUmVzcG9uc2USmgEKHVRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlEjsuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlRvZ2dsZVNvdWxNYXJrZXRwbGFjZUZhdm9yaXRlUmVxdWVzdBo8LmhhZ2ljb2RlLmNvbW11bml0eS52MS5Ub2dnbGVTb3VsTWFya2V0cGxhY2VGYXZvcml0ZVJlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM");
 
 /**
  * @generated from message hagicode.community.v1.ListSoulMarketplaceItemsRequest
  */
-export type ListSoulMarketplaceItemsRequest = Message<"hagicode.community.v1.ListSoulMarketplaceItemsRequest"> & {}
+export type ListSoulMarketplaceItemsRequest = Message<"hagicode.community.v1.ListSoulMarketplaceItemsRequest"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.ListSoulMarketplaceItemsRequest.
  * Use `create(ListSoulMarketplaceItemsRequestSchema)` to create a new message.
  */
-export const ListSoulMarketplaceItemsRequestSchema: GenMessage<ListSoulMarketplaceItemsRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 0)
+export const ListSoulMarketplaceItemsRequestSchema: GenMessage<ListSoulMarketplaceItemsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 0);
 
 /**
  * @generated from message hagicode.community.v1.ListSoulMarketplaceItemsResponse
  */
-export type ListSoulMarketplaceItemsResponse = Message<"hagicode.community.v1.ListSoulMarketplaceItemsResponse"> & {}
+export type ListSoulMarketplaceItemsResponse = Message<"hagicode.community.v1.ListSoulMarketplaceItemsResponse"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.ListSoulMarketplaceItemsResponse.
  * Use `create(ListSoulMarketplaceItemsResponseSchema)` to create a new message.
  */
-export const ListSoulMarketplaceItemsResponseSchema: GenMessage<ListSoulMarketplaceItemsResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 1)
+export const ListSoulMarketplaceItemsResponseSchema: GenMessage<ListSoulMarketplaceItemsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 1);
 
 /**
  * @generated from message hagicode.community.v1.GetSoulMarketplaceItemRequest
@@ -44,47 +45,54 @@ export type GetSoulMarketplaceItemRequest = Message<"hagicode.community.v1.GetSo
   /**
    * @generated from field: string soul_catalog_id = 1;
    */
-  soulCatalogId: string
-}
+  soulCatalogId: string;
+};
 
 /**
  * Describes the message hagicode.community.v1.GetSoulMarketplaceItemRequest.
  * Use `create(GetSoulMarketplaceItemRequestSchema)` to create a new message.
  */
-export const GetSoulMarketplaceItemRequestSchema: GenMessage<GetSoulMarketplaceItemRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 2)
+export const GetSoulMarketplaceItemRequestSchema: GenMessage<GetSoulMarketplaceItemRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 2);
 
 /**
  * @generated from message hagicode.community.v1.GetSoulMarketplaceItemResponse
  */
-export type GetSoulMarketplaceItemResponse = Message<"hagicode.community.v1.GetSoulMarketplaceItemResponse"> & {}
+export type GetSoulMarketplaceItemResponse = Message<"hagicode.community.v1.GetSoulMarketplaceItemResponse"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.GetSoulMarketplaceItemResponse.
  * Use `create(GetSoulMarketplaceItemResponseSchema)` to create a new message.
  */
-export const GetSoulMarketplaceItemResponseSchema: GenMessage<GetSoulMarketplaceItemResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 3)
+export const GetSoulMarketplaceItemResponseSchema: GenMessage<GetSoulMarketplaceItemResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 3);
 
 /**
  * @generated from message hagicode.community.v1.ListSoulMarketplaceFavoritesRequest
  */
-export type ListSoulMarketplaceFavoritesRequest = Message<"hagicode.community.v1.ListSoulMarketplaceFavoritesRequest"> & {}
+export type ListSoulMarketplaceFavoritesRequest = Message<"hagicode.community.v1.ListSoulMarketplaceFavoritesRequest"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.ListSoulMarketplaceFavoritesRequest.
  * Use `create(ListSoulMarketplaceFavoritesRequestSchema)` to create a new message.
  */
-export const ListSoulMarketplaceFavoritesRequestSchema: GenMessage<ListSoulMarketplaceFavoritesRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 4)
+export const ListSoulMarketplaceFavoritesRequestSchema: GenMessage<ListSoulMarketplaceFavoritesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 4);
 
 /**
  * @generated from message hagicode.community.v1.ListSoulMarketplaceFavoritesResponse
  */
-export type ListSoulMarketplaceFavoritesResponse = Message<"hagicode.community.v1.ListSoulMarketplaceFavoritesResponse"> & {}
+export type ListSoulMarketplaceFavoritesResponse = Message<"hagicode.community.v1.ListSoulMarketplaceFavoritesResponse"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.ListSoulMarketplaceFavoritesResponse.
  * Use `create(ListSoulMarketplaceFavoritesResponseSchema)` to create a new message.
  */
-export const ListSoulMarketplaceFavoritesResponseSchema: GenMessage<ListSoulMarketplaceFavoritesResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 5)
+export const ListSoulMarketplaceFavoritesResponseSchema: GenMessage<ListSoulMarketplaceFavoritesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 5);
 
 /**
  * @generated from message hagicode.community.v1.ToggleSoulMarketplaceFavoriteRequest
@@ -93,25 +101,28 @@ export type ToggleSoulMarketplaceFavoriteRequest = Message<"hagicode.community.v
   /**
    * @generated from field: string soul_catalog_id = 1;
    */
-  soulCatalogId: string
-}
+  soulCatalogId: string;
+};
 
 /**
  * Describes the message hagicode.community.v1.ToggleSoulMarketplaceFavoriteRequest.
  * Use `create(ToggleSoulMarketplaceFavoriteRequestSchema)` to create a new message.
  */
-export const ToggleSoulMarketplaceFavoriteRequestSchema: GenMessage<ToggleSoulMarketplaceFavoriteRequest> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 6)
+export const ToggleSoulMarketplaceFavoriteRequestSchema: GenMessage<ToggleSoulMarketplaceFavoriteRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 6);
 
 /**
  * @generated from message hagicode.community.v1.ToggleSoulMarketplaceFavoriteResponse
  */
-export type ToggleSoulMarketplaceFavoriteResponse = Message<"hagicode.community.v1.ToggleSoulMarketplaceFavoriteResponse"> & {}
+export type ToggleSoulMarketplaceFavoriteResponse = Message<"hagicode.community.v1.ToggleSoulMarketplaceFavoriteResponse"> & {
+};
 
 /**
  * Describes the message hagicode.community.v1.ToggleSoulMarketplaceFavoriteResponse.
  * Use `create(ToggleSoulMarketplaceFavoriteResponseSchema)` to create a new message.
  */
-export const ToggleSoulMarketplaceFavoriteResponseSchema: GenMessage<ToggleSoulMarketplaceFavoriteResponse> = /*@__PURE__*/ messageDesc(file_hagicode_community_v1_marketplaces, 7)
+export const ToggleSoulMarketplaceFavoriteResponseSchema: GenMessage<ToggleSoulMarketplaceFavoriteResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_marketplaces, 7);
 
 /**
  * @generated from service hagicode.community.v1.SoulMarketplaceService
@@ -121,32 +132,34 @@ export const SoulMarketplaceService: GenService<{
    * @generated from rpc hagicode.community.v1.SoulMarketplaceService.ListSoulMarketplaceItems
    */
   listSoulMarketplaceItems: {
-    methodKind: "unary"
-    input: typeof ListSoulMarketplaceItemsRequestSchema
-    output: typeof ListSoulMarketplaceItemsResponseSchema
-  }
+    methodKind: "unary";
+    input: typeof ListSoulMarketplaceItemsRequestSchema;
+    output: typeof ListSoulMarketplaceItemsResponseSchema;
+  },
   /**
    * @generated from rpc hagicode.community.v1.SoulMarketplaceService.GetSoulMarketplaceItem
    */
   getSoulMarketplaceItem: {
-    methodKind: "unary"
-    input: typeof GetSoulMarketplaceItemRequestSchema
-    output: typeof GetSoulMarketplaceItemResponseSchema
-  }
+    methodKind: "unary";
+    input: typeof GetSoulMarketplaceItemRequestSchema;
+    output: typeof GetSoulMarketplaceItemResponseSchema;
+  },
   /**
    * @generated from rpc hagicode.community.v1.SoulMarketplaceService.ListSoulMarketplaceFavorites
    */
   listSoulMarketplaceFavorites: {
-    methodKind: "unary"
-    input: typeof ListSoulMarketplaceFavoritesRequestSchema
-    output: typeof ListSoulMarketplaceFavoritesResponseSchema
-  }
+    methodKind: "unary";
+    input: typeof ListSoulMarketplaceFavoritesRequestSchema;
+    output: typeof ListSoulMarketplaceFavoritesResponseSchema;
+  },
   /**
    * @generated from rpc hagicode.community.v1.SoulMarketplaceService.ToggleSoulMarketplaceFavorite
    */
   toggleSoulMarketplaceFavorite: {
-    methodKind: "unary"
-    input: typeof ToggleSoulMarketplaceFavoriteRequestSchema
-    output: typeof ToggleSoulMarketplaceFavoriteResponseSchema
-  }
-}> = /*@__PURE__*/ serviceDesc(file_hagicode_community_v1_marketplaces, 0)
+    methodKind: "unary";
+    input: typeof ToggleSoulMarketplaceFavoriteRequestSchema;
+    output: typeof ToggleSoulMarketplaceFavoriteResponseSchema;
+  },
+}> = /*@__PURE__*/
+  serviceDesc(file_hagicode_community_v1_marketplaces, 0);
+
