@@ -153,21 +153,29 @@ $ echo $?
 
 ```text
 hagi
-|-- project   list | repositories | create | update | delete
+|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
-|-- proposal  list | create | optimize-description | generate | annotate | execute | archive | status | complete | send | get | messages | answer
-|-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive
+|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|openspec | switch-agent
+|-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
-|-- chat      list | get | messages | create | archive | delete | send
-|-- hagitask  list | schema | create | send | get | messages | answer
-|-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger
-|-- skills    local list | enable | disable
+|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | cession-id | convert-prompt
+|-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
+|-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
+|-- skills    local list | enable | disable | detail
+|   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
+|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | evolution get | set | reset
+|   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |-- commit    plan | apply | auto
-|-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset
-|-- scrum     brief | backlog | initiative create | set-status | archive | unarchive | item show | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | sprint show | plan | update | add | remove | start | close | archive | unarchive | feed | check
-`-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>]
+|-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
+|-- magpie    config get|save | test | status | catalog | refresh
+|-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | doubao status|test | images list|get|delete | hagi-input
+|-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
+|-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
+|   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply
+|-- scrum     brief | backlog | initiative create | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | sprint show | plan | update | add | remove | start | close | archive | unarchive | feed | check
+`-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
 ```
 
 The `send` commands of `chat`, `proposal`, and `hagitask` also take `--steer` and `--no-steer`, and `HAGI_SEND_STEER` sets the default. See [Steer](#steer-send-option).
@@ -804,7 +812,27 @@ Turn one skill on or off by name, a built-in or a Self Evolution skill. A built-
 ```bash
 hagi skills local enable --skill-name hagi
 hagi skills local disable --skill-name hagi --json
+hagi skills local list --skill-kit "Backend Team" --json
+hagi skills local disable --skill-name evolved-skill --skill-kit "Backend Team"
 ```
+
+Manage custom Skill Kits, their manual base skills (`builtIn` slugs or `installed` `<baseId>/<slug>` references, optionally `--exclusive-installed`), and Self Evolution review settings (`get`, `set`, `reset`; omit `--kit` for the Global Skill Kit):
+
+```bash
+hagi skills kit list --json
+hagi skills kit create --name "Backend Team"
+hagi skills kit get --kit "Backend Team"
+hagi skills kit rename --kit "Backend Team" --name "Platform Team"
+hagi skills kit base-skills set --kit "Platform Team" --built-in hagi --exclusive-installed base-1/review
+hagi skills kit base-skills add --kit "Platform Team" --installed base-1/lint
+hagi skills kit base-skills remove --kit "Platform Team" --built-in hagi
+hagi skills kit evolution get --kit "Platform Team"
+hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
+hagi skills kit evolution reset --kit "Platform Team"
+hagi skills kit delete --kit "Platform Team" --yes
+```
+
+`skills kit delete` requires `--yes`, and when Heroes are bound to the kit the backend requires `--confirmed-bound-heroes <n>` matching the bound Hero count.
 
 ## Usage Commands
 
@@ -819,7 +847,7 @@ Low quota is a successful reading: `ready` and `low` both exit `0`. Exit `34` me
 
 ## Hero Commands
 
-`hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`. `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
+`hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`, and bind a Skill Kit with `--skill-kit <name-or-id>` (or `--clear-skill-kit` on `update`). `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
 
 ```bash
 hagi hero list --all --json
