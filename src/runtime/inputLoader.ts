@@ -18,7 +18,15 @@ export async function loadStructuredJson<T>(source: string): Promise<T> {
     throw new CliUsageError("Provide --input <file> or --input - for stdin.")
   }
 
-  const raw = normalizedSource === "-" ? await readStdin() : await readFile(normalizedSource, "utf8")
+  let raw: string
+  if (normalizedSource === "-") {
+    raw = await readStdin()
+  } else if (normalizedSource.startsWith("{") || normalizedSource.startsWith("[")) {
+    raw = normalizedSource
+  } else {
+    const filePath = normalizedSource.startsWith("@") ? normalizedSource.slice(1) : normalizedSource
+    raw = await readFile(filePath, "utf8")
+  }
 
   try {
     return JSON.parse(raw) as T

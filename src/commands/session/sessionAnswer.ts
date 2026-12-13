@@ -28,7 +28,7 @@ function collect(value: string, previous: string[] = []): string[] {
  * question, checks the answer against it before sending, and makes one RPC: `AnswerSessionQuestion` when the prompt has one
  * question, `AnswerSessionQuestions` (one batch item carrying every answer) when it has several. It never retries.
  */
-export function registerSessionAnswerCommand(parent: Command, dependencies: AppDependencies, options: { description: string; command: "proposal" | "hagitask" }): void {
+export function registerSessionAnswerCommand(parent: Command, dependencies: AppDependencies, options: { description: string; command: "proposal" | "hagitask" | "chat" }): void {
   addJsonOption(parent.command("answer").description(options.description))
     .requiredOption("--session-id <id>", "Session id whose pending question to answer.")
     .option("--option <label|index>", "Choose an option by its label, or by its 1-based number as `messages --pending-question` prints it. Repeat for a multi-select question.", collect)

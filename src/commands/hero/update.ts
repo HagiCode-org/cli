@@ -5,6 +5,7 @@ import { addJsonOption, createCommandContext, type AppDependencies } from "../..
 import type { HeroRecordDto, HeroWriteDto } from "../../runtime/hagiApi"
 import { CliUsageError } from "../../runtime/errors"
 import { executorTypeForAgentCli, loadHero } from "../../runtime/heroLookup"
+import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
 import { parseWholeNumber } from "./options"
 
 export type HeroUpdateOptions = {
@@ -16,6 +17,8 @@ export type HeroUpdateOptions = {
   sortOrder?: string
   cli?: string
   model?: string
+  skillKit?: string
+  clearSkillKit?: boolean
   json?: boolean
 }
 
@@ -75,23 +78,32 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
       .option("--disable", "Disable the Hero.")
       .option("--sort-order <n>", "New sort order, a whole number.")
       .option("--cli <equipment-id>", "New AgentCLI equipment id. The executor type follows it.")
-      .option("--model <equipment-id>", "New model equipment id."),
+      .option("--model <equipment-id>", "New model equipment id.")
+      .option("--skill-kit <name-or-id>", "Bind the Hero to a custom Skill Kit (name or id), or pass default for the Global Skill Kit.")
+      .option("--clear-skill-kit", "Clear the Hero's custom Skill Kit binding so it uses the Global Skill Kit."),
   ).action(async function heroUpdateAction(this: Command, options: HeroUpdateOptions) {
     // Every check that needs no backend call runs first, so a bad invocation changes nothing and reads nothing.
     if (options.enable === true && options.disable === true) {
       throw new CliUsageError("Pass --enable or --disable, not both.")
+    }
+    if (options.skillKit !== undefined && options.clearSkillKit === true) {
+      throw new CliUsageError("Pass --skill-kit or --clear-skill-kit, not both.")
+    }
+    if (options.skillKit !== undefined) {
+      requireSkillKitReference(options.skillKit, "--skill-kit")
     }
     if (options.name !== undefined && options.name.trim() === "") {
       throw new CliUsageError("--name needs a nonblank name.")
     }
     const sortOrder = parseWholeNumber(options.sortOrder, "--sort-order")
     const enabled = options.enable === true ? true : options.disable === true ? false : undefined
-    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model].some((value) => value !== undefined)
+    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model, options.skillKit, options.clearSkillKit].some((value) => value !== undefined)
     if (!requested) {
-      throw new CliUsageError("hero update needs at least one change: --name, --description, --enable, --disable, --sort-order, --cli or --model.")
+      throw new CliUsageError("hero update needs at least one change: --name, --description, --enable, --disable, --sort-order, --cli, --model, --skill-kit or --clear-skill-kit.")
     }
 
     const context = createCommandContext(this, dependencies)
+    const resolvedKit = options.skillKit !== undefined ? await resolveSkillKit(context.api, options.skillKit, "--skill-kit") : undefined
     const current = await loadHero(context.api, options.hero)
     const body = heroUpdateBodyFrom(current)
 
@@ -113,6 +125,14 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
     }
     if (options.model !== undefined) {
       body.modelEquipmentId = options.model.trim()
+    }
+    if (options.clearSkillKit === true) {
+      body.configuration = { ...(body.configuration ?? { builtInSkillsOmitted: true }), skillKitId: "" }
+    } else if (resolvedKit !== undefined) {
+      body.configuration = {
+        ...(body.configuration ?? { builtInSkillsOmitted: true }),
+        skillKitId: resolvedKit.id === GLOBAL_SKILL_KIT_ID ? "" : resolvedKit.id,
+      }
     }
 
     const updated = await context.api.updateHero(current.id ?? "", body)

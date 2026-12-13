@@ -84,7 +84,7 @@ export function parseSessionWaitOptions(options: SessionGetOptions): SessionWait
  * Registers a `get` command that reads one session by id. `label` names the session kind in messages.
  * The command does not check the session type, like `proposal status`; the output includes `type` so a wrong id shows.
  */
-export function registerSessionGetCommand(parent: Command, dependencies: AppDependencies, options: { description: string; label: string; command: "proposal" | "hagitask" }): void {
+export function registerSessionGetCommand(parent: Command, dependencies: AppDependencies, options: { description: string; label: string; command: "proposal" | "hagitask" | "chat" }): void {
   addJsonOption(parent.command("get").description(options.description))
     .requiredOption("--session-id <id>", "Session id to read.")
     .option("--wait", "Poll until the status settles: not Optimizing, Openspecing, Executing or Archiving. WaitingForReply counts as settled.")

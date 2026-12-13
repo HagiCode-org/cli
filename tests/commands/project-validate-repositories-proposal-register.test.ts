@@ -210,13 +210,14 @@ describe("registerProposalCommands (src/commands/proposal.ts)", () => {
     expect(group?.description()).toContain("--wait")
   })
 
-  it("registers the thirteen subcommands in order", () => {
+  it("registers the proposal subcommands in order", () => {
     const { group } = register()
 
     expect(group?.commands.map((command) => command.name())).toEqual([
       "list",
       "create",
       "optimize-description",
+      "validate",
       "generate",
       "annotate",
       "execute",
@@ -227,6 +228,14 @@ describe("registerProposalCommands (src/commands/proposal.ts)", () => {
       "answer",
       "complete",
       "send",
+      "unlinked",
+      "cancel",
+      "queue",
+      "process",
+      "workspace",
+      "switch-agent",
+      "rename",
+      "scope-suggest",
     ])
   })
 

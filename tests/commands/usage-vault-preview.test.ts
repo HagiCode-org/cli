@@ -19,7 +19,7 @@ describe("registerUsageCommands (src/commands/usage.ts)", () => {
 
     const group = program.commands.find((command) => command.name() === "usage")
     const limits = group?.commands.find((command) => command.name() === "limits")
-    expect(group?.commands.map((command) => command.name())).toEqual(["limits"])
+    expect(group?.commands.map((command) => command.name())).toEqual(["limits", "history", "hourly", "rates", "battle-report", "extreme", "timeline", "timeline-samples"])
     expect(limits?.options.map((option) => option.long)).toEqual(expect.arrayContaining(["--provider", "--wait-until-above", "--max-wait", "--jitter-seconds", "--json"]))
   })
 

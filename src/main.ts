@@ -2,13 +2,17 @@ import { Command, CommanderError } from "commander"
 import { registerAgentCommands } from "./commands/agent"
 import { registerChatCommands } from "./commands/chat"
 import { registerCommitCommands } from "./commands/commit"
+import { registerConfigCommands } from "./commands/config"
+import { registerGitCommands } from "./commands/git"
 import { registerHagiTaskCommands } from "./commands/hagitask"
+import { registerMagpieCommands } from "./commands/magpie"
 import { registerPlanCommands } from "./commands/plan"
 import { registerProjectCommands } from "./commands/project"
 import { registerProposalCommands } from "./commands/proposal"
 import { registerSagaCommands } from "./commands/saga"
 import { registerSkillsCommands } from "./commands/skills"
 import { registerScrumCommands } from "./commands/scrum"
+import { registerSystemCommands } from "./commands/system"
 import { registerHeroCommands } from "./commands/hero"
 import { registerUsageCommands } from "./commands/usage"
 import { registerVaultCommands } from "./commands/vault"
@@ -56,6 +60,10 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerUsageCommands(program, dependencies)
   registerScrumCommands(program, dependencies)
   registerCommitCommands(program, dependencies)
+  registerGitCommands(program, dependencies)
+  registerMagpieCommands(program, dependencies)
+  registerConfigCommands(program, dependencies)
+  registerSystemCommands(program, dependencies)
 
   return program
 }

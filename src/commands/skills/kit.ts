@@ -1,0 +1,485 @@
+import { Option, type Command } from "commander"
+import { formatJson } from "../../formatters/json"
+import {
+  formatSkillKitDeletedHuman,
+  formatSkillKitDetailHuman,
+  formatSkillKitEvolutionSettingsHuman,
+  formatSkillKitsHuman,
+} from "../../formatters/skills"
+import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
+import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
+import type { SkillKitBaseSkillInputDto, SkillKitDto } from "../../runtime/hagiApi"
+import { loadStructuredJson } from "../../runtime/inputLoader"
+import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
+
+const BUILT_IN_SOURCE = "builtIn"
+const INSTALLED_SOURCE = "installed"
+const EVOLUTION_MIN_WINDOW_DAYS = 1
+const EVOLUTION_MAX_WINDOW_DAYS = 90
+const EVOLUTION_MIN_MAX_SESSIONS = 1
+const EVOLUTION_MAX_MAX_SESSIONS = 1000
+
+function collectValues(value: string, previous: string[]): string[] {
+  return [...previous, value]
+}
+
+function parseWholeNumberInRange(value: string | undefined, flag: string, min: number, max?: number): number | undefined {
+  if (value === undefined) {
+    return undefined
+  }
+
+  const trimmed = value.trim()
+  if (!/^-?\d+$/.test(trimmed)) {
+    throw new CliUsageError(`${flag} must be a whole number.`)
+  }
+
+  const parsed = Number(trimmed)
+  if (parsed < min || (max !== undefined && parsed > max)) {
+    throw new CliUsageError(max !== undefined ? `${flag} must be a whole number from ${min} to ${max}.` : `${flag} must be a whole number >= ${min}.`)
+  }
+
+  return parsed
+}
+
+function normalizeFlagValues(values: string[] | undefined, flag: string): string[] {
+  return (values ?? []).map((entry) => {
+    const trimmed = entry.trim()
+    if (!trimmed) {
+      throw new CliUsageError(`${flag} needs a nonblank value.`)
+    }
+    return trimmed
+  })
+}
+
+function memberIdentity(source: string, key: string): string {
+  return `${source}\0${key}`
+}
+
+function buildRequestedBaseSkills(options: {
+  builtIn?: string[]
+  installed?: string[]
+  exclusiveInstalled?: string[]
+}): SkillKitBaseSkillInputDto[] {
+  const builtIns = normalizeFlagValues(options.builtIn, "--built-in")
+  const installed = normalizeFlagValues(options.installed, "--installed")
+  const exclusiveInstalled = normalizeFlagValues(options.exclusiveInstalled, "--exclusive-installed")
+
+  const seen = new Set<string>()
+  const entries: SkillKitBaseSkillInputDto[] = []
+
+  const addEntry = (entry: SkillKitBaseSkillInputDto, flag: string) => {
+    const id = memberIdentity(entry.source, entry.key)
+    if (seen.has(id)) {
+      throw new CliUsageError(`Duplicate base skill "${entry.key}" passed to ${flag}.`)
+    }
+    seen.add(id)
+    entries.push(entry)
+  }
+
+  for (const slug of builtIns) {
+    addEntry({ source: BUILT_IN_SOURCE, key: slug, name: slug }, "--built-in")
+  }
+  for (const key of installed) {
+    addEntry({ source: INSTALLED_SOURCE, key, name: key }, "--installed")
+  }
+  for (const key of exclusiveInstalled) {
+    addEntry({ source: INSTALLED_SOURCE, key, name: key, exclusive: true }, "--exclusive-installed")
+  }
+
+  return entries
+}
+
+function parseInputBaseSkills(raw: unknown): SkillKitBaseSkillInputDto[] {
+  const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" && "baseSkills" in raw ? (raw as { baseSkills: unknown }).baseSkills : undefined
+  if (!Array.isArray(list)) {
+    throw new CliUsageError("Input JSON must be an array or an object with a `baseSkills` array.")
+  }
+
+  const seen = new Set<string>()
+  return list.map((item, index) => {
+    if (!item || typeof item !== "object" || Array.isArray(item)) {
+      throw new CliUsageError(`baseSkills[${index}] must be an object with source and key.`)
+    }
+
+    const record = item as Record<string, unknown>
+    const source = typeof record.source === "string" ? record.source.trim() : ""
+    const key = typeof record.key === "string" ? record.key.trim() : ""
+    const name = typeof record.name === "string" && record.name.trim() ? record.name.trim() : key
+    if (source !== BUILT_IN_SOURCE && source !== INSTALLED_SOURCE) {
+      throw new CliUsageError(`baseSkills[${index}].source must be "${BUILT_IN_SOURCE}" or "${INSTALLED_SOURCE}".`)
+    }
+    if (!key) {
+      throw new CliUsageError(`baseSkills[${index}].key must be a nonblank string.`)
+    }
+    if (record.exclusive !== undefined && typeof record.exclusive !== "boolean") {
+      throw new CliUsageError(`baseSkills[${index}].exclusive must be a boolean when provided.`)
+    }
+    if (source === BUILT_IN_SOURCE && record.exclusive === true) {
+      throw new CliUsageError(`baseSkills[${index}]: built-in skill "${key}" cannot be exclusive.`)
+    }
+
+    const id = memberIdentity(source, key)
+    if (seen.has(id)) {
+      throw new CliUsageError(`baseSkills[${index}] duplicates "${source}:${key}".`)
+    }
+    seen.add(id)
+
+    return {
+      source,
+      key,
+      name,
+      ...(record.exclusive !== undefined ? { exclusive: record.exclusive } : {}),
+    }
+  })
+}
+
+function manualBaseSkillsFromKit(kit: SkillKitDto): SkillKitBaseSkillInputDto[] {
+  // Rule-only members come from user skill base routing rules and must not be echoed as manual references.
+  return (kit.baseSkills ?? [])
+    .filter((item) => item.origin === "manual" || item.origin === "both")
+    .map((item) => ({
+      source: item.source,
+      key: item.key,
+      name: item.name,
+    }))
+}
+
+function ensureCustomKitForBaseSkills(kit: SkillKitDto): void {
+  if (kit.id === GLOBAL_SKILL_KIT_ID) {
+    throw new CliUsageError("The Global Skill Kit has fixed built-in skills and does not support custom base skills.")
+  }
+}
+
+async function resolveEvolutionTarget(
+  api: AppDependencies["api"],
+  kitFlag: string | undefined,
+): Promise<{ kitId?: string; kitLabel: { id: string; name?: string } }> {
+  if (kitFlag === undefined) {
+    return { kitId: undefined, kitLabel: { id: GLOBAL_SKILL_KIT_ID, name: "Global Skill Kit" } }
+  }
+
+  const kit = await resolveSkillKit(api, kitFlag)
+  return kit.id === GLOBAL_SKILL_KIT_ID
+    ? { kitId: undefined, kitLabel: { id: kit.id, name: kit.name } }
+    : { kitId: kit.id, kitLabel: { id: kit.id, name: kit.name } }
+}
+
+function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDependencies): void {
+  const baseSkills = kitCommand
+    .command("base-skills")
+    .description("Read or replace a custom Skill Kit's manual base skills (built-in slugs or installed baseId/slug references).")
+
+  addJsonOption(
+    baseSkills
+      .command("list")
+      .description("List a Skill Kit's base skills (manual and rule-contributed) and skipped rule members. Read-only.")
+      .requiredOption("--kit <name-or-id>", "Skill Kit name or id."),
+  ).action(async function baseSkillsListAction(this: Command, options: { kit: string }) {
+    requireSkillKitReference(options.kit)
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+
+    if (context.outputJson) {
+      context.io.stdout(
+        formatJson({
+          kitId: kit.id,
+          name: kit.name,
+          baseSkills: kit.baseSkills ?? [],
+          skippedRuleMembers: kit.skippedRuleMembers ?? [],
+        }),
+      )
+      return
+    }
+
+    context.io.stdout(formatSkillKitDetailHuman(kit))
+  })
+
+  addJsonOption(
+    baseSkills
+      .command("set")
+      .description("Replace a custom Skill Kit's manual base skills from flags, --input JSON, or --clear.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .option("--input <path-or->", "JSON file (or - for stdin) holding an array or { baseSkills: [...] }.")
+      .option("--built-in <slug>", "Built-in skill slug to include. Repeat for several.", collectValues, [])
+      .option("--installed <baseId/slug>", "Installed skill reference to include. Repeat for several.", collectValues, [])
+      .option("--exclusive-installed <baseId/slug>", "Installed skill reference marked exclusive to this kit. Repeat for several.", collectValues, [])
+      .option("--clear", "Remove every manual base skill from the kit."),
+  ).action(async function baseSkillsSetAction(
+    this: Command,
+    options: {
+      kit: string
+      input?: string
+      builtIn?: string[]
+      installed?: string[]
+      exclusiveInstalled?: string[]
+      clear?: boolean
+    },
+  ) {
+    requireSkillKitReference(options.kit)
+    const hasFlagRefs = (options.builtIn?.length ?? 0) > 0 || (options.installed?.length ?? 0) > 0 || (options.exclusiveInstalled?.length ?? 0) > 0
+    if (options.clear && (options.input !== undefined || hasFlagRefs)) {
+      throw new CliUsageError("Pass --clear by itself, not with --input or skill flags.")
+    }
+    if (options.input !== undefined && hasFlagRefs) {
+      throw new CliUsageError("Pass --input or skill flags (--built-in, --installed, --exclusive-installed), not both.")
+    }
+    if (!options.clear && options.input === undefined && !hasFlagRefs) {
+      throw new CliUsageError("set needs --built-in, --installed, --exclusive-installed, --input, or --clear.")
+    }
+
+    let nextBaseSkills: SkillKitBaseSkillInputDto[]
+    if (options.clear) {
+      nextBaseSkills = []
+    } else if (options.input !== undefined) {
+      nextBaseSkills = parseInputBaseSkills(await loadStructuredJson<unknown>(options.input))
+    } else {
+      nextBaseSkills = buildRequestedBaseSkills(options)
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureCustomKitForBaseSkills(kit)
+
+    const updated = await context.api.setSkillKitBaseSkills(kit.id, nextBaseSkills)
+    context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
+  })
+
+  addJsonOption(
+    baseSkills
+      .command("add")
+      .description("Add manual base skills to a custom Skill Kit, keeping its existing manual members.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .option("--built-in <slug>", "Built-in skill slug to add. Repeat for several.", collectValues, [])
+      .option("--installed <baseId/slug>", "Installed skill reference to add. Repeat for several.", collectValues, [])
+      .option("--exclusive-installed <baseId/slug>", "Installed skill reference to add as exclusive. Repeat for several.", collectValues, []),
+  ).action(async function baseSkillsAddAction(
+    this: Command,
+    options: { kit: string; builtIn?: string[]; installed?: string[]; exclusiveInstalled?: string[] },
+  ) {
+    requireSkillKitReference(options.kit)
+    const additions = buildRequestedBaseSkills(options)
+    if (additions.length === 0) {
+      throw new CliUsageError("add needs at least one --built-in, --installed, or --exclusive-installed.")
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureCustomKitForBaseSkills(kit)
+
+    const merged = manualBaseSkillsFromKit(kit)
+    const indexByIdentity = new Map(merged.map((entry, index) => [memberIdentity(entry.source, entry.key), index]))
+    for (const entry of additions) {
+      const id = memberIdentity(entry.source, entry.key)
+      const existingIndex = indexByIdentity.get(id)
+      if (existingIndex !== undefined) {
+        if (entry.exclusive !== undefined) {
+          merged[existingIndex] = { ...merged[existingIndex], exclusive: entry.exclusive }
+        }
+      } else {
+        indexByIdentity.set(id, merged.length)
+        merged.push(entry)
+      }
+    }
+
+    const updated = await context.api.setSkillKitBaseSkills(kit.id, merged)
+    context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
+  })
+
+  addJsonOption(
+    baseSkills
+      .command("remove")
+      .description("Remove manual base skills from a custom Skill Kit.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .option("--built-in <slug>", "Built-in skill slug to remove. Repeat for several.", collectValues, [])
+      .option("--installed <baseId/slug>", "Installed skill reference to remove. Repeat for several.", collectValues, []),
+  ).action(async function baseSkillsRemoveAction(this: Command, options: { kit: string; builtIn?: string[]; installed?: string[] }) {
+    requireSkillKitReference(options.kit)
+    const removals = buildRequestedBaseSkills({ builtIn: options.builtIn, installed: options.installed })
+    if (removals.length === 0) {
+      throw new CliUsageError("remove needs at least one --built-in or --installed.")
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureCustomKitForBaseSkills(kit)
+
+    const existing = manualBaseSkillsFromKit(kit)
+    const existingSet = new Set(existing.map((entry) => memberIdentity(entry.source, entry.key)))
+    const missing = removals.filter((entry) => !existingSet.has(memberIdentity(entry.source, entry.key))).map((entry) => entry.key)
+    if (missing.length > 0) {
+      throw new CliNotFoundError(`Skill Kit "${kit.name}" does not have manual base skill(s): ${missing.join(", ")}. Nothing was changed.`)
+    }
+
+    const removalSet = new Set(removals.map((entry) => memberIdentity(entry.source, entry.key)))
+    const remaining = existing.filter((entry) => !removalSet.has(memberIdentity(entry.source, entry.key)))
+
+    const updated = await context.api.setSkillKitBaseSkills(kit.id, remaining)
+    context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
+  })
+}
+
+function registerEvolutionCommands(kitCommand: Command, dependencies: AppDependencies): void {
+  const evolution = kitCommand.command("evolution").description("Read, set, or reset Self Evolution review settings for the Global Skill Kit or a custom Skill Kit.")
+
+  addJsonOption(
+    evolution
+      .command("get")
+      .description("Read the effective Self Evolution settings for a kit (defaults to the Global Skill Kit). Read-only.")
+      .option("--kit <name-or-id>", "Skill Kit name or id. Omit for the Global Skill Kit."),
+  ).action(async function evolutionGetAction(this: Command, options: { kit?: string }) {
+    if (options.kit !== undefined) {
+      requireSkillKitReference(options.kit)
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const target = await resolveEvolutionTarget(context.api, options.kit)
+    const state = await context.api.getSkillKitEvolutionSettings(target.kitId)
+
+    context.io.stdout(
+      context.outputJson
+        ? formatJson({ kit: target.kitLabel, mode: state.mode, effective: state.effective })
+        : formatSkillKitEvolutionSettingsHuman(state, target.kitLabel),
+    )
+  })
+
+  addJsonOption(
+    evolution
+      .command("set")
+      .description("Update Self Evolution review settings for the Global Skill Kit or a custom Skill Kit.")
+      .option("--kit <name-or-id>", "Skill Kit name or id. Omit for the Global Skill Kit.")
+      .option("--window-days <n>", "Review window in days (1 to 90).")
+      .option("--max-sessions <n>", "Maximum sessions read per review (1 to 1000).")
+      .addOption(new Option("--dry-run", "Enable dry-run mode (preview only)."))
+      .addOption(new Option("--no-dry-run", "Disable dry-run mode.")),
+  ).action(async function evolutionSetAction(
+    this: Command,
+    options: { kit?: string; windowDays?: string; maxSessions?: string; dryRun?: boolean },
+  ) {
+    if (options.kit !== undefined) {
+      requireSkillKitReference(options.kit)
+    }
+
+    const windowDays = parseWholeNumberInRange(options.windowDays, "--window-days", EVOLUTION_MIN_WINDOW_DAYS, EVOLUTION_MAX_WINDOW_DAYS)
+    const maxSessions = parseWholeNumberInRange(options.maxSessions, "--max-sessions", EVOLUTION_MIN_MAX_SESSIONS, EVOLUTION_MAX_MAX_SESSIONS)
+    if (windowDays === undefined && maxSessions === undefined && options.dryRun === undefined) {
+      throw new CliUsageError("evolution set needs at least one change: --window-days, --max-sessions, --dry-run, or --no-dry-run.")
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const target = await resolveEvolutionTarget(context.api, options.kit)
+    const current = await context.api.getSkillKitEvolutionSettings(target.kitId)
+    const next = {
+      windowDays: windowDays ?? current.effective.windowDays,
+      maxSessions: maxSessions ?? current.effective.maxSessions,
+      dryRun: options.dryRun ?? current.effective.dryRun,
+    }
+
+    const state = await context.api.setSkillKitEvolutionSettings(target.kitId, next)
+    context.io.stdout(
+      context.outputJson
+        ? formatJson({ kit: target.kitLabel, mode: state.mode, effective: state.effective })
+        : formatSkillKitEvolutionSettingsHuman(state, target.kitLabel),
+    )
+  })
+
+  addJsonOption(
+    evolution
+      .command("reset")
+      .description("Clear a custom Skill Kit's Self Evolution override so it inherits from the Global Skill Kit.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id."),
+  ).action(async function evolutionResetAction(this: Command, options: { kit: string }) {
+    requireSkillKitReference(options.kit)
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    if (kit.id === GLOBAL_SKILL_KIT_ID) {
+      throw new CliUsageError("The Global Skill Kit has no override to reset.")
+    }
+
+    const state = await context.api.resetSkillKitEvolutionSettings(kit.id)
+    const kitLabel = { id: kit.id, name: kit.name }
+    context.io.stdout(
+      context.outputJson
+        ? formatJson({ kit: kitLabel, mode: state.mode, effective: state.effective })
+        : formatSkillKitEvolutionSettingsHuman(state, kitLabel),
+    )
+  })
+}
+
+export function registerSkillsKitCommands(skills: Command, dependencies: AppDependencies): void {
+  const kitCommand = skills.command("kit").description("Manage Skill Kits, their base skills, and Self Evolution review settings.")
+
+  addJsonOption(kitCommand.command("list").description("List the Global Skill Kit and all custom Skill Kits. Read-only.")).action(async function kitListAction(this: Command) {
+    const context = createCommandContext(this, dependencies)
+    const kits = await context.api.listSkillKits()
+
+    context.io.stdout(context.outputJson ? formatJson({ kits }) : formatSkillKitsHuman(kits))
+  })
+
+  addJsonOption(
+    kitCommand
+      .command("get")
+      .description("Show one Skill Kit, its base skills, and any skipped rule members. Read-only.")
+      .requiredOption("--kit <name-or-id>", "Skill Kit name or id."),
+  ).action(async function kitGetAction(this: Command, options: { kit: string }) {
+    requireSkillKitReference(options.kit)
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+
+    context.io.stdout(context.outputJson ? formatJson({ kit }) : formatSkillKitDetailHuman(kit))
+  })
+
+  addJsonOption(
+    kitCommand
+      .command("create")
+      .description("Create a custom Skill Kit.")
+      .requiredOption("--name <name>", "Name of the new Skill Kit."),
+  ).action(async function kitCreateAction(this: Command, options: { name: string }) {
+    const name = requireOptionValue(options.name, "--name")
+    const context = createCommandContext(this, dependencies)
+    const kit = await context.api.createSkillKit(name)
+
+    context.io.stdout(context.outputJson ? formatJson({ kit }) : formatSkillKitDetailHuman(kit))
+  })
+
+  addJsonOption(
+    kitCommand
+      .command("rename")
+      .description("Rename a custom Skill Kit, keeping its id.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .requiredOption("--name <name>", "New Skill Kit name."),
+  ).action(async function kitRenameAction(this: Command, options: { kit: string; name: string }) {
+    requireSkillKitReference(options.kit)
+    const name = requireOptionValue(options.name, "--name")
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    const renamed = await context.api.renameSkillKit(kit.id, name)
+
+    context.io.stdout(context.outputJson ? formatJson({ kit: renamed }) : formatSkillKitDetailHuman(renamed))
+  })
+
+  addJsonOption(
+    kitCommand
+      .command("delete")
+      .description("Delete a custom Skill Kit. Requires --yes; pass --confirmed-bound-heroes <n> when Heroes are bound to it.")
+      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .option("--confirmed-bound-heroes <n>", "Confirmed count of Heroes bound to this kit (required when any Hero is bound).")
+      .option("--yes", "Confirm deletion. Without it nothing is deleted."),
+  ).action(async function kitDeleteAction(this: Command, options: { kit: string; confirmedBoundHeroes?: string; yes?: boolean }) {
+    requireSkillKitReference(options.kit)
+    const confirmedBoundHeroCount = parseWholeNumberInRange(options.confirmedBoundHeroes, "--confirmed-bound-heroes", 0)
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+
+    if (options.yes !== true) {
+      throw new CliUsageError(`Refusing to delete Skill Kit ${kit.name} (${kit.id}) without --yes. Nothing was deleted.`)
+    }
+
+    await context.api.deleteSkillKit(kit.id, confirmedBoundHeroCount)
+    const summary = { id: kit.id, name: kit.name }
+    context.io.stdout(context.outputJson ? formatJson({ deleted: summary }) : formatSkillKitDeletedHuman(summary))
+  })
+
+  registerBaseSkillsCommands(kitCommand, dependencies)
+  registerEvolutionCommands(kitCommand, dependencies)
+}

@@ -304,9 +304,9 @@ export function formatPendingQuestionHuman(pending: { messageId: string; userQue
 
 /**
  * The pointer `--wait` prints at WaitingForReply when a question is pending: the summary, the read command and the answer
- * command, and the rule that an agent answers only when asked to. The command prefix is `proposal` or `hagitask`.
+ * command, and the rule that an agent answers only when asked to. The command prefix is `proposal`, `hagitask`, or `chat`.
  */
-export function formatWaitQuestionPointer(options: { command: "proposal" | "hagitask"; sessionId: string; summary: PendingQuestionSummary }): string {
+export function formatWaitQuestionPointer(options: { command: "proposal" | "hagitask" | "chat"; sessionId: string; summary: PendingQuestionSummary }): string {
   const { command, sessionId, summary } = options
   const count = `${summary.questionCount} question${summary.questionCount === 1 ? "" : "s"}`
   return (
@@ -320,6 +320,6 @@ export function formatWaitQuestionPointer(options: { command: "proposal" | "hagi
 }
 
 /** The line `--wait` prints at WaitingForReply when the pending question could not be read. */
-export function formatWaitNoQuestionLine(command: "proposal" | "hagitask", sessionId: string): string {
+export function formatWaitNoQuestionLine(command: "proposal" | "hagitask" | "chat", sessionId: string): string {
   return `No pending question was found. Read the messages with: hagi ${command} messages --session-id ${sessionId}\n`
 }

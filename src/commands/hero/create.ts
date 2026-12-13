@@ -3,6 +3,7 @@ import { formatJson } from "../../formatters/json"
 import { formatHeroCreatedHuman } from "../../formatters/hero"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../runtime/commandContext"
 import { equipmentForCreate } from "../../runtime/heroLookup"
+import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
 import { requireHeroOptions, parseWholeNumber } from "./options"
 
 export type HeroCreateOptions = {
@@ -13,6 +14,7 @@ export type HeroCreateOptions = {
   disabled?: boolean
   sortOrder?: string
   soulCatalogId?: string
+  skillKit?: string
   json?: boolean
 }
 
@@ -27,7 +29,8 @@ export function registerHeroCreateCommand(hero: Command, dependencies: AppDepend
       .option("--description <text>", "Description of the Hero.")
       .option("--disabled", "Create the Hero disabled. By default it is enabled.")
       .option("--sort-order <n>", "Whole number that orders the Hero in lists.")
-      .option("--soul-catalog-id <id>", "Soul preset id to give the Hero."),
+      .option("--soul-catalog-id <id>", "Soul preset id to give the Hero.")
+      .option("--skill-kit <name-or-id>", "Custom Skill Kit (name or id) to bind to the Hero, or default for the Global Skill Kit."),
   ).action(async function heroCreateAction(this: Command, options: HeroCreateOptions) {
     requireHeroOptions([
       ["--name", options.name],
@@ -35,11 +38,16 @@ export function registerHeroCreateCommand(hero: Command, dependencies: AppDepend
       ["--model", options.model],
     ])
     const sortOrder = parseWholeNumber(options.sortOrder, "--sort-order")
+    if (options.skillKit !== undefined) {
+      requireSkillKitReference(options.skillKit, "--skill-kit")
+    }
 
     const context = createCommandContext(this, dependencies)
     const agentCliId = options.cli!.trim()
     const modelId = options.model!.trim()
     const equipment = await equipmentForCreate(context.api, agentCliId, modelId)
+    const resolvedKit = options.skillKit !== undefined ? await resolveSkillKit(context.api, options.skillKit, "--skill-kit") : undefined
+    const skillKitId = resolvedKit && resolvedKit.id !== GLOBAL_SKILL_KIT_ID ? resolvedKit.id : undefined
     const created = await context.api.createHero({
       name: options.name!.trim(),
       executorType: equipment.executorType,
@@ -53,6 +61,7 @@ export function registerHeroCreateCommand(hero: Command, dependencies: AppDepend
       configuration: {
         cli: { equipmentId: agentCliId, name: equipment.agentCliName },
         model: { equipmentId: modelId, name: equipment.modelName },
+        ...(skillKitId !== undefined ? { skillKitId } : {}),
       },
     })
 

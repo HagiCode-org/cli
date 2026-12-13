@@ -25,6 +25,16 @@ describe("hero formatters", () => {
     expect(formatHeroDetailHuman(view)).toContain("none set (every skill follows its global state)")
   })
 
+  it("shows the Skill kit line in hero detail", () => {
+    const bound = toHeroDetailView(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-1" } }))
+    expect(bound.skillKitId).toBe("kit-1")
+    expect(formatHeroDetailHuman(bound)).toContain("  Skill kit:  kit-1")
+
+    const unbound = toHeroDetailView(createHeroRecord("hero-1", "Coder"))
+    expect(unbound.skillKitId).toBeNull()
+    expect(formatHeroDetailHuman(unbound)).toContain("  Skill kit:  -")
+  })
+
   it("marks disabled and built-in heroes in the full list", () => {
     const output = formatHeroSummaryHuman([
       {

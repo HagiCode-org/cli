@@ -9,7 +9,7 @@ import { createDependencies } from "./testHelpers"
 const chat = (...args: string[]) => ["node", "hagi", "chat", ...args]
 
 describe("registerChatCommands (src/commands/chat.ts)", () => {
-  it("adds a single chat group with all seven subcommands", () => {
+  it("adds a single chat group with all chat and session control subcommands", () => {
     const { dependencies } = createDependencies()
     const program = new Command("hagi")
 
@@ -18,7 +18,23 @@ describe("registerChatCommands (src/commands/chat.ts)", () => {
     const group = program.commands.find((command) => command.name() === "chat")
     expect(program.commands.map((command) => command.name())).toEqual(["chat"])
     expect(group?.description()).toBe("Manage normal chat sessions.")
-    expect(group?.commands.map((command) => command.name()).sort()).toEqual(["archive", "create", "delete", "get", "list", "messages", "send"])
+    expect(group?.commands.map((command) => command.name()).sort()).toEqual([
+      "answer",
+      "archive",
+      "cancel",
+      "cession-id",
+      "convert-prompt",
+      "create",
+      "delete",
+      "get",
+      "list",
+      "messages",
+      "process",
+      "queue",
+      "send",
+      "switch-agent",
+      "workspace",
+    ])
   })
 
   it("makes no backend call while registering", () => {

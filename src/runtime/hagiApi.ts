@@ -3,21 +3,32 @@ import type { Message } from "@bufbuild/protobuf"
 import { timestampDate, type Timestamp } from "@bufbuild/protobuf/wkt"
 import type { GenMessage } from "@bufbuild/protobuf/codegenv2"
 import {
+  CloneMonoSpecsRepositoriesResponseSchema,
+  CreateDemoProjectResponseSchema,
   CreateProjectDtoSchema,
   CreateProjectResponseSchema,
-  CloneMonoSpecsRepositoriesResponseSchema,
   GetMonoSpecsManagementResponseSchema,
+  GetProjectGitWatchStatusResponseSchema,
+  GetProjectStandardWordsManagementResponseSchema,
+  GetProjectStandardWordsResponseSchema,
+  GetProjectVaultsResponseSchema,
   InitializeMonoSpecsResponseSchema,
   MonoSpecsCloneRepositoriesRequestDtoSchema,
   ProjectService,
   ReloadMonoSpecsResponseSchema,
   RemoveMonoSpecsRepositoryCheckoutResponseSchema,
+  SaveProjectStandardWordsManagementRequestDtoSchema,
+  SaveProjectStandardWordsManagementResponseSchema,
+  ScanGitReposRequestDtoSchema,
+  ScanGitRepositoriesResponseSchema,
   UpdateMonoSpecsManagementRequestDtoSchema,
   UpdateMonoSpecsManagementResponseSchema,
   UpdateProjectDtoSchema,
   UpdateProjectResponseSchema,
   ValidateMonoSpecsConfigResponseSchema,
   ValidateMonoSpecsRequestDtoSchema,
+  ValidateProjectBranchResponseSchema,
+  ValidateProjectPathResponseSchema,
 } from "../generated/grpc/hagicode/project/v1/project_pb"
 import {
   CreateVaultRequestDtoSchema,
@@ -34,48 +45,279 @@ import {
   CancelScheduledPlanQuotaTriggerResponseSchema,
   ConfirmScheduledPlanQuotaTriggerResponseSchema,
   CreateScheduledPlanResponseSchema,
+  DeleteScheduledPlanOccurrenceResponseSchema,
   DeleteScheduledPlanResponseSchema,
+  EditScheduledPlanOccurrenceResponseSchema,
   GetScheduledPlanResponseSchema,
+  ListScheduledPlanOccurrencesResponseSchema,
+  ListScheduledPlanProblemsResponseSchema,
   ListScheduledPlansResponseSchema,
   RunScheduledPlanResponseSchema,
+  ScheduledPlanOccurrenceEditRequestSchema,
   ScheduledPlanSaveRequestSchema,
   ScheduledPlansService,
   StartScheduledPlanResponseSchema,
   UpdateScheduledPlanResponseSchema,
 } from "../generated/grpc/hagicode/community/v1/scheduled_plans_pb"
-import { GetPresetTaskSchemaResponseSchema, ListPresetTaskSchemasResponseSchema, PresetTasksService } from "../generated/grpc/hagicode/community/v1/preset_tasks_pb"
 import {
+  CheckPresetTaskRequirementsResponseSchema,
+  GetPresetTaskCatalogResponseSchema,
+  GetPresetTaskSchemaResponseSchema,
+  ListPresetTaskSchemasResponseSchema,
+  PresetTasksService,
+} from "../generated/grpc/hagicode/community/v1/preset_tasks_pb"
+import {
+  AddUserSkillBaseRequestDtoSchema,
+  AddUserSkillBaseResponseSchema,
+  CreateSkillKitRequestDtoSchema,
+  CreateSkillKitResponseSchema,
+  GetBuiltInSkillDetailResponseSchema,
   GetLocalSkillsResponseSchema,
+  GetSkillKitEvolutionSettingsResponseSchema,
+  ListSkillKitsResponseSchema,
+  ListUserSkillBasesResponseSchema,
+  RemoveUserSkillBaseResponseSchema,
+  RenameSkillKitRequestDtoSchema,
+  RenameSkillKitResponseSchema,
+  RescanUserSkillBaseResponseSchema,
+  ResetSkillKitEvolutionSettingsResponseSchema,
   SetBuiltInSkillAvailabilityRequestDtoSchema,
   SetBuiltInSkillAvailabilityResponseSchema,
   SetSelfEvolutionSkillAvailabilityRequestDtoSchema,
   SetSelfEvolutionSkillAvailabilityResponseSchema,
+  SetSkillKitBaseSkillsRequestDtoSchema,
+  SetSkillKitBaseSkillsResponseSchema,
+  SetSkillKitEvolutionSettingsResponseSchema,
+  SetUserSkillBaseExcludedFoldersRequestDtoSchema,
+  SetUserSkillBaseExcludedFoldersResponseSchema,
+  SetUserSkillBaseRoutingRulesRequestDtoSchema,
+  SetUserSkillBaseRoutingRulesResponseSchema,
+  SetUserSkillEnabledRequestDtoSchema,
+  SetUserSkillEnabledResponseSchema,
   SkillGalleryService,
+  SkillKitEvolutionSettingsDtoSchema,
 } from "../generated/grpc/hagicode/community/v1/skill_gallery_pb"
-import { GetAggregatedDataResponseSchema, GetTokenMonitorUsageResponseSchema, StatisticsService } from "../generated/grpc/hagicode/platform/v1/statistics_pb"
+import {
+  DeletePromptResponseSchema,
+  GetProjectTextFilesResponseSchema,
+  GetPromptLibraryResponseSchema,
+  ProjectPromptService,
+  ReplaceProjectPromptCollectionsRequestDtoSchema,
+  SaveProjectPromptRequestDtoSchema,
+  SavePromptCollectionsResponseSchema,
+  SavePromptResponseSchema,
+  SyncPromptLibraryResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/project_prompt_pb"
+import {
+  ListPromptsResponseSchema,
+  PromptImageRefreshRequestSchema,
+  PromptsService,
+  RefreshPromptImagesResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/prompts_pb"
+import { GetPathReferenceCandidatesResponseSchema, PathReferenceService } from "../generated/grpc/hagicode/project/v1/path_reference_pb"
+import { GetSagaFileResponseSchema, GetSagaSummaryResponseSchema, SagaFileKind, SagaService } from "../generated/grpc/hagicode/project/v1/saga_pb"
+import { ListSagasResponseSchema, SagaOverviewService } from "../generated/grpc/hagicode/project/v1/saga_overview_pb"
+import {
+  CommunityPresetEnabledRequestDtoSchema,
+  CommunityPresetInstallRequestDtoSchema,
+  CommunityPresetsService,
+  InstallCommunityPresetResponseSchema,
+  ListCommunityPresetsResponseSchema,
+  SetCommunityPresetEnabledResponseSchema,
+  UninstallCommunityPresetResponseSchema,
+} from "../generated/grpc/hagicode/community/v1/community_presets_pb"
+import {
+  AddHagiTaskSourceRequestDtoSchema,
+  AddHagiTaskSourceResponseSchema,
+  HagiTaskSourceEnabledRequestDtoSchema,
+  HagiTaskSourceOrderRequestDtoSchema,
+  HagiTaskSourcesService,
+  ListHagiTaskSourcesResponseSchema,
+  RefreshHagiTaskSourcesResponseSchema,
+  RemoveHagiTaskSourceResponseSchema,
+  SetHagiTaskSourceEnabledResponseSchema,
+  UpdateHagiTaskSourceOrderResponseSchema,
+} from "../generated/grpc/hagicode/community/v1/hagitask_sources_pb"
+import {
+  GetCommunityGalleryDetailResponseSchema,
+  GetCommunityGalleryIndexResponseSchema,
+  HagiTaskCommunityGalleryService,
+  InstallCommunityGalleryTaskResponseSchema,
+  UpgradeCommunityGalleryTaskResponseSchema,
+} from "../generated/grpc/hagicode/community/v1/hagitask_gallery_pb"
+import { GetGitHubAuthStatusResponseSchema, GetGitHubAuthTokenResponseSchema, GitHubAuthService } from "../generated/grpc/hagicode/community/v1/github_auth_pb"
+import {
+  GetAgentTemplateDetailResponseSchema,
+  GetAgentTemplateManifestResponseSchema,
+  GetAgentTemplateTypeIndexResponseSchema,
+  GetCharacterTemplateDetailResponseSchema,
+  GetCharacterTemplateManifestResponseSchema,
+  TemplatesService,
+} from "../generated/grpc/hagicode/config/v1/templates_pb"
+import {
+  CreateFavoriteRequestDtoSchema,
+  CreateFavoriteResponseSchema,
+  FavoritesService,
+  GetFavoriteResponseSchema,
+  ListFavoritesResponseSchema,
+  UpdateFavoriteRequestDtoSchema,
+  UpdateFavoriteResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/favorites_pb"
+import {
+  FrontendConfigService,
+  GetFrontendConfigResponseSchema,
+  ResetNotificationSettingsResponseSchema,
+  UpdateFrontendConfigRequestDtoSchema,
+  UpdateFrontendConfigResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/frontend_config_pb"
+import {
+  GetStandardPhrasesResponseSchema,
+  StandardPhraseConfigurationDtoSchema,
+  StandardPhraseService,
+  UpdateStandardPhrasesResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/standard_phrase_pb"
+import {
+  ExecuteQuickActionResponseSchema,
+  GetQuickActionConfigsResponseSchema,
+  QuickActionCommandDtoSchema,
+  QuickActionsService,
+} from "../generated/grpc/hagicode/config/v1/quick_actions_pb"
+import {
+  ActivateSaveRequestDtoSchema,
+  ActivateSaveResponseSchema,
+  AppManagementService,
+  CleanArchivedSessionsResponseSchema,
+  DeleteImageStorageFileResponseSchema,
+  DeleteImageStorageFilesResponseSchema,
+  DeleteMessageDatabaseFileResponseSchema,
+  GetDatabaseInfoResponseSchema,
+  GetImageStorageFileDetailResponseSchema,
+  GetImageStorageFilesResponseSchema,
+  GetImageStorageOverviewResponseSchema,
+  GetMessageDatabaseFileDetailResponseSchema,
+  GetMessageDatabaseFilesResponseSchema,
+  GetMessageDatabaseOverviewResponseSchema,
+  GetSaveCatalogResponseSchema,
+  ImageStorageFileQueryRequestDtoSchema,
+  MessageDatabaseFileQueryRequestDtoSchema,
+  ResetSystemResponseSchema,
+  SystemResetRequestDtoSchema,
+  ValidateMessageDatabaseFileResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/app_management_pb"
+import {
+  DocsPresetsService,
+  GetDocsPresetIndexResponseSchema,
+  GetDocsProviderPresetResponseSchema,
+} from "../generated/grpc/hagicode/community/v1/docs_presets_pb"
+import {
+  SkillInstallStreamService,
+  StreamInstallSkillResponseSchema,
+} from "../generated/grpc/hagicode/community/v1/skill_install_stream_pb"
+import { ChatProfileService, GetChatProfileResponseSchema } from "../generated/grpc/hagicode/config/v1/chat_profile_pb"
+import { DoubaoInputServiceStatusService, GetStatusResponseSchema } from "../generated/grpc/hagicode/config/v1/doubao_input_service_pb"
+import {
+  ClientConfigDtoSchema,
+  DoubaoVoiceService,
+  TestDoubaoConnectionResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/doubao_voice_pb"
+import {
+  DeleteImageResponseSchema,
+  GetImageInfoResponseSchema,
+  GetSessionImagesResponseSchema,
+  ImagesService,
+} from "../generated/grpc/hagicode/config/v1/images_pb"
+import { GetVoiceReminderCatalogResponseSchema, NotificationService } from "../generated/grpc/hagicode/platform/v1/notification_pb"
+import {
+  HagiInputMessageRequestDtoSchema,
+  HagiInputService,
+  PersistHagiInputResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/hagi_input_pb"
+import {
+  AchievementEventRequestDtoSchema,
+  GetDailyAchievementsResponseSchema,
+  GetGlobalAchievementsResponseSchema,
+  GetUserPointsResponseSchema,
+  HeroAchievementsService,
+  IngestAchievementEventResponseSchema,
+} from "../generated/grpc/hagicode/hero/v1/achievements_pb"
+import {
+  ActivateConcurrencyOverclockResponseSchema,
+  DiagnosticsService,
+  GetConcurrencyLimitResponseSchema,
+  GetConcurrencyStatusResponseSchema,
+  GetDlcDebugStateResponseSchema,
+  GetGlobalCountersResponseSchema,
+  UpdateDlcDebugStateRequestDtoSchema,
+  UpdateDlcDebugStateResponseSchema,
+} from "../generated/grpc/hagicode/platform/v1/diagnostics_pb"
+import { GetServerTimeResponseSchema, TimeService } from "../generated/grpc/hagicode/platform/v1/time_pb"
+import { SuggestScopeSelectionRequestSchema, SuggestScopeSelectionResponseSchema, SessionScopeService } from "../generated/grpc/hagicode/session/v1/session_scope_pb"
+import {
+  GetAggregatedDataResponseSchema,
+  GetHeroBattleReportResponseSchema,
+  GetHistoricalTimelineRequestSchema,
+  GetHistoricalTimelineResponseSchema,
+  GetHistoricalTimelineSamplesResponseSchema,
+  GetTokenMonitorHistoryRequestSchema,
+  GetTokenMonitorHistoryResponseSchema,
+  GetTokenMonitorHourlyUsageRequestSchema,
+  GetTokenMonitorHourlyUsageResponseSchema,
+  GetTokenMonitorTimeOfDayRatesResponseSchema,
+  GetTokenMonitorUsageResponseSchema,
+  StatisticsService,
+} from "../generated/grpc/hagicode/platform/v1/statistics_pb"
 import {
   AnnotationSubmissionDtoSchema,
   AnswerSessionQuestionResponseSchema,
   AnswerSessionQuestionsResponseSchema,
+  CancelPendingMessageResponseSchema,
+  CancelScheduledMessageResponseSchema,
+  CancelSessionResponseSchema,
   GetSessionMessagesResponseSchema,
+  GetSessionProcessingStatusResponseSchema,
   PostMessageRequestSchema,
   PostSessionMessageResponseSchema,
+  QueuedMessageSteerRequestDtoSchema,
+  GetConvertToProposalHagiSkillPromptResponseSchema,
   SessionMessagingService,
   SessionSteerRequestDtoSchema,
+  SteerQueuedMessageResponseSchema,
   SteerSessionResponseSchema,
   SubmitSessionAnnotationsResponseSchema,
 } from "../generated/grpc/hagicode/session/v1/session_messaging_pb"
 import {
+  GetSessionProcessTreeResponseSchema,
+  SessionProcessTreeService,
+  TerminateSessionProcessRequestSchema,
+  TerminateSessionProcessResponseSchema,
+} from "../generated/grpc/hagicode/session/v1/session_process_tree_pb"
+import {
+  CorrectProposalNameRequestDtoSchema,
+  CorrectProposalNameResponseSchema,
+  GetSessionChangedFilesResponseSchema,
+  GetSessionFileDiffResponseSchema,
+  GetSessionOpenSpecFileResponseSchema,
+  SessionWorkspaceService,
+  UpdateCessionIdResponseSchema,
+} from "../generated/grpc/hagicode/session/v1/session_workspace_pb"
+import {
   ArchiveSessionRequestDtoSchema,
   ArchiveSessionResponseSchema,
   CompleteSessionResponseSchema,
+  CountUnlinkedOpenSpecChangesResponseSchema,
   ExecuteProposalRequestDtoSchema,
   ExecuteProposalResponseSchema,
   GenerateProposalRequestDtoSchema,
   GenerateProposalResponseSchema,
+  GetUnlinkedOpenSpecChangeFileResponseSchema,
+  ImportOpenSpecChangesResponseSchema,
+  ListUnlinkedOpenSpecChangesResponseSchema,
   OptimizeProposalRequestSchema,
   OptimizeSessionProposalResponseSchema,
   SessionProposalService,
+  ValidateSessionArchiveResponseSchema,
+  ValidateSessionExecuteResponseSchema,
+  ValidateSessionStartResponseSchema,
 } from "../generated/grpc/hagicode/session/v1/session_proposal_pb"
 import {
   AddSessionUserMetadataResponseSchema,
@@ -85,31 +327,137 @@ import {
   CreateSessionRequestSchema,
   DeleteSessionResponseSchema,
   GetSessionResponseSchema,
+  ListExtremeModeSubSessionsResponseSchema,
   ListSessionsResponseSchema,
   OpenChatSessionResponseSchema,
   OpenSessionResponseSchema,
   SaveSessionResponseSchema,
   SessionsService,
   StartHagiTaskSessionResponseSchema,
+  StopExtremeModeSubSessionsResponseSchema,
+  SwitchStoppedAgentResponseSchema,
+  SwitchStoppedSessionAgentRequestSchema,
   UpdateSessionRequestSchema,
 } from "../generated/grpc/hagicode/session/v1/sessions_pb"
-import { GitConfigService } from "../generated/grpc/hagicode/project/v1/git_config_pb"
+import {
+  GetGitConfigResponseSchema,
+  GitConfigService,
+  GitConfigUpdateRequestDtoSchema,
+  UpdateGitConfigResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/git_config_pb"
+import {
+  CommitGitResponseSchema,
+  GetGitBranchResponseSchema,
+  GetGitStatusResponseSchema,
+  GetRecentChangedRemotesResponseSchema,
+  GitBatchOperationRequestDtoSchema,
+  GitService,
+  PullGitBatchResponseSchema,
+  PullGitResponseSchema,
+  PushGitBatchResponseSchema,
+  PushGitResponseSchema,
+  RebaseGitBatchResponseSchema,
+  RebaseGitResponseSchema,
+  StageAllGitFilesResponseSchema,
+  StageGitFileResponseSchema,
+  UnstageAllGitFilesResponseSchema,
+  UnstageGitFileResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/git_pb"
+import { ListOpenSpecChangesResponseSchema, OpenSpecService } from "../generated/grpc/hagicode/project/v1/openspec_pb"
+import {
+  GetMagpieCatalogResponseSchema,
+  GetMagpieConfigurationResponseSchema,
+  GetMagpieStatusResponseSchema,
+  MagpieService,
+  RefreshMagpieCatalogResponseSchema,
+  RefreshMagpieModelCatalogDtoSchema,
+  SaveMagpieConfigurationResponseSchema,
+  SaveMagpieServiceConfigurationDtoSchema,
+  TestMagpieConnectionResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/magpie_pb"
+import {
+  GetPlanningDirectionDefaultsResponseSchema,
+  PlanningDirectionDefaultsService,
+  ProposalPlanningDirectionDefaultsDtoSchema,
+  UpdatePlanningDirectionDefaultsResponseSchema,
+} from "../generated/grpc/hagicode/config/v1/planning_direction_defaults_pb"
+import { AgentCliMetadataService, GetAgentCliMetadataResponseSchema } from "../generated/grpc/hagicode/agentcli/v1/agent_cli_metadata_pb"
 import { ResourceLockService, type ListLocksResponse, type LockStatus, type LockSummary } from "../generated/grpc/hagicode/coordination/v1/resource_lock_pb"
 import {
+  ApplyHeroAvatarRotationDtoSchema,
+  ApplyHeroAvatarRotationResponseSchema,
   BatchCreateHeroDtoSchema,
   BatchCreateHeroesResponseSchema,
   CloneHeroResponseSchema,
   CreateHeroDtoSchema,
   CreateHeroResponseSchema,
+  DeleteSharedCustomAvatarResponseSchema,
+  GetHeroAvatarRotationSettingsResponseSchema,
+  GetHeroRealtimeDashboardResponseSchema,
   GetHeroResponseSchema,
   HeroService,
   ListHeroesResponseSchema,
   ListHeroSkillsResponseSchema,
+  ListSharedCustomAvatarsResponseSchema,
+  ReorderSharedCustomAvatarsDtoSchema,
+  ReorderSharedCustomAvatarsResponseSchema,
   TrainHeroSkillsResponseSchema,
   UpdateHeroDtoSchema,
   UpdateHeroResponseSchema,
 } from "../generated/grpc/hagicode/hero/v1/hero_pb"
-import { GetHeroSystemSettingsResponseSchema, SystemService } from "../generated/grpc/hagicode/platform/v1/system_pb"
+import {
+  CreateHeroModelDtoSchema,
+  CreateHeroModelResponseSchema,
+  DeleteHeroModelResponseSchema,
+  GetDefaultHeroResponseSchema,
+  GetHeroAvatarCatalogResponseSchema,
+  GetSpecialEmergencyTeamResponseSchema,
+  HeroAvatarPluginEnablementRequestDtoSchema,
+  HeroSettingsService,
+  SetAvatarPluginEnablementResponseSchema,
+  SyncHeroModelDtoSchema,
+  SyncHeroModelResponseSchema,
+  UpdateDefaultHeroDtoSchema,
+  UpdateHeroAgentCliEnablementDtoSchema,
+  UpdateHeroModelDtoSchema,
+  UpdateHeroModelResponseSchema,
+  UpdateHeroSpecialEmergencyTeamDtoSchema,
+  UpdateSpecialEmergencyTeamResponseSchema,
+} from "../generated/grpc/hagicode/hero/v1/hero_settings_pb"
+import {
+  ApplyHeroScenarioFavoriteResponseSchema,
+  CreateHeroScenarioFavoriteResponseSchema,
+  DeleteHeroScenarioFavoriteResponseSchema,
+  GetHeroScenarioFavoriteResponseSchema,
+  HeroScenarioFavoriteLiveVersionsDtoSchema,
+  HeroScenariosService,
+  ListHeroScenarioFavoritesResponseSchema,
+  ListHeroScenariosResponseSchema,
+  ListScenarioSelectableHeroesResponseSchema,
+  RenameHeroScenarioFavoriteResponseSchema,
+  SaveHeroScenarioRosterDtoSchema,
+  SaveHeroScenarioRosterResponseSchema,
+  UpdateHeroScenarioFavoriteResponseSchema,
+} from "../generated/grpc/hagicode/hero/v1/scenarios_pb"
+import {
+  GetContainerSettingsResponseSchema,
+  GetDeploymentInfoResponseSchema,
+  GetHeroSystemSettingsResponseSchema,
+  GetPromotesResponseSchema,
+  GetTipsResponseSchema,
+  SystemService,
+} from "../generated/grpc/hagicode/platform/v1/system_pb"
+import { GetSystemInfoResponseSchema, SystemInfoService } from "../generated/grpc/hagicode/system/v1/system_info_pb"
+import {
+  GetAvailableChannelsResponseSchema,
+  GetLatestVersionResponseSchema,
+  GetVersionIndexResponseSchema,
+  GetVersionInfoResponseSchema,
+  GetVersionsForChannelResponseSchema,
+  ValidateChannelOrderingResponseSchema,
+  VersionInfoService,
+  VersionService,
+} from "../generated/grpc/hagicode/platform/v1/version_pb"
 import { ScrumService } from "../generated/grpc/hagicode/project/v1/scrum_pb"
 import {
   mapScrumBrief,
@@ -187,7 +535,7 @@ import {
 import { CliOperationFailedError } from "./errors"
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
 import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto"
-import { dtoToProto, resultOf } from "./grpc/mappers"
+import { dtoToProto, protoToDto, resultOf } from "./grpc/mappers"
 import { getGrpcTransport } from "./grpc/transport"
 import type { PCode_Application_Contracts_Dto_AnnotationSubmissionDto } from "../generated/api/models/PCode_Application_Contracts_Dto_AnnotationSubmissionDto"
 import type { PCode_Application_Contracts_Dto_AnnotationSubmissionResponseDto } from "../generated/api/models/PCode_Application_Contracts_Dto_AnnotationSubmissionResponseDto"
@@ -248,7 +596,7 @@ export type HeroRecordDto = Omit<PCode_Application_Contracts_Dto_HeroDto, "confi
   agentCliFamily?: string | null
   modelFamily?: string | null
   agentCliModelSummary?: string | null
-  configuration?: (PCode_Application_Contracts_Dto_HeroConfigurationDto & { builtInSkills?: Record<string, string> | null }) | null
+  configuration?: (PCode_Application_Contracts_Dto_HeroConfigurationDto & { builtInSkills?: Record<string, string> | null; skillKitId?: string | null }) | null
 }
 
 /** The body of `CreateHero` and `UpdateHero`, in the camelCase field names of the proto `CreateHeroDto` and `UpdateHeroDto`. */
@@ -532,15 +880,25 @@ export type LocalSkillSelfEvolutionDto = {
 
 export type LocalSkillItemDto = PCode_Application_Contracts_Dto_LocalSkillItemDto & {
   selfEvolution?: LocalSkillSelfEvolutionDto | null
+  scopeKind?: string | null
+  projectId?: string | null
+  skillKitId?: string | null
 }
 
 export type LocalSkillInventoryDto = Omit<PCode_Application_Contracts_Dto_LocalSkillInventoryResponseDto, "items"> & {
   items?: Array<LocalSkillItemDto> | null
 }
 
+export type ListLocalSkillsInput = {
+  projectId?: string
+  skillKitId?: string
+}
+
 export type SelfEvolutionSkillAvailabilityRequestDto = {
   slug: string
   enabled: boolean
+  projectId?: string
+  skillKitId?: string
 }
 
 /** The proto result has no diagnostic text, so `diagnosticMessage` is always null. */
@@ -550,6 +908,60 @@ export type SelfEvolutionSkillAvailabilityResultDto = {
   succeeded?: boolean
   userMessage?: string | null
   diagnosticMessage?: string | null
+}
+
+/** A routing rule contributing a Skill Kit base skill member. A null/absent folder covers the whole base. */
+export type SkillKitRuleRefDto = {
+  baseId: string
+  baseLabel: string
+  folder?: string | null
+}
+
+/** One base skill member of a Skill Kit with its availability, origin ("manual" | "rule" | "both"), and contributing rules. */
+export type SkillKitBaseSkillDto = {
+  source: string
+  key: string
+  name: string
+  available: boolean
+  unavailableReason?: string | null
+  origin: string
+  exclusive: boolean
+  rules?: SkillKitRuleRefDto[]
+}
+
+/** A rule-contributed skill skipped during routing sync because its name clashed with another kit member. */
+export type SkillKitSkippedRuleMemberDto = {
+  key: string
+  name: string
+  conflictingName: string
+}
+
+/** One Skill Kit returned by the Skill Gallery service. The Global Skill Kit has id "default" and no base skills. */
+export type SkillKitDto = {
+  id: string
+  name: string
+  baseSkills?: SkillKitBaseSkillDto[]
+  skippedRuleMembers?: SkillKitSkippedRuleMemberDto[]
+}
+
+/** A manual base skill entry sent when replacing a custom Skill Kit's base skills. */
+export type SkillKitBaseSkillInputDto = {
+  source: string
+  key: string
+  name: string
+  exclusive?: boolean
+}
+
+export type SkillKitEvolutionSettingsDto = {
+  windowDays: number
+  maxSessions: number
+  dryRun: boolean
+}
+
+/** Effective Self Evolution settings for a kit and where they come from ("Global" | "Inherited" | "Customized"). */
+export type SkillKitEvolutionSettingsStateDto = {
+  mode: string
+  effective: SkillKitEvolutionSettingsDto
 }
 
 /** One limit window of a provider as the backend reports it. Percentages are 0-100; times are RFC 3339 UTC strings. */
@@ -585,6 +997,346 @@ export type TokenMonitorUsageSnapshot = {
   }
 }
 
+export type CancelSessionDto = {
+  sessionId: string
+  status: string
+  cancelledAt?: string
+  runId?: string | null
+}
+
+export type QueueMessageSummaryDto = {
+  index: number
+  mode: number
+  queuedAt?: string
+  contentPreview: string
+  executionMessageId?: string | null
+  canSteer: boolean
+}
+
+export type ProcessingStatusDto = {
+  sessionId: string
+  isProcessing: boolean
+  queuedMessageCount: number
+  queueMessages?: QueueMessageSummaryDto[]
+  processingStartedAt?: string
+  scheduledMessages?: QueueMessageSummaryDto[]
+  scheduledMessageCount: number
+}
+
+export type CancelPendingMessageDto = {
+  sessionId: string
+  success: boolean
+  queueIndex: number
+  remainingCount: number
+  message: string
+  cancelledMessage?: {
+    mode: string
+    contentPreview: string
+  }
+}
+
+export type CancelScheduledMessageDto = {
+  sessionId: string
+  success: boolean
+  scheduledMessageId: string
+  remainingScheduledCount: number
+  message: string
+}
+
+export type QueuedMessageSteerResponseDto = {
+  outcome: string
+}
+
+export type SessionProcessTreeNodeDto = {
+  pid: number
+  parentPid: number
+  name: string
+  commandLine?: string | null
+  commandLineRedacted: boolean
+  commandLineTruncated: boolean
+  startedAtUtc?: string
+  cpuPercent?: number | null
+  memoryBytes?: number | null
+  status: string
+  isOrphan: boolean
+}
+
+export type SessionProcessTreeSnapshotDto = {
+  type: string
+  id: string
+  sessionId: string
+  revision: number
+  sampledAt?: string
+  sampleDurationMs: number
+  platform: string
+  rootState: string
+  slowSampling: boolean
+  sampleError?: string | null
+  nodes?: SessionProcessTreeNodeDto[]
+}
+
+export type SessionProcessTerminateResultDto = {
+  resultCode: string
+  pid: number
+  startedAtUtc?: string | null
+  scope?: string | null
+  terminated?: Array<{ pid: number; startedAtUtc?: string }>
+  failed?: Array<{ pid: number; startedAtUtc?: string; resultCode: string; reason?: string | null }>
+}
+
+export type SessionChangedFileItemDto = {
+  path: string
+  lastOp: string
+  editCount: number
+  lastChangedAt?: string
+  lastToolUseId: string
+  addedLines?: number | null
+  removedLines?: number | null
+  parentToolUseId?: string | null
+}
+
+export type SessionChangedFilesDto = {
+  sessionId: string
+  revision: number
+  items?: SessionChangedFileItemDto[]
+}
+
+export type SessionFileDiffDto = {
+  path: string
+  status: string
+  diff: string
+  addedLines: number
+  removedLines: number
+  sizeBytes: number
+}
+
+export type OpenSpecFileResponseDto = {
+  content: string
+  isArchived: boolean
+  archivedDate?: string
+  taskProgress?: { completed: number; total: number }
+}
+
+export type ValidationIssueDto = {
+  code: string
+  message: string
+  severity: string
+  entityId?: string | null
+}
+
+export type ValidationConflictDto = {
+  type: string
+  entityId: string
+  description: string
+  resolution: string
+}
+
+export type ValidationResultDto = {
+  isValid: boolean
+  warnings?: ValidationIssueDto[]
+  errors?: ValidationIssueDto[]
+  conflicts?: ValidationConflictDto[]
+  summary?: {
+    projectCount: number
+    sessionCount: number
+    duplicateProjectCount: number
+    orphanedSessionCount: number
+  }
+}
+
+export type UnlinkedOpenSpecChangeDto = {
+  name: string
+  title: string
+  summary: string
+  tasksCompleted?: number | null
+  tasksTotal?: number | null
+  hasProposalFile: boolean
+  files?: string[]
+  notImportableReason?: string | null
+}
+
+export type UnlinkedOpenSpecChangesListDto = {
+  changes?: UnlinkedOpenSpecChangeDto[]
+}
+
+export type UnlinkedOpenSpecChangeFileDto = {
+  filePath: string
+  content: string
+}
+
+export type ImportOpenSpecChangesResultDto = {
+  results?: Array<{
+    name: string
+    status: string
+    session?: PCode_Models_SessionResponseDto
+    message?: string | null
+  }>
+}
+
+export type BuiltInSkillDetailDto = {
+  slug: string
+  name: string
+  description: string
+  version?: string | null
+  enabled: boolean
+  metadata?: Array<{ key: string; value: string }>
+  source?: { type?: string | null; repository?: string | null; ref?: string | null; path?: string | null; url?: string | null }
+  contentHash?: string | null
+  files?: Array<{ path: string; sizeBytes: number }>
+  fileCount: number
+  totalSizeBytes: number
+  filesTruncated: boolean
+  licenseFiles?: string[]
+  body: string
+  bodyTruncated: boolean
+  bodySizeBytes: number
+}
+
+export type UserSkillDto = {
+  slug: string
+  name: string
+  description?: string | null
+  enabled: boolean
+  status: string
+  conflictsWith?: string | null
+  problems?: Array<{ code: string; message: string }>
+  id: string
+  path: string
+  relativeFolder: string
+}
+
+export type UserSkillRoutingRuleDto = {
+  folder?: string | null
+  kitIds: string[]
+  exclusive: boolean
+}
+
+export type UserSkillBaseDto = {
+  id: string
+  label: string
+  path: string
+  status: string
+  statusReason?: string | null
+  statusMessage?: string | null
+  skills?: UserSkillDto[]
+  skillsTruncated: boolean
+  excludedFolders?: string[]
+  totalSkills: number
+  readySkills: number
+  failedSkills: number
+  scanIssues?: Array<{ path: string; code: string }>
+  routingRules?: UserSkillRoutingRuleDto[]
+}
+
+export type UserSkillBaseListResultDto = {
+  succeeded: boolean
+  userMessage?: string | null
+  bases?: UserSkillBaseDto[]
+}
+
+export type UserSkillBaseResultDto = {
+  succeeded: boolean
+  userMessage?: string | null
+  base?: UserSkillBaseDto
+}
+
+export type RemoveUserSkillBaseResultDto = {
+  succeeded: boolean
+  userMessage?: string | null
+  baseId: string
+}
+
+export type SetUserSkillEnabledResultDto = {
+  succeeded: boolean
+  userMessage?: string | null
+  baseId: string
+  skillSlug: string
+  enabled: boolean
+}
+
+export type ScheduledPlanProblemDto = {
+  filePath: string
+  message: string
+}
+
+export type ListPlanOccurrencesInput = {
+  rangeStart?: string
+  rangeEnd?: string
+  displayTimeZone?: string
+  cursor?: string
+  projectId?: string
+  collapseDaily?: boolean
+  asOf?: string
+}
+
+export type ScheduledPlanOccurrenceDto = {
+  planId: string
+  projectId: string
+  occurrenceAt?: string
+  name: string
+  type: string
+  enabled: boolean
+  state: string
+  scheduleTimeZone?: string | null
+  nextRunAt?: string
+  originalAt?: string
+  isModified: boolean
+  dayOccurrenceCount: number
+}
+
+export type ScheduledPlanOccurrencePageDto = {
+  rangeStart?: string
+  rangeEnd?: string
+  displayTimeZone: string
+  entries?: ScheduledPlanOccurrenceDto[]
+  nextCursor?: string | null
+}
+
+export type EditPlanOccurrenceInput = {
+  occurrenceAt: string
+  runAt: string
+  name?: string
+  agentPool?: { strategy: string; agents: Array<{ heroId: string }> }
+  payload?: unknown
+}
+
+export type PresetTaskCatalogResponseDto = {
+  items?: Array<{
+    id: string
+    groupId: string
+    sourceKind: string
+    version: string
+    displayName: string
+    title: string
+    description: string
+    defaultTitle: string
+    defaultTargetType: string
+    allowHeroOverride: boolean
+    sortOrder: number
+    serverDecidedHeroId?: string | null
+  }>
+  disabledItems?: Array<{
+    id: string
+    groupId: string
+    sourceKind: string
+    status: string
+    pluginRootPath: string
+    diagnostics?: Array<{ code?: string; message?: string }>
+  }>
+}
+
+export type PresetTaskRequirementCheckResponseDto = {
+  presetTaskId: string
+  allPassed: boolean
+  requirements?: Array<{
+    type: string
+    name: string
+    passed: boolean
+    message: string
+    diagnostics?: Array<{ code: string; message: string }>
+  }>
+}
+
 export interface HagiApi {
   listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
   getSession(sessionId: string): Promise<PCode_Models_SessionResponseDto>
@@ -596,6 +1348,10 @@ export interface HagiApi {
   createHagiTaskSession(requestBody: PCode_Web_Controllers_CreateHagiTaskSessionRequest): Promise<PCode_Models_SessionResponseDto>
   /** Lists the creation schema summary of every active HagiTask. */
   listHagiTaskSchemas(): Promise<PCode_Web_Controllers_PresetTaskSchemaSummaryDto[]>
+  /** Reads the full HagiTask catalog (active and disabled items). */
+  getHagiTaskCatalog(): Promise<PresetTaskCatalogResponseDto>
+  /** Runs the backend prerequisite check for one HagiTask. */
+  checkHagiTaskRequirements(presetTaskId: string): Promise<PresetTaskRequirementCheckResponseDto>
   /** Reads the creation schema of one active HagiTask. Unknown and disabled ids reject with 404. */
   getHagiTaskSchema(presetTaskId: string): Promise<PCode_Web_Controllers_PresetTaskCreationSchemaDto>
   /** Lists every Hero the backend knows, through the `ListHeroes` RPC. Callers filter for the ones a chat can bind. */
@@ -628,12 +1384,38 @@ export interface HagiApi {
   sendMessage(sessionId: string, requestBody: PCode_Web_Controllers_PostMessageRequest): Promise<PCode_Application_Contracts_Dto_PostMessageResponseDto>
   /** Hands the content to the session's running task through the `SteerSession` RPC. One call; the outcome is `steered` or `queued`. */
   steerSession(sessionId: string, requestBody: PCode_Application_Contracts_Dto_SessionSteerRequestDto): Promise<PCode_Application_Contracts_Dto_SessionSteerResponseDto>
+  /** Cancels an active session run through `CancelSession`. */
+  cancelSession(sessionId: string): Promise<CancelSessionDto>
+  /** Reads the session's processing, queued, and scheduled message status. */
+  getSessionProcessingStatus(sessionId: string): Promise<ProcessingStatusDto>
+  /** Cancels one queued message at `queueIndex`. */
+  cancelPendingMessage(sessionId: string, queueIndex: number): Promise<CancelPendingMessageDto>
+  /** Cancels one scheduled message by id. */
+  cancelScheduledMessage(sessionId: string, scheduledMessageId: string): Promise<CancelScheduledMessageDto>
+  /** Steers a queued message into the running turn. */
+  steerQueuedMessage(sessionId: string, queueIndex: number, executionMessageId: string): Promise<QueuedMessageSteerResponseDto>
+  /** Reads a one-time snapshot of the session's process tree. */
+  getSessionProcessTree(sessionId: string): Promise<SessionProcessTreeSnapshotDto>
+  /** Terminates a process or process subtree owned by the session. */
+  terminateSessionProcess(sessionId: string, pid: number, startedAtUtc: string, scope?: string): Promise<SessionProcessTerminateResultDto>
+  /** Reads recently modified files in a session workspace. */
+  getSessionChangedFiles(sessionId: string): Promise<SessionChangedFilesDto>
+  /** Reads the Git diff of one changed file in a session workspace. */
+  getSessionFileDiff(sessionId: string, path: string, fullFile?: boolean): Promise<SessionFileDiffDto>
+  /** Reads an OpenSpec file inside a proposal session workspace. */
+  getSessionOpenSpecFile(sessionId: string, relativePath: string): Promise<OpenSpecFileResponseDto>
   /** Optimizes the proposal description and, in the same backend step, the proposal title and name. */
   optimizeProposal(sessionId: string, requestBody: PCode_Web_Controllers_OptimizeProposalRequest): Promise<PCode_Application_Contracts_Dto_ProposalOptimizationBundleResponseDto>
   generateProposal(sessionId: string, requestBody: PCode_Application_Contracts_Dto_GenerateProposalRequestDto): Promise<PCode_Application_Contracts_Dto_SimpleMessageResponseDto>
   executeProposal(sessionId: string, requestBody?: PCode_Application_Contracts_Dto_ExecuteProposalRequestDto): Promise<PCode_Application_Contracts_Dto_SimpleMessageResponseDto>
   archiveProposal(sessionId: string, requestBody?: PCode_Application_Contracts_Dto_ArchiveSessionRequestDto): Promise<PCode_Models_SessionResponseDto>
   completeProposal(sessionId: string): Promise<PCode_Models_SessionResponseDto>
+  validateProposalStart(sessionId: string): Promise<ValidationResultDto>
+  validateProposalExecute(sessionId: string): Promise<ValidationResultDto>
+  validateProposalArchive(sessionId: string): Promise<ValidationResultDto>
+  listUnlinkedOpenSpecChanges(projectId: string): Promise<UnlinkedOpenSpecChangesListDto>
+  getUnlinkedOpenSpecChangeFile(projectId: string, changeName: string, filePath: string): Promise<UnlinkedOpenSpecChangeFileDto>
+  importOpenSpecChanges(projectId: string, changeNames: string[]): Promise<ImportOpenSpecChangesResultDto>
   submitAnnotations(sessionId: string, requestBody: PCode_Application_Contracts_Dto_AnnotationSubmissionDto): Promise<PCode_Application_Contracts_Dto_AnnotationSubmissionResponseDto>
   /**
    * Answers one question of a session's pending prompt through `AnswerSessionQuestion`. One call, no retry: an answer is a
@@ -680,6 +1462,14 @@ export interface HagiApi {
   confirmPlanQuotaTrigger(id: string): Promise<PCode_Web_Controllers_ScheduledPlanRunAcceptedDto>
   /** Cancels the plan's pending quota-reset trigger and returns the plan. Succeeds with no effect when nothing is pending. */
   cancelPlanQuotaTrigger(id: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
+  /** Lists definition problems found in a project's scheduled plan files. */
+  listPlanProblems(projectId: string): Promise<ScheduledPlanProblemDto[]>
+  /** Lists scheduled plan occurrences across a time window. */
+  listPlanOccurrences(input?: ListPlanOccurrencesInput): Promise<ScheduledPlanOccurrencePageDto>
+  /** Edits a single occurrence of a recurring scheduled plan. */
+  editPlanOccurrence(id: string, input: EditPlanOccurrenceInput): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
+  /** Deletes/skips a single occurrence of a recurring scheduled plan. */
+  deletePlanOccurrence(id: string, occurrenceAt?: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
   listVaults(): Promise<PCode_Application_Contracts_Dto_VaultListResponseDto>
   createVault(requestBody: PCode_Application_Contracts_Dto_CreateVaultRequestDto): Promise<PCode_Application_Contracts_Dto_VaultItemDto>
   updateVault(id: string, requestBody: PCode_Application_Contracts_Dto_UpdateVaultRequestDto): Promise<PCode_Application_Contracts_Dto_VaultItemDto>
@@ -687,11 +1477,43 @@ export interface HagiApi {
   listVaultFiles(id: string, path?: string): Promise<PCode_Application_Contracts_Dto_VaultFileListResponseDto>
   previewVaultFile(id: string, path: string): Promise<PCode_Application_Contracts_Dto_VaultFilePreviewResponseDto>
   archiveChat(sessionId: string): Promise<PCode_Application_Contracts_Dto_SimpleMessageResponseDto>
-  listLocalSkills(): Promise<LocalSkillInventoryDto>
+  listLocalSkills(options?: ListLocalSkillsInput): Promise<LocalSkillInventoryDto>
+  /** Reads full details and markdown body of one built-in skill by slug. */
+  getBuiltInSkillDetail(slug: string): Promise<BuiltInSkillDetailDto>
+  /** Lists all registered User Skill Bases and their scanned skills. */
+  listUserSkillBases(): Promise<UserSkillBaseListResultDto>
+  /** Registers a directory as a User Skill Base. */
+  addUserSkillBase(path: string, label?: string): Promise<UserSkillBaseResultDto>
+  /** Removes a registered User Skill Base by id. */
+  removeUserSkillBase(baseId: string): Promise<RemoveUserSkillBaseResultDto>
+  /** Rescans a User Skill Base by id. */
+  rescanUserSkillBase(baseId: string): Promise<UserSkillBaseResultDto>
+  /** Replaces excluded folders of a User Skill Base. */
+  setUserSkillBaseExcludedFolders(baseId: string, folders: string[]): Promise<UserSkillBaseResultDto>
+  /** Replaces routing rules of a User Skill Base. */
+  setUserSkillBaseRoutingRules(baseId: string, rules: UserSkillRoutingRuleDto[]): Promise<UserSkillBaseResultDto>
+  /** Enables or disables one user skill inside a base. */
+  setUserSkillEnabled(baseId: string, skillSlug: string, enabled: boolean): Promise<SetUserSkillEnabledResultDto>
   /** Turns one built-in skill on or off. A failed result (for example an unknown slug) is returned with `succeeded` false. */
   setBuiltInSkillAvailability(requestBody: PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityRequestDto): Promise<PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityResultDto>
   /** Turns one Self Evolution Skill on or off by slug. A failed result is returned with `succeeded` false. */
   setSelfEvolutionSkillAvailability(requestBody: SelfEvolutionSkillAvailabilityRequestDto): Promise<SelfEvolutionSkillAvailabilityResultDto>
+  /** Lists the Global Skill Kit followed by every custom Skill Kit. */
+  listSkillKits(): Promise<SkillKitDto[]>
+  /** Creates a custom Skill Kit with the given name. */
+  createSkillKit(name: string): Promise<SkillKitDto>
+  /** Renames a custom Skill Kit, keeping its id. */
+  renameSkillKit(kitId: string, name: string): Promise<SkillKitDto>
+  /** Deletes a custom Skill Kit. Pass `confirmedBoundHeroCount` when Heroes are bound to it. */
+  deleteSkillKit(kitId: string, confirmedBoundHeroCount?: number): Promise<void>
+  /** Replaces the manual base skill references of a custom Skill Kit. */
+  setSkillKitBaseSkills(kitId: string, baseSkills: SkillKitBaseSkillInputDto[]): Promise<SkillKitDto>
+  /** Reads the effective Self Evolution settings of a kit (or the Global Skill Kit when `kitId` is omitted). */
+  getSkillKitEvolutionSettings(kitId?: string): Promise<SkillKitEvolutionSettingsStateDto>
+  /** Saves Self Evolution settings for a kit (or the Global Skill Kit when `kitId` is omitted). */
+  setSkillKitEvolutionSettings(kitId: string | undefined, settings: SkillKitEvolutionSettingsDto): Promise<SkillKitEvolutionSettingsStateDto>
+  /** Resets a custom kit's Self Evolution override back to inheritance from the Global Skill Kit. */
+  resetSkillKitEvolutionSettings(kitId?: string): Promise<SkillKitEvolutionSettingsStateDto>
   /** Takes a free lock or joins the queue. A repeated acquire by the holder changes nothing. */
   /** Read only. The commit identity and trailer block for a repository; `repositoryPath` is the absolute path whose co-author setting applies. */
   resolveCommitIdentity(repositoryPath?: string): Promise<CommitIdentityDto>
@@ -758,22 +1580,245 @@ export interface HagiApi {
   unarchiveScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintWriteDto>
 
   updateScrumSettings(input: UpdateScrumSettingsInput): Promise<ScrumSettingsWriteDto>
+
+  // Batch 2 extensions
+  validateProjectBranch(projectId: string, branchName: string, repositoryPath?: string): Promise<Record<string, unknown>>
+  validateProjectPath(path: string): Promise<Record<string, unknown>>
+  scanGitRepositories(rootPath: string, maxDepth?: number, excludeHidden?: boolean): Promise<unknown[]>
+  getProjectVaults(projectId: string): Promise<unknown[]>
+  getProjectGitWatchStatus(projectId: string): Promise<Record<string, unknown>>
+  listOpenSpecChanges(input: { projectId?: string; projectPath?: string }): Promise<Record<string, unknown>>
+  countUnlinkedOpenSpecChanges(projectId: string): Promise<number>
+  listExtremeModeSubSessions(providerId: string): Promise<Record<string, unknown>>
+  stopExtremeModeSubSessions(providerId: string): Promise<Record<string, unknown>>
+  switchStoppedSessionAgent(sessionId: string, heroId: string): Promise<PCode_Models_SessionResponseDto>
+  getTokenMonitorHistory(input: { from: string; to: string; pageSize?: number; pageToken?: string }): Promise<Record<string, unknown>>
+  getTokenMonitorHourlyUsage(input: { from: string; to: string }): Promise<unknown[]>
+  getTokenMonitorTimeOfDayRates(): Promise<Record<string, unknown>>
+  getHeroBattleReport(date?: string): Promise<Record<string, unknown>>
+  getGitConfig(): Promise<Record<string, unknown>>
+  updateGitConfig(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getGitStatus(input: { projectId?: string; repositoryPath?: string; forceRefresh?: boolean }): Promise<Record<string, unknown>>
+  getGitBranch(projectId: string): Promise<Record<string, unknown>>
+  getRecentChangedRemotes(): Promise<unknown[]>
+  stageGitFile(input: { projectId?: string; repositoryPath?: string; filePath: string }): Promise<Record<string, unknown>>
+  unstageGitFile(input: { projectId?: string; repositoryPath?: string; filePath: string }): Promise<Record<string, unknown>>
+  stageAllGitFiles(input: { projectId?: string; repositoryPath?: string }): Promise<Record<string, unknown>>
+  unstageAllGitFiles(input: { projectId?: string; repositoryPath?: string }): Promise<Record<string, unknown>>
+  commitGit(input: { projectId?: string; repositoryPath?: string; message: string; skipCi?: boolean }): Promise<Record<string, unknown>>
+  pushGit(input: { projectId?: string; repositoryPath?: string }): Promise<Record<string, unknown>>
+  pullGit(input: { projectId?: string; repositoryPath?: string }): Promise<Record<string, unknown>>
+  rebaseGit(input: { projectId?: string; repositoryPath?: string }): Promise<Record<string, unknown>>
+  pushGitBatch(input: { projectId?: string; repositoryPaths: string[] }): Promise<Record<string, unknown>>
+  pullGitBatch(input: { projectId?: string; repositoryPaths: string[] }): Promise<Record<string, unknown>>
+  rebaseGitBatch(input: { projectId?: string; repositoryPaths: string[] }): Promise<Record<string, unknown>>
+  getMagpieConfiguration(): Promise<Record<string, unknown>>
+  saveMagpieConfiguration(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  testMagpieConnection(): Promise<Record<string, unknown>>
+  getMagpieStatus(): Promise<Record<string, unknown>>
+  getMagpieCatalog(): Promise<Record<string, unknown>>
+  refreshMagpieCatalog(executorId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getPlanningDirectionDefaults(): Promise<Record<string, unknown>>
+  updatePlanningDirectionDefaults(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getAgentCliMetadata(): Promise<Record<string, unknown>>
+  getHeroRealtimeDashboard(limit?: number): Promise<Record<string, unknown>>
+  updateHeroAgentCliEnablement(agentCliId: string, isEnabled: boolean): Promise<{ id: string; isEnabled: boolean }>
+  createHeroModel(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  updateHeroModel(modelId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
+  syncHeroModel(modelId: string, body: { agentCliId: string; syncToken: string }): Promise<Record<string, unknown>>
+  deleteHeroModel(modelId: string, agentCliId: string): Promise<Record<string, unknown>>
+  getSpecialEmergencyTeam(): Promise<Record<string, unknown>>
+  updateSpecialEmergencyTeam(body: { heroIds: string[]; expectedVersion?: number }): Promise<Record<string, unknown>>
+  getDefaultHero(): Promise<Record<string, unknown>>
+  setDefaultHero(heroId?: string): Promise<{ heroId: string | null }>
+  listHeroScenarios(): Promise<unknown[]>
+  listScenarioSelectableHeroes(): Promise<unknown[]>
+  saveHeroScenarioRoster(scriptKey: string, body: { heroIds: string[]; expectedVersion?: number }): Promise<Record<string, unknown>>
+  listHeroScenarioFavorites(): Promise<unknown[]>
+  getHeroScenarioFavorite(id: string): Promise<Record<string, unknown>>
+  createHeroScenarioFavorite(name: string, expectedLive?: Record<string, unknown>): Promise<Record<string, unknown>>
+  renameHeroScenarioFavorite(id: string, name: string, expectedVersion: number): Promise<Record<string, unknown>>
+  updateHeroScenarioFavorite(id: string, expectedVersion: number, expectedLive?: Record<string, unknown>): Promise<Record<string, unknown>>
+  deleteHeroScenarioFavorite(id: string, expectedVersion: number): Promise<boolean>
+  applyHeroScenarioFavorite(id: string, expectedVersion: number, expectedLive?: Record<string, unknown>): Promise<Record<string, unknown>>
+  getSystemInfo(): Promise<Record<string, unknown>>
+  getVersionInfo(): Promise<Record<string, unknown>>
+  getLatestVersion(channel?: string): Promise<Record<string, unknown>>
+  getAvailableChannels(): Promise<unknown[]>
+  getVersionsForChannel(channel?: string): Promise<unknown[]>
+  getContainerSettings(): Promise<Record<string, unknown>>
+  getDeploymentInfo(): Promise<Record<string, unknown>>
+
+  // Batch 3 extensions
+  getPathReferenceCandidates(): Promise<Record<string, unknown>>
+  getProjectStandardWords(projectId: string, refresh?: boolean): Promise<Record<string, unknown>>
+  getProjectStandardWordsManagement(projectId: string): Promise<Record<string, unknown>>
+  saveProjectStandardWordsManagement(projectId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getProjectTextFiles(projectId: string, path?: string): Promise<Record<string, unknown>>
+  getPromptLibrary(projectId: string): Promise<Record<string, unknown>>
+  saveProjectPrompt(projectId: string, fileName: string, body: { frontMatter: string; body: string; expectedHash?: string }): Promise<Record<string, unknown>>
+  deleteProjectPrompt(projectId: string, fileName: string, expectedHash?: string): Promise<Record<string, unknown>>
+  saveProjectPromptCollections(projectId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
+  syncProjectPromptLibrary(projectId: string): Promise<Record<string, unknown>>
+  listGlobalPrompts(tag?: string): Promise<unknown[]>
+  refreshPromptImages(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  listRemoteSagas(projectId?: string): Promise<Record<string, unknown>>
+  getRemoteSagaSummary(projectId: string, sagaId: string): Promise<Record<string, unknown>>
+  getRemoteSagaFile(projectId: string, sagaId: string, kind: "goal" | "research" | "acceptance" | "progress"): Promise<Record<string, unknown>>
+  listHagiTaskSources(): Promise<Record<string, unknown>>
+  addHagiTaskSource(path?: string, displayName?: string): Promise<Record<string, unknown>>
+  setHagiTaskSourceEnabled(sourceId: string, enabled: boolean): Promise<Record<string, unknown>>
+  removeHagiTaskSource(sourceId: string): Promise<Record<string, unknown>>
+  refreshHagiTaskSources(): Promise<Record<string, unknown>>
+  updateHagiTaskSourceOrder(sourceIds: string[]): Promise<Record<string, unknown>>
+  getCommunityGalleryIndex(refresh?: boolean): Promise<Record<string, unknown>>
+  getCommunityGalleryDetail(taskId: string): Promise<Record<string, unknown>>
+  installCommunityGalleryTask(taskId: string): Promise<Record<string, unknown>>
+  upgradeCommunityGalleryTask(taskId: string): Promise<Record<string, unknown>>
+  listCommunityPresets(): Promise<Record<string, unknown>>
+  installCommunityPreset(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  setCommunityPresetEnabled(presetId: string, enabled: boolean): Promise<Record<string, unknown>>
+  uninstallCommunityPreset(presetId: string): Promise<Record<string, unknown>>
+  refreshCommunityPresets(): Promise<{ refreshed: true }>
+  correctProposalName(sessionId: string, newProposalName: string, correctionMethod?: string): Promise<Record<string, unknown>>
+  updateSessionCessionId(sessionId: string): Promise<Record<string, unknown>>
+  suggestScopeSelection(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getDailyAchievements(): Promise<Record<string, unknown>>
+  ingestAchievementEvent(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getGlobalAchievements(): Promise<Record<string, unknown>>
+  getUserPoints(): Promise<Record<string, unknown>>
+  getAgentTemplateManifest(): Promise<Record<string, unknown>>
+  getAgentTemplateTypeIndex(templateType: string, locale?: string): Promise<Record<string, unknown>>
+  getAgentTemplateDetail(templateType: string, templateFileName: string): Promise<Record<string, unknown>>
+  getCharacterTemplateManifest(): Promise<Record<string, unknown>>
+  getCharacterTemplateDetail(templateFileName: string): Promise<Record<string, unknown>>
+  getHistoricalTimeline(input: Record<string, unknown>): Promise<Record<string, unknown>>
+  getHistoricalTimelineSamples(): Promise<Record<string, unknown>>
+  getGitHubAuthStatus(): Promise<Record<string, unknown>>
+  getGitHubAuthToken(): Promise<Record<string, unknown>>
+  getServerTime(): Promise<Record<string, unknown>>
+  getGlobalCounters(): Promise<Record<string, unknown>>
+  getConcurrencyStatus(): Promise<Record<string, unknown>>
+  getConcurrencyLimit(): Promise<number>
+  activateConcurrencyOverclock(): Promise<Record<string, unknown>>
+  getDlcDebugState(dlcId?: string): Promise<Record<string, unknown>>
+  updateDlcDebugState(body: { dlcId?: string; isDisabled?: boolean }): Promise<Record<string, unknown>>
+  getDatabaseInfo(): Promise<Record<string, unknown>>
+  getSaveCatalog(): Promise<Record<string, unknown>>
+  activateSave(saveId: string): Promise<Record<string, unknown>>
+  resetSystem(confirmation: string): Promise<Record<string, unknown>>
+  cleanArchivedSessions(): Promise<Record<string, unknown>>
+  getImageStorageOverview(): Promise<Record<string, unknown>>
+  getMessageDatabaseOverview(): Promise<Record<string, unknown>>
+  getFrontendConfig(): Promise<Record<string, unknown>>
+  updateFrontendConfig(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  resetNotificationSettings(): Promise<Record<string, unknown>>
+  getStandardPhrases(): Promise<Record<string, unknown>>
+  updateStandardPhrases(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  listFavorites(catalogId: string, sessionId?: string): Promise<Record<string, unknown>>
+  getFavorite(id: string, catalogId: string, sessionId?: string): Promise<Record<string, unknown>>
+  createFavorite(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  updateFavorite(id: string, catalogId: string, sessionId: string | undefined, body: Record<string, unknown>): Promise<Record<string, unknown>>
+  deleteFavorite(id: string, catalogId: string, sessionId?: string): Promise<{ deleted: true; id: string }>
+  getQuickActionConfigs(): Promise<Record<string, unknown>>
+  executeQuickAction(body: Record<string, unknown>): Promise<Record<string, unknown>>
+
+  // Batch 4 parity extensions
+  getDocsPresetIndex(): Promise<Record<string, unknown>>
+  getDocsProviderPreset(presetType: string, providerFileName: string): Promise<Record<string, unknown>>
+  streamInstallSkill(input: {
+    id: string
+    source: string
+    skillSlug: string
+    version?: string
+    installTarget?: string
+    skillBaseId?: string
+  }): AsyncIterable<Record<string, unknown>>
+  getVersionIndex(): Promise<Record<string, unknown>>
+  validateChannelOrdering(channel: string): Promise<Record<string, unknown>>
+  createDemoProject(): Promise<Record<string, unknown>>
+  persistHagiInput(body: { content?: string; sourceContext?: string; timestamp?: string }): Promise<Record<string, unknown>>
+  getConvertToProposalHagiSkillPrompt(sessionId: string, locale?: string): Promise<Record<string, unknown>>
+  listSharedCustomAvatars(): Promise<unknown[]>
+  deleteSharedCustomAvatar(avatarId: string): Promise<unknown[]>
+  reorderSharedCustomAvatars(avatarIds: string[]): Promise<unknown[]>
+  getHeroAvatarRotationSettings(): Promise<Record<string, unknown>>
+  applyHeroAvatarRotation(body: Record<string, unknown>): Promise<unknown[]>
+  getHeroAvatarCatalog(): Promise<Record<string, unknown>>
+  setAvatarPluginEnablement(catalogKey: string, isEnabled: boolean): Promise<Record<string, unknown>>
+  clearAgentCliIcon(id: string): Promise<{ id: string; cleared: true }>
+  getSystemTips(): Promise<Record<string, unknown>>
+  getSystemPromotes(): Promise<Record<string, unknown>>
+  getVoiceReminderCatalog(): Promise<Record<string, unknown>>
+  getChatProfile(): Promise<Record<string, unknown>>
+  getDoubaoInputStatus(): Promise<Record<string, unknown>>
+  testDoubaoConnection(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  getSessionImages(sessionId: string): Promise<unknown[]>
+  getImageInfo(sessionId: string, imageId: string): Promise<Record<string, unknown>>
+  deleteImage(sessionId: string, imageId: string): Promise<boolean>
+  getImageStorageFiles(query?: Record<string, unknown>): Promise<Record<string, unknown>>
+  getImageStorageFileDetail(ownerId: string, imageId: string): Promise<Record<string, unknown>>
+  deleteImageStorageFile(ownerId: string, imageId: string): Promise<Record<string, unknown>>
+  deleteImageStorageFiles(query: Record<string, unknown>): Promise<Record<string, unknown>>
+  getMessageDatabaseFiles(query?: Record<string, unknown>): Promise<Record<string, unknown>>
+  getMessageDatabaseFileDetail(shardKey: string): Promise<Record<string, unknown>>
+  validateMessageDatabaseFile(shardKey: string): Promise<Record<string, unknown>>
+  deleteMessageDatabaseFile(shardKey: string): Promise<Record<string, unknown>>
 }
 
 // One Connect client per call: the transport is cached per base URL, so the active runtime settings always apply.
 const projects = () => createClient(ProjectService, getGrpcTransport())
+const projectPrompts = () => createClient(ProjectPromptService, getGrpcTransport())
+const prompts = () => createClient(PromptsService, getGrpcTransport())
+const pathReferences = () => createClient(PathReferenceService, getGrpcTransport())
+const sagas = () => createClient(SagaService, getGrpcTransport())
+const sagaOverview = () => createClient(SagaOverviewService, getGrpcTransport())
+const hagiTaskSources = () => createClient(HagiTaskSourcesService, getGrpcTransport())
+const hagiTaskGallery = () => createClient(HagiTaskCommunityGalleryService, getGrpcTransport())
+const communityPresets = () => createClient(CommunityPresetsService, getGrpcTransport())
+const docsPresets = () => createClient(DocsPresetsService, getGrpcTransport())
+const skillInstallStream = () => createClient(SkillInstallStreamService, getGrpcTransport())
+const githubAuth = () => createClient(GitHubAuthService, getGrpcTransport())
+const templates = () => createClient(TemplatesService, getGrpcTransport())
+const favorites = () => createClient(FavoritesService, getGrpcTransport())
+const frontendConfig = () => createClient(FrontendConfigService, getGrpcTransport())
+const standardPhrases = () => createClient(StandardPhraseService, getGrpcTransport())
+const quickActions = () => createClient(QuickActionsService, getGrpcTransport())
+const appManagement = () => createClient(AppManagementService, getGrpcTransport())
+const chatProfile = () => createClient(ChatProfileService, getGrpcTransport())
+const doubaoStatus = () => createClient(DoubaoInputServiceStatusService, getGrpcTransport())
+const doubaoVoice = () => createClient(DoubaoVoiceService, getGrpcTransport())
+const sessionImages = () => createClient(ImagesService, getGrpcTransport())
+const notifications = () => createClient(NotificationService, getGrpcTransport())
+const hagiInput = () => createClient(HagiInputService, getGrpcTransport())
+const achievements = () => createClient(HeroAchievementsService, getGrpcTransport())
+const diagnostics = () => createClient(DiagnosticsService, getGrpcTransport())
+const serverTime = () => createClient(TimeService, getGrpcTransport())
+const sessionScope = () => createClient(SessionScopeService, getGrpcTransport())
 const vaults = () => createClient(VaultService, getGrpcTransport())
 const scheduledPlans = () => createClient(ScheduledPlansService, getGrpcTransport())
 const presetTasks = () => createClient(PresetTasksService, getGrpcTransport())
 const heroes = () => createClient(HeroService, getGrpcTransport())
+const heroSettings = () => createClient(HeroSettingsService, getGrpcTransport())
+const heroScenarios = () => createClient(HeroScenariosService, getGrpcTransport())
 const system = () => createClient(SystemService, getGrpcTransport())
+const systemInfo = () => createClient(SystemInfoService, getGrpcTransport())
+const versions = () => createClient(VersionService, getGrpcTransport())
+const versionInfo = () => createClient(VersionInfoService, getGrpcTransport())
 const skills = () => createClient(SkillGalleryService, getGrpcTransport())
 const statistics = () => createClient(StatisticsService, getGrpcTransport())
 const sessions = () => createClient(SessionsService, getGrpcTransport())
 const sessionMessaging = () => createClient(SessionMessagingService, getGrpcTransport())
+const sessionProcessTree = () => createClient(SessionProcessTreeService, getGrpcTransport())
+const sessionWorkspace = () => createClient(SessionWorkspaceService, getGrpcTransport())
 const sessionProposal = () => createClient(SessionProposalService, getGrpcTransport())
 const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport())
 const gitConfig = () => createClient(GitConfigService, getGrpcTransport())
+const git = () => createClient(GitService, getGrpcTransport())
+const openspec = () => createClient(OpenSpecService, getGrpcTransport())
+const magpie = () => createClient(MagpieService, getGrpcTransport())
+const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
+const agentCliMetadata = () => createClient(AgentCliMetadataService, getGrpcTransport())
 const scrum = () => createClient(ScrumService, getGrpcTransport())
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
@@ -823,20 +1868,32 @@ export function heroEquipmentCatalog(settings: HeroSystemSettingsRecord): HeroEq
   }
 }
 
-/**
- * Runs one skill call. A backend that predates skill training answers UNIMPLEMENTED; that becomes a message that says so,
- * instead of the generic gRPC text. Every other failure passes through unchanged.
- */
-export async function heroSkillCall<T>(call: () => Promise<T>): Promise<T> {
+async function unimplementedBackendCall<T>(message: string, call: () => Promise<T>): Promise<T> {
   try {
     return await call()
   } catch (error) {
     if (error instanceof ConnectError && error.code === Code.Unimplemented) {
-      throw new CliOperationFailedError("The backend is too old for hero skill training: it does not provide ListHeroSkills or TrainHeroSkills. Upgrade the backend and try again.")
+      throw new CliOperationFailedError(message)
     }
 
     throw error
   }
+}
+
+/**
+ * Runs one skill call. A backend that predates skill training answers UNIMPLEMENTED; that becomes a message that says so,
+ * instead of the generic gRPC text. Every other failure passes through unchanged.
+ */
+export function heroSkillCall<T>(call: () => Promise<T>): Promise<T> {
+  return unimplementedBackendCall("The backend is too old for hero skill training: it does not provide ListHeroSkills or TrainHeroSkills. Upgrade the backend and try again.", call)
+}
+
+/**
+ * Runs one Skill Kit call. A backend that predates Skill Kits answers UNIMPLEMENTED; that becomes a message that says so,
+ * instead of the generic gRPC text. Every other failure passes through unchanged.
+ */
+export function skillKitCall<T>(call: () => Promise<T>): Promise<T> {
+  return unimplementedBackendCall("The backend is too old for Skill Kit management: it does not provide Skill Kit RPCs. Upgrade the backend and try again.", call)
 }
 
 /**
@@ -873,6 +1930,9 @@ export function createGrpcHagiApi(): HagiApi {
     createChatSession: async (requestBody) => result(OpenChatSessionResponseSchema, sessions().openChatSession({ body: dtoToProto(CreateChatSessionRequestSchema, requestBody) })),
     createHagiTaskSession: async (requestBody) => result(StartHagiTaskSessionResponseSchema, sessions().startHagiTaskSession({ body: dtoToProto(CreateHagiTaskSessionRequestSchema, requestBody) })),
     listHagiTaskSchemas: async () => result(ListPresetTaskSchemasResponseSchema, presetTasks().listPresetTaskSchemas({})),
+    getHagiTaskCatalog: async () => result(GetPresetTaskCatalogResponseSchema, presetTasks().getPresetTaskCatalog({})),
+    checkHagiTaskRequirements: async (presetTaskId) =>
+      result(CheckPresetTaskRequirementsResponseSchema, presetTasks().checkPresetTaskRequirements({ body: { presetTaskId } })),
     getHagiTaskSchema: async (presetTaskId) => result(GetPresetTaskSchemaResponseSchema, presetTasks().getPresetTaskSchema({ presetTaskId })),
     listHeroes: async () => result(ListHeroesResponseSchema, heroes().listHeroes({})),
     getHero: async (id) => result(GetHeroResponseSchema, heroes().getHero({ id })),
@@ -893,6 +1953,31 @@ export function createGrpcHagiApi(): HagiApi {
     sendMessage: async (sessionId, requestBody) =>
       result(PostSessionMessageResponseSchema, sessionMessaging().postSessionMessage({ sessionId, body: dtoToProto(PostMessageRequestSchema, requestBody) })),
     steerSession: async (sessionId, requestBody) => result(SteerSessionResponseSchema, sessionMessaging().steerSession({ sessionId, body: dtoToProto(SessionSteerRequestDtoSchema, requestBody) })),
+    cancelSession: async (sessionId) => result(CancelSessionResponseSchema, sessionMessaging().cancelSession({ sessionId })),
+    getSessionProcessingStatus: async (sessionId) => result(GetSessionProcessingStatusResponseSchema, sessionMessaging().getSessionProcessingStatus({ sessionId })),
+    cancelPendingMessage: async (sessionId, queueIndex) => result(CancelPendingMessageResponseSchema, sessionMessaging().cancelPendingMessage({ sessionId, queueIndex })),
+    cancelScheduledMessage: async (sessionId, scheduledMessageId) =>
+      result(CancelScheduledMessageResponseSchema, sessionMessaging().cancelScheduledMessage({ sessionId, scheduledMessageId })),
+    steerQueuedMessage: async (sessionId, queueIndex, executionMessageId) =>
+      result(
+        SteerQueuedMessageResponseSchema,
+        sessionMessaging().steerQueuedMessage({
+          sessionId,
+          queueIndex,
+          body: dtoToProto(QueuedMessageSteerRequestDtoSchema, { executionMessageId }),
+        }),
+      ),
+    getSessionProcessTree: async (sessionId) => result(GetSessionProcessTreeResponseSchema, sessionProcessTree().getSessionProcessTree({ sessionId })),
+    terminateSessionProcess: async (sessionId, pid, startedAtUtc, scope = "process") =>
+      result(
+        TerminateSessionProcessResponseSchema,
+        sessionProcessTree().terminateSessionProcess(
+          dtoToProto(TerminateSessionProcessRequestSchema, { sessionId, pid, startedAtUtc, scope }),
+        ),
+      ),
+    getSessionChangedFiles: async (sessionId) => result(GetSessionChangedFilesResponseSchema, sessionWorkspace().getSessionChangedFiles({ sessionId })),
+    getSessionFileDiff: async (sessionId, path, fullFile = false) => result(GetSessionFileDiffResponseSchema, sessionWorkspace().getSessionFileDiff({ sessionId, path, fullFile })),
+    getSessionOpenSpecFile: async (sessionId, relativePath) => result(GetSessionOpenSpecFileResponseSchema, sessionWorkspace().getSessionOpenSpecFile({ sessionId, relativePath })),
     optimizeProposal: async (sessionId, requestBody) =>
       result(OptimizeSessionProposalResponseSchema, sessionProposal().optimizeSessionProposal({ sessionId, body: dtoToProto(OptimizeProposalRequestSchema, requestBody) })),
     generateProposal: async (sessionId, requestBody) =>
@@ -902,6 +1987,13 @@ export function createGrpcHagiApi(): HagiApi {
     archiveProposal: async (sessionId, requestBody) =>
       result(ArchiveSessionResponseSchema, sessionProposal().archiveSession({ sessionId, body: dtoToProto(ArchiveSessionRequestDtoSchema, requestBody ?? {}) })),
     completeProposal: async (sessionId) => result(CompleteSessionResponseSchema, sessionProposal().completeSession({ sessionId })),
+    validateProposalStart: async (sessionId) => result(ValidateSessionStartResponseSchema, sessionProposal().validateSessionStart({ sessionId })),
+    validateProposalExecute: async (sessionId) => result(ValidateSessionExecuteResponseSchema, sessionProposal().validateSessionExecute({ sessionId })),
+    validateProposalArchive: async (sessionId) => result(ValidateSessionArchiveResponseSchema, sessionProposal().validateSessionArchive({ sessionId })),
+    listUnlinkedOpenSpecChanges: async (projectId) => result(ListUnlinkedOpenSpecChangesResponseSchema, sessionProposal().listUnlinkedOpenSpecChanges({ projectId })),
+    getUnlinkedOpenSpecChangeFile: async (projectId, changeName, filePath) =>
+      result(GetUnlinkedOpenSpecChangeFileResponseSchema, sessionProposal().getUnlinkedOpenSpecChangeFile({ projectId, changeName, filePath })),
+    importOpenSpecChanges: async (projectId, changeNames) => result(ImportOpenSpecChangesResponseSchema, sessionProposal().importOpenSpecChanges({ projectId, changeNames })),
     submitAnnotations: async (sessionId, requestBody) =>
       result(SubmitSessionAnnotationsResponseSchema, sessionMessaging().submitSessionAnnotations({ sessionId, body: dtoToProto(AnnotationSubmissionDtoSchema, requestBody) })),
     answerSessionQuestion: async (sessionId, item) =>
@@ -961,6 +2053,22 @@ export function createGrpcHagiApi(): HagiApi {
     startPlan: async (id) => result(StartScheduledPlanResponseSchema, scheduledPlans().startScheduledPlan({ id })),
     confirmPlanQuotaTrigger: async (id) => result(ConfirmScheduledPlanQuotaTriggerResponseSchema, scheduledPlans().confirmScheduledPlanQuotaTrigger({ id })),
     cancelPlanQuotaTrigger: async (id) => result(CancelScheduledPlanQuotaTriggerResponseSchema, scheduledPlans().cancelScheduledPlanQuotaTrigger({ id })),
+    listPlanProblems: async (projectId) => result(ListScheduledPlanProblemsResponseSchema, scheduledPlans().listScheduledPlanProblems({ projectId })),
+    listPlanOccurrences: async (input = {}) =>
+      result(ListScheduledPlanOccurrencesResponseSchema, scheduledPlans().listScheduledPlanOccurrences(input)),
+    editPlanOccurrence: async (id, input) =>
+      result(
+        EditScheduledPlanOccurrenceResponseSchema,
+        scheduledPlans().editScheduledPlanOccurrence({
+          id,
+          body: dtoToProto(ScheduledPlanOccurrenceEditRequestSchema, input),
+        }),
+      ),
+    deletePlanOccurrence: async (id, occurrenceAt) =>
+      result(
+        DeleteScheduledPlanOccurrenceResponseSchema,
+        scheduledPlans().deleteScheduledPlanOccurrence(occurrenceAt !== undefined ? { id, occurrenceAt } : { id }),
+      ),
     listVaults: async () => result(ListVaultsResponseSchema, vaults().listVaults({})),
     createVault: async (requestBody) => result(CreateVaultResponseSchema, vaults().createVault({ body: dtoToProto(CreateVaultRequestDtoSchema, requestBody) })),
     updateVault: async (id, requestBody) => result(UpdateVaultResponseSchema, vaults().updateVault({ id, body: dtoToProto(UpdateVaultRequestDtoSchema, requestBody) })),
@@ -968,7 +2076,41 @@ export function createGrpcHagiApi(): HagiApi {
     listVaultFiles: async (id, path) => result(GetVaultFilesResponseSchema, vaults().getVaultFiles({ id, path })),
     previewVaultFile: async (id, path) => result(GetVaultFilePreviewResponseSchema, vaults().getVaultFilePreview({ id, path })),
     archiveChat: async (sessionId) => result(ArchiveChatSessionResponseSchema, sessions().archiveChatSession({ sessionId })),
-    listLocalSkills: async () => result(GetLocalSkillsResponseSchema, skills().getLocalSkills({})),
+    listLocalSkills: async (options = {}) =>
+      result(
+        GetLocalSkillsResponseSchema,
+        skills().getLocalSkills({
+          ...(options.projectId ? { projectId: options.projectId } : {}),
+          ...(options.skillKitId ? { skillKitId: options.skillKitId } : {}),
+        }),
+      ),
+    getBuiltInSkillDetail: async (slug) => result(GetBuiltInSkillDetailResponseSchema, skills().getBuiltInSkillDetail({ slug })),
+    listUserSkillBases: async () => result(ListUserSkillBasesResponseSchema, skills().listUserSkillBases({})),
+    addUserSkillBase: async (path, label) =>
+      result(AddUserSkillBaseResponseSchema, skills().addUserSkillBase({ body: dtoToProto(AddUserSkillBaseRequestDtoSchema, { path, ...(label ? { label } : {}) }) })),
+    removeUserSkillBase: async (baseId) => result(RemoveUserSkillBaseResponseSchema, skills().removeUserSkillBase({ baseId })),
+    rescanUserSkillBase: async (baseId) => result(RescanUserSkillBaseResponseSchema, skills().rescanUserSkillBase({ baseId })),
+    setUserSkillBaseExcludedFolders: async (baseId, folders) =>
+      result(
+        SetUserSkillBaseExcludedFoldersResponseSchema,
+        skills().setUserSkillBaseExcludedFolders({
+          body: dtoToProto(SetUserSkillBaseExcludedFoldersRequestDtoSchema, { baseId, folders }),
+        }),
+      ),
+    setUserSkillBaseRoutingRules: async (baseId, rules) =>
+      result(
+        SetUserSkillBaseRoutingRulesResponseSchema,
+        skills().setUserSkillBaseRoutingRules({
+          body: dtoToProto(SetUserSkillBaseRoutingRulesRequestDtoSchema, { baseId, rules }),
+        }),
+      ),
+    setUserSkillEnabled: async (baseId, skillSlug, enabled) =>
+      result(
+        SetUserSkillEnabledResponseSchema,
+        skills().setUserSkillEnabled({
+          body: dtoToProto(SetUserSkillEnabledRequestDtoSchema, { baseId, skillSlug, enabled }),
+        }),
+      ),
     setBuiltInSkillAvailability: async (requestBody) =>
       result(SetBuiltInSkillAvailabilityResponseSchema, skills().setBuiltInSkillAvailability({ body: dtoToProto(SetBuiltInSkillAvailabilityRequestDtoSchema, requestBody) })),
     setSelfEvolutionSkillAvailability: async (requestBody) => {
@@ -984,6 +2126,36 @@ export function createGrpcHagiApi(): HagiApi {
         diagnosticMessage: null,
       }
     },
+    listSkillKits: async () => skillKitCall(() => result(ListSkillKitsResponseSchema, skills().listSkillKits({}))),
+    createSkillKit: async (name) => skillKitCall(() => result(CreateSkillKitResponseSchema, skills().createSkillKit({ body: dtoToProto(CreateSkillKitRequestDtoSchema, { name }) }))),
+    renameSkillKit: async (kitId, name) =>
+      skillKitCall(() => result(RenameSkillKitResponseSchema, skills().renameSkillKit({ kitId, body: dtoToProto(RenameSkillKitRequestDtoSchema, { name }) }))),
+    deleteSkillKit: async (kitId, confirmedBoundHeroCount) =>
+      skillKitCall(async () => {
+        await skills().deleteSkillKit(confirmedBoundHeroCount !== undefined ? { kitId, confirmedBoundHeroCount } : { kitId })
+      }),
+    setSkillKitBaseSkills: async (kitId, baseSkills) =>
+      skillKitCall(() =>
+        result(
+          SetSkillKitBaseSkillsResponseSchema,
+          skills().setSkillKitBaseSkills({
+            kitId,
+            body: dtoToProto(SetSkillKitBaseSkillsRequestDtoSchema, { baseSkills }),
+          }),
+        ),
+      ),
+    getSkillKitEvolutionSettings: async (kitId) => skillKitCall(() => result(GetSkillKitEvolutionSettingsResponseSchema, skills().getSkillKitEvolutionSettings(kitId ? { kitId } : {}))),
+    setSkillKitEvolutionSettings: async (kitId, settings) =>
+      skillKitCall(() =>
+        result(
+          SetSkillKitEvolutionSettingsResponseSchema,
+          skills().setSkillKitEvolutionSettings({
+            ...(kitId ? { kitId } : {}),
+            body: dtoToProto(SkillKitEvolutionSettingsDtoSchema, settings),
+          }),
+        ),
+      ),
+    resetSkillKitEvolutionSettings: async (kitId) => skillKitCall(() => result(ResetSkillKitEvolutionSettingsResponseSchema, skills().resetSkillKitEvolutionSettings(kitId ? { kitId } : {}))),
     acquireLock: async (input) => {
       const response = await resourceLocks().acquireLock({
         lockId: input.lockId,
@@ -1417,5 +2589,401 @@ export function createGrpcHagiApi(): HagiApi {
         }),
         mapScrumSettingsWrite,
       ),
+
+    validateProjectBranch: async (projectId, branchName, repositoryPath) =>
+      result(ValidateProjectBranchResponseSchema, projects().validateProjectBranch({ projectId, branchName, ...(repositoryPath ? { repositoryPath } : {}) })),
+    validateProjectPath: async (path) => result(ValidateProjectPathResponseSchema, projects().validateProjectPath({ path })),
+    scanGitRepositories: async (rootPath, maxDepth = 3, excludeHidden = true) =>
+      result(ScanGitRepositoriesResponseSchema, projects().scanGitRepositories({ body: dtoToProto(ScanGitReposRequestDtoSchema, { rootPath, maxDepth, excludeHidden }) })),
+    getProjectVaults: async (projectId) => result(GetProjectVaultsResponseSchema, projects().getProjectVaults({ projectId })),
+    getProjectGitWatchStatus: async (projectId) => result(GetProjectGitWatchStatusResponseSchema, projects().getProjectGitWatchStatus({ projectId })),
+    listOpenSpecChanges: async (input) =>
+      result(ListOpenSpecChangesResponseSchema, openspec().listOpenSpecChanges({ ...(input.projectId ? { projectId: input.projectId } : {}), ...(input.projectPath ? { projectPath: input.projectPath } : {}) })),
+    countUnlinkedOpenSpecChanges: async (projectId) => result(CountUnlinkedOpenSpecChangesResponseSchema, sessionProposal().countUnlinkedOpenSpecChanges({ projectId })),
+    listExtremeModeSubSessions: async (providerId) =>
+      result(ListExtremeModeSubSessionsResponseSchema, sessions().listExtremeModeSubSessions({ providerId })),
+    stopExtremeModeSubSessions: async (providerId) => result(StopExtremeModeSubSessionsResponseSchema, sessions().stopExtremeModeSubSessions({ providerId })),
+    switchStoppedSessionAgent: async (sessionId, heroId) =>
+      result(SwitchStoppedAgentResponseSchema, sessions().switchStoppedAgent({ sessionId, body: dtoToProto(SwitchStoppedSessionAgentRequestSchema, { heroId }) })),
+    getTokenMonitorHistory: async (input) =>
+      result(
+        GetTokenMonitorHistoryResponseSchema,
+        statistics().getTokenMonitorHistory(dtoToProto(GetTokenMonitorHistoryRequestSchema, { from: input.from, to: input.to, pageSize: input.pageSize, pageToken: input.pageToken })),
+      ),
+    getTokenMonitorHourlyUsage: async (input) =>
+      result(GetTokenMonitorHourlyUsageResponseSchema, statistics().getTokenMonitorHourlyUsage(dtoToProto(GetTokenMonitorHourlyUsageRequestSchema, { from: input.from, to: input.to }))),
+    getTokenMonitorTimeOfDayRates: async () => result(GetTokenMonitorTimeOfDayRatesResponseSchema, statistics().getTokenMonitorTimeOfDayRates({})),
+    getHeroBattleReport: async (date) => result(GetHeroBattleReportResponseSchema, statistics().getHeroBattleReport(date ? { date } : {})),
+    getGitConfig: async () => result(GetGitConfigResponseSchema, gitConfig().getGitConfig({})),
+    updateGitConfig: async (body) => result(UpdateGitConfigResponseSchema, gitConfig().updateGitConfig({ body: dtoToProto(GitConfigUpdateRequestDtoSchema, body) })),
+    getGitStatus: async (input) =>
+      result(
+        GetGitStatusResponseSchema,
+        git().getGitStatus({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+          forceRefresh: input.forceRefresh ?? false,
+        }),
+      ),
+    getGitBranch: async (projectId) => result(GetGitBranchResponseSchema, git().getGitBranch({ projectId })),
+    getRecentChangedRemotes: async () => result(GetRecentChangedRemotesResponseSchema, git().getRecentChangedRemotes({})),
+    stageGitFile: async (input) =>
+      result(
+        StageGitFileResponseSchema,
+        git().stageGitFile({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+          filePath: input.filePath,
+        }),
+      ),
+    unstageGitFile: async (input) =>
+      result(
+        UnstageGitFileResponseSchema,
+        git().unstageGitFile({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+          filePath: input.filePath,
+        }),
+      ),
+    stageAllGitFiles: async (input) =>
+      result(
+        StageAllGitFilesResponseSchema,
+        git().stageAllGitFiles({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+        }),
+      ),
+    unstageAllGitFiles: async (input) =>
+      result(
+        UnstageAllGitFilesResponseSchema,
+        git().unstageAllGitFiles({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+        }),
+      ),
+    commitGit: async (input) =>
+      result(
+        CommitGitResponseSchema,
+        git().commitGit({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+          body: { message: input.message, skipCi: input.skipCi ?? false },
+        }),
+      ),
+    pushGit: async (input) =>
+      result(
+        PushGitResponseSchema,
+        git().pushGit({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+        }),
+      ),
+    pullGit: async (input) =>
+      result(
+        PullGitResponseSchema,
+        git().pullGit({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+        }),
+      ),
+    rebaseGit: async (input) =>
+      result(
+        RebaseGitResponseSchema,
+        git().rebaseGit({
+          ...(input.projectId ? { projectId: input.projectId } : {}),
+          ...(input.repositoryPath ? { repositoryPath: input.repositoryPath } : {}),
+        }),
+      ),
+    pushGitBatch: async (input) =>
+      result(PushGitBatchResponseSchema, git().pushGitBatch({ body: dtoToProto(GitBatchOperationRequestDtoSchema, input) })),
+    pullGitBatch: async (input) =>
+      result(PullGitBatchResponseSchema, git().pullGitBatch({ body: dtoToProto(GitBatchOperationRequestDtoSchema, input) })),
+    rebaseGitBatch: async (input) =>
+      result(RebaseGitBatchResponseSchema, git().rebaseGitBatch({ body: dtoToProto(GitBatchOperationRequestDtoSchema, input) })),
+    getMagpieConfiguration: async () => result(GetMagpieConfigurationResponseSchema, magpie().getMagpieConfiguration({})),
+    saveMagpieConfiguration: async (body) =>
+      result(SaveMagpieConfigurationResponseSchema, magpie().saveMagpieConfiguration({ body: dtoToProto(SaveMagpieServiceConfigurationDtoSchema, body) })),
+    testMagpieConnection: async () => result(TestMagpieConnectionResponseSchema, magpie().testMagpieConnection({})),
+    getMagpieStatus: async () => result(GetMagpieStatusResponseSchema, magpie().getMagpieStatus({})),
+    getMagpieCatalog: async () => result(GetMagpieCatalogResponseSchema, magpie().getMagpieCatalog({})),
+    refreshMagpieCatalog: async (executorId, body) =>
+      result(RefreshMagpieCatalogResponseSchema, magpie().refreshMagpieCatalog({ executorId, body: dtoToProto(RefreshMagpieModelCatalogDtoSchema, body) })),
+    getPlanningDirectionDefaults: async () => result(GetPlanningDirectionDefaultsResponseSchema, planningDirections().getPlanningDirectionDefaults({})),
+    updatePlanningDirectionDefaults: async (body) =>
+      result(
+        UpdatePlanningDirectionDefaultsResponseSchema,
+        planningDirections().updatePlanningDirectionDefaults({ body: dtoToProto(ProposalPlanningDirectionDefaultsDtoSchema, body) }),
+      ),
+    getAgentCliMetadata: async () => protoToDto<Record<string, unknown>>(GetAgentCliMetadataResponseSchema, await agentCliMetadata().getAgentCliMetadata({})),
+    getHeroRealtimeDashboard: async (limit) =>
+      result(GetHeroRealtimeDashboardResponseSchema, heroes().getHeroRealtimeDashboard(limit === undefined ? {} : { limit })),
+    updateHeroAgentCliEnablement: async (id, isEnabled) => {
+      await heroSettings().updateAgentCliEnablement({ id, body: dtoToProto(UpdateHeroAgentCliEnablementDtoSchema, { isEnabled }) })
+      return { id, isEnabled }
+    },
+    createHeroModel: async (body) => result(CreateHeroModelResponseSchema, heroSettings().createHeroModel({ body: dtoToProto(CreateHeroModelDtoSchema, body) })),
+    updateHeroModel: async (modelId, body) => result(UpdateHeroModelResponseSchema, heroSettings().updateHeroModel({ modelId, body: dtoToProto(UpdateHeroModelDtoSchema, body) })),
+    syncHeroModel: async (modelId, body) => result(SyncHeroModelResponseSchema, heroSettings().syncHeroModel({ modelId, body: dtoToProto(SyncHeroModelDtoSchema, body) })),
+    deleteHeroModel: async (modelId, agentCliId) => result(DeleteHeroModelResponseSchema, heroSettings().deleteHeroModel({ modelId, agentCliId })),
+    getSpecialEmergencyTeam: async () => result(GetSpecialEmergencyTeamResponseSchema, heroSettings().getSpecialEmergencyTeam({})),
+    updateSpecialEmergencyTeam: async (body) =>
+      result(UpdateSpecialEmergencyTeamResponseSchema, heroSettings().updateSpecialEmergencyTeam({ body: dtoToProto(UpdateHeroSpecialEmergencyTeamDtoSchema, body) })),
+    getDefaultHero: async () => result(GetDefaultHeroResponseSchema, heroSettings().getDefaultHero({})),
+    setDefaultHero: async (heroId) => {
+      await heroSettings().setDefaultHero({ body: dtoToProto(UpdateDefaultHeroDtoSchema, { ...(heroId ? { heroId } : {}) }) })
+      return { heroId: heroId ?? null }
+    },
+    listHeroScenarios: async () => result(ListHeroScenariosResponseSchema, heroScenarios().listHeroScenarios({})),
+    listScenarioSelectableHeroes: async () => result(ListScenarioSelectableHeroesResponseSchema, heroScenarios().listScenarioSelectableHeroes({})),
+    saveHeroScenarioRoster: async (scriptKey, body) =>
+      result(SaveHeroScenarioRosterResponseSchema, heroScenarios().saveHeroScenarioRoster({ scriptKey, body: dtoToProto(SaveHeroScenarioRosterDtoSchema, body) })),
+    listHeroScenarioFavorites: async () => result(ListHeroScenarioFavoritesResponseSchema, heroScenarios().listHeroScenarioFavorites({})),
+    getHeroScenarioFavorite: async (id) => result(GetHeroScenarioFavoriteResponseSchema, heroScenarios().getHeroScenarioFavorite({ id })),
+    createHeroScenarioFavorite: async (name, expectedLive) =>
+      result(
+        CreateHeroScenarioFavoriteResponseSchema,
+        heroScenarios().createHeroScenarioFavorite({ name, ...(expectedLive ? { expectedLive: dtoToProto(HeroScenarioFavoriteLiveVersionsDtoSchema, expectedLive) } : {}) }),
+      ),
+    renameHeroScenarioFavorite: async (id, name, expectedVersion) =>
+      result(RenameHeroScenarioFavoriteResponseSchema, heroScenarios().renameHeroScenarioFavorite({ id, name, expectedVersion })),
+    updateHeroScenarioFavorite: async (id, expectedVersion, expectedLive) =>
+      result(
+        UpdateHeroScenarioFavoriteResponseSchema,
+        heroScenarios().updateHeroScenarioFavorite({ id, expectedVersion, ...(expectedLive ? { expectedLive: dtoToProto(HeroScenarioFavoriteLiveVersionsDtoSchema, expectedLive) } : {}) }),
+      ),
+    deleteHeroScenarioFavorite: async (id, expectedVersion) => result(DeleteHeroScenarioFavoriteResponseSchema, heroScenarios().deleteHeroScenarioFavorite({ id, expectedVersion })),
+    applyHeroScenarioFavorite: async (id, expectedVersion, expectedLive) =>
+      result(
+        ApplyHeroScenarioFavoriteResponseSchema,
+        heroScenarios().applyHeroScenarioFavorite({ id, expectedVersion, ...(expectedLive ? { expectedLive: dtoToProto(HeroScenarioFavoriteLiveVersionsDtoSchema, expectedLive) } : {}) }),
+      ),
+    getSystemInfo: async () => protoToDto<Record<string, unknown>>(GetSystemInfoResponseSchema, await systemInfo().getSystemInfo({})),
+    getVersionInfo: async () => result(GetVersionInfoResponseSchema, versionInfo().getVersionInfo({})),
+    getLatestVersion: async (channel) => result(GetLatestVersionResponseSchema, versions().getLatestVersion(channel ? { channel } : {})),
+    getAvailableChannels: async () => result(GetAvailableChannelsResponseSchema, versions().getAvailableChannels({})),
+    getVersionsForChannel: async (channel) => result(GetVersionsForChannelResponseSchema, versions().getVersionsForChannel(channel ? { channel } : {})),
+    getContainerSettings: async () => result(GetContainerSettingsResponseSchema, system().getContainerSettings({})),
+    getDeploymentInfo: async () => result(GetDeploymentInfoResponseSchema, system().getDeploymentInfo({})),
+
+    getPathReferenceCandidates: async () => result(GetPathReferenceCandidatesResponseSchema, pathReferences().getPathReferenceCandidates({})),
+    getProjectStandardWords: async (projectId, refresh = false) =>
+      result(GetProjectStandardWordsResponseSchema, projects().getProjectStandardWords({ projectId, refresh })),
+    getProjectStandardWordsManagement: async (projectId) =>
+      result(GetProjectStandardWordsManagementResponseSchema, projects().getProjectStandardWordsManagement({ projectId })),
+    saveProjectStandardWordsManagement: async (projectId, body) =>
+      result(
+        SaveProjectStandardWordsManagementResponseSchema,
+        projects().saveProjectStandardWordsManagement({ projectId, body: dtoToProto(SaveProjectStandardWordsManagementRequestDtoSchema, body) }),
+      ),
+    getProjectTextFiles: async (projectId, path) =>
+      result(GetProjectTextFilesResponseSchema, projectPrompts().getProjectTextFiles({ projectId, ...(path ? { path } : {}) })),
+    getPromptLibrary: async (projectId) => result(GetPromptLibraryResponseSchema, projectPrompts().getPromptLibrary({ projectId })),
+    saveProjectPrompt: async (projectId, fileName, body) =>
+      result(SavePromptResponseSchema, projectPrompts().savePrompt({ projectId, fileName, body: dtoToProto(SaveProjectPromptRequestDtoSchema, body) })),
+    deleteProjectPrompt: async (projectId, fileName, expectedHash) =>
+      result(DeletePromptResponseSchema, projectPrompts().deletePrompt({ projectId, fileName, ...(expectedHash ? { expectedHash } : {}) })),
+    saveProjectPromptCollections: async (projectId, body) =>
+      result(
+        SavePromptCollectionsResponseSchema,
+        projectPrompts().savePromptCollections({ projectId, body: dtoToProto(ReplaceProjectPromptCollectionsRequestDtoSchema, body) }),
+      ),
+    syncProjectPromptLibrary: async (projectId) => result(SyncPromptLibraryResponseSchema, projectPrompts().syncPromptLibrary({ projectId })),
+    listGlobalPrompts: async (tag) => result(ListPromptsResponseSchema, prompts().listPrompts(tag ? { tag } : {})),
+    refreshPromptImages: async (body) =>
+      result(RefreshPromptImagesResponseSchema, prompts().refreshPromptImages({ body: dtoToProto(PromptImageRefreshRequestSchema, body) })),
+    listRemoteSagas: async (projectId) =>
+      protoToDto<Record<string, unknown>>(ListSagasResponseSchema, await sagaOverview().listSagas(projectId ? { projectId } : {})),
+    getRemoteSagaSummary: async (projectId, sagaId) => result(GetSagaSummaryResponseSchema, sagas().getSagaSummary({ projectId, sagaId })),
+    getRemoteSagaFile: async (projectId, sagaId, kind) => {
+      const kindMap: Record<"goal" | "research" | "acceptance" | "progress", SagaFileKind> = {
+        goal: SagaFileKind.GOAL,
+        research: SagaFileKind.RESEARCH,
+        acceptance: SagaFileKind.ACCEPTANCE,
+        progress: SagaFileKind.PROGRESS,
+      }
+      return result(GetSagaFileResponseSchema, sagas().getSagaFile({ projectId, sagaId, kind: kindMap[kind] }))
+    },
+    listHagiTaskSources: async () => result(ListHagiTaskSourcesResponseSchema, hagiTaskSources().listHagiTaskSources({})),
+    addHagiTaskSource: async (path, displayName) =>
+      result(AddHagiTaskSourceResponseSchema, hagiTaskSources().addHagiTaskSource({ body: dtoToProto(AddHagiTaskSourceRequestDtoSchema, { path, displayName }) })),
+    setHagiTaskSourceEnabled: async (sourceId, enabled) =>
+      result(
+        SetHagiTaskSourceEnabledResponseSchema,
+        hagiTaskSources().setHagiTaskSourceEnabled({ sourceId, body: dtoToProto(HagiTaskSourceEnabledRequestDtoSchema, { enabled }) }),
+      ),
+    removeHagiTaskSource: async (sourceId) => result(RemoveHagiTaskSourceResponseSchema, hagiTaskSources().removeHagiTaskSource({ sourceId })),
+    refreshHagiTaskSources: async () => result(RefreshHagiTaskSourcesResponseSchema, hagiTaskSources().refreshHagiTaskSources({})),
+    updateHagiTaskSourceOrder: async (sourceIds) =>
+      result(
+        UpdateHagiTaskSourceOrderResponseSchema,
+        hagiTaskSources().updateHagiTaskSourceOrder({ body: dtoToProto(HagiTaskSourceOrderRequestDtoSchema, { sourceIds }) }),
+      ),
+    getCommunityGalleryIndex: async (refresh = false) => result(GetCommunityGalleryIndexResponseSchema, hagiTaskGallery().getCommunityGalleryIndex({ refresh })),
+    getCommunityGalleryDetail: async (taskId) => result(GetCommunityGalleryDetailResponseSchema, hagiTaskGallery().getCommunityGalleryDetail({ taskId })),
+    installCommunityGalleryTask: async (taskId) =>
+      result(InstallCommunityGalleryTaskResponseSchema, hagiTaskGallery().installCommunityGalleryTask({ taskId })),
+    upgradeCommunityGalleryTask: async (taskId) =>
+      result(UpgradeCommunityGalleryTaskResponseSchema, hagiTaskGallery().upgradeCommunityGalleryTask({ taskId })),
+    listCommunityPresets: async () => result(ListCommunityPresetsResponseSchema, communityPresets().listCommunityPresets({})),
+    installCommunityPreset: async (body) =>
+      result(InstallCommunityPresetResponseSchema, communityPresets().installCommunityPreset({ body: dtoToProto(CommunityPresetInstallRequestDtoSchema, body) })),
+    setCommunityPresetEnabled: async (presetId, enabled) =>
+      result(
+        SetCommunityPresetEnabledResponseSchema,
+        communityPresets().setCommunityPresetEnabled({ presetId, body: dtoToProto(CommunityPresetEnabledRequestDtoSchema, { enabled }) }),
+      ),
+    uninstallCommunityPreset: async (presetId) => result(UninstallCommunityPresetResponseSchema, communityPresets().uninstallCommunityPreset({ presetId })),
+    refreshCommunityPresets: async () => {
+      await communityPresets().refreshCommunityPresets({})
+      return { refreshed: true }
+    },
+    correctProposalName: async (sessionId, newProposalName, correctionMethod = "cli") =>
+      result(
+        CorrectProposalNameResponseSchema,
+        sessionWorkspace().correctProposalName({
+          sessionId,
+          body: dtoToProto(CorrectProposalNameRequestDtoSchema, { newProposalName, correctionMethod }),
+        }),
+      ),
+    updateSessionCessionId: async (sessionId) => result(UpdateCessionIdResponseSchema, sessionWorkspace().updateCessionId({ sessionId })),
+    suggestScopeSelection: async (body) =>
+      result(SuggestScopeSelectionResponseSchema, sessionScope().suggestScopeSelection(dtoToProto(SuggestScopeSelectionRequestSchema, body))),
+    getDailyAchievements: async () => result(GetDailyAchievementsResponseSchema, achievements().getDailyAchievements({})),
+    ingestAchievementEvent: async (body) =>
+      result(IngestAchievementEventResponseSchema, achievements().ingestAchievementEvent({ body: dtoToProto(AchievementEventRequestDtoSchema, body) })),
+    getGlobalAchievements: async () => result(GetGlobalAchievementsResponseSchema, achievements().getGlobalAchievements({})),
+    getUserPoints: async () => result(GetUserPointsResponseSchema, achievements().getUserPoints({})),
+    getAgentTemplateManifest: async () => result(GetAgentTemplateManifestResponseSchema, templates().getAgentTemplateManifest({})),
+    getAgentTemplateTypeIndex: async (templateType, locale) =>
+      result(GetAgentTemplateTypeIndexResponseSchema, templates().getAgentTemplateTypeIndex({ templateType, ...(locale ? { locale } : {}) })),
+    getAgentTemplateDetail: async (templateType, templateFileName) =>
+      result(GetAgentTemplateDetailResponseSchema, templates().getAgentTemplateDetail({ templateType, templateFileName })),
+    getCharacterTemplateManifest: async () => result(GetCharacterTemplateManifestResponseSchema, templates().getCharacterTemplateManifest({})),
+    getCharacterTemplateDetail: async (templateFileName) =>
+      result(GetCharacterTemplateDetailResponseSchema, templates().getCharacterTemplateDetail({ templateFileName })),
+    getHistoricalTimeline: async (input) =>
+      result(GetHistoricalTimelineResponseSchema, statistics().getHistoricalTimeline(dtoToProto(GetHistoricalTimelineRequestSchema, input))),
+    getHistoricalTimelineSamples: async () => result(GetHistoricalTimelineSamplesResponseSchema, statistics().getHistoricalTimelineSamples({})),
+    getGitHubAuthStatus: async () => result(GetGitHubAuthStatusResponseSchema, githubAuth().getGitHubAuthStatus({})),
+    getGitHubAuthToken: async () => result(GetGitHubAuthTokenResponseSchema, githubAuth().getGitHubAuthToken({})),
+    getServerTime: async () => result(GetServerTimeResponseSchema, serverTime().getServerTime({})),
+    getGlobalCounters: async () => result(GetGlobalCountersResponseSchema, diagnostics().getGlobalCounters({})),
+    getConcurrencyStatus: async () => result(GetConcurrencyStatusResponseSchema, diagnostics().getConcurrencyStatus({})),
+    getConcurrencyLimit: async () => result(GetConcurrencyLimitResponseSchema, diagnostics().getConcurrencyLimit({})),
+    activateConcurrencyOverclock: async () => result(ActivateConcurrencyOverclockResponseSchema, diagnostics().activateConcurrencyOverclock({})),
+    getDlcDebugState: async (dlcId) => result(GetDlcDebugStateResponseSchema, diagnostics().getDlcDebugState(dlcId ? { dlcId } : {})),
+    updateDlcDebugState: async (body) =>
+      result(UpdateDlcDebugStateResponseSchema, diagnostics().updateDlcDebugState({ body: dtoToProto(UpdateDlcDebugStateRequestDtoSchema, body) })),
+    getDatabaseInfo: async () => result(GetDatabaseInfoResponseSchema, appManagement().getDatabaseInfo({})),
+    getSaveCatalog: async () => result(GetSaveCatalogResponseSchema, appManagement().getSaveCatalog({})),
+    activateSave: async (saveId) =>
+      result(ActivateSaveResponseSchema, appManagement().activateSave({ body: dtoToProto(ActivateSaveRequestDtoSchema, { saveId }) })),
+    resetSystem: async (confirmation) =>
+      result(ResetSystemResponseSchema, appManagement().resetSystem({ body: dtoToProto(SystemResetRequestDtoSchema, { confirmation }) })),
+    cleanArchivedSessions: async () => result(CleanArchivedSessionsResponseSchema, appManagement().cleanArchivedSessions({})),
+    getImageStorageOverview: async () => result(GetImageStorageOverviewResponseSchema, appManagement().getImageStorageOverview({})),
+    getMessageDatabaseOverview: async () => result(GetMessageDatabaseOverviewResponseSchema, appManagement().getMessageDatabaseOverview({})),
+    getFrontendConfig: async () => result(GetFrontendConfigResponseSchema, frontendConfig().getFrontendConfig({})),
+    updateFrontendConfig: async (body) =>
+      result(UpdateFrontendConfigResponseSchema, frontendConfig().updateFrontendConfig({ body: dtoToProto(UpdateFrontendConfigRequestDtoSchema, body) })),
+    resetNotificationSettings: async () => result(ResetNotificationSettingsResponseSchema, frontendConfig().resetNotificationSettings({})),
+    getStandardPhrases: async () => result(GetStandardPhrasesResponseSchema, standardPhrases().getStandardPhrases({})),
+    updateStandardPhrases: async (body) =>
+      result(UpdateStandardPhrasesResponseSchema, standardPhrases().updateStandardPhrases({ body: dtoToProto(StandardPhraseConfigurationDtoSchema, body) })),
+    listFavorites: async (catalogId, sessionId) =>
+      result(ListFavoritesResponseSchema, favorites().listFavorites({ catalogId, ...(sessionId ? { sessionId } : {}) })),
+    getFavorite: async (id, catalogId, sessionId) =>
+      result(GetFavoriteResponseSchema, favorites().getFavorite({ id, catalogId, ...(sessionId ? { sessionId } : {}) })),
+    createFavorite: async (body) =>
+      result(CreateFavoriteResponseSchema, favorites().createFavorite({ body: dtoToProto(CreateFavoriteRequestDtoSchema, body) })),
+    updateFavorite: async (id, catalogId, sessionId, body) =>
+      result(
+        UpdateFavoriteResponseSchema,
+        favorites().updateFavorite({ id, catalogId, ...(sessionId ? { sessionId } : {}), body: dtoToProto(UpdateFavoriteRequestDtoSchema, body) }),
+      ),
+    deleteFavorite: async (id, catalogId, sessionId) => {
+      await favorites().deleteFavorite({ id, catalogId, ...(sessionId ? { sessionId } : {}) })
+      return { deleted: true, id }
+    },
+    getQuickActionConfigs: async () => result(GetQuickActionConfigsResponseSchema, quickActions().getQuickActionConfigs({})),
+    executeQuickAction: async (body) =>
+      result(ExecuteQuickActionResponseSchema, quickActions().executeQuickAction({ body: dtoToProto(QuickActionCommandDtoSchema, body) })),
+
+    getDocsPresetIndex: async () => result(GetDocsPresetIndexResponseSchema, docsPresets().getDocsPresetIndex({})),
+    getDocsProviderPreset: async (presetType, providerFileName) =>
+      result(GetDocsProviderPresetResponseSchema, docsPresets().getDocsProviderPreset({ presetType, providerFileName })),
+    streamInstallSkill: async function* (input) {
+      for await (const event of skillInstallStream().streamInstallSkill(input)) {
+        yield protoToDto<{ result?: Record<string, unknown> }>(StreamInstallSkillResponseSchema, event).result ?? {}
+      }
+    },
+    getVersionIndex: async () => result(GetVersionIndexResponseSchema, versions().getVersionIndex({})),
+    validateChannelOrdering: async (channel) =>
+      result(ValidateChannelOrderingResponseSchema, versions().validateChannelOrdering({ channel })),
+    createDemoProject: async () => result(CreateDemoProjectResponseSchema, projects().createDemoProject({})),
+    persistHagiInput: async (body) =>
+      result(
+        PersistHagiInputResponseSchema,
+        hagiInput().persistHagiInput({
+          body: dtoToProto(HagiInputMessageRequestDtoSchema, {
+            ...body,
+            timestamp: body.timestamp ?? new Date().toISOString(),
+          }),
+        }),
+      ),
+    getConvertToProposalHagiSkillPrompt: async (sessionId, locale) =>
+      result(
+        GetConvertToProposalHagiSkillPromptResponseSchema,
+        sessionMessaging().getConvertToProposalHagiSkillPrompt({ sessionId, ...(locale ? { locale } : {}) }),
+      ),
+    listSharedCustomAvatars: async () => result(ListSharedCustomAvatarsResponseSchema, heroes().listSharedCustomAvatars({})),
+    deleteSharedCustomAvatar: async (avatarId) => result(DeleteSharedCustomAvatarResponseSchema, heroes().deleteSharedCustomAvatar({ avatarId })),
+    reorderSharedCustomAvatars: async (avatarIds) =>
+      result(
+        ReorderSharedCustomAvatarsResponseSchema,
+        heroes().reorderSharedCustomAvatars({ body: dtoToProto(ReorderSharedCustomAvatarsDtoSchema, { avatarIds }) }),
+      ),
+    getHeroAvatarRotationSettings: async () => result(GetHeroAvatarRotationSettingsResponseSchema, heroes().getHeroAvatarRotationSettings({})),
+    applyHeroAvatarRotation: async (body) =>
+      result(ApplyHeroAvatarRotationResponseSchema, heroes().applyHeroAvatarRotation({ body: dtoToProto(ApplyHeroAvatarRotationDtoSchema, body) })),
+    getHeroAvatarCatalog: async () => result(GetHeroAvatarCatalogResponseSchema, heroSettings().getHeroAvatarCatalog({})),
+    setAvatarPluginEnablement: async (catalogKey, isEnabled) =>
+      result(
+        SetAvatarPluginEnablementResponseSchema,
+        heroSettings().setAvatarPluginEnablement({ body: dtoToProto(HeroAvatarPluginEnablementRequestDtoSchema, { catalogKey, isEnabled }) }),
+      ),
+    clearAgentCliIcon: async (id) => {
+      await heroSettings().clearAgentCliIcon({ id })
+      return { id, cleared: true }
+    },
+    getSystemTips: async () => result(GetTipsResponseSchema, system().getTips({})),
+    getSystemPromotes: async () => result(GetPromotesResponseSchema, system().getPromotes({})),
+    getVoiceReminderCatalog: async () => result(GetVoiceReminderCatalogResponseSchema, notifications().getVoiceReminderCatalog({})),
+    getChatProfile: async () => result(GetChatProfileResponseSchema, chatProfile().getChatProfile({})),
+    getDoubaoInputStatus: async () => result(GetStatusResponseSchema, doubaoStatus().getStatus({})),
+    testDoubaoConnection: async (body) =>
+      result(TestDoubaoConnectionResponseSchema, doubaoVoice().testDoubaoConnection({ body: dtoToProto(ClientConfigDtoSchema, body) })),
+    getSessionImages: async (sessionId) => result(GetSessionImagesResponseSchema, sessionImages().getSessionImages({ sessionId })),
+    getImageInfo: async (sessionId, imageId) => result(GetImageInfoResponseSchema, sessionImages().getImageInfo({ sessionId, imageId })),
+    deleteImage: async (sessionId, imageId) => result(DeleteImageResponseSchema, sessionImages().deleteImage({ sessionId, imageId })),
+    getImageStorageFiles: async (query = { skipCount: 0, maxResultCount: 50 }) =>
+      result(GetImageStorageFilesResponseSchema, appManagement().getImageStorageFiles({ query: dtoToProto(ImageStorageFileQueryRequestDtoSchema, query) })),
+    getImageStorageFileDetail: async (ownerId, imageId) =>
+      result(GetImageStorageFileDetailResponseSchema, appManagement().getImageStorageFileDetail({ ownerId, imageId })),
+    deleteImageStorageFile: async (ownerId, imageId) =>
+      result(DeleteImageStorageFileResponseSchema, appManagement().deleteImageStorageFile({ ownerId, imageId })),
+    deleteImageStorageFiles: async (query) =>
+      result(DeleteImageStorageFilesResponseSchema, appManagement().deleteImageStorageFiles({ body: dtoToProto(ImageStorageFileQueryRequestDtoSchema, query) })),
+    getMessageDatabaseFiles: async (query = { skipCount: 0, maxResultCount: 50 }) =>
+      result(
+        GetMessageDatabaseFilesResponseSchema,
+        appManagement().getMessageDatabaseFiles({ query: dtoToProto(MessageDatabaseFileQueryRequestDtoSchema, query) }),
+      ),
+    getMessageDatabaseFileDetail: async (shardKey) =>
+      result(GetMessageDatabaseFileDetailResponseSchema, appManagement().getMessageDatabaseFileDetail({ shardKey })),
+    validateMessageDatabaseFile: async (shardKey) =>
+      result(ValidateMessageDatabaseFileResponseSchema, appManagement().validateMessageDatabaseFile({ shardKey })),
+    deleteMessageDatabaseFile: async (shardKey) =>
+      result(DeleteMessageDatabaseFileResponseSchema, appManagement().deleteMessageDatabaseFile({ shardKey })),
   }
 }

@@ -80,6 +80,7 @@ export interface HeroDetailView {
   modelEquipmentId: string
   styleEquipmentId: string | null
   soulCatalogId: string | null
+  skillKitId: string | null
   skills: Array<{ slug: string; state: string }>
 }
 
@@ -101,6 +102,7 @@ export function toHeroDetailView(hero: HeroRecordDto): HeroDetailView {
     modelEquipmentId: hero.modelEquipmentId,
     styleEquipmentId: hero.styleEquipmentId ?? null,
     soulCatalogId: hero.soulCatalogId ?? null,
+    skillKitId: hero.configuration?.skillKitId || null,
     skills,
   }
 }
@@ -119,6 +121,7 @@ export function formatHeroDetailHuman(view: HeroDetailView): string {
     `  Model:      ${view.modelEquipmentId}`,
     `  Style:      ${view.styleEquipmentId ?? "-"}`,
     `  Soul:       ${view.soulCatalogId ?? "-"}`,
+    `  Skill kit:  ${view.skillKitId ?? "-"}`,
     `  Description: ${view.description ?? "-"}`,
   ]
 

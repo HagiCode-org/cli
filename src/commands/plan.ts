@@ -7,6 +7,7 @@ import { registerPlanDisableCommand } from "./plan/disable"
 import { registerPlanEnableCommand } from "./plan/enable"
 import { registerPlanGetCommand } from "./plan/get"
 import { registerPlanListCommand } from "./plan/list"
+import { registerPlanOccurrenceCommands } from "./plan/occurrences"
 import { registerPlanRunCommand } from "./plan/run"
 import { registerPlanUpdateCommand } from "./plan/update"
 import type { AppDependencies } from "../runtime/commandContext"
@@ -24,4 +25,5 @@ export function registerPlanCommands(program: Command, dependencies: AppDependen
   registerPlanRunCommand(plan, dependencies)
   registerPlanConfirmCommand(plan, dependencies)
   registerPlanCancelTriggerCommand(plan, dependencies)
+  registerPlanOccurrenceCommands(plan, dependencies)
 }

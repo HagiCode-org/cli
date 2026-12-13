@@ -1,5 +1,13 @@
 import type { PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityResultDto } from "../generated/api/models/PCode_Application_Contracts_Dto_SetBuiltInSkillAvailabilityResultDto"
-import type { LocalSkillInventoryDto, LocalSkillItemDto, SelfEvolutionSkillAvailabilityResultDto } from "../runtime/hagiApi"
+import type {
+  LocalSkillInventoryDto,
+  LocalSkillItemDto,
+  SelfEvolutionSkillAvailabilityResultDto,
+  SkillKitBaseSkillDto,
+  SkillKitDto,
+  SkillKitEvolutionSettingsStateDto,
+  SkillKitSkippedRuleMemberDto,
+} from "../runtime/hagiApi"
 import { renderKeyValueTable, renderTable, type TableColumn } from "./table"
 
 function yesNo(value: boolean | null | undefined): string {
@@ -46,6 +54,11 @@ function localSkillStatus(item: LocalSkillItemDto): string {
   return isSelfEvolutionLocalSkill(item) ? (item.selfEvolution?.status ?? "-") : "-"
 }
 
+function localSkillScope(item: LocalSkillItemDto): string {
+  const scope = item.scope ?? "-"
+  return item.skillKitId ? `${scope} (kit: ${item.skillKitId})` : scope
+}
+
 export function formatLocalSkillsHuman(response: LocalSkillInventoryDto): string {
   const items = response.items ?? []
   if (items.length === 0) {
@@ -59,7 +72,7 @@ export function formatLocalSkillsHuman(response: LocalSkillInventoryDto): string
     { header: "Enabled", value: localSkillEnabled },
     { header: "Version", value: localSkillVersion },
     ...(items.some(isSelfEvolutionLocalSkill) ? [{ header: "Status", value: localSkillStatus }] : []),
-    { header: "Scope", value: (item) => item.scope ?? "-" },
+    { header: "Scope", value: localSkillScope },
     { header: "Agents", value: (item) => listOrNone(item.agents) },
     { header: "Path", value: (item) => item.path ?? "-" },
   ]
@@ -82,5 +95,89 @@ export function formatSelfEvolutionAvailabilityResultHuman(result: SelfEvolution
     ["skillName", result.slug ?? undefined],
     ["enabled", yesNo(result.enabled)],
     ["message", result.userMessage ?? undefined],
+  ])
+}
+
+export function formatSkillKitsHuman(kits: SkillKitDto[]): string {
+  if (kits.length === 0) {
+    return "No Skill Kits found.\n"
+  }
+
+  const columns: TableColumn<SkillKitDto>[] = [
+    { header: "ID", value: (kit) => kit.id },
+    { header: "Name", value: (kit) => kit.name },
+    { header: "Base skills", value: (kit) => (kit.id === "default" ? "global" : String((kit.baseSkills ?? []).length)) },
+    { header: "Skipped", value: (kit) => String((kit.skippedRuleMembers ?? []).length) },
+  ]
+
+  return `Skill Kits (${kits.length})\n${renderTable(columns, kits)}\n`
+}
+
+function formatBaseSkillAvailability(item: SkillKitBaseSkillDto): string {
+  if (item.available) {
+    return "yes"
+  }
+  return item.unavailableReason ? `no (${item.unavailableReason})` : "no"
+}
+
+function formatBaseSkillRules(item: SkillKitBaseSkillDto): string {
+  const rules = item.rules ?? []
+  if (rules.length === 0) {
+    return "-"
+  }
+  return rules.map((rule) => (rule.folder ? `${rule.baseLabel}/${rule.folder}` : rule.baseLabel)).join(", ")
+}
+
+export function formatSkillKitDetailHuman(kit: SkillKitDto): string {
+  const baseSkills = kit.baseSkills ?? []
+  const skipped = kit.skippedRuleMembers ?? []
+  const header = renderKeyValueTable([
+    ["id", kit.id],
+    ["name", kit.name],
+    ["baseSkills", kit.id === "default" ? "global" : String(baseSkills.length)],
+  ])
+
+  const sections = [header.trimEnd()]
+  if (kit.id === "default") {
+    sections.push("The Global Skill Kit uses the global built-in and non-exclusive installed skills.")
+  } else if (baseSkills.length === 0) {
+    sections.push("No base skills configured.")
+  } else {
+    const baseColumns: TableColumn<SkillKitBaseSkillDto>[] = [
+      { header: "Source", value: (item) => item.source },
+      { header: "Key", value: (item) => item.key },
+      { header: "Name", value: (item) => item.name },
+      { header: "Origin", value: (item) => item.origin },
+      { header: "Exclusive", value: (item) => yesNo(item.exclusive) },
+      { header: "Available", value: formatBaseSkillAvailability },
+      { header: "Rules", value: formatBaseSkillRules },
+    ]
+    sections.push(`Base skills (${baseSkills.length})\n${renderTable(baseColumns, baseSkills)}`)
+  }
+
+  if (skipped.length > 0) {
+    const skippedColumns: TableColumn<SkillKitSkippedRuleMemberDto>[] = [
+      { header: "Key", value: (item) => item.key },
+      { header: "Name", value: (item) => item.name },
+      { header: "Conflicts with", value: (item) => item.conflictingName },
+    ]
+    sections.push(`Skipped rule members (${skipped.length})\n${renderTable(skippedColumns, skipped)}`)
+  }
+
+  return `${sections.join("\n\n")}\n`
+}
+
+export function formatSkillKitDeletedHuman(kit: { id: string; name: string }): string {
+  return `Deleted Skill Kit ${kit.name} (${kit.id}).\n`
+}
+
+export function formatSkillKitEvolutionSettingsHuman(state: SkillKitEvolutionSettingsStateDto, kit?: { id: string; name?: string }): string {
+  const kitLabel = kit ? (kit.name ? `${kit.name} (${kit.id})` : kit.id) : "default"
+  return renderKeyValueTable([
+    ["kit", kitLabel],
+    ["mode", state.mode],
+    ["windowDays", String(state.effective.windowDays)],
+    ["maxSessions", String(state.effective.maxSessions)],
+    ["dryRun", yesNo(state.effective.dryRun)],
   ])
 }

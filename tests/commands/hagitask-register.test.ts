@@ -26,10 +26,28 @@ describe("registerHagiTaskCommands (src/commands/hagitask.ts)", () => {
     expect(group?.description()).toContain("--wait")
   })
 
-  it("registers the seven subcommands in workflow order", () => {
+  it("registers the hagitask subcommands in workflow order", () => {
     const { group } = register()
 
-    expect(group?.commands.map((command) => command.name())).toEqual(["list", "schema", "create", "send", "get", "messages", "answer"])
+    expect(group?.commands.map((command) => command.name())).toEqual([
+      "list",
+      "catalog",
+      "check",
+      "schema",
+      "create",
+      "delete",
+      "send",
+      "get",
+      "messages",
+      "answer",
+      "cancel",
+      "queue",
+      "process",
+      "workspace",
+      "switch-agent",
+      "source",
+      "gallery",
+    ])
   })
 
   it("gives every subcommand a description", () => {
@@ -57,6 +75,6 @@ describe("registerHagiTaskCommands (src/commands/hagitask.ts)", () => {
     registerHagiTaskCommands(second, dependencies)
 
     expect(first.commands[0]).not.toBe(second.commands[0])
-    expect(second.commands[0].commands).toHaveLength(7)
+    expect(second.commands[0].commands).toHaveLength(17)
   })
 })

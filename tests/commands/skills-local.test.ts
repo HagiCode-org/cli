@@ -16,11 +16,11 @@ function register(fn: (skills: Command, dependencies: never) => void) {
 }
 
 describe("group registration", () => {
-  it("adds the local group with list, enable and disable", () => {
+  it("adds the local group with list, enable, disable and detail", () => {
     const { parent } = register(registerSkillsLocalCommands)
     const group = parent.commands.find((command) => command.name() === "local")
 
-    expect(group?.commands.map((command) => command.name())).toEqual(["list", "enable", "disable"])
+    expect(group?.commands.map((command) => command.name())).toEqual(["list", "enable", "disable", "detail"])
   })
 
   it("makes no backend call while registering the local group", () => {

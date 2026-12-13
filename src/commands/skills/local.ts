@@ -1,24 +1,57 @@
 import type { Command } from "commander"
 import { formatJson } from "../../formatters/json"
 import { formatBuiltInAvailabilityResultHuman, formatLocalSkillsHuman, formatSelfEvolutionAvailabilityResultHuman, localSkillOrigin } from "../../formatters/skills"
+import { renderKeyValueTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliOperationFailedError } from "../../runtime/errors"
+import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
 
 type SkillsLocalAvailabilityOptions = {
   skillName: string
+  skillKit?: string
   json?: boolean
 }
 
 const APPLIES_TO_NEXT_RUNS = "The change applies to agent runs that start afterwards; a run already in progress keeps its skills."
+
+async function resolveOptionalKitId(api: AppDependencies["api"], skillKit: string | undefined): Promise<string | undefined> {
+  if (skillKit === undefined) {
+    return undefined
+  }
+  requireSkillKitReference(skillKit, "--skill-kit")
+  const resolved = await resolveSkillKit(api, skillKit, "--skill-kit")
+  return resolved.id === GLOBAL_SKILL_KIT_ID ? undefined : resolved.id
+}
 
 function registerAvailabilityCommand(local: Command, dependencies: AppDependencies, enabled: boolean): void {
   const action = enabled ? "enable" : "disable"
 
   addJsonOption(local.command(action).description(`${APPLIES_TO_NEXT_RUNS} ${enabled ? "Turn on" : "Turn off"} one skill by name, built-in or Self Evolution.`))
     .requiredOption("--skill-name <name>", `Skill name to ${action}. A built-in skill with the same name is changed first.`)
+    .option("--skill-kit <name-or-id>", "Custom Skill Kit (name or id) whose Self Evolution skill is switched.")
     .action(async function skillsLocalAvailabilityAction(this: Command, options: SkillsLocalAvailabilityOptions) {
-      const context = createCommandContext(this, dependencies)
       const slug = requireOptionValue(options.skillName, "--skill-name")
+      if (options.skillKit !== undefined) {
+        requireSkillKitReference(options.skillKit, "--skill-kit")
+      }
+
+      const context = createCommandContext(this, dependencies)
+      const skillKitId = await resolveOptionalKitId(context.api, options.skillKit)
+      if (skillKitId !== undefined) {
+        const result = await context.api.setSelfEvolutionSkillAvailability({ slug, enabled, skillKitId })
+
+        if (context.outputJson) {
+          context.io.stdout(formatJson(result))
+        } else {
+          context.io.stdout(formatSelfEvolutionAvailabilityResultHuman(result))
+        }
+
+        if (!result.succeeded) {
+          throw new CliOperationFailedError(result.userMessage ?? `The self-evolution skill availability was not changed for ${result.slug ?? slug}.`)
+        }
+        return
+      }
+
       const inventory = await context.api.listLocalSkills()
       const sameName = (inventory.items ?? []).filter((item) => item.name === slug)
       const hasBuiltIn = sameName.some((item) => localSkillOrigin(item) === "built-in")
@@ -57,9 +90,19 @@ function registerAvailabilityCommand(local: Command, dependencies: AppDependenci
 export function registerSkillsLocalCommands(skills: Command, dependencies: AppDependencies): void {
   const local = skills.command("local").description("List local skills (user, built-in and Self Evolution), and enable or disable built-in or Self Evolution skills.")
 
-  addJsonOption(local.command("list").description("List installed local skills with their origin and managed install metadata.")).action(async function skillsLocalListAction(this: Command) {
+  addJsonOption(
+    local
+      .command("list")
+      .description("List installed local skills with their origin and managed install metadata.")
+      .option("--skill-kit <name-or-id>", "Custom Skill Kit (name or id) whose Self Evolution skills are included."),
+  ).action(async function skillsLocalListAction(this: Command, options: { skillKit?: string }) {
+    if (options.skillKit !== undefined) {
+      requireSkillKitReference(options.skillKit, "--skill-kit")
+    }
+
     const context = createCommandContext(this, dependencies)
-    const response = await context.api.listLocalSkills()
+    const skillKitId = await resolveOptionalKitId(context.api, options.skillKit)
+    const response = skillKitId !== undefined ? await context.api.listLocalSkills({ skillKitId }) : await context.api.listLocalSkills()
 
     if (context.outputJson) {
       context.io.stdout(formatJson(response))
@@ -71,4 +114,27 @@ export function registerSkillsLocalCommands(skills: Command, dependencies: AppDe
 
   registerAvailabilityCommand(local, dependencies, true)
   registerAvailabilityCommand(local, dependencies, false)
+
+  addJsonOption(local.command("detail").description("Read full metadata and markdown body of one built-in skill."))
+    .requiredOption("--slug <slug>", "Built-in skill slug.")
+    .action(async function skillsLocalDetailAction(this: Command, options: { slug: string }) {
+      const slug = requireOptionValue(options.slug, "--slug")
+      const context = createCommandContext(this, dependencies)
+      const detail = await context.api.getBuiltInSkillDetail(slug)
+
+      if (context.outputJson) {
+        context.io.stdout(formatJson(detail))
+        return
+      }
+
+      const header = renderKeyValueTable([
+        ["slug", detail.slug],
+        ["name", detail.name],
+        ["version", detail.version ?? undefined],
+        ["enabled", detail.enabled ? "yes" : "no"],
+        ["files", String(detail.fileCount)],
+        ["description", detail.description],
+      ])
+      context.io.stdout(detail.body ? `${header}\n\n${detail.body.endsWith("\n") ? detail.body : `${detail.body}\n`}` : `${header}\n`)
+    })
 }

@@ -30,10 +30,10 @@ describe("hagi chat get", () => {
     expect(made.api.getSessionMessages).not.toHaveBeenCalled()
   })
 
-  it.each(["--wait", "--timeout", "--interval", "--grace"])("does not expose %s", async (flag) => {
+  it.each(["--timeout", "--interval", "--grace"])("requires --wait when %s is passed", async (flag) => {
     const made = createDependencies()
 
-    expect(await runCli(chat("get", "--session-id", "chat-1", flag), made.dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(await runCli(chat("get", "--session-id", "chat-1", flag, "10"), made.dependencies)).toBe(EXIT_CODES.USAGE)
     for (const method of Object.values(made.api)) expect(method).not.toHaveBeenCalled()
   })
 })

@@ -12,6 +12,7 @@ import { isMethodName, METHOD_NAMES, readMethod } from "../runtime/saga/methods"
 import { readSagaItemsPayload, readSagaListPayload, readSagaStatus, requireSagaDirectory } from "../runtime/saga/read"
 import { createSagaSessionAction } from "./saga/session"
 import { appendOrchestratorLog, listWorkerSessions } from "./saga/runRecords"
+import { registerSagaRemoteCommands } from "./saga/remote"
 import { resolveSagaCommandContext } from "./saga/shared"
 import { amendSagaCommand, archiveSagaCommand, assertSagaOwner, blockSaga, checkSaga, claimSaga, freezeSaga, markSaga, releaseSaga, setStatusSaga, tickSaga } from "./saga/write"
 
@@ -150,6 +151,8 @@ export function registerSagaCommands(program: Command, dependencies: AppDependen
   addExecutionTokenOption(addSagaOptions(logGroup.command("append <saga-id>").description("Append one line to runtime/orchestrator-log.md under the execution token.")))
     .requiredOption("--message <text>", "Text of the log line. Whitespace and line breaks collapse to one line.")
     .action(appendOrchestratorLog(dependencies))
+
+  registerSagaRemoteCommands(saga, dependencies)
 }
 
 const SAGA_MARK_HELP = [
