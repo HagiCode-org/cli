@@ -35,6 +35,13 @@ describe("hero formatters", () => {
     expect(formatHeroDetailHuman(unbound)).toContain("  Skill kit:  -")
   })
 
+  it("lists every bound Skill Kit in order", () => {
+    const multi = toHeroDetailView(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"] } }))
+    expect(multi.skillKitId).toBe("kit-2")
+    expect(multi.skillKitIds).toEqual(["kit-2", "kit-1"])
+    expect(formatHeroDetailHuman(multi)).toContain("  Skill kits: kit-2, kit-1")
+  })
+
   it("marks disabled and built-in heroes in the full list", () => {
     const output = formatHeroSummaryHuman([
       {

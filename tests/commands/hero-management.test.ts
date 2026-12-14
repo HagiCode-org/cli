@@ -1,7 +1,7 @@
 import { Code, ConnectError } from "@connectrpc/connect"
 import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
-import { createApiError, createDependencies, createHeroRecord } from "./testHelpers"
+import { createApiError, createDependencies, createHeroRecord, createSkillKit } from "./testHelpers"
 
 const ALL_HEROES = [
   {
@@ -268,9 +268,34 @@ describe("hero create", () => {
           cli: { equipmentId: "claude-code", name: "Claude Code" },
           model: { equipmentId: "sonnet", name: "Sonnet" },
           skillKitId: "kit-1",
+          skillKitIds: ["kit-1"],
         },
       }),
     )
+  })
+
+  it("binds several Skill Kits in order when --skill-kit is repeated, and refuses default mixed with a kit", async () => {
+    const created = createDependencies({
+      listSkillKits: vi.fn().mockResolvedValue([
+        createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }),
+        createSkillKit(),
+        createSkillKit({ id: "kit-2", name: "Frontend Team" }),
+      ]),
+    })
+    const base = ["node", "hagi", "hero", "create", "--name", "Scout", "--cli", "claude-code", "--model", "sonnet"]
+
+    expect(await runCli([...base, "--skill-kit", "Frontend Team", "--skill-kit", "Backend Team", "--skill-kit", "kit-2"], created.dependencies)).toBe(0)
+    expect(created.api.createHero.mock.calls[0][0].configuration).toMatchObject({ skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"] })
+
+    const mixed = createDependencies({
+      listSkillKits: vi.fn().mockResolvedValue([
+        createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }),
+        createSkillKit(),
+        createSkillKit({ id: "kit-2", name: "Frontend Team" }),
+      ]),
+    })
+    expect(await runCli([...base, "--skill-kit", "default", "--skill-kit", "Backend Team"], mixed.dependencies)).toBe(2)
+    expect(mixed.api.createHero).not.toHaveBeenCalled()
   })
 
   it("keeps json stdout to one document", async () => {
@@ -334,6 +359,8 @@ describe("hero update", () => {
       model: undefined,
       traits: [{ name: "Careful", prompt: "Check twice.", sortOrder: 1 }],
       builtInSkillsOmitted: true,
+      skillKitIds: [],
+      skillKitIdsOmitted: false,
     })
     expect(body.configuration).not.toHaveProperty("builtInSkills")
   })
@@ -396,6 +423,8 @@ describe("hero update", () => {
     expect(bound.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
       builtInSkillsOmitted: true,
       skillKitId: "kit-1",
+      skillKitIds: ["kit-1"],
+      skillKitIdsOmitted: false,
     })
 
     const cleared = createDependencies({
@@ -405,11 +434,35 @@ describe("hero update", () => {
     expect(cleared.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
       builtInSkillsOmitted: true,
       skillKitId: "",
+      skillKitIds: [],
+      skillKitIdsOmitted: false,
     })
 
     const conflict = createDependencies()
     expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "kit-1", "--clear-skill-kit"], conflict.dependencies)).toBe(2)
     expect(conflict.api.updateHero).not.toHaveBeenCalled()
+  })
+
+  it("replaces the kit list with the repeated --skill-kit values", async () => {
+    const created = createDependencies({
+      listSkillKits: vi.fn().mockResolvedValue([
+        createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }),
+        createSkillKit(),
+        createSkillKit({ id: "kit-2", name: "Frontend Team" }),
+      ]),
+    })
+    expect(
+      await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "Frontend Team", "--skill-kit", "Backend Team"], created.dependencies),
+    ).toBe(0)
+    expect(created.api.updateHero.mock.calls[0][1].configuration).toMatchObject({ skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"], skillKitIdsOmitted: false })
+  })
+
+  it("sends a multi-kit binding back unchanged when only the name changes", async () => {
+    const created = createDependencies({
+      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"] } })),
+    })
+    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "Renamed"], created.dependencies)).toBe(0)
+    expect(created.api.updateHero.mock.calls[0][1].configuration).toMatchObject({ skillKitIds: ["kit-2", "kit-1"], skillKitIdsOmitted: false })
   })
 
   it("shows the backend refusal for a built-in hero", async () => {

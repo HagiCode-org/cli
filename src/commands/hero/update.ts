@@ -1,11 +1,12 @@
 import type { Command } from "commander"
+import { collectRepeatable } from "../../formatters/object"
 import { formatJson } from "../../formatters/json"
 import { formatHeroDetailHuman, toHeroDetailView } from "../../formatters/hero"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../runtime/commandContext"
 import type { HeroRecordDto, HeroWriteDto } from "../../runtime/hagiApi"
 import { CliUsageError } from "../../runtime/errors"
 import { executorTypeForAgentCli, loadHero } from "../../runtime/heroLookup"
-import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
+import { requireSkillKitReference, resolveHeroSkillKitIds } from "../../runtime/skillKitLookup"
 import { parseWholeNumber } from "./options"
 
 export type HeroUpdateOptions = {
@@ -17,7 +18,7 @@ export type HeroUpdateOptions = {
   sortOrder?: string
   cli?: string
   model?: string
-  skillKit?: string
+  skillKit?: string[]
   clearSkillKit?: boolean
   json?: boolean
 }
@@ -61,6 +62,12 @@ export function heroUpdateBodyFrom(hero: HeroRecordDto): HeroWriteDto {
   if (body.configuration) {
     const configuration: Record<string, unknown> = { ...body.configuration, builtInSkillsOmitted: true }
     delete configuration.builtInSkills
+    // Send the whole ordered kit list back, so a Hero bound to several kits keeps them all. A backend that fills only the
+    // first id still round-trips as a one-kit list.
+    const ids = Array.isArray(configuration.skillKitIds) ? (configuration.skillKitIds as string[]).filter((id) => id !== "") : []
+    const first = typeof configuration.skillKitId === "string" && configuration.skillKitId !== "" ? [configuration.skillKitId] : []
+    configuration.skillKitIds = ids.length > 0 ? ids : first
+    configuration.skillKitIdsOmitted = false
     body.configuration = configuration
   }
   return body
@@ -79,31 +86,37 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
       .option("--sort-order <n>", "New sort order, a whole number.")
       .option("--cli <equipment-id>", "New AgentCLI equipment id. The executor type follows it.")
       .option("--model <equipment-id>", "New model equipment id.")
-      .option("--skill-kit <name-or-id>", "Bind the Hero to a custom Skill Kit (name or id), or pass default for the Global Skill Kit.")
+      .option(
+        "--skill-kit <name-or-id>",
+        "Bind the Hero to a custom Skill Kit (name or id), or pass default for the Global Skill Kit. Repeat it to bind up to 10 kits in order; the list replaces the current binding.",
+        collectRepeatable,
+        [],
+      )
       .option("--clear-skill-kit", "Clear the Hero's custom Skill Kit binding so it uses the Global Skill Kit."),
   ).action(async function heroUpdateAction(this: Command, options: HeroUpdateOptions) {
     // Every check that needs no backend call runs first, so a bad invocation changes nothing and reads nothing.
     if (options.enable === true && options.disable === true) {
       throw new CliUsageError("Pass --enable or --disable, not both.")
     }
-    if (options.skillKit !== undefined && options.clearSkillKit === true) {
+    const skillKitRefs = options.skillKit ?? []
+    if (skillKitRefs.length > 0 && options.clearSkillKit === true) {
       throw new CliUsageError("Pass --skill-kit or --clear-skill-kit, not both.")
     }
-    if (options.skillKit !== undefined) {
-      requireSkillKitReference(options.skillKit, "--skill-kit")
+    for (const reference of skillKitRefs) {
+      requireSkillKitReference(reference, "--skill-kit")
     }
     if (options.name !== undefined && options.name.trim() === "") {
       throw new CliUsageError("--name needs a nonblank name.")
     }
     const sortOrder = parseWholeNumber(options.sortOrder, "--sort-order")
     const enabled = options.enable === true ? true : options.disable === true ? false : undefined
-    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model, options.skillKit, options.clearSkillKit].some((value) => value !== undefined)
+    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model, skillKitRefs.length > 0 ? skillKitRefs : undefined, options.clearSkillKit].some((value) => value !== undefined)
     if (!requested) {
       throw new CliUsageError("hero update needs at least one change: --name, --description, --enable, --disable, --sort-order, --cli, --model, --skill-kit or --clear-skill-kit.")
     }
 
     const context = createCommandContext(this, dependencies)
-    const resolvedKit = options.skillKit !== undefined ? await resolveSkillKit(context.api, options.skillKit, "--skill-kit") : undefined
+    const resolvedKitIds = skillKitRefs.length > 0 ? await resolveHeroSkillKitIds(context.api, skillKitRefs, "--skill-kit") : undefined
     const current = await loadHero(context.api, options.hero)
     const body = heroUpdateBodyFrom(current)
 
@@ -126,12 +139,14 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
     if (options.model !== undefined) {
       body.modelEquipmentId = options.model.trim()
     }
-    if (options.clearSkillKit === true) {
-      body.configuration = { ...(body.configuration ?? { builtInSkillsOmitted: true }), skillKitId: "" }
-    } else if (resolvedKit !== undefined) {
+    const newKitIds = options.clearSkillKit === true ? [] : resolvedKitIds
+    if (newKitIds !== undefined) {
+      // `skillKitId` is the compatibility field (the first kit, or empty to clear); the list is authoritative.
       body.configuration = {
         ...(body.configuration ?? { builtInSkillsOmitted: true }),
-        skillKitId: resolvedKit.id === GLOBAL_SKILL_KIT_ID ? "" : resolvedKit.id,
+        skillKitId: newKitIds[0] ?? "",
+        skillKitIds: newKitIds,
+        skillKitIdsOmitted: false,
       }
     }
 

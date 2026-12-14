@@ -80,7 +80,10 @@ export interface HeroDetailView {
   modelEquipmentId: string
   styleEquipmentId: string | null
   soulCatalogId: string | null
+  /** The first bound Skill Kit, kept for scripts that read one binding. */
   skillKitId: string | null
+  /** Every bound Skill Kit in order. Empty means the Global Skill Kit. */
+  skillKitIds: string[]
   skills: Array<{ slug: string; state: string }>
 }
 
@@ -88,6 +91,9 @@ export function toHeroDetailView(hero: HeroRecordDto): HeroDetailView {
   const skills = Object.entries(hero.configuration?.builtInSkills ?? {})
     .map(([slug, state]) => ({ slug, state: String(state) }))
     .sort((left, right) => left.slug.localeCompare(right.slug))
+
+  const listed = (hero.configuration?.skillKitIds ?? []).filter((id) => id !== "")
+  const skillKitIds = listed.length > 0 ? listed : hero.configuration?.skillKitId ? [hero.configuration.skillKitId] : []
 
   return {
     heroId: hero.id ?? "",
@@ -102,7 +108,8 @@ export function toHeroDetailView(hero: HeroRecordDto): HeroDetailView {
     modelEquipmentId: hero.modelEquipmentId,
     styleEquipmentId: hero.styleEquipmentId ?? null,
     soulCatalogId: hero.soulCatalogId ?? null,
-    skillKitId: hero.configuration?.skillKitId || null,
+    skillKitId: skillKitIds[0] ?? null,
+    skillKitIds,
     skills,
   }
 }
@@ -121,7 +128,7 @@ export function formatHeroDetailHuman(view: HeroDetailView): string {
     `  Model:      ${view.modelEquipmentId}`,
     `  Style:      ${view.styleEquipmentId ?? "-"}`,
     `  Soul:       ${view.soulCatalogId ?? "-"}`,
-    `  Skill kit:  ${view.skillKitId ?? "-"}`,
+    `  ${view.skillKitIds.length > 1 ? "Skill kits: " : "Skill kit:  "}${view.skillKitIds.length > 0 ? view.skillKitIds.join(", ") : "-"}`,
     `  Description: ${view.description ?? "-"}`,
   ]
 

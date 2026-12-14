@@ -46,3 +46,32 @@ export async function resolveSkillKit(api: HagiApi, value: string, flag = "--kit
 
   return byName[0]
 }
+
+/** The most Skill Kits one Hero can be bound to. */
+export const MAX_HERO_SKILL_KITS = 10
+
+/**
+ * Resolves the ordered `--skill-kit` values of a Hero (each a name or id, or `default`) into the ids to bind. `default`
+ * alone means the Global Skill Kit and gives an empty list; mixing it with other kits is refused. Repeats of the same kit
+ * keep their first position.
+ */
+export async function resolveHeroSkillKitIds(api: HagiApi, values: string[], flag = "--skill-kit"): Promise<string[]> {
+  const kits: SkillKitDto[] = []
+  for (const value of values) {
+    kits.push(await resolveSkillKit(api, value, flag))
+  }
+
+  const ids = [...new Set(kits.map((kit) => kit.id))]
+  const hasGlobal = ids.some((id) => id.toLowerCase() === GLOBAL_SKILL_KIT_ID)
+  if (hasGlobal && ids.length > 1) {
+    throw new CliUsageError(`${flag} default is the Global Skill Kit and cannot be combined with other Skill Kits.`)
+  }
+  if (hasGlobal) {
+    return []
+  }
+  if (ids.length > MAX_HERO_SKILL_KITS) {
+    throw new CliUsageError(`A Hero can be bound to at most ${MAX_HERO_SKILL_KITS} Skill Kits; ${flag} named ${ids.length}.`)
+  }
+
+  return ids
+}
