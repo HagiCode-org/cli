@@ -155,12 +155,12 @@ $ echo $?
 hagi
 |-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
-|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|openspec | switch-agent
+|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
-|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | cession-id | convert-prompt
-|-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
+|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id | convert-prompt
+|-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
 |-- skills    local list | enable | disable | detail
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
@@ -847,7 +847,7 @@ Low quota is a successful reading: `ready` and `low` both exit `0`. Exit `34` me
 
 ## Hero Commands
 
-`hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`, and bind a Skill Kit with `--skill-kit <name-or-id>` (or `--clear-skill-kit` on `update`). `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
+`hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`, and bind Skill Kits with `--skill-kit <name-or-id>` (repeat it to bind up to 10 kits in order; on `update` the list replaces the current binding; `default` alone means the Global Skill Kit; `--clear-skill-kit` on `update` unbinds). `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
 
 ```bash
 hagi hero list --all --json
@@ -1038,6 +1038,15 @@ The CLI resolves runtime settings centrally before every command. Explicit flags
 The CLI talks to the backend over gRPC-Web only. It appends `/grpc` to the base URL (for example `http://127.0.0.1:35167/grpc`) and calls the `hagicode.*.v1` services; no REST route is used. gRPC-Web runs over HTTP/1.1, so it works against the plain-HTTP local backend and through reverse proxies. The bearer token, `Accept-Language` and the `X-Hagi-Client` marker travel as request headers. The backend therefore has to expose its `/grpc` endpoints.
 
 gRPC status codes keep the exit codes below: `InvalidArgument` is `20`, `Unauthenticated` `21`, `PermissionDenied` `23`, `NotFound` `24`, `FailedPrecondition`, `AlreadyExists` and `Aborted` `29`, other client-side statuses `40`, and `Internal`, `Unavailable`, `DeadlineExceeded` and the rest `50`. The status line in error output (`status=404`) shows the HTTP-equivalent number.
+
+### Backend RPCs the CLI does not call
+
+Every other backend RPC has a facade method. These two are left out on purpose:
+
+- `SoulMarketplaceService` (all four RPCs): the in-app SOUL marketplace is retired. The backend answers every call with a 410 failure (`Unimplemented`) that points to `https://soul.hagicode.com`, and its request and response messages carry no fields. To give a Hero a Soul preset, use `hero create --soul-catalog-id <id>`.
+- `SessionsService.StartLegacyHagiTaskSession`: an alias of `StartHagiTaskSession`, which `hagitask create` already calls.
+
+Revisit this list when `generate:grpc` brings in a new service.
 
 ## Exit Codes
 
