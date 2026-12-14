@@ -13,8 +13,8 @@ export type CommitInput = {
 
 export type PlannedCommit = {
   files: string[]
-  /** Every path `git add` needs: the files plus the old path of a rename. */
-  stagePaths: string[]
+  /** Every path the commit includes: the files plus the old path of a rename. */
+  commitPaths: string[]
   header: string
   description: string
 }
@@ -67,7 +67,7 @@ export function validateCommitInputs(inputs: readonly CommitInput[], changed: re
       problems.push(`${label}.files must be a non-empty array of paths.`)
     }
 
-    const stagePaths: string[] = []
+    const commitPaths: string[] = []
     for (const file of files) {
       const entry = byPath.get(file)
       if (!entry) {
@@ -79,9 +79,9 @@ export function validateCommitInputs(inputs: readonly CommitInput[], changed: re
         continue
       }
       owner.set(file, index)
-      stagePaths.push(file)
+      commitPaths.push(file)
       if (entry.origPath) {
-        stagePaths.push(entry.origPath)
+        commitPaths.push(entry.origPath)
       }
     }
 
@@ -120,7 +120,7 @@ export function validateCommitInputs(inputs: readonly CommitInput[], changed: re
       problems.push(`${label}.description must be plain sentences: no line breaks, lists, headings or code blocks.`)
     }
 
-    planned.push({ files: [...files], stagePaths, header, description })
+    planned.push({ files: [...files], commitPaths, header, description })
   })
 
   if (problems.length > 0) {

@@ -145,6 +145,46 @@ describe("hagi commit apply", () => {
     expect(git(repo, "status", "--porcelain").trim()).toBe("A  other.txt")
   })
 
+  it("commits a staged deletion together with an unstaged edit", async () => {
+    git(repo, "rm", "README.md")
+    write("src/auth/login.ts", "export const login = 2\n")
+    const { dependencies, stdout } = createDependencies()
+    const file = plan([commit({ files: ["README.md", "src/auth/login.ts"] })])
+
+    const code = await runCli(["node", "hagi", "commit", "apply", "--repository-path", repo, "--commits", file, "--json"], dependencies)
+
+    expect(code, stdout.join("")).toBe(0)
+    expect(git(repo, "show", "--name-status", "--format=", "HEAD").trim()).toBe("D\tREADME.md\nM\tsrc/auth/login.ts")
+    expect(git(repo, "status", "--porcelain")).toBe("")
+  })
+
+  it("commits a group containing only a staged deletion without staging other files", async () => {
+    git(repo, "rm", "README.md")
+    write("src/auth/login.ts", "export const login = 2\n")
+    write("other.txt", "keep staged\n")
+    git(repo, "add", "other.txt")
+    const { dependencies, stdout } = createDependencies()
+    const file = plan([commit({ files: ["README.md"] })])
+
+    const code = await runCli(["node", "hagi", "commit", "apply", "--repository-path", repo, "--commits", file, "--allow-partial", "--json"], dependencies)
+
+    expect(code, stdout.join("")).toBe(0)
+    expect(git(repo, "show", "--name-status", "--format=", "HEAD").trim()).toBe("D\tREADME.md")
+    expect(git(repo, "status", "--porcelain")).toBe("A  other.txt\n M src/auth/login.ts\n")
+  })
+
+  it("commits both paths of a staged rename", async () => {
+    git(repo, "mv", "README.md", "GUIDE.md")
+    const { dependencies, stdout } = createDependencies()
+    const file = plan([commit({ files: ["GUIDE.md"] })])
+
+    const code = await runCli(["node", "hagi", "commit", "apply", "--repository-path", repo, "--commits", file, "--json"], dependencies)
+
+    expect(code, stdout.join("")).toBe(0)
+    expect(git(repo, "show", "--name-status", "--format=", "--find-renames", "HEAD").trim()).toBe("R100\tREADME.md\tGUIDE.md")
+    expect(git(repo, "status", "--porcelain")).toBe("")
+  })
+
   it("reports Commits Incomplete and exits 30 when changed files are not in the plan", async () => {
     write("src/auth/login.ts", "export const login = 2\n")
     write("left.txt", "left\n")

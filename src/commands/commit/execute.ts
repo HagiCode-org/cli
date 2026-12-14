@@ -1,7 +1,9 @@
+import { lstat } from "node:fs/promises"
+import path from "node:path"
 import type { CommitIdentityDto } from "../../runtime/hagiApi"
 import { CliOperationFailedError } from "../../runtime/errors"
 import type { PlannedCommit } from "./validate"
-import { currentBranch, runGit } from "./git"
+import { currentBranch, mustGit, runGit } from "./git"
 
 export type BranchMode = "current" | "new-custom"
 
@@ -110,6 +112,25 @@ async function pushBranch(root: string, branch: string, pullRebase: boolean, all
     : { outcome: `skipped (push failed: ${(push.stderr || push.stdout).trim().split("\n").slice(-1)[0]})`, pushed: false }
 }
 
+async function pathsForStaging(root: string, commitPaths: readonly string[], stagedDeletions: ReadonlySet<string>): Promise<string[]> {
+  const paths: string[] = []
+  for (const file of commitPaths) {
+    if (stagedDeletions.has(file)) {
+      // A staged deletion is known to HEAD, but `git add` cannot match it unless it was recreated.
+      try {
+        await lstat(path.join(root, file))
+      } catch (error) {
+        if (error instanceof Error && "code" in error && (error.code === "ENOENT" || error.code === "ENOTDIR")) {
+          continue
+        }
+        throw error
+      }
+    }
+    paths.push(file)
+  }
+  return paths
+}
+
 /**
  * Makes the commits of an already validated plan: the branch, one commit per group with the server's identity and trailer
  * block, a read-back check, and the push. It never resets, stashes or discards anything. A failure stops the run and is
@@ -120,6 +141,8 @@ export async function executeCommits(options: ExecuteOptions, changedPaths: read
   const problems: string[] = []
   const created: CreatedCommit[] = []
   const trailers = identity.trailerBlock ? identity.trailerBlock.split("\n").filter(Boolean) : []
+  const deletedPaths = await mustGit(root, ["diff", "--cached", "--no-renames", "--diff-filter=D", "--name-only", "-z"], "read staged deletions")
+  const stagedDeletions = new Set(deletedPaths.split("\0"))
 
   if (branchMode === "new-custom") {
     const switched = await runGit(root, ["switch", "-c", branchName!])
@@ -129,13 +152,22 @@ export async function executeCommits(options: ExecuteOptions, changedPaths: read
   }
 
   for (const commit of commits) {
-    const staged = await runGit(root, ["add", "-A", "--", ...commit.stagePaths])
-    if (staged.code !== 0) {
-      problems.push(`${commit.header}: git add failed: ${staged.stderr.trim()}`)
+    let pathsToStage: string[]
+    try {
+      pathsToStage = await pathsForStaging(root, commit.commitPaths, stagedDeletions)
+    } catch (error) {
+      problems.push(`${commit.header}: could not check paths to stage: ${error instanceof Error ? error.message : String(error)}`)
       break
     }
+    if (pathsToStage.length > 0) {
+      const staged = await runGit(root, ["add", "-A", "--", ...pathsToStage])
+      if (staged.code !== 0) {
+        problems.push(`${commit.header}: git add failed: ${staged.stderr.trim()}`)
+        break
+      }
+    }
     const messages = ["-m", commit.header, "-m", commit.description, ...(identity.trailerBlock ? ["-m", identity.trailerBlock] : [])]
-    const made = await runGit(root, [...identityArgs(identity), "commit", `--author=${identity.name} <${identity.email}>`, ...messages, "--", ...commit.stagePaths])
+    const made = await runGit(root, [...identityArgs(identity), "commit", `--author=${identity.name} <${identity.email}>`, ...messages, "--", ...commit.commitPaths])
     if (made.code !== 0) {
       problems.push(`${commit.header}: git commit failed: ${(made.stderr || made.stdout).trim()}`)
       break
