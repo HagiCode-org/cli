@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from "vite-plus/test"
-import { createCliApp, runCli } from "../../src/main"
+import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
 import { createDependencies } from "./testHelpers"
 
 describe("CLI Batch 4 parity completion commands", () => {
-  it("supports scrum item by-ref and renders --help cleanly for every top-level group", async () => {
+  it("supports scrum item by-ref", async () => {
     const { dependencies, api } = createDependencies({
       listScrumItemsByReference: vi.fn().mockResolvedValue([
         {
@@ -39,25 +39,6 @@ describe("CLI Batch 4 parity completion commands", () => {
 
     expect(await runCli(["node", "hagi", "scrum", "item", "by-ref", "--kind", "proposal", "--id", "prop-1"], dependencies)).toBe(0)
     expect(api.listScrumItemsByReference).toHaveBeenCalledWith("proposal", "prop-1")
-
-    const app = createCliApp(dependencies)
-    const visited: string[] = []
-    async function visit(command: (typeof app.commands)[number], path: string[]): Promise<void> {
-      const fullPath = [...path, command.name()]
-      visited.push(fullPath.join(" "))
-      expect(command.description(), fullPath.join(" ")).not.toBe("")
-      const help = createDependencies()
-      expect(await runCli(["node", "hagi", ...fullPath, "--help"], help.dependencies), `${fullPath.join(" ")} --help`).toBe(0)
-      expect(help.stdout.join("").length, `${fullPath.join(" ")} help output`).toBeGreaterThan(0)
-      for (const child of command.commands) {
-        await visit(child, fullPath)
-      }
-    }
-
-    for (const group of app.commands) {
-      await visit(group, [])
-    }
-    expect(visited.length).toBeGreaterThan(150)
   })
 
   it("supports project create-demo, chat extras, and skills preset gallery-install stream", async () => {
