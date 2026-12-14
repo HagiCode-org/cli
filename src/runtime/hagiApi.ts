@@ -296,6 +296,7 @@ import {
   CorrectProposalNameResponseSchema,
   GetSessionChangedFilesResponseSchema,
   GetSessionFileDiffResponseSchema,
+  OpenSessionLocalPathResponseSchema,
   GetSessionOpenSpecFileResponseSchema,
   SessionWorkspaceService,
   UpdateCessionIdResponseSchema,
@@ -596,7 +597,7 @@ export type HeroRecordDto = Omit<PCode_Application_Contracts_Dto_HeroDto, "confi
   agentCliFamily?: string | null
   modelFamily?: string | null
   agentCliModelSummary?: string | null
-  configuration?: (PCode_Application_Contracts_Dto_HeroConfigurationDto & { builtInSkills?: Record<string, string> | null; skillKitId?: string | null }) | null
+  configuration?: (PCode_Application_Contracts_Dto_HeroConfigurationDto & { builtInSkills?: Record<string, string> | null; skillKitId?: string | null; skillKitIds?: string[] | null; skillKitIdsOmitted?: boolean }) | null
 }
 
 /** The body of `CreateHero` and `UpdateHero`, in the camelCase field names of the proto `CreateHeroDto` and `UpdateHeroDto`. */
@@ -1402,6 +1403,8 @@ export interface HagiApi {
   getSessionChangedFiles(sessionId: string): Promise<SessionChangedFilesDto>
   /** Reads the Git diff of one changed file in a session workspace. */
   getSessionFileDiff(sessionId: string, path: string, fullFile?: boolean): Promise<SessionFileDiffDto>
+  /** Opens a session path in the file manager or VS Code of the machine the backend runs on. */
+  openSessionLocalPath(sessionId: string, path: string, mode: string): Promise<void>
   /** Reads an OpenSpec file inside a proposal session workspace. */
   getSessionOpenSpecFile(sessionId: string, relativePath: string): Promise<OpenSpecFileResponseDto>
   /** Optimizes the proposal description and, in the same backend step, the proposal title and name. */
@@ -1977,6 +1980,9 @@ export function createGrpcHagiApi(): HagiApi {
       ),
     getSessionChangedFiles: async (sessionId) => result(GetSessionChangedFilesResponseSchema, sessionWorkspace().getSessionChangedFiles({ sessionId })),
     getSessionFileDiff: async (sessionId, path, fullFile = false) => result(GetSessionFileDiffResponseSchema, sessionWorkspace().getSessionFileDiff({ sessionId, path, fullFile })),
+    openSessionLocalPath: async (sessionId, path, mode) => {
+      await result(OpenSessionLocalPathResponseSchema, sessionWorkspace().openSessionLocalPath({ sessionId, path, mode }))
+    },
     getSessionOpenSpecFile: async (sessionId, relativePath) => result(GetSessionOpenSpecFileResponseSchema, sessionWorkspace().getSessionOpenSpecFile({ sessionId, relativePath })),
     optimizeProposal: async (sessionId, requestBody) =>
       result(OptimizeSessionProposalResponseSchema, sessionProposal().optimizeSessionProposal({ sessionId, body: dtoToProto(OptimizeProposalRequestSchema, requestBody) })),

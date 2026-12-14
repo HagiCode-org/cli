@@ -833,6 +833,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
       removedLines: 1,
       sizeBytes: 24,
     }),
+    openSessionLocalPath: vi.fn().mockResolvedValue(undefined),
     getSessionOpenSpecFile: vi.fn().mockResolvedValue({
       content: "# Proposal\n",
       isArchived: false,

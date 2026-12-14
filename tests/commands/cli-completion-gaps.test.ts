@@ -210,6 +210,26 @@ describe("shared session controls (cancel, queue, process, workspace)", () => {
     expect(await runCli(cli("proposal", "workspace", "openspec", "--session-id", "p-1", "--path", "proposal.md"), made.dependencies)).toBe(0)
     expect(made.api.getSessionOpenSpecFile).toHaveBeenCalledExactlyOnceWith("p-1", "proposal.md")
   })
+
+  it("opens a workspace path on the backend machine, defaulting to the file manager", async () => {
+    const made = createDependencies()
+
+    expect(await runCli(cli("chat", "workspace", "open", "--session-id", "c-1", "--path", "src"), made.dependencies)).toBe(0)
+    expect(made.api.openSessionLocalPath).toHaveBeenLastCalledWith("c-1", "src", "explorer")
+    expect(made.stdout.join("")).toContain("on the backend machine")
+
+    const json = createDependencies()
+    expect(await runCli(cli("hagitask", "workspace", "open", "--session-id", "h-1", "--path", "/repo/a.ts", "--mode", "VSCode", "--json"), json.dependencies)).toBe(0)
+    expect(json.api.openSessionLocalPath).toHaveBeenLastCalledWith("h-1", "/repo/a.ts", "vscode")
+    expect(JSON.parse(json.stdout.join(""))).toEqual({ opened: { sessionId: "h-1", path: "/repo/a.ts", mode: "vscode" } })
+  })
+
+  it("refuses an unknown open mode before any backend call", async () => {
+    const made = createDependencies()
+
+    expect(await runCli(cli("proposal", "workspace", "open", "--session-id", "p-1", "--path", "x", "--mode", "emacs"), made.dependencies)).toBe(2)
+    expect(made.api.openSessionLocalPath).not.toHaveBeenCalled()
+  })
 })
 
 describe("skills local detail and skills base", () => {

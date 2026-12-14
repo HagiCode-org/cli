@@ -328,6 +328,29 @@ export function registerSessionControlCommands(
       context.io.stdout(diff.diff ? `${header}\n${diff.diff}\n` : `${header}\n`)
     })
 
+  addJsonOption(
+    workspace.command("open").description("Open a workspace path in the file manager or VS Code of the machine the backend runs on (not this machine)."),
+  )
+    .requiredOption("--session-id <id>", "Session id.")
+    .requiredOption("--path <path>", "Absolute path, or a path relative to the session workspace. The path must exist on the backend machine.")
+    .option("--mode <mode>", "How to open it: explorer (file manager, the default) or vscode.", "explorer")
+    .action(async function workspaceOpenAction(this: Command, raw: { sessionId: string; path: string; mode: string }) {
+      const sessionId = requireOptionValue(raw.sessionId, "--session-id")
+      const filePath = requireOptionValue(raw.path, "--path")
+      const mode = raw.mode.trim().toLowerCase()
+      if (mode !== "explorer" && mode !== "vscode") {
+        throw new CliUsageError("--mode must be explorer or vscode.")
+      }
+      const context = createCommandContext(this, dependencies)
+      await context.api.openSessionLocalPath(sessionId, filePath, mode)
+
+      if (context.outputJson) {
+        context.io.stdout(formatJson({ opened: { sessionId, path: filePath, mode } }))
+      } else {
+        context.io.stdout(`Opened ${filePath} with ${mode} on the backend machine.\n`)
+      }
+    })
+
   if (options.includeOpenSpec) {
     addJsonOption(workspace.command("openspec").description("Read an OpenSpec file inside a proposal session workspace."))
       .requiredOption("--session-id <id>", "Proposal session id.")
