@@ -509,7 +509,7 @@ export const SessionWorkspaceService: GenService<{
     output: typeof CorrectProposalNameResponseSchema;
   },
   /**
-   * Opens a validated session path in the host file manager (explorer) or desktop VS Code (vscode).
+   * Opens a validated session path in the host file manager (explorer), desktop VS Code (vscode) or desktop Zed (zed).
    *
    * @generated from rpc hagicode.session.v1.SessionWorkspaceService.OpenSessionLocalPath
    */
