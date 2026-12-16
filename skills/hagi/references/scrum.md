@@ -1,6 +1,6 @@
 # Scrum
 
-`hagi scrum` is the personal Scrum: a backlog of items grouped by initiatives and planned into sprints, with an event feed that records who made each change, a human or an agent. Every command goes through the backend over gRPC, and every write is recorded. Agents and people have the same rights: an agent may create an initiative, create or change an item, change its status, start and close a sprint, close and archive. Nothing is hidden from either side.
+`hagi scrum` is the personal backlog: items grouped by milestones, with an optional due date on an item and an optional target date on a milestone, and an event feed that records who made each change, a human or an agent. There are no sprints: time is carried by dates. Every command goes through the backend over gRPC, and every write is recorded. Agents and people have the same rights: an agent may create a milestone, create or change an item, set its due date, change its status, close and archive. Nothing is hidden from either side.
 
 Every command is `hagi scrum <family> <verb>`. Use the built-in `hagi` (`HAGI_CLI_PATH`; its directory is first on `PATH` in a HagiCode session).
 
@@ -8,9 +8,9 @@ Every command is `hagi scrum <family> <verb>`. Use the built-in `hagi` (`HAGI_CL
 
 Use it when:
 
-- the user asks what to work on next, what is in progress, what is blocked, or what a sprint contains
+- the user asks what to work on next, what is in progress, what is blocked, what is overdue or due soon, or what a milestone contains
 - the work will take more than one session and someone needs a record of its status between the proposal and its end
-- the user asks to plan, track, prioritise or hand over work (`item assign`, `sprint start`)
+- the user asks to plan, track, prioritise or hand over work (`item assign`, `--due`, `milestone create --target-date`)
 - a bug or a follow-up is found and should be tracked, but will not be fixed in this session
 
 Do not use it for a question that a proposal or a session already answers. Scrum does not start work on its own. The one exception is `item hand-to-agent`, which creates a proposal or session only when you run it.
@@ -33,11 +33,11 @@ Three things look alike; each has one job.
 
 ## Do not create items for trivial work
 
-Do not create an item for a small change you will finish in the same turn, a typo, a one-line fix, or a step inside a proposal's task list. An item that is never looked at is noise in the backlog and in the feed. Create one when the work spans sessions, needs an owner, must be tracked against a sprint, or the user asks for it.
+Do not create an item for a small change you will finish in the same turn, a typo, a one-line fix, or a step inside a proposal's task list. An item that is never looked at is noise in the backlog and in the feed. Create one when the work spans sessions, needs an owner, must be tracked against a date or a milestone, or the user asks for it.
 
 ## Agent standard moves
 
-1. **Before starting, read the brief:** `hagi scrum brief`. It shows this sprint, the items you hold, suggested next items and what needs a look. It only reads. It needs your session ID: see [Who is calling](#who-is-calling).
+1. **Before starting, read the brief:** `hagi scrum brief`. It shows the active milestones with their progress, the items you hold, suggested next items, what is due soon or overdue and what needs a look. It only reads. It needs your session ID: see [Who is calling](#who-is-calling).
 2. **Find or create the item.** `hagi scrum backlog --owner none` lists unowned items. Create one with `hagi scrum item create --type task --title "..." --description "..."` only when it is worth tracking.
 3. **Claim it:** `hagi scrum item claim <item-id>`. The item becomes yours and goes in progress. If someone else holds it, the claim is refused and exits `30`; the message names the holder. A closed item cannot be claimed: reopen it first (see move 7 for an archived one). Do not take it over with `item assign` unless the user asks you to. Use `item assign` for a deliberate handover.
 4. **Link the work:** `hagi scrum item link <item-id> --kind proposal --id <proposal-id>` (or `session`) so the feed shows where the work happens.
@@ -68,32 +68,34 @@ Each write records an actor: a human, or an agent with its name and its session.
 
 | Command | Use |
 | --- | --- |
-| `hagi scrum brief` | The brief for the caller (read-only): this sprint, the items you hold, suggested next items and what needs a look. A blocked item shows its reason as `blocked longest: <reason>` when the block recorded one. The last line reads `To triage: N` only when N bugs are waiting in draft. Options: `--actor`, `--session`, `--agent`, `--json`. |
-| `hagi scrum backlog` | List items. Options: `--initiative <id>`, `--status <status>`, `--owner <owner>`, `--archive active\|archived\|all`, `--json`. Archived items are hidden unless `--archive` says otherwise. |
-| `hagi scrum item show <item-id>` | One item with its links, sprint history and whether it is lost. Option: `--json`. |
-| `hagi scrum sprint show [sprint-id]` | A sprint with its counts and items. Without an ID: the active sprint, or else the planning one. Takes an ID only. Option: `--json`. |
-| `hagi scrum feed` | The event stream, newest first. Options: `--who all\|agent\|me`, `--target-kind initiative\|item\|sprint`, `--target-id <id>`, `--limit <n>`, `--json`. |
+| `hagi scrum brief` | The brief for the caller (read-only): the active milestones with progress and days left, the items you hold, suggested next items, the items that are due soon or overdue and what needs a look. A blocked item shows its reason as `blocked longest: <reason>` when the block recorded one. The last line reads `To triage: N` only when N bugs are waiting in draft. Options: `--actor`, `--session`, `--agent`, `--json`. |
+| `hagi scrum backlog` | List items. Options: `--milestone <id>`, `--status <status>`, `--owner <owner>`, `--archive active\|archived\|all`, `--due-from <yyyy-MM-dd>`, `--due-to <yyyy-MM-dd>`, `--overdue` (open items whose due date has passed), `--json`. Items without a due date are left out when a due filter is given. Archived items are hidden unless `--archive` says otherwise. |
+| `hagi scrum item show <item-id>` | One item with its links, its milestone, its due date and whether it is lost. Option: `--json`. |
+| `hagi scrum milestone list` | List milestones with status, priority, target date, progress (`done/total`) and days left. Archived ones are hidden unless `--archived` is given. Option: `--json`. |
+| `hagi scrum feed` | The event stream, newest first. Options: `--who all\|agent\|me`, `--target-kind milestone\|item`, `--target-id <id>`, `--limit <n>`, `--json`. |
 | `hagi scrum check` | Check the Scrum files (format, IDs, references, events). It reports only and changes nothing. A failing check exits non-zero. |
 
 Statuses for `backlog --status` and `item set-status`: `draft`, `ready`, `todo`, `in-progress`, `in-review`, `blocked`, `closed`. Owners for `backlog --owner`: `none`, `human:<id>` or `agent:<id>`.
 
-### Initiatives
+### Milestones
+
+A milestone is a goal that items belong to. Give it a target date to make it a deadline: the brief and `milestone list` then show days left, or `overdue`.
 
 | Command | Use |
 | --- | --- |
-| `hagi scrum initiative create --title <text> --priority p0\|p1\|p2\|p3` | Create a goal that items can belong to. Options: `--goal`, `--scope`, `--acceptance`. |
-| `hagi scrum initiative update <initiative-id>` | Change the title, goal, scope (`--scope`), acceptance or priority (`--priority p0\|p1\|p2\|p3`). A field you leave out is kept; an empty `--goal`, `--scope` or `--acceptance` clears it. Options: `--title`, `--goal`, `--scope`, `--acceptance`, `--priority`, `--revision`, `--reason`. |
-| `hagi scrum initiative set-status <initiative-id> --status planned\|active\|done\|dropped` | Change an initiative's status. |
-| `hagi scrum initiative archive <initiative-id>` / `unarchive <initiative-id>` | Archive a finished initiative, or bring it back. |
+| `hagi scrum milestone create --title <text> --priority p0\|p1\|p2\|p3` | Create a milestone. Options: `--goal`, `--scope`, `--acceptance`, `--target-date <yyyy-MM-dd>`. |
+| `hagi scrum milestone update <milestone-id>` | Change the title, goal, scope, acceptance, priority or target date. A field you leave out is kept; an empty `--goal`, `--scope` or `--acceptance` clears it; `--clear-target-date` removes the date. Options: `--title`, `--goal`, `--scope`, `--acceptance`, `--priority`, `--target-date`, `--clear-target-date`, `--revision`, `--reason`. |
+| `hagi scrum milestone set-status <milestone-id> --status planned\|active\|done\|dropped` | Change a milestone's status. |
+| `hagi scrum milestone archive <milestone-id>` / `unarchive <milestone-id>` | Archive a finished milestone, or bring it back. |
 
-There is no command that lists initiatives. To find an initiative's ID, read `hagi scrum backlog --json`: an item's `initiativeId` field is the initiative it belongs to. Use that ID with `--initiative`.
+Use `milestone list` to find a milestone's ID, then pass it to `--milestone`.
 
 ### Items
 
 | Command | Use |
 | --- | --- |
-| `hagi scrum item create --type story\|bug\|task --title <text>` | Create an item. A bug starts as `draft`; other types start as `todo`. Options include `--description`, `--initiative`, `--status`, `--repo` (repeat), `--acceptance` (repeat), `--severity critical\|major\|minor\|trivial`, `--source human\|agent\|review-finding\|test-failure`, `--source-reference`, `--found-in-kind item\|session` with `--found-in-id`. |
-| `hagi scrum item update <item-id>` | Change the title, description, acceptance criteria (`--acceptance` replaces the list), repositories (`--repo` replaces the list), severity or initiative (`--initiative <initiative-id>` moves it in; `--initiative none` takes it out). Clear with `--clear-acceptance`, `--clear-repos`, `--clear-severity`. |
+| `hagi scrum item create --type story\|bug\|task --title <text>` | Create an item. A bug starts as `draft`; other types start as `todo`. Options include `--description`, `--milestone`, `--due <yyyy-MM-dd>`, `--status`, `--repo` (repeat), `--acceptance` (repeat), `--severity critical\|major\|minor\|trivial`, `--source human\|agent\|review-finding\|test-failure`, `--source-reference`, `--found-in-kind item\|session` with `--found-in-id`. |
+| `hagi scrum item update <item-id>` | Change the title, description, acceptance criteria (`--acceptance` replaces the list), repositories (`--repo` replaces the list), severity, milestone (`--milestone <milestone-id>` moves it in; `--milestone none` takes it out) or due date (`--due <yyyy-MM-dd>`; `--clear-due` removes it). Clear with `--clear-acceptance`, `--clear-repos`, `--clear-severity`. |
 | `hagi scrum item rank <item-id> --top` or `--before <item-id>` | Move an item in the backlog order. Repeated moves make the rank key longer. There is no length limit on a rank key, and this is accepted: do not rebalance or rewrite ranks to shorten them. |
 | `hagi scrum item set-status <item-id> --status <status>` | Set a status. To close, use `item close`. Prints the holder note when another party holds the item (see move 5). |
 | `hagi scrum item claim <item-id>` | Take an unowned or lost item. A closed item cannot be claimed: reopen it first. Refused, exit `30`, if someone else holds it. |
@@ -103,29 +105,17 @@ There is no command that lists initiatives. To find an initiative's ID, read `ha
 | `hagi scrum item archive <item-id>` / `unarchive <item-id>` | Archive a closed item, or bring it back. |
 | `hagi scrum item link <item-id> --kind <kind> --id <id>` / `unlink` | Record, or remove the record of, a relation to a `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
 | `hagi scrum item by-ref --kind <kind> --id <id>` | Find Scrum items linked to or responsible through a referenced `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
-| `hagi scrum item adopt <proposal-id>` | Make a proposal that Scrum does not know yet into a task item linked to it. Option: `--initiative`. |
+| `hagi scrum item adopt <proposal-id>` | Make a proposal that Scrum does not know yet into a task item linked to it. Option: `--milestone`. |
 | `hagi scrum item hand-to-agent <item-id> --target proposal\|session --project <project-id>` | Create a proposal or a session for an agent to work on the item, and make that agent responsible. Optional convenience. |
 
-Writes to an existing object also take `--revision <n>` (`item claim` does not): the revision you read with `item show` or `sprint show`. Without it the CLI reads the current revision just before writing. A write refused because the object changed exits `30`; read it again and retry.
+Writes to an existing object also take `--revision <n>` (`item claim` does not): the revision you read with `item show` or `milestone list`. Without it the CLI reads the current revision just before writing. A write refused because the object changed exits `30`; read it again and retry.
 
 ### Settings
 
 | Command | Use |
 | --- | --- |
-| `hagi scrum settings show` | The sprint length, the default definition of done and the revision. Option: `--json`. |
-| `hagi scrum settings update` | Change the sprint length (`--sprint-length-days <n>`, 1 to 365) or the default definition of done (`--definition-of-done <text>`; an empty string clears it). The first update creates the settings file. Options also take `--revision`, `--reason`, `--json`. |
-
-### Sprints
-
-| Command | Use |
-| --- | --- |
-| `hagi scrum sprint plan` | Create a planning sprint. The backend numbers it. Only one planning sprint may exist. Options: `--goal`, `--start yyyy-MM-dd`, `--end yyyy-MM-dd`. |
-| `hagi scrum sprint update <sprint-id>` | Change the goal, dates or WIP limit (`--wip-limit <n>`, `--clear-wip-limit`). |
-| `hagi scrum sprint add <sprint-id> <item-id>` / `remove <sprint-id> <item-id>` | Add an item to a planning or active sprint, or take it out. Items added to an active sprint are marked off-plan. `remove` takes an item out of a sprint; it goes back to the backlog and is not deleted. |
-| `hagi scrum sprint start <sprint-id>` | Start a planning sprint. The items in it become the commitment. Only one active sprint may exist. Options: `--goal`, `--start`, `--end`. |
-| `hagi scrum sprint close <sprint-id>` | Close an active sprint and write its report. Unfinished items carry over. |
-| `hagi scrum sprint report <sprint>` | Print the report of a closed sprint. Takes the sprint ID or its number (for example `3`). A sprint that is not closed, or a closed one with no report, fails with exit `24` and says why. Option: `--json` (the sprint and `reportMarkdown`). |
-| `hagi scrum sprint archive <sprint-id>` / `unarchive <sprint-id>` | Archive a closed sprint, or bring it back. |
+| `hagi scrum settings show` | The due-soon window, the default definition of done and the revision. Option: `--json`. |
+| `hagi scrum settings update` | Change the due-soon window (`--due-soon-days <n>`, 1 to 365: an open item is due soon when it is due within that many days) or the default definition of done (`--definition-of-done <text>`; an empty string clears it). The first update creates the settings file. Options also take `--revision`, `--reason`, `--json`. |
 
 ## Exit codes
 
@@ -134,7 +124,7 @@ Writes to an existing object also take `--revision <n>` (`item claim` does not):
 | `0` | Success. |
 | `2` | Usage error (a missing or invalid option, such as an unknown `--outcome` for `item close`). No request was sent. |
 | `20` | The backend refused the input as invalid, and nothing changed: a close outcome that does not fit the item's type (a bug closed with `done`), `set-status --status closed` (use `item close`), or a `link` to an ID that does not exist. |
-| `24` | The item, initiative or sprint does not exist. |
+| `24` | The item or milestone does not exist. |
 | `29` | The item is archived, so the write is refused. Unarchive it first with `item unarchive`. |
 | `30` | A write was refused and nothing changed: a claim held by someone else, a claim on a closed item (reopen it first), a stale revision, a missing revision, or a check that found problems. The message says why. |
 | `60` | Transport failure: the backend could not be reached. |
@@ -143,7 +133,7 @@ Other backend errors use the exit codes in [`cli-usage.md`](cli-usage.md#exit-co
 
 ## No delete command
 
-Scrum has no delete verb for items, initiatives or sprints anywhere in its command tree. To take a thing out of the way, close it (items), archive it (items, initiatives and sprints) or take it out of a sprint (`sprint remove`). Do not look for a delete verb, and do not delete Scrum files by hand.
+Scrum has no delete verb for items or milestones anywhere in its command tree. To take a thing out of the way, close it (items), archive it (items and milestones) or take it out of its milestone (`item update --milestone none`). Do not look for a delete verb, and do not delete Scrum files by hand.
 
 ## If `hagi scrum` says `unknown command`
 
