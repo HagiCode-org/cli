@@ -7,7 +7,7 @@ import { createDependencies } from "../commands/testHelpers"
 const root = path.resolve(__dirname, "../..")
 const read = (relative: string) => readFileSync(path.join(root, relative), "utf8")
 
-const reference = read("skills/hagi/references/scrum.md")
+const reference = read("skills/hagi/references/backlog.md")
 const skill = read("skills/hagi/SKILL.md")
 const readme = read("README.md")
 const cliUsage = read("skills/hagi/references/cli-usage.md")
@@ -19,16 +19,16 @@ function section(markdown: string, heading: string): string {
   return markdown.slice(start, next < 0 ? undefined : next)
 }
 
-/** Every text that documents the Scrum commands: the whole reference, the whole skill and the README section. */
-const scrumDocs: Array<[string, string]> = [
-  ["skills/hagi/references/scrum.md", reference],
+/** Every text that documents the Backlog commands: the whole reference, the whole skill and the README section. */
+const backlogDocs: Array<[string, string]> = [
+  ["skills/hagi/references/backlog.md", reference],
   ["skills/hagi/SKILL.md", skill],
-  ["README.md", section(readme, "## Scrum Commands")],
+  ["README.md", section(readme, "## Backlog Commands")],
 ]
 
 async function help(...args: string[]): Promise<string> {
   const { dependencies, stdout } = createDependencies()
-  expect(await runCli(["node", "hagi", "scrum", ...args, "--help"], dependencies)).toBe(0)
+  expect(await runCli(["node", "hagi", "backlog", ...args, "--help"], dependencies)).toBe(0)
   return stdout.join("")
 }
 
@@ -53,7 +53,7 @@ function subcommands(helpText: string): string[] {
   return names
 }
 
-// The real command tree, read from `hagi scrum --help` and every nested --help. Keyed by the words of the path.
+// The real command tree, read from `hagi backlog --help` and every nested --help. Keyed by the words of the path.
 const helpByPath = new Map<string, string>()
 
 async function load(words: string[]): Promise<void> {
@@ -90,11 +90,11 @@ const slug = (heading: string) =>
     .trim()
     .replace(/\s+/g, "-")
 
-describe("scrum docs match the CLI help", () => {
+describe("backlog docs match the CLI help", () => {
   it("load the command tree from the real help", async () => {
     await load([])
     const top = subcommands(helpByPath.get("")!)
-    expect(top).toEqual(["brief", "backlog", "milestone", "item", "settings", "feed", "check"])
+    expect(top).toEqual(["brief", "list", "milestone", "item", "settings", "feed", "check"])
     expect(subcommands(helpByPath.get("item")!)).toEqual(
       expect.arrayContaining(["show", "create", "update", "rank", "set-status", "assign", "claim", "close", "reopen", "archive", "unarchive", "link", "unlink", "adopt", "hand-to-agent"]),
     )
@@ -102,14 +102,14 @@ describe("scrum docs match the CLI help", () => {
   })
 
   it("names only commands that exist, and only options that the named command has", () => {
-    for (const [file, text] of scrumDocs) {
-      // Each `hagi scrum ...` mention: its words must walk the real tree, and the options up to the next mention must belong to it.
-      const mentions = [...text.matchAll(/hagi scrum((?:[ \t]+[a-z][a-z-]*)*)/g)]
+    for (const [file, text] of backlogDocs) {
+      // Each `hagi backlog ...` mention: its words must walk the real tree, and the options up to the next mention must belong to it.
+      const mentions = [...text.matchAll(/hagi backlog((?:[ \t]+[a-z][a-z-]*)*)/g)]
       for (let index = 0; index < mentions.length; index += 1) {
         const mention = mentions[index]
         const words = mention[1].trim().split(/\s+/).filter(Boolean)
         const resolved = resolve(words)
-        expect(resolved.ok, `${file}: \`hagi scrum ${words.join(" ")}\` is not a command`).toBe(true)
+        expect(resolved.ok, `${file}: \`hagi backlog ${words.join(" ")}\` is not a command`).toBe(true)
 
         // The options of a mention are the ones on its own line (a table row or a code line), up to the next mention.
         const from = mention.index! + mention[0].length
@@ -118,7 +118,7 @@ describe("scrum docs match the CLI help", () => {
         const to = Math.min(lineEnd < 0 ? text.length : lineEnd, nextMention)
         const own = helpByPath.get(resolved.path.join(" "))!
         for (const option of new Set(optionsIn(text.slice(from, to)))) {
-          expect(own, `${file}: \`hagi scrum ${resolved.path.join(" ")}\` ${option}`).toContain(option)
+          expect(own, `${file}: \`hagi backlog ${resolved.path.join(" ")}\` ${option}`).toContain(option)
         }
       }
     }
@@ -127,18 +127,18 @@ describe("scrum docs match the CLI help", () => {
   it("has no delete command anywhere in the tree or in the docs", () => {
     const names = [...helpByPath.keys()].flatMap((key) => key.split(" "))
     expect(names).not.toContain("delete")
-    for (const [file, text] of scrumDocs) {
-      expect(text, file).not.toMatch(/hagi scrum delete\b/)
+    for (const [file, text] of backlogDocs) {
+      expect(text, file).not.toMatch(/hagi backlog delete\b/)
     }
   })
 
-  it("covers when to use Scrum, the standard agent moves, the item, proposal and Saga split, and trivial work", () => {
-    for (const heading of ["## When to use Scrum", "## Items, proposals and Sagas", "## Do not create items for trivial work", "## Agent standard moves", "## Commands", "## No delete command"]) {
+  it("covers when to use Backlog, the standard agent moves, the item, proposal and Saga split, and trivial work", () => {
+    for (const heading of ["## When to use Backlog", "## Items, proposals and Sagas", "## Do not create items for trivial work", "## Agent standard moves", "## Commands", "## No delete command"]) {
       expect(reference, heading).toContain(`\n${heading}\n`)
     }
 
     const moves = section(reference, "## Agent standard moves")
-    for (const step of ["scrum brief", "item claim", "set-status", "--outcome", "--note", "item archive"]) {
+    for (const step of ["backlog brief", "item claim", "set-status", "--outcome", "--note", "item archive"]) {
       expect(moves, step).toContain(step)
     }
     expect(reference).toMatch(/Do not create an item for a small change/)
@@ -147,9 +147,9 @@ describe("scrum docs match the CLI help", () => {
   })
 
   it("tells the agent what to do on `unknown command`", () => {
-    expect(reference).toContain("scrum brief")
+    expect(reference).toContain("backlog brief")
     expect(reference).toContain("unknown command")
-    expect(reference).toContain('"$HAGI_CLI_PATH" scrum brief')
+    expect(reference).toContain('"$HAGI_CLI_PATH" backlog brief')
     expect(reference).not.toContain("npx @hagicode/cli")
   })
 
@@ -171,29 +171,29 @@ describe("scrum docs match the CLI help", () => {
   })
 })
 
-describe("scrum skill and README wiring", () => {
-  it("mentions Scrum in the first six lines of SKILL.md, and its description has Scrum, Backlog and Milestone", () => {
+describe("backlog skill and README wiring", () => {
+  it("mentions Backlog in the first six lines of SKILL.md, and its description has Backlog and Milestone", () => {
     const head = skill.split("\n").slice(0, 6).join("\n")
-    expect(head).toMatch(/scrum/i)
+    expect(head).toMatch(/backlog/i)
 
     const description = skill.match(/^description: (.*)$/m)?.[1] ?? ""
-    for (const word of ["Scrum", "Backlog", "Milestone"]) {
+    for (const word of ["Backlog", "Milestone"]) {
       expect(description, word).toContain(word)
     }
   })
 
   it("links the reference from SKILL.md (scope, command families, workflow list and references)", () => {
-    expect(skill).toContain("references/scrum.md")
-    expect(skill).toMatch(/- `scrum`/)
-    expect(section(skill, "## Choose the workflow")).toContain("references/scrum.md")
-    expect(section(skill, "## References")).toContain("references/scrum.md")
+    expect(skill).toContain("references/backlog.md")
+    expect(skill).toMatch(/- `backlog`/)
+    expect(section(skill, "## Choose the workflow")).toContain("references/backlog.md")
+    expect(section(skill, "## References")).toContain("references/backlog.md")
   })
 
   it("has a README section that names the command family and links the reference", () => {
-    const scrumSection = section(readme, "## Scrum Commands")
-    expect(readme).toContain("hagi scrum")
-    expect(scrumSection).toContain("hagi scrum brief")
-    expect(scrumSection).toContain("skills/hagi/references/scrum.md")
-    expect(readme).toMatch(/\|-- scrum\s/)
+    const backlogSection = section(readme, "## Backlog Commands")
+    expect(readme).toContain("hagi backlog")
+    expect(backlogSection).toContain("hagi backlog brief")
+    expect(backlogSection).toContain("skills/hagi/references/backlog.md")
+    expect(readme).toMatch(/\|-- backlog\s/)
   })
 })
