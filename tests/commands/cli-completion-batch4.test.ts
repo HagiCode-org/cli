@@ -4,9 +4,9 @@ import { EXIT_CODES } from "../../src/runtime/errors"
 import { createDependencies } from "./testHelpers"
 
 describe("CLI Batch 4 parity completion commands", () => {
-  it("supports scrum item by-ref", async () => {
+  it("supports backlog item by-ref", async () => {
     const { dependencies, api } = createDependencies({
-      listScrumItemsByReference: vi.fn().mockResolvedValue([
+      listBacklogItemsByReference: vi.fn().mockResolvedValue([
         {
           role: "responsible",
           item: {
@@ -37,8 +37,8 @@ describe("CLI Batch 4 parity completion commands", () => {
       ]),
     })
 
-    expect(await runCli(["node", "hagi", "scrum", "item", "by-ref", "--kind", "proposal", "--id", "prop-1"], dependencies)).toBe(0)
-    expect(api.listScrumItemsByReference).toHaveBeenCalledWith("proposal", "prop-1")
+    expect(await runCli(["node", "hagi", "backlog", "item", "by-ref", "--kind", "proposal", "--id", "prop-1"], dependencies)).toBe(0)
+    expect(api.listBacklogItemsByReference).toHaveBeenCalledWith("proposal", "prop-1")
   })
 
   it("supports project create-demo, chat extras, and skills preset gallery-install stream", async () => {

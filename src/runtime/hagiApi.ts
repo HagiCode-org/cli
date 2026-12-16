@@ -459,68 +459,68 @@ import {
   VersionInfoService,
   VersionService,
 } from "../generated/grpc/hagicode/platform/v1/version_pb"
-import { ScrumService } from "../generated/grpc/hagicode/project/v1/scrum_pb"
+import { BacklogService } from "../generated/grpc/hagicode/project/v1/backlog_pb"
 import {
-  mapScrumBrief,
-  mapScrumCheckReport,
-  mapScrumClaim,
-  mapScrumEvent,
-  mapScrumHandToAgentWrite,
-  mapScrumItem,
-  mapScrumItemDetail,
-  mapScrumItemWrite,
-  mapScrumMilestone,
-  mapScrumMilestoneWrite,
-  mapScrumReferenceMatch,
-  mapScrumSettings,
-  mapScrumSettingsWrite,
-  scrumActorToProto,
-  scrumArchiveFilterToProto,
-  scrumFeedLimitToProto,
-  scrumItemAcceptanceToProto,
-  scrumItemReposToProto,
-  scrumOwnerFilterToProto,
-  scrumRefInputToProto,
-  scrumResponsibleToProto,
-  scrumResult,
-  scrumRevisionToProto,
-  scrumDueDateToProto,
-  scrumSeverityToProto,
-  scrumTargetDateToProto,
-  type AdoptScrumProposalInput,
-  type AssignScrumItemInput,
-  type ClaimScrumItemInput,
-  type CloseScrumItemInput,
-  type CreateScrumMilestoneInput,
-  type CreateScrumItemInput,
-  type HandScrumItemToAgentInput,
-  type RankScrumItemInput,
-  type ReopenScrumItemInput,
-  type ScrumActorInput,
-  type ScrumFeedInput,
-  type ScrumMilestoneArchiveInput,
-  type ScrumItemArchiveInput,
-  type ScrumItemLinkInput,
-  type ScrumItemListInput,
-  type SetScrumMilestoneStatusInput,
-  type SetScrumItemStatusInput,
-  type UpdateScrumMilestoneInput,
-  type UpdateScrumItemInput,
-  type UpdateScrumSettingsInput,
-  type ScrumBriefDto,
-  type ScrumCheckReportDto,
-  type ScrumClaimDto,
-  type ScrumEventDto,
-  type ScrumHandToAgentWriteDto,
-  type ScrumMilestoneDto,
-  type ScrumMilestoneWriteDto,
-  type ScrumItemDetailDto,
-  type ScrumItemDto,
-  type ScrumItemWriteDto,
-  type ScrumReferenceMatchDto,
-  type ScrumSettingsDto,
-  type ScrumSettingsWriteDto,
-} from "./scrumMapping"
+  mapBacklogBrief,
+  mapBacklogCheckReport,
+  mapBacklogClaim,
+  mapBacklogEvent,
+  mapBacklogHandToAgentWrite,
+  mapBacklogItem,
+  mapBacklogItemDetail,
+  mapBacklogItemWrite,
+  mapBacklogMilestone,
+  mapBacklogMilestoneWrite,
+  mapBacklogReferenceMatch,
+  mapBacklogSettings,
+  mapBacklogSettingsWrite,
+  backlogActorToProto,
+  backlogArchiveFilterToProto,
+  backlogFeedLimitToProto,
+  backlogItemAcceptanceToProto,
+  backlogItemReposToProto,
+  backlogOwnerFilterToProto,
+  backlogRefInputToProto,
+  backlogResponsibleToProto,
+  backlogResult,
+  backlogRevisionToProto,
+  backlogDueDateToProto,
+  backlogSeverityToProto,
+  backlogTargetDateToProto,
+  type AdoptBacklogProposalInput,
+  type AssignBacklogItemInput,
+  type ClaimBacklogItemInput,
+  type CloseBacklogItemInput,
+  type CreateBacklogMilestoneInput,
+  type CreateBacklogItemInput,
+  type HandBacklogItemToAgentInput,
+  type RankBacklogItemInput,
+  type ReopenBacklogItemInput,
+  type BacklogActorInput,
+  type BacklogFeedInput,
+  type BacklogMilestoneArchiveInput,
+  type BacklogItemArchiveInput,
+  type BacklogItemLinkInput,
+  type BacklogItemListInput,
+  type SetBacklogMilestoneStatusInput,
+  type SetBacklogItemStatusInput,
+  type UpdateBacklogMilestoneInput,
+  type UpdateBacklogItemInput,
+  type UpdateBacklogSettingsInput,
+  type BacklogBriefDto,
+  type BacklogCheckReportDto,
+  type BacklogClaimDto,
+  type BacklogEventDto,
+  type BacklogHandToAgentWriteDto,
+  type BacklogMilestoneDto,
+  type BacklogMilestoneWriteDto,
+  type BacklogItemDetailDto,
+  type BacklogItemDto,
+  type BacklogItemWriteDto,
+  type BacklogReferenceMatchDto,
+  type BacklogSettingsDto,
+  type BacklogSettingsWriteDto,
+} from "./backlogMapping"
 import { CliOperationFailedError } from "./errors"
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
 import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto"
@@ -1520,45 +1520,45 @@ export interface HagiApi {
   requisitionLock(input: RequisitionLockInput): Promise<LockStatusDto>
   listLocks(prefix?: string): Promise<LockSummaryDto[]>
 
-  // ----- Scrum (`hagicode.project.v1.ScrumService`). Writes return their result; a refused rule is thrown. -----
+  // ----- Backlog (`hagicode.project.v1.BacklogService`). Writes return their result; a refused rule is thrown. -----
 
   /** The read-only brief for the caller: the active milestones, the caller's items, the suggested next items, what is due and what needs a look. */
-  getScrumBrief(actor: ScrumActorInput): Promise<ScrumBriefDto>
-  listScrumItems(input?: ScrumItemListInput): Promise<ScrumItemDto[]>
-  getScrumItem(itemId: string): Promise<ScrumItemDetailDto>
+  getBacklogBrief(actor: BacklogActorInput): Promise<BacklogBriefDto>
+  listBacklogItems(input?: BacklogItemListInput): Promise<BacklogItemDto[]>
+  getBacklogItem(itemId: string): Promise<BacklogItemDetailDto>
   /** The items that link to, or are responsible through, the given proposal or session. */
-  listScrumItemsByReference(kind: string, id: string): Promise<ScrumReferenceMatchDto[]>
-  listScrumMilestones(includeArchived?: boolean): Promise<ScrumMilestoneDto[]>
-  getScrumSettings(): Promise<ScrumSettingsDto>
-  listScrumFeed(input: ScrumFeedInput): Promise<ScrumEventDto[]>
-  /** Checks the Scrum files and reports what it finds. It never writes. */
-  checkScrum(): Promise<ScrumCheckReportDto>
+  listBacklogItemsByReference(kind: string, id: string): Promise<BacklogReferenceMatchDto[]>
+  listBacklogMilestones(includeArchived?: boolean): Promise<BacklogMilestoneDto[]>
+  getBacklogSettings(): Promise<BacklogSettingsDto>
+  listBacklogFeed(input: BacklogFeedInput): Promise<BacklogEventDto[]>
+  /** Checks the Backlog files and reports what it finds. It never writes. */
+  checkBacklog(): Promise<BacklogCheckReportDto>
 
-  createScrumMilestone(input: CreateScrumMilestoneInput): Promise<ScrumMilestoneWriteDto>
-  updateScrumMilestone(input: UpdateScrumMilestoneInput): Promise<ScrumMilestoneWriteDto>
-  setScrumMilestoneStatus(input: SetScrumMilestoneStatusInput): Promise<ScrumMilestoneWriteDto>
-  archiveScrumMilestone(input: ScrumMilestoneArchiveInput): Promise<ScrumMilestoneWriteDto>
-  unarchiveScrumMilestone(input: ScrumMilestoneArchiveInput): Promise<ScrumMilestoneWriteDto>
+  createBacklogMilestone(input: CreateBacklogMilestoneInput): Promise<BacklogMilestoneWriteDto>
+  updateBacklogMilestone(input: UpdateBacklogMilestoneInput): Promise<BacklogMilestoneWriteDto>
+  setBacklogMilestoneStatus(input: SetBacklogMilestoneStatusInput): Promise<BacklogMilestoneWriteDto>
+  archiveBacklogMilestone(input: BacklogMilestoneArchiveInput): Promise<BacklogMilestoneWriteDto>
+  unarchiveBacklogMilestone(input: BacklogMilestoneArchiveInput): Promise<BacklogMilestoneWriteDto>
 
-  createScrumItem(input: CreateScrumItemInput): Promise<ScrumItemWriteDto>
-  updateScrumItem(input: UpdateScrumItemInput): Promise<ScrumItemWriteDto>
-  rankScrumItem(input: RankScrumItemInput): Promise<ScrumItemWriteDto>
-  setScrumItemStatus(input: SetScrumItemStatusInput): Promise<ScrumItemWriteDto>
-  assignScrumItem(input: AssignScrumItemInput): Promise<ScrumItemWriteDto>
+  createBacklogItem(input: CreateBacklogItemInput): Promise<BacklogItemWriteDto>
+  updateBacklogItem(input: UpdateBacklogItemInput): Promise<BacklogItemWriteDto>
+  rankBacklogItem(input: RankBacklogItemInput): Promise<BacklogItemWriteDto>
+  setBacklogItemStatus(input: SetBacklogItemStatusInput): Promise<BacklogItemWriteDto>
+  assignBacklogItem(input: AssignBacklogItemInput): Promise<BacklogItemWriteDto>
   /** Takes the item for the caller. A refused claim (archived, closed or owned) is a result with `succeeded` false. */
-  claimScrumItem(input: ClaimScrumItemInput): Promise<ScrumClaimDto>
-  closeScrumItem(input: CloseScrumItemInput): Promise<ScrumItemWriteDto>
-  reopenScrumItem(input: ReopenScrumItemInput): Promise<ScrumItemWriteDto>
-  archiveScrumItem(input: ScrumItemArchiveInput): Promise<ScrumItemWriteDto>
-  unarchiveScrumItem(input: ScrumItemArchiveInput): Promise<ScrumItemWriteDto>
-  linkScrumItem(input: ScrumItemLinkInput): Promise<ScrumItemWriteDto>
-  unlinkScrumItem(input: ScrumItemLinkInput): Promise<ScrumItemWriteDto>
+  claimBacklogItem(input: ClaimBacklogItemInput): Promise<BacklogClaimDto>
+  closeBacklogItem(input: CloseBacklogItemInput): Promise<BacklogItemWriteDto>
+  reopenBacklogItem(input: ReopenBacklogItemInput): Promise<BacklogItemWriteDto>
+  archiveBacklogItem(input: BacklogItemArchiveInput): Promise<BacklogItemWriteDto>
+  unarchiveBacklogItem(input: BacklogItemArchiveInput): Promise<BacklogItemWriteDto>
+  linkBacklogItem(input: BacklogItemLinkInput): Promise<BacklogItemWriteDto>
+  unlinkBacklogItem(input: BacklogItemLinkInput): Promise<BacklogItemWriteDto>
   /** Adopts a proposal that is not in the item system yet, and returns the new item. */
-  adoptScrumProposal(input: AdoptScrumProposalInput): Promise<ScrumItemDto>
+  adoptBacklogProposal(input: AdoptBacklogProposalInput): Promise<BacklogItemDto>
   /** Creates a proposal or a session for the item and links it as the responsible party. */
-  handScrumItemToAgent(input: HandScrumItemToAgentInput): Promise<ScrumHandToAgentWriteDto>
+  handBacklogItemToAgent(input: HandBacklogItemToAgentInput): Promise<BacklogHandToAgentWriteDto>
 
-  updateScrumSettings(input: UpdateScrumSettingsInput): Promise<ScrumSettingsWriteDto>
+  updateBacklogSettings(input: UpdateBacklogSettingsInput): Promise<BacklogSettingsWriteDto>
 
   // Batch 2 extensions
   validateProjectBranch(projectId: string, branchName: string, repositoryPath?: string): Promise<Record<string, unknown>>
@@ -1798,7 +1798,7 @@ const openspec = () => createClient(OpenSpecService, getGrpcTransport())
 const magpie = () => createClient(MagpieService, getGrpcTransport())
 const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
 const agentCliMetadata = () => createClient(AgentCliMetadataService, getGrpcTransport())
-const scrum = () => createClient(ScrumService, getGrpcTransport())
+const backlog = () => createClient(BacklogService, getGrpcTransport())
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
 async function result<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T> {
@@ -2211,45 +2211,45 @@ export function createGrpcHagiApi(): HagiApi {
     },
     listLocks: async (prefix) => mapLockList(await resourceLocks().listLocks({ prefix })),
 
-    getScrumBrief: async (actor) => scrumResult(scrum().getScrumBrief({ actor: scrumActorToProto(actor) }), mapScrumBrief),
-    listScrumItems: async (input = {}) => {
-      const response = await scrum().listScrumItems({
+    getBacklogBrief: async (actor) => backlogResult(backlog().getBacklogBrief({ actor: backlogActorToProto(actor) }), mapBacklogBrief),
+    listBacklogItems: async (input = {}) => {
+      const response = await backlog().listBacklogItems({
         milestoneId: input.milestoneId ?? undefined,
         status: input.status ?? undefined,
-        ...scrumOwnerFilterToProto(input.owner),
-        archive: scrumArchiveFilterToProto(input.archive),
+        ...backlogOwnerFilterToProto(input.owner),
+        archive: backlogArchiveFilterToProto(input.archive),
         dueFrom: input.dueFrom ?? undefined,
         dueTo: input.dueTo ?? undefined,
         overdueOnly: input.overdueOnly ?? false,
       })
-      return response.result.map(mapScrumItem)
+      return response.result.map(mapBacklogItem)
     },
-    getScrumItem: async (itemId) => scrumResult(scrum().getScrumItem({ itemId }), mapScrumItemDetail),
-    listScrumItemsByReference: async (kind, id) => {
-      const response = await scrum().listScrumItemsByReference({ kind, id })
-      return response.result.map(mapScrumReferenceMatch)
+    getBacklogItem: async (itemId) => backlogResult(backlog().getBacklogItem({ itemId }), mapBacklogItemDetail),
+    listBacklogItemsByReference: async (kind, id) => {
+      const response = await backlog().listBacklogItemsByReference({ kind, id })
+      return response.result.map(mapBacklogReferenceMatch)
     },
-    listScrumMilestones: async (includeArchived = false) => {
-      const response = await scrum().listScrumMilestones({ includeArchived })
-      return response.result.map(mapScrumMilestone)
+    listBacklogMilestones: async (includeArchived = false) => {
+      const response = await backlog().listBacklogMilestones({ includeArchived })
+      return response.result.map(mapBacklogMilestone)
     },
-    getScrumSettings: async () => scrumResult(scrum().getScrumSettings({}), mapScrumSettings),
-    listScrumFeed: async (input) => {
-      const response = await scrum().listScrumFeed({
+    getBacklogSettings: async () => backlogResult(backlog().getBacklogSettings({}), mapBacklogSettings),
+    listBacklogFeed: async (input) => {
+      const response = await backlog().listBacklogFeed({
         who: input.who,
-        actor: input.actor ? scrumActorToProto(input.actor) : undefined,
+        actor: input.actor ? backlogActorToProto(input.actor) : undefined,
         targetKind: input.targetKind ?? undefined,
         targetId: input.targetId ?? undefined,
-        limit: scrumFeedLimitToProto(input.limit),
+        limit: backlogFeedLimitToProto(input.limit),
       })
-      return response.result.map(mapScrumEvent)
+      return response.result.map(mapBacklogEvent)
     },
-    checkScrum: async () => scrumResult(scrum().checkScrum({}), mapScrumCheckReport),
+    checkBacklog: async () => backlogResult(backlog().checkBacklog({}), mapBacklogCheckReport),
 
-    createScrumMilestone: async (input) =>
-      scrumResult(
-        scrum().createScrumMilestone({
-          actor: scrumActorToProto(input.actor),
+    createBacklogMilestone: async (input) =>
+      backlogResult(
+        backlog().createBacklogMilestone({
+          actor: backlogActorToProto(input.actor),
           title: input.title,
           goal: input.goal,
           scopeNote: input.scopeNote,
@@ -2258,60 +2258,60 @@ export function createGrpcHagiApi(): HagiApi {
           targetDate: input.targetDate ?? undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumMilestoneWrite,
+        mapBacklogMilestoneWrite,
       ),
-    updateScrumMilestone: async (input) =>
-      scrumResult(
-        scrum().updateScrumMilestone({
-          actor: scrumActorToProto(input.actor),
+    updateBacklogMilestone: async (input) =>
+      backlogResult(
+        backlog().updateBacklogMilestone({
+          actor: backlogActorToProto(input.actor),
           milestoneId: input.milestoneId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           title: input.title,
           goal: input.goal,
           scopeNote: input.scopeNote,
           acceptance: input.acceptance,
           priority: input.priority,
-          ...scrumTargetDateToProto(input.targetDate),
+          ...backlogTargetDateToProto(input.targetDate),
           reason: input.reason ?? undefined,
         }),
-        mapScrumMilestoneWrite,
+        mapBacklogMilestoneWrite,
       ),
-    setScrumMilestoneStatus: async (input) =>
-      scrumResult(
-        scrum().setScrumMilestoneStatus({
-          actor: scrumActorToProto(input.actor),
+    setBacklogMilestoneStatus: async (input) =>
+      backlogResult(
+        backlog().setBacklogMilestoneStatus({
+          actor: backlogActorToProto(input.actor),
           milestoneId: input.milestoneId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           status: input.status,
           reason: input.reason ?? undefined,
         }),
-        mapScrumMilestoneWrite,
+        mapBacklogMilestoneWrite,
       ),
-    archiveScrumMilestone: async (input) =>
-      scrumResult(
-        scrum().archiveScrumMilestone({
-          actor: scrumActorToProto(input.actor),
+    archiveBacklogMilestone: async (input) =>
+      backlogResult(
+        backlog().archiveBacklogMilestone({
+          actor: backlogActorToProto(input.actor),
           milestoneId: input.milestoneId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumMilestoneWrite,
+        mapBacklogMilestoneWrite,
       ),
-    unarchiveScrumMilestone: async (input) =>
-      scrumResult(
-        scrum().unarchiveScrumMilestone({
-          actor: scrumActorToProto(input.actor),
+    unarchiveBacklogMilestone: async (input) =>
+      backlogResult(
+        backlog().unarchiveBacklogMilestone({
+          actor: backlogActorToProto(input.actor),
           milestoneId: input.milestoneId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumMilestoneWrite,
+        mapBacklogMilestoneWrite,
       ),
 
-    createScrumItem: async (input) =>
-      scrumResult(
-        scrum().createScrumItem({
-          actor: scrumActorToProto(input.actor),
+    createBacklogItem: async (input) =>
+      backlogResult(
+        backlog().createBacklogItem({
+          actor: backlogActorToProto(input.actor),
           type: input.type,
           title: input.title,
           description: input.description,
@@ -2323,164 +2323,164 @@ export function createGrpcHagiApi(): HagiApi {
           severity: input.severity ?? undefined,
           sourceKind: input.sourceKind ?? undefined,
           sourceReference: input.sourceReference ?? undefined,
-          foundIn: scrumRefInputToProto(input.foundIn),
+          foundIn: backlogRefInputToProto(input.foundIn),
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    updateScrumItem: async (input) =>
-      scrumResult(
-        scrum().updateScrumItem({
-          actor: scrumActorToProto(input.actor),
+    updateBacklogItem: async (input) =>
+      backlogResult(
+        backlog().updateBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           title: input.title,
           description: input.description,
-          ...scrumItemAcceptanceToProto(input.acceptance),
-          ...scrumItemReposToProto(input.repos),
-          ...scrumSeverityToProto(input.severity),
+          ...backlogItemAcceptanceToProto(input.acceptance),
+          ...backlogItemReposToProto(input.repos),
+          ...backlogSeverityToProto(input.severity),
           milestoneId: input.milestoneId,
           unsetMilestone: input.unsetMilestone ?? false,
-          ...scrumDueDateToProto(input.dueDate),
+          ...backlogDueDateToProto(input.dueDate),
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    rankScrumItem: async (input) =>
-      scrumResult(
-        scrum().rankScrumItem({
-          actor: scrumActorToProto(input.actor),
+    rankBacklogItem: async (input) =>
+      backlogResult(
+        backlog().rankBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           top: input.top,
           beforeItemId: input.beforeItemId ?? undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    setScrumItemStatus: async (input) =>
-      scrumResult(
-        scrum().setScrumItemStatus({
-          actor: scrumActorToProto(input.actor),
+    setBacklogItemStatus: async (input) =>
+      backlogResult(
+        backlog().setBacklogItemStatus({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           status: input.status,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    assignScrumItem: async (input) =>
-      scrumResult(
-        scrum().assignScrumItem({
-          actor: scrumActorToProto(input.actor),
+    assignBacklogItem: async (input) =>
+      backlogResult(
+        backlog().assignBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          responsible: input.responsible ? scrumResponsibleToProto(input.responsible) : undefined,
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
+          responsible: input.responsible ? backlogResponsibleToProto(input.responsible) : undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    claimScrumItem: async (input) => scrumResult(scrum().claimScrumItem({ actor: scrumActorToProto(input.actor), itemId: input.itemId }), mapScrumClaim),
-    closeScrumItem: async (input) =>
-      scrumResult(
-        scrum().closeScrumItem({
-          actor: scrumActorToProto(input.actor),
+    claimBacklogItem: async (input) => backlogResult(backlog().claimBacklogItem({ actor: backlogActorToProto(input.actor), itemId: input.itemId }), mapBacklogClaim),
+    closeBacklogItem: async (input) =>
+      backlogResult(
+        backlog().closeBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           outcome: input.outcome,
           note: input.note ?? "",
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    reopenScrumItem: async (input) =>
-      scrumResult(
-        scrum().reopenScrumItem({
-          actor: scrumActorToProto(input.actor),
+    reopenBacklogItem: async (input) =>
+      backlogResult(
+        backlog().reopenBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           targetStatus: input.targetStatus ?? undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    archiveScrumItem: async (input) =>
-      scrumResult(
-        scrum().archiveScrumItem({
-          actor: scrumActorToProto(input.actor),
+    archiveBacklogItem: async (input) =>
+      backlogResult(
+        backlog().archiveBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    unarchiveScrumItem: async (input) =>
-      scrumResult(
-        scrum().unarchiveScrumItem({
-          actor: scrumActorToProto(input.actor),
+    unarchiveBacklogItem: async (input) =>
+      backlogResult(
+        backlog().unarchiveBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    linkScrumItem: async (input) =>
-      scrumResult(
-        scrum().linkScrumItem({
-          actor: scrumActorToProto(input.actor),
+    linkBacklogItem: async (input) =>
+      backlogResult(
+        backlog().linkBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           kind: input.kind,
           id: input.id,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    unlinkScrumItem: async (input) =>
-      scrumResult(
-        scrum().unlinkScrumItem({
-          actor: scrumActorToProto(input.actor),
+    unlinkBacklogItem: async (input) =>
+      backlogResult(
+        backlog().unlinkBacklogItem({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           kind: input.kind,
           id: input.id,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItemWrite,
+        mapBacklogItemWrite,
       ),
-    adoptScrumProposal: async (input) =>
-      scrumResult(
-        scrum().adoptScrumProposal({
-          actor: scrumActorToProto(input.actor),
+    adoptBacklogProposal: async (input) =>
+      backlogResult(
+        backlog().adoptBacklogProposal({
+          actor: backlogActorToProto(input.actor),
           proposalId: input.proposalId,
           milestoneId: input.milestoneId ?? undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumItem,
+        mapBacklogItem,
       ),
-    handScrumItemToAgent: async (input) =>
-      scrumResult(
-        scrum().handScrumItemToAgent({
-          actor: scrumActorToProto(input.actor),
+    handBacklogItemToAgent: async (input) =>
+      backlogResult(
+        backlog().handBacklogItemToAgent({
+          actor: backlogActorToProto(input.actor),
           itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           target: input.target,
           projectId: input.projectId,
           reason: input.reason ?? undefined,
         }),
-        mapScrumHandToAgentWrite,
+        mapBacklogHandToAgentWrite,
       ),
 
-    updateScrumSettings: async (input) =>
-      scrumResult(
-        scrum().updateScrumSettings({
-          actor: scrumActorToProto(input.actor),
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
+    updateBacklogSettings: async (input) =>
+      backlogResult(
+        backlog().updateBacklogSettings({
+          actor: backlogActorToProto(input.actor),
+          expectedRevision: backlogRevisionToProto(input.expectedRevision),
           dueSoonDays: input.dueSoonDays,
           defaultDefinitionOfDone: input.defaultDefinitionOfDone,
           reason: input.reason ?? undefined,
         }),
-        mapScrumSettingsWrite,
+        mapBacklogSettingsWrite,
       ),
 
     validateProjectBranch: async (projectId, branchName, repositoryPath) =>

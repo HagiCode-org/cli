@@ -11,7 +11,7 @@ import { registerProjectCommands } from "./commands/project"
 import { registerProposalCommands } from "./commands/proposal"
 import { registerSagaCommands } from "./commands/saga"
 import { registerSkillsCommands } from "./commands/skills"
-import { registerScrumCommands } from "./commands/scrum"
+import { registerBacklogCommands } from "./commands/backlog"
 import { registerSystemCommands } from "./commands/system"
 import { registerHeroCommands } from "./commands/hero"
 import { registerUsageCommands } from "./commands/usage"
@@ -58,7 +58,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerSagaCommands(program, dependencies)
   registerHeroCommands(program, dependencies)
   registerUsageCommands(program, dependencies)
-  registerScrumCommands(program, dependencies)
+  registerBacklogCommands(program, dependencies)
   registerCommitCommands(program, dependencies)
   registerGitCommands(program, dependencies)
   registerMagpieCommands(program, dependencies)
