@@ -11,7 +11,6 @@ import {
   parseScrumDate,
   parseScrumKindRef,
   parseScrumRevision,
-  parseScrumWipLimit,
   requireOneOf,
   requireTextOption,
   revisionOrRead,
@@ -169,22 +168,6 @@ describe("parseScrumDate", () => {
   })
 })
 
-describe("parseScrumWipLimit", () => {
-  it("returns undefined when absent", () => {
-    expect(parseScrumWipLimit(undefined)).toBeUndefined()
-  })
-
-  it("parses whole numbers of 1 or more, trimmed", () => {
-    expect(parseScrumWipLimit("1")).toBe(1)
-    expect(parseScrumWipLimit(" 12 ")).toBe(12)
-  })
-
-  it.each(["", "0", "-3", "2.5", "many"])("rejects %j", (value) => {
-    expect(() => parseScrumWipLimit(value)).toThrow(CliUsageError)
-    expect(() => parseScrumWipLimit(value)).toThrow("--wip-limit must be a whole number of 1 or more.")
-  })
-})
-
 describe("parseScrumKindRef", () => {
   it("splits kind and id", () => {
     expect(parseScrumKindRef("human:local", "--owner", ["human", "agent"])).toEqual({
@@ -254,7 +237,7 @@ describe("assertWriteApplied", () => {
   })
 
   it("uses unknown and none when the revisions are not known", () => {
-    const error = catchError(() => assertWriteApplied({ succeeded: false, conflict: "stale" }, "Sprint S", null, null)) as Error
+    const error = catchError(() => assertWriteApplied({ succeeded: false, conflict: "stale" }, "Milestone M", null, null)) as Error
     expect(error.message).toContain("the stored revision is unknown, you sent none.")
   })
 
@@ -283,24 +266,25 @@ describe("assertWriteApplied", () => {
     expect(error.message.indexOf("  Type: task")).toBeLessThan(error.message.indexOf("  Revision: 5"))
   })
 
-  it("reads the stored object from a sprint or an initiative too, and omits the revision when unknown", () => {
-    const sprint = {
+  it("reads the stored object from a milestone too, and omits the revision when unknown", () => {
+    const milestone = {
       succeeded: false,
       conflict: "stale",
-      sprint: { goal: "Ship", number: 3 },
+      milestone: { goal: "Ship", targetDate: "2026-12-31" },
     } as ScrumWriteOutcome
-    const sprintError = catchError(() => assertWriteApplied(sprint, "Sprint 3", 1, null)) as CliOperationFailedError
-    expect(sprintError.message).toContain("Latest stored version:\n")
-    expect(sprintError.message).toContain("  Number: 3")
-    expect(sprintError.message).toContain("  Goal: Ship")
+    const milestoneError = catchError(() => assertWriteApplied(milestone, "Milestone 3", 1, null)) as CliOperationFailedError
+    expect(milestoneError.message).toContain("Latest stored version:\n")
+    expect(milestoneError.message).toContain("  Goal: Ship")
+    expect(milestoneError.message).toContain("  Target date: 2026-12-31")
 
-    const initiative = {
+    const item = {
       succeeded: false,
       conflict: "stale",
-      initiative: { priority: "p1" },
+      item: { dueDate: "2026-12-10", milestoneId: "ms-1" },
     } as ScrumWriteOutcome
-    const initiativeError = catchError(() => assertWriteApplied(initiative, "Initiative I", 1, 2)) as CliOperationFailedError
-    expect(initiativeError.message).toContain("  Priority: p1")
+    const itemError = catchError(() => assertWriteApplied(item, "Item I", 1, 2)) as CliOperationFailedError
+    expect(itemError.message).toContain("  Due: 2026-12-10")
+    expect(itemError.message).toContain("  Milestone: ms-1")
   })
 
   it("prints no latest block when the stored object has no showable field", () => {
@@ -342,9 +326,9 @@ describe("storedOf", () => {
   })
 
   it.each([null, undefined])("throws a backend-fault error for %s", (value) => {
-    const error = catchError(() => storedOf(value, "sprint"))
+    const error = catchError(() => storedOf(value, "milestone"))
     expect(error).toBeInstanceOf(CliOperationFailedError)
-    expect((error as Error).message).toBe("The backend did not return the sprint after the write.")
+    expect((error as Error).message).toBe("The backend did not return the milestone after the write.")
   })
 })
 

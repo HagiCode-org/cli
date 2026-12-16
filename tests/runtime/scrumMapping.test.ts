@@ -16,28 +16,20 @@ import {
   ScrumLinkViewSchema,
   ScrumRefSchema,
   ScrumResponsibleSchema,
-  ScrumSprintCloseWriteResultSchema,
-  ScrumSprintDetailSchema,
-  ScrumSprintSchema,
-  ScrumSprintHistoryEntrySchema,
   ScrumSourceSchema,
   UpdateScrumItemRequestSchema,
-  UpdateScrumSprintRequestSchema,
   ListScrumItemsRequestSchema,
   ListScrumFeedRequestSchema,
-  ScrumCloseSummarySchema,
   ScrumCheckFindingSchema,
   ScrumItemDetailSchema,
-  GetScrumSprintRequestSchema,
   AssignScrumItemRequestSchema,
   ScrumSettingsSchema,
   ScrumSettingsWriteResultSchema,
   ScrumHandToAgentWriteResultSchema,
   ScrumReferenceMatchSchema,
-  ScrumInitiativeSchema,
-  ScrumInitiativeWriteResultSchema,
-  ScrumBriefSprintSchema,
-  ScrumSprintWriteResultSchema,
+  ScrumMilestoneSchema,
+  ScrumMilestoneWriteResultSchema,
+  ScrumBriefMilestoneSchema,
 } from "../../src/generated/grpc/hagicode/project/v1/scrum_pb"
 import {
   mapScrumBrief,
@@ -45,17 +37,16 @@ import {
   mapScrumClaim,
   mapScrumEvent,
   mapScrumHandToAgentWrite,
-  mapScrumInitiative,
-  mapScrumInitiativeWrite,
+  mapScrumMilestone,
+  mapScrumMilestoneWrite,
   mapScrumItem,
   mapScrumItemDetail,
   mapScrumItemWrite,
   mapScrumReferenceMatch,
   mapScrumSettingsWrite,
-  mapScrumSprintCloseWrite,
-  mapScrumSprintDetail,
-  mapScrumSprintWrite,
   scrumActorToProto,
+  scrumDueDateToProto,
+  scrumTargetDateToProto,
   scrumArchiveFilterToProto,
   scrumFeedLimitToProto,
   scrumItemAcceptanceToProto,
@@ -65,7 +56,6 @@ import {
   scrumResult,
   scrumRevisionToProto,
   scrumSeverityToProto,
-  scrumWipLimitToProto,
 } from "../../src/runtime/scrumMapping"
 
 const at = (iso: string) => timestampFromDate(new Date(iso))
@@ -84,7 +74,9 @@ describe("mapScrumItem", () => {
       type: "bug",
       title: "Alt key voice input",
       description: "",
-      initiativeId: "01J0000000000000000000INIT",
+      milestoneId: "01J0000000000000000000MILE",
+      dueDate: "2026-12-20",
+      overdue: true,
       rank: "a0",
       status: "in-progress",
       severity: "major",
@@ -102,15 +94,6 @@ describe("mapScrumItem", () => {
         }),
         create(ScrumLinkViewSchema, { kind: "proposal", id: "p9", role: "related" }),
       ],
-      sprintHistory: [
-        create(ScrumSprintHistoryEntrySchema, {
-          sprintId: "01J0000000000000000000SPR2",
-          number: 2,
-          outcome: "done",
-        }),
-      ],
-      sprintId: "01J0000000000000000000SPR3",
-      planned: true,
       responsible: create(ScrumResponsibleSchema, {
         kind: "agent",
         id: "agent-7",
@@ -130,7 +113,9 @@ describe("mapScrumItem", () => {
       type: "bug",
       title: "Alt key voice input",
       description: "",
-      initiativeId: "01J0000000000000000000INIT",
+      milestoneId: "01J0000000000000000000MILE",
+      dueDate: "2026-12-20",
+      overdue: true,
       rank: "a0",
       status: "in-progress",
       closeReason: null,
@@ -141,8 +126,6 @@ describe("mapScrumItem", () => {
       foundIn: { kind: "session", id: "b2c3" },
       repos: ["hagicode-core"],
       acceptance: ["Alt press starts capture"],
-      sprintId: "01J0000000000000000000SPR3",
-      planned: true,
       responsible: { kind: "agent", id: "agent-7", via: { kind: "session", id: "a1b2" } },
       createdBy: { kind: "human", id: "local", session: null },
       closedAt: null,
@@ -164,10 +147,9 @@ describe("mapScrumItem", () => {
       },
       { kind: "proposal", id: "p9", role: "related", linkedAt: null, linkedBy: null },
     ])
-    expect(item.sprintHistory).toEqual([{ sprintId: "01J0000000000000000000SPR2", number: 2, outcome: "done" }])
   })
 
-  it("maps an unowned, unsprinted item with every optional field as null", () => {
+  it("maps an unowned item without a milestone or due date with every optional field as null", () => {
     const item = mapScrumItem(
       create(ScrumItemSchema, {
         id: "01J0000000000000000000NONE",
@@ -178,11 +160,12 @@ describe("mapScrumItem", () => {
     )
 
     expect(item).toMatchObject({
-      initiativeId: null,
+      milestoneId: null,
+      dueDate: null,
+      overdue: false,
       severity: null,
       source: null,
       foundIn: null,
-      sprintId: null,
       responsible: null,
       createdBy: null,
       createdAt: null,
@@ -190,10 +173,8 @@ describe("mapScrumItem", () => {
       archivedAt: null,
       blockedSince: null,
       links: [],
-      sprintHistory: [],
       repos: [],
       acceptance: [],
-      planned: false,
       archived: false,
       revision: 0,
     })
@@ -240,11 +221,11 @@ describe("mapScrumItem", () => {
   })
 })
 
-describe("mapScrumInitiative and mapScrumSprintDetail", () => {
-  it("maps an initiative with its archive state", () => {
-    const initiative = mapScrumInitiative(
-      create(ScrumInitiativeSchema, {
-        id: "01J0000000000000000000INIT",
+describe("mapScrumMilestone", () => {
+  it("maps a milestone with its target date, progress and archive state", () => {
+    const milestone = mapScrumMilestone(
+      create(ScrumMilestoneSchema, {
+        id: "01J0000000000000000000MILE",
         title: "Scrum",
         goal: "Plan the backlog",
         priority: "high",
@@ -253,11 +234,16 @@ describe("mapScrumInitiative and mapScrumSprintDetail", () => {
         createdAt: at("2026-11-20T00:00:00Z"),
         archived: false,
         revision: 2,
+        targetDate: "2026-12-31",
+        total: 6,
+        done: 2,
+        overdue: false,
+        daysLeft: 16,
       }),
     )
 
-    expect(initiative).toEqual({
-      id: "01J0000000000000000000INIT",
+    expect(milestone).toEqual({
+      id: "01J0000000000000000000MILE",
       title: "Scrum",
       goal: "Plan the backlog",
       scopeNote: "",
@@ -270,57 +256,20 @@ describe("mapScrumInitiative and mapScrumSprintDetail", () => {
       archived: false,
       archivedAt: null,
       revision: 2,
+      targetDate: "2026-12-31",
+      total: 6,
+      done: 2,
+      overdue: false,
+      daysLeft: 16,
     })
   })
 
-  it("maps a sprint detail with its counts and items, and a sprint without a WIP limit as null", () => {
-    const detail = mapScrumSprintDetail(
-      create(ScrumSprintDetailSchema, {
-        sprint: create(ScrumSprintSchema, {
-          id: "01J0000000000000000000SPR3",
-          number: 3,
-          goal: "voice input works",
-          start: "2026-11-24",
-          end: "2026-11-30",
-          status: "active",
-          committed: ["01J0000000000000000000ITEM"],
-          startedAt: at("2026-11-24T00:00:00Z"),
-          revision: 5,
-        }),
-        done: 1,
-        total: 6,
-        offPlan: 1,
-        inProgress: 1,
-        wipExceeded: false,
-        overdue: false,
-        daysLeft: 0,
-        items: [create(ScrumItemSchema, { id: "01J0000000000000000000ITEM", status: "in-progress" })],
-      }),
-    )
+  it("maps a milestone without a target date to null, and keeps a day count of zero", () => {
+    const open = mapScrumMilestone(create(ScrumMilestoneSchema, { id: "m" }))
+    const today = mapScrumMilestone(create(ScrumMilestoneSchema, { id: "m", targetDate: "2026-12-15", daysLeft: 0 }))
 
-    expect(detail.sprint).toMatchObject({
-      number: 3,
-      start: "2026-11-24",
-      end: "2026-11-30",
-      wipLimit: null,
-      committed: ["01J0000000000000000000ITEM"],
-      reportPath: null,
-      startedAt: "2026-11-24T00:00:00.000Z",
-      closedAt: null,
-      revision: 5,
-    })
-    expect(detail).toMatchObject({ done: 1, total: 6, offPlan: 1, inProgress: 1, daysLeft: 0 })
-    expect(detail.items.map((item) => item.status)).toEqual(["in-progress"])
-  })
-
-  it("keeps a WIP limit of zero and reads a set one", () => {
-    const detail = mapScrumSprintDetail(
-      create(ScrumSprintDetailSchema, {
-        sprint: create(ScrumSprintSchema, { id: "s", number: 1, wipLimit: 0 }),
-      }),
-    )
-
-    expect(detail.sprint.wipLimit).toBe(0)
+    expect(open).toMatchObject({ targetDate: null, daysLeft: null, total: 0, done: 0, overdue: false })
+    expect(today).toMatchObject({ targetDate: "2026-12-15", daysLeft: 0 })
   })
 })
 
@@ -361,118 +310,34 @@ describe("write results", () => {
     expect(result).toEqual({ succeeded: false, conflict: "revision-required", item: null })
   })
 
-  it("maps an initiative and a settings write", () => {
+  it("maps a milestone and a settings write", () => {
     expect(
-      mapScrumInitiativeWrite(
-        create(ScrumInitiativeWriteResultSchema, {
+      mapScrumMilestoneWrite(
+        create(ScrumMilestoneWriteResultSchema, {
           succeeded: true,
-          initiative: create(ScrumInitiativeSchema, { id: "n" }),
+          milestone: create(ScrumMilestoneSchema, { id: "n", targetDate: "2026-12-31" }),
         }),
-      ).initiative?.id,
-    ).toBe("n")
+      ).milestone,
+    ).toMatchObject({ id: "n", targetDate: "2026-12-31" })
+    expect(mapScrumMilestoneWrite(create(ScrumMilestoneWriteResultSchema, { succeeded: false, conflict: "missing" }))).toEqual({
+      succeeded: false,
+      conflict: "missing",
+      milestone: null,
+    })
     expect(
       mapScrumSettingsWrite(
         create(ScrumSettingsWriteResultSchema, {
           succeeded: true,
           settings: create(ScrumSettingsSchema, {
-            sprintLengthDays: 14,
+            dueSoonDays: 7,
             defaultDefinitionOfDone: "tests pass",
           }),
         }),
       ).settings,
     ).toMatchObject({
-      sprintLengthDays: 14,
+      dueSoonDays: 7,
       defaultDefinitionOfDone: "tests pass",
       updatedAt: null,
-    })
-  })
-
-  it("maps a sprint close with its summary and the number it carried into", () => {
-    // Backend numbers: closedOther 2 includes the 2 won't-do items, so the CLI's closedOther is 0.
-    // Backend invariant: done + closedOther + carried = total (2 + 2 + 2 = 6).
-    const result = mapScrumSprintCloseWrite(
-      create(ScrumSprintCloseWriteResultSchema, {
-        succeeded: true,
-        sprint: create(ScrumSprintSchema, { id: "s", number: 3, status: "closed" }),
-        summary: create(ScrumCloseSummarySchema, {
-          total: 6,
-          done: 2,
-          closedOther: 2,
-          notDone: 2,
-          carried: 2,
-          offPlan: 1,
-          carriedIntoSprintNumber: 4,
-        }),
-      }),
-    )
-
-    expect(result.sprint?.status).toBe("closed")
-    expect(result.summary).toEqual({
-      total: 6,
-      done: 2,
-      closedOther: 0,
-      notDone: 2,
-      carried: 2,
-      offPlan: 1,
-      carriedIntoSprintNumber: 4,
-    })
-  })
-
-  it("subtracts the won't-do items from the backend closedOther, so the CLI buckets do not overlap", () => {
-    // Backend: closedOther 5 includes 2 won't-do items, so 3 were closed for another reason. Invariant: 1 + 5 + 2 = 8.
-    const summary = mapScrumSprintCloseWrite(
-      create(ScrumSprintCloseWriteResultSchema, {
-        succeeded: true,
-        summary: create(ScrumCloseSummarySchema, {
-          total: 8,
-          done: 1,
-          closedOther: 5,
-          notDone: 2,
-          carried: 2,
-          offPlan: 0,
-        }),
-      }),
-    ).summary
-
-    expect(summary?.closedOther).toBe(3)
-    expect(summary?.notDone).toBe(2)
-  })
-
-  it("clamps the CLI closedOther at 0 when the backend reports fewer closedOther than notDone", () => {
-    // Not a state the backend produces (notDone is a subset of closedOther); the clamp keeps the CLI count from going negative.
-    const summary = mapScrumSprintCloseWrite(
-      create(ScrumSprintCloseWriteResultSchema, {
-        succeeded: true,
-        summary: create(ScrumCloseSummarySchema, {
-          total: 3,
-          done: 1,
-          closedOther: 1,
-          notDone: 2,
-          carried: 0,
-          offPlan: 0,
-        }),
-      }),
-    ).summary
-
-    expect(summary?.closedOther).toBe(0)
-  })
-
-  it("maps a close summary without a carried sprint as null for that number", () => {
-    const result = mapScrumSprintCloseWrite(
-      create(ScrumSprintCloseWriteResultSchema, {
-        succeeded: true,
-        summary: create(ScrumCloseSummarySchema, { total: 1 }),
-      }),
-    )
-
-    expect(result.summary?.carriedIntoSprintNumber).toBeNull()
-  })
-
-  it("maps a sprint write whose sprint is absent to null", () => {
-    expect(mapScrumSprintWrite(create(ScrumSprintWriteResultSchema, { succeeded: false, conflict: "missing" }))).toEqual({
-      succeeded: false,
-      conflict: "missing",
-      sprint: null,
     })
   })
 
@@ -593,18 +458,20 @@ describe("reads", () => {
     expect(detail.orphaned).toBe(false)
   })
 
-  it("maps the brief: the sprint, the three sections and the orphan count", () => {
+  it("maps the brief: the milestones, the four sections and the counts", () => {
     const brief = mapScrumBrief(
       create(ScrumBriefSchema, {
-        sprint: create(ScrumBriefSprintSchema, {
-          id: "s",
-          number: 3,
-          goal: "voice",
-          start: "2026-11-24",
-          end: "2026-11-30",
-          done: 1,
-          total: 6,
-        }),
+        milestones: [
+          create(ScrumBriefMilestoneSchema, {
+            id: "m",
+            title: "Voice",
+            targetDate: "2026-12-31",
+            done: 1,
+            total: 6,
+            daysLeft: 16,
+          }),
+          create(ScrumBriefMilestoneSchema, { id: "n", title: "Open", done: 0, total: 0 }),
+        ],
         mine: create(ScrumBriefSectionSchema, {
           entries: [
             create(ScrumBriefEntrySchema, {
@@ -623,24 +490,27 @@ describe("reads", () => {
             }),
           ],
         }),
+        due: create(ScrumBriefSectionSchema, {
+          entries: [create(ScrumBriefEntrySchema, { item: create(ScrumItemSchema, { id: "d1", dueDate: "2026-12-10", overdue: true }) })],
+          more: 1,
+        }),
         orphanCount: 2,
+        overdueCount: 3,
       }),
     )
 
-    expect(brief.sprint).toEqual({
-      id: "s",
-      number: 3,
-      goal: "voice",
-      start: "2026-11-24",
-      end: "2026-11-30",
-      done: 1,
-      total: 6,
-    })
+    expect(brief.milestones).toEqual([
+      { id: "m", title: "Voice", targetDate: "2026-12-31", done: 1, total: 6, daysLeft: 16, overdue: false },
+      { id: "n", title: "Open", targetDate: null, done: 0, total: 0, daysLeft: null, overdue: false },
+    ])
     expect(brief.mine.more).toBe(4)
     expect(brief.mine.entries[0]).toMatchObject({ reason: null, viaState: "alive" })
     expect(brief.next).toEqual({ entries: [], more: 0 })
     expect(brief.attention.entries[0]).toMatchObject({ reason: "blocked-longest", viaState: null })
+    expect(brief.due.more).toBe(1)
+    expect(brief.due.entries[0]?.item).toMatchObject({ id: "d1", dueDate: "2026-12-10", overdue: true })
     expect(brief.orphanCount).toBe(2)
+    expect(brief.overdueCount).toBe(3)
   })
 
   it("maps the block reason of a blocked entry (null when unset) and the triage count", () => {
@@ -648,6 +518,7 @@ describe("reads", () => {
       create(ScrumBriefSchema, {
         mine: {},
         next: {},
+        due: {},
         attention: {
           entries: [
             create(ScrumBriefEntrySchema, {
@@ -670,27 +541,11 @@ describe("reads", () => {
     expect(brief.triageCount).toBe(2)
   })
 
-  it("maps the report text of a closed sprint, and null when the sprint has none", () => {
-    const withReport = mapScrumSprintDetail(
-      create(ScrumSprintDetailSchema, {
-        sprint: create(ScrumSprintSchema, { id: "s", number: 3, status: "closed" }),
-        reportMarkdown: "# Report\n",
-      }),
-    )
-    const without = mapScrumSprintDetail(
-      create(ScrumSprintDetailSchema, {
-        sprint: create(ScrumSprintSchema, { id: "s", number: 3 }),
-      }),
-    )
+  it("maps a brief with no milestones to an empty list", () => {
+    const brief = mapScrumBrief(create(ScrumBriefSchema, { mine: {}, next: {}, attention: {}, due: {} }))
 
-    expect(withReport.reportMarkdown).toBe("# Report\n")
-    expect(without.reportMarkdown).toBeNull()
-  })
-
-  it("maps a brief with no active sprint to a null sprint", () => {
-    const brief = mapScrumBrief(create(ScrumBriefSchema, { mine: {}, next: {}, attention: {} }))
-
-    expect(brief.sprint).toBeNull()
+    expect(brief.milestones).toEqual([])
+    expect(brief.overdueCount).toBe(0)
   })
 
   it("maps a check report with its findings and hints", () => {
@@ -742,10 +597,16 @@ describe("CLI input to request", () => {
     expect(scrumSeverityToProto("minor")).toEqual({ severity: "minor", unsetSeverity: false })
   })
 
-  it("marks a WIP limit removal as unset, and sets a zero or a given limit", () => {
-    expect(scrumWipLimitToProto(null)).toEqual({ wipLimit: undefined, unsetWipLimit: true })
-    expect(scrumWipLimitToProto(undefined)).toEqual({ wipLimit: undefined, unsetWipLimit: false })
-    expect(scrumWipLimitToProto(0)).toEqual({ wipLimit: 0, unsetWipLimit: false })
+  it("marks a due date removal as unset, leaves an untouched date alone and sets a given one", () => {
+    expect(scrumDueDateToProto(null)).toEqual({ dueDate: undefined, unsetDueDate: true })
+    expect(scrumDueDateToProto(undefined)).toEqual({ dueDate: undefined, unsetDueDate: false })
+    expect(scrumDueDateToProto("2026-12-24")).toEqual({ dueDate: "2026-12-24", unsetDueDate: false })
+  })
+
+  it("marks a target date removal as unset, leaves an untouched date alone and sets a given one", () => {
+    expect(scrumTargetDateToProto(null)).toEqual({ targetDate: undefined, unsetTargetDate: true })
+    expect(scrumTargetDateToProto(undefined)).toEqual({ targetDate: undefined, unsetTargetDate: false })
+    expect(scrumTargetDateToProto("2026-12-31")).toEqual({ targetDate: "2026-12-31", unsetTargetDate: false })
   })
 
   it("replaces a list only when the caller gives one, and an empty one replaces it with nothing", () => {
@@ -812,27 +673,31 @@ describe("CLI input to request", () => {
     })
     expect(roundTrip.actor?.session).toBe("a1b2")
 
-    const sprint = create(UpdateScrumSprintRequestSchema, {
+    const due = create(UpdateScrumItemRequestSchema, {
       actor: scrumActorToProto(agent),
-      sprintId: "01J0000000000000000000SPR3",
+      itemId: "i",
       expectedRevision: 2,
-      ...scrumWipLimitToProto(3),
+      ...scrumDueDateToProto(null),
     })
-    expect(onTheWire(UpdateScrumSprintRequestSchema, sprint)).toMatchObject({
-      expectedRevision: 2,
-      wipLimit: 3,
-      unsetWipLimit: false,
-    })
+    expect(onTheWire(UpdateScrumItemRequestSchema, due)).toMatchObject({ expectedRevision: 2, unsetDueDate: true })
   })
 
   it("builds the list, feed and assign requests that survive a binary round trip", () => {
     const list = create(ListScrumItemsRequestSchema, {
       ...scrumOwnerFilterToProto("none"),
       archive: scrumArchiveFilterToProto(undefined),
+      milestoneId: "m",
+      dueFrom: "2026-12-01",
+      dueTo: "2026-12-31",
+      overdueOnly: true,
     })
     expect(onTheWire(ListScrumItemsRequestSchema, list)).toMatchObject({
       archive: "active",
       ownerKind: "none",
+      milestoneId: "m",
+      dueFrom: "2026-12-01",
+      dueTo: "2026-12-31",
+      overdueOnly: true,
     })
 
     const feed = create(ListScrumFeedRequestSchema, {
@@ -857,9 +722,6 @@ describe("CLI input to request", () => {
       itemId: "i",
     })
     expect(onTheWire(ClaimScrumItemRequestSchema, claim)).toMatchObject({ itemId: "i" })
-
-    const sprintRead = create(GetScrumSprintRequestSchema, {})
-    expect(sprintRead.sprintId).toBeUndefined()
   })
 })
 

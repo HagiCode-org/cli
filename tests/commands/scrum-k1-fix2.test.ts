@@ -2,11 +2,11 @@ import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
 import { claimRefusalMessage } from "../../src/commands/scrum/itemWrite"
-import { formatScrumItemsHuman, formatScrumSprintCloseHuman, formatScrumSprintDetailHuman } from "../../src/formatters/scrum"
+import { formatScrumItemsHuman } from "../../src/formatters/scrum"
 import { createDependencies } from "./testHelpers"
-import { createScrumEvent, createScrumItem, createScrumItemDetail, createScrumSprint, createScrumSprintDetail } from "./scrumTestHelpers"
+import { createScrumEvent, createScrumItem, createScrumItemDetail } from "./scrumTestHelpers"
 
-// K1 fix pass 2 (K1-dogfood-A.md, section 4 and 5): reading side and write feedback.
+// Reading side and write feedback of the backlog commands.
 const scrum = (...args: string[]) => ["node", "hagi", "scrum", ...args]
 const ITEM_ID = "01HITEM00000000000000000001"
 
@@ -79,78 +79,28 @@ describe("hagi scrum feed names and outcomes (D-A1)", () => {
   })
 })
 
-describe("hagi scrum backlog and sprint tables (D-A2)", () => {
-  it("shows the sprint as Sprint N and a closed item with its outcome", () => {
-    const text = formatScrumItemsHuman(
-      [
-        createScrumItem("01A", {
-          title: "Done one",
-          status: "closed",
-          closeReason: "done",
-          sprintId: "sprint-id-7",
-        }),
-        createScrumItem("01B", {
-          title: "Bug one",
-          type: "bug",
-          status: "closed",
-          resolution: "fixed",
-          closeReason: null,
-        }),
-      ],
-      new Map([["sprint-id-7", 7]]),
-    )
+describe("hagi scrum backlog table (D-A2)", () => {
+  it("shows a closed item with its outcome", () => {
+    const text = formatScrumItemsHuman([
+      createScrumItem("01A", { title: "Done one", status: "closed", closeReason: "done" }),
+      createScrumItem("01B", { title: "Bug one", type: "bug", status: "closed", resolution: "fixed", closeReason: null }),
+    ])
 
-    expect(text).toContain("Sprint 7")
-    expect(text).not.toContain("sprint-id-7")
     expect(text).toContain("closed (done)")
     expect(text).toContain("closed (fixed)")
   })
 
-  it("keeps the ID of a sprint whose number is not known", () => {
-    const text = formatScrumItemsHuman([createScrumItem("01A", { sprintId: "sprint-unknown" })])
+  it("shows the milestone ID and the due date, and `-` when an item has neither", () => {
+    const text = formatScrumItemsHuman([createScrumItem("01A", { milestoneId: "ms-7", dueDate: "2026-12-24" }), createScrumItem("01B")])
+    const [, , first, second] = text.trimEnd().split("\n")
 
-    expect(text).toContain("sprint-unknown")
-  })
-
-  it("prints the close result of a closed sprint and its report path", () => {
-    const text = formatScrumSprintDetailHuman(
-      createScrumSprintDetail({
-        sprint: createScrumSprint({ status: "closed", reportPath: "reports/sprint-0003.md" }),
-        closeSummary: {
-          total: 6,
-          done: 2,
-          closedOther: 1,
-          notDone: 1,
-          carried: 3,
-          offPlan: 0,
-          carriedIntoSprintNumber: null,
-        },
-      }),
-    )
-
-    expect(text).toMatch(/Closed other\s+1/)
-    expect(text).toMatch(/Not done\s+1/)
-    expect(text).toMatch(/Carried over\s+3/)
-    expect(text).toMatch(/Report\s+reports\/sprint-0003\.md/)
-  })
-
-  it("prints the report path after a sprint is closed", () => {
-    const text = formatScrumSprintCloseHuman(createScrumSprint({ status: "closed", reportPath: "reports/sprint-0003.md" }), {
-      total: 4,
-      done: 2,
-      closedOther: 1,
-      notDone: 1,
-      carried: 1,
-      offPlan: 0,
-      carriedIntoSprintNumber: 4,
-    })
-
-    expect(text).toMatch(/Report\s+reports\/sprint-0003\.md/)
-    expect(text).toMatch(/Done\s+2/)
+    expect(first).toContain("ms-7")
+    expect(first).toContain("2026-12-24")
+    expect(second).toMatch(/-\s+-\s+Item 01B$/)
   })
 })
 
-describe("hagi scrum no-change and initiative text (D-A5, D-A7)", () => {
+describe("hagi scrum no-change and milestone text (D-A5, D-A7)", () => {
   it("says no change when the backend returns the item at the revision that was sent", async () => {
     const { dependencies, stdout } = createDependencies({
       updateScrumItem: vi.fn().mockResolvedValue(itemWrite({ revision: 2 })),
@@ -170,13 +120,13 @@ describe("hagi scrum no-change and initiative text (D-A5, D-A7)", () => {
     expect(stdout.join("")).not.toContain("No change")
   })
 
-  it("prints the new initiative after item update --initiative", async () => {
+  it("prints the new milestone after item update --milestone", async () => {
     const { dependencies, stdout } = createDependencies({
-      updateScrumItem: vi.fn().mockResolvedValue(itemWrite({ revision: 3, initiativeId: "ini-voice" })),
+      updateScrumItem: vi.fn().mockResolvedValue(itemWrite({ revision: 3, milestoneId: "ms-voice" })),
     })
 
-    expect(await runCli(scrum("item", "update", "item-1", "--initiative", "ini-voice", "--revision", "2"), dependencies)).toBe(0)
-    expect(stdout.join("")).toMatch(/Initiative\s+ini-voice/)
+    expect(await runCli(scrum("item", "update", "item-1", "--milestone", "ms-voice", "--revision", "2"), dependencies)).toBe(0)
+    expect(stdout.join("")).toMatch(/Milestone\s+ms-voice/)
   })
 })
 

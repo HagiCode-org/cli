@@ -6,13 +6,13 @@ import { addScrumActorOptions } from "./options"
 
 /**
  * Shared pieces of the `hagi scrum` write verbs (goal.md section 10). The verbs themselves live in `itemWrite.ts`,
- * `sprintWrite.ts` and `initiative.ts`; this module holds the flags, the revision rule and the parsers they share.
+ * and `milestone.ts`; this module holds the flags, the revision rule and the parsers they share.
  */
 
 /** The fixed vocabularies from goal.md. The backend is the authority; these only catch typos before a call is made. */
 export const SCRUM_ITEM_TYPES = ["story", "bug", "task"] as const
 export const SCRUM_ITEM_STATUSES = ["draft", "ready", "todo", "in-progress", "in-review", "blocked", "closed"] as const
-export const SCRUM_INITIATIVE_STATUSES = ["planned", "active", "done", "dropped"] as const
+export const SCRUM_MILESTONE_STATUSES = ["planned", "active", "done", "dropped"] as const
 export const SCRUM_PRIORITIES = ["p0", "p1", "p2", "p3"] as const
 export const SCRUM_SEVERITIES = ["critical", "major", "minor", "trivial"] as const
 /** The close outcomes: close reasons for a story or task, and bug resolutions. The backend checks the item type; this catches typos first. */
@@ -31,7 +31,7 @@ export function addScrumWriteBase(command: Command): Command {
 export function addScrumRevisionOption(command: Command): Command {
   return command.option(
     "--revision <n>",
-    "The revision you read (from `item show` or `sprint show`). The write is refused if the object changed since. Without it, the CLI reads the current revision just before writing.",
+    "The revision you read (from `item show` or `milestone list`). The write is refused if the object changed since. Without it, the CLI reads the current revision just before writing.",
   )
 }
 
@@ -105,20 +105,6 @@ export function parseScrumDate(raw: string | undefined, flag: string): string | 
   return value
 }
 
-/** `wip-limit` is a whole number of 1 or more; zero would mark every sprint as over its limit. */
-export function parseScrumWipLimit(raw: string | undefined): number | undefined {
-  if (raw === undefined) {
-    return undefined
-  }
-
-  const value = raw.trim()
-  if (!/^[1-9]\d*$/.test(value)) {
-    throw new CliUsageError("--wip-limit must be a whole number of 1 or more.")
-  }
-
-  return Number(value)
-}
-
 /** `kind:id`, e.g. `human:local` or `agent:claude`. The kind must be one of `kinds`. */
 export function parseScrumKindRef(raw: string, flag: string, kinds: readonly string[]): { kind: string; id: string } {
   const value = raw.trim()
@@ -151,25 +137,24 @@ const LATEST_FIELDS: ReadonlyArray<readonly [key: string, label: string]> = [
   ["title", "Title"],
   ["status", "Status"],
   ["priority", "Priority"],
-  ["number", "Number"],
-  ["goal", "Goal"],
-  ["start", "Start"],
-  ["end", "End"],
+    ["goal", "Goal"],
+  ["dueDate", "Due"],
+  ["targetDate", "Target date"],
   ["closeReason", "Close reason"],
   ["resolution", "Resolution"],
   ["severity", "Severity"],
-  ["sprintId", "Sprint"],
+  ["milestoneId", "Milestone"],
   ["archived", "Archived"],
   ["revision", "Revision"],
 ]
 
 /**
- * The object the backend returns with a refused write: the item, sprint or initiative it found stored. Null when the
+ * The object the backend returns with a refused write: the item or milestone it found stored. Null when the
  * backend sent none.
  */
 function storedObjectOf(outcome: ScrumWriteOutcome): Record<string, unknown> | null {
-  const withObjects = outcome as ScrumWriteOutcome & { item?: unknown; sprint?: unknown; initiative?: unknown }
-  const stored = withObjects.item ?? withObjects.sprint ?? withObjects.initiative ?? null
+  const withObjects = outcome as ScrumWriteOutcome & { item?: unknown; milestone?: unknown }
+  const stored = withObjects.item ?? withObjects.milestone ?? null
   return stored !== null && typeof stored === "object" ? (stored as Record<string, unknown>) : null
 }
 

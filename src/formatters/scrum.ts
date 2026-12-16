@@ -1,23 +1,21 @@
 import type {
   ScrumBriefDto,
   ScrumBriefEntryDto,
+  ScrumBriefMilestoneDto,
   ScrumBriefSectionDto,
   ScrumCheckReportDto,
   ScrumClaimDto,
-  ScrumCloseSummaryDto,
   ScrumEventDto,
-  ScrumInitiativeDto,
   ScrumItemDetailDto,
   ScrumItemDto,
+  ScrumMilestoneDto,
   ScrumResponsibleDto,
   ScrumSettingsDto,
-  ScrumSprintDetailDto,
-  ScrumSprintDto,
 } from "../runtime/scrumMapping"
 import { renderKeyValueTable, renderTable } from "./table"
 
 /**
- * Human text for the `hagi scrum` read commands. The brief text is a fixed shape (goal.md section 7): the same stored state and
+ * Human text for the `hagi scrum` read commands. The brief text is a fixed shape: the same stored state and
  * the same caller always print the same text, and the golden fixture `tests/fixtures/scrum/brief-expected.txt` pins it.
  */
 
@@ -34,7 +32,7 @@ function listText(values: string[]): string | undefined {
   return values.length > 0 ? values.join("; ") : undefined
 }
 
-/** The status, and for a closed item its close outcome: `closed (wont-do)`, `closed (fixed)` (K1 fix 2, D-A2). */
+/** The status, and for a closed item its close outcome: `closed (wont-do)`, `closed (fixed)`. */
 function statusText(item: ScrumItemDto): string {
   if (item.status !== "closed") {
     return item.status
@@ -44,19 +42,13 @@ function statusText(item: ScrumItemDto): string {
   return outcome ? `closed (${outcome})` : "closed"
 }
 
-/** A sprint as a person names it: `Sprint 7`. An ID with no known number is shown as it is. */
-function sprintLabel(sprintId: string, sprintNumbers: ReadonlyMap<string, number>): string {
-  const number = sprintNumbers.get(sprintId)
-  return number === undefined ? sprintId : `Sprint ${number}`
-}
-
 /**
- * Display names of feed targets, keyed by `kind:id`: an item or initiative title, or `Sprint N`. A target with no name in the map
+ * Display names of feed targets, keyed by `kind:id`: an item or milestone title. A target with no name in the map
  * is shown by its ID.
  */
 export type ScrumTargetNames = ReadonlyMap<string, string>
 
-type BriefSection = "mine" | "next" | "attention"
+type BriefSection = "mine" | "next" | "attention" | "due"
 
 /**
  * The trailing text of one brief line and whether it describes a lost owner. `orphaned` entries are counted against the
@@ -66,6 +58,11 @@ function briefNote(section: BriefSection, entry: ScrumBriefEntryDto): { text: st
   if (section === "mine") {
     const via = entry.item.responsible?.via
     return { text: via ? `${via.kind} ${via.id}` : undefined, orphaned: false }
+  }
+
+  if (section === "due") {
+    const item = entry.item
+    return { text: item.dueDate ? `due ${item.dueDate}${item.overdue ? " (overdue)" : ""}` : undefined, orphaned: false }
   }
 
   if (section === "next") {
@@ -86,7 +83,7 @@ function briefNote(section: BriefSection, entry: ScrumBriefEntryDto): { text: st
   }
 }
 
-/** A blocked line carries the reason of the block after a colon, when the blocking event recorded one (goal.md section 15). */
+/** A blocked line carries the reason of the block after a colon, when the blocking event recorded one. */
 function withDetail(label: string, detail: string | null): string {
   return detail ? `${label}: ${detail}` : label
 }
@@ -124,27 +121,55 @@ function briefSection(title: string, section: BriefSection, body: ScrumBriefSect
   return lines
 }
 
-/** The brief as the compact text an agent reads before starting work (at most about 20 lines). */
+/** `2026-12-31, 16 days left`, `2026-12-01, overdue by 3 days`, or `no target date`. */
+function dueWindowText(date: string | null, daysLeft: number | null, overdue: boolean): string {
+  if (!date) {
+    return "no target date"
+  }
+  if (daysLeft === null) {
+    return date
+  }
+  if (overdue || daysLeft < 0) {
+    const late = Math.abs(daysLeft)
+    return `${date}, overdue by ${late} ${late === 1 ? "day" : "days"}`
+  }
+  if (daysLeft === 0) {
+    return `${date}, due today`
+  }
+  return `${date}, ${daysLeft} ${daysLeft === 1 ? "day" : "days"} left`
+}
+
+function briefMilestoneLine(milestone: ScrumBriefMilestoneDto): string {
+  return `- ${milestone.title} | ${milestone.done}/${milestone.total} done | ${dueWindowText(milestone.targetDate, milestone.daysLeft, milestone.overdue)}`
+}
+
+/** The brief as the compact text an agent reads before starting work (at most about 25 lines). */
 export function formatScrumBriefHuman(brief: ScrumBriefDto): string {
   const lines: string[] = []
-  if (brief.sprint) {
-    const sprint = brief.sprint
-    lines.push(`Sprint ${sprint.number} (${sprint.start} to ${sprint.end}): ${sprint.done}/${sprint.total} done`)
-    lines.push(`Goal: ${sprint.goal || "(none)"}`)
+  if (brief.milestones.length > 0) {
+    lines.push(`Milestones (${brief.milestones.length})`)
+    lines.push(...brief.milestones.map(briefMilestoneLine))
   } else {
-    lines.push("No active sprint.")
+    lines.push("No active milestones.")
   }
 
   const shownOrphans = new Set<string>()
   lines.push(...briefSection("Mine", "mine", brief.mine, shownOrphans))
   lines.push(...briefSection("Next", "next", brief.next, shownOrphans))
   lines.push(...briefSection("Attention", "attention", brief.attention, shownOrphans))
+  lines.push(...briefSection("Due", "due", brief.due, shownOrphans))
 
   if (brief.orphanCount > shownOrphans.size) {
     lines.push(`Orphaned: ${brief.orphanCount} in total`)
   }
 
-  // The triage line is the last line, and only appears when there is something to triage (goal.md section 15).
+  // The overdue items listed under "Due" are not counted twice: the line shows only when more are overdue than are listed.
+  const shownOverdue = brief.due.entries.filter((entry) => entry.item.overdue).length
+  if (brief.overdueCount > shownOverdue) {
+    lines.push(`Overdue: ${brief.overdueCount} in total`)
+  }
+
+  // The triage line is the last line, and only appears when there is something to triage.
   if (brief.triageCount > 0) {
     lines.push(`To triage: ${brief.triageCount}`)
   }
@@ -152,7 +177,7 @@ export function formatScrumBriefHuman(brief: ScrumBriefDto): string {
   return `${lines.join("\n")}\n`
 }
 
-export function formatScrumItemsHuman(items: ScrumItemDto[], sprintNumbers: ReadonlyMap<string, number> = new Map()): string {
+export function formatScrumItemsHuman(items: ScrumItemDto[]): string {
   if (items.length === 0) {
     return "No items.\n"
   }
@@ -163,9 +188,9 @@ export function formatScrumItemsHuman(items: ScrumItemDto[], sprintNumbers: Read
       { header: "Type", value: (item) => item.type },
       { header: "Status", value: (item) => statusText(item) },
       { header: "Responsible", value: (item) => responsibleText(item.responsible) },
-      { header: "Sprint", value: (item) => (item.sprintId ? sprintLabel(item.sprintId, sprintNumbers) : "-") },
-      // The derived "上轮未完成" marker (goal.md section 4) shows after the title; --json carries it as carriedOver.
-      { header: "Title", value: (item) => (item.carriedOver ? `${item.title} (carried over)` : item.title) },
+      { header: "Milestone", value: (item) => item.milestoneId ?? "-" },
+      { header: "Due", value: (item) => (item.dueDate ? (item.overdue ? `${item.dueDate} (overdue)` : item.dueDate) : "-") },
+      { header: "Title", value: (item) => item.title },
     ],
     items,
   )}\n`
@@ -182,9 +207,8 @@ export function formatScrumItemDetailHuman(detail: ScrumItemDetailDto): string {
     ["Close note", item.closeNote ?? undefined],
     ["Resolution", item.resolution ?? undefined],
     ["Severity", item.severity ?? undefined],
-    ["Initiative", item.initiativeId ?? undefined],
-    ["Sprint", item.sprintId ?? undefined],
-    ["Off-plan", item.planned ? "yes (joined after the sprint started)" : undefined],
+    ["Milestone", item.milestoneId ?? undefined],
+    ["Due", item.dueDate ? (item.overdue ? `${item.dueDate} (overdue)` : item.dueDate) : undefined],
     ["Responsible", responsibleText(item.responsible)],
     ["Owner state", detail.viaState ?? undefined],
     ["Attention", orphan],
@@ -194,50 +218,12 @@ export function formatScrumItemDetailHuman(detail: ScrumItemDetailDto): string {
     ["Repos", listText(item.repos)],
     ["Acceptance", listText(item.acceptance)],
     ["Links", listText(item.links.map((link) => `${link.kind} ${link.id} (${link.role})`))],
-    ["Sprint history", listText(item.sprintHistory.map((entry) => `Sprint ${entry.number} ${entry.outcome}`))],
     ["Archived", item.archived ? "yes" : undefined],
     ["Revision", String(item.revision)],
     ["Description", item.description || undefined],
   ])
 
   return `${head}\n${table}`
-}
-
-export function formatScrumSprintDetailHuman(detail: ScrumSprintDetailDto): string {
-  const sprint = detail.sprint
-  const head = `Sprint ${sprint.number}: ${sprint.status}, ${detail.done}/${detail.total} done`
-  const overdue = detail.overdue ? "yes (past the end date; close it when the round is over)" : undefined
-  const table = renderKeyValueTable([
-    ["Goal", sprint.goal || undefined],
-    ["Dates", `${sprint.start} to ${sprint.end}`],
-    ["Days left", sprint.status === "active" ? String(detail.daysLeft) : undefined],
-    ["Overdue", overdue],
-    ["In progress", String(detail.inProgress)],
-    ["Off-plan", String(detail.offPlan)],
-    ["WIP limit", sprint.wipLimit === null ? undefined : String(sprint.wipLimit)],
-    ["WIP exceeded", detail.wipExceeded ? "yes" : undefined],
-    // The close result of a closed sprint, from the items its close settled (K1 fix 2, D-A2 and item 3 of fix 2).
-    ["Closed other", detail.closeSummary ? String(detail.closeSummary.closedOther) : undefined],
-    ["Not done", detail.closeSummary ? String(detail.closeSummary.notDone) : undefined],
-    ["Carried over", detail.closeSummary ? String(detail.closeSummary.carried) : undefined],
-    ["Report", sprint.reportPath ?? undefined],
-    ["Revision", String(sprint.revision)],
-  ])
-
-  const items =
-    detail.items.length === 0
-      ? "No items in this sprint.\n"
-      : `${renderTable(
-          [
-            { header: "ID", value: (item) => item.id },
-            { header: "Status", value: (item) => statusText(item) },
-            { header: "Responsible", value: (item) => responsibleText(item.responsible) },
-            { header: "Title", value: (item) => item.title },
-          ],
-          detail.items,
-        )}\n`
-
-  return `${head}\n${table}${items}`
 }
 
 function actorText(event: ScrumEventDto): string {
@@ -255,7 +241,7 @@ function closeOutcomeText(event: ScrumEventDto): string | null {
 }
 
 /**
- * The reason cell. A close with no --reason stores its note as the event reason (the B3 rule), so that case is marked as the
+ * The reason cell. A close with no --reason stores its note as the event reason , so that case is marked as the
  * note; a free-text reason is shown as written.
  */
 function feedReasonText(event: ScrumEventDto): string {
@@ -326,26 +312,47 @@ export function formatScrumItemWriteHuman(summary: string, item: ScrumItemDto): 
     ["Item", `${item.id}: ${item.title}`],
     ["Status", statusText(item)],
     ["Responsible", responsibleText(item.responsible)],
-    ["Initiative", item.initiativeId ?? undefined],
-    ["Sprint", item.sprintId ?? undefined],
+    ["Milestone", item.milestoneId ?? undefined],
+    ["Due", item.dueDate ? (item.overdue ? `${item.dueDate} (overdue)` : item.dueDate) : undefined],
     ["Revision", String(item.revision)],
   ])}`
 }
 
-export function formatScrumInitiativeWriteHuman(summary: string, initiative: ScrumInitiativeDto): string {
+export function formatScrumMilestoneWriteHuman(summary: string, milestone: ScrumMilestoneDto): string {
   return `${summary}\n${renderKeyValueTable([
-    ["Initiative", `${initiative.id}: ${initiative.title}`],
-    ["Status", initiative.status],
-    ["Priority", initiative.priority],
-    ["Archived", initiative.archived ? "yes" : undefined],
-    ["Revision", String(initiative.revision)],
+    ["Milestone", `${milestone.id}: ${milestone.title}`],
+    ["Status", milestone.status],
+    ["Priority", milestone.priority],
+    ["Target date", milestone.targetDate ? dueWindowText(milestone.targetDate, milestone.daysLeft, milestone.overdue) : undefined],
+    ["Progress", `${milestone.done}/${milestone.total} done`],
+    ["Archived", milestone.archived ? "yes" : undefined],
+    ["Revision", String(milestone.revision)],
   ])}`
 }
 
-/** The Scrum settings as the backend stores them. A default definition of done that is empty is shown as `none`. */
+/** The milestones as a table: status, priority, target date with days left, and progress. */
+export function formatScrumMilestonesHuman(milestones: ScrumMilestoneDto[]): string {
+  if (milestones.length === 0) {
+    return "No milestones.\n"
+  }
+
+  return `${renderTable(
+    [
+      { header: "ID", value: (milestone) => milestone.id },
+      { header: "Status", value: (milestone) => (milestone.archived ? `${milestone.status} (archived)` : milestone.status) },
+      { header: "Priority", value: (milestone) => milestone.priority },
+      { header: "Target", value: (milestone) => dueWindowText(milestone.targetDate, milestone.daysLeft, milestone.overdue) },
+      { header: "Progress", value: (milestone) => `${milestone.done}/${milestone.total}` },
+      { header: "Title", value: (milestone) => milestone.title },
+    ],
+    milestones,
+  )}\n`
+}
+
+/** The backlog settings as the backend stores them. A default definition of done that is empty is shown as `none`. */
 export function formatScrumSettingsHuman(settings: ScrumSettingsDto): string {
   return renderKeyValueTable([
-    ["Sprint length", `${settings.sprintLengthDays} ${settings.sprintLengthDays === 1 ? "day" : "days"}`],
+    ["Due soon window", `${settings.dueSoonDays} ${settings.dueSoonDays === 1 ? "day" : "days"}`],
     ["Definition of done", settings.defaultDefinitionOfDone || "none"],
     ["Revision", String(settings.revision)],
     ["Updated", settings.updatedAt ?? undefined],
@@ -354,36 +361,6 @@ export function formatScrumSettingsHuman(settings: ScrumSettingsDto): string {
 
 export function formatScrumSettingsWriteHuman(summary: string, settings: ScrumSettingsDto): string {
   return `${summary}\n${formatScrumSettingsHuman(settings)}`
-}
-
-export function formatScrumSprintWriteHuman(summary: string, sprint: ScrumSprintDto): string {
-  return `${summary}\n${renderKeyValueTable([
-    ["Sprint", `${sprint.number} (${sprint.id})`],
-    ["Status", sprint.status],
-    ["Goal", sprint.goal || undefined],
-    ["Dates", `${sprint.start} to ${sprint.end}`],
-    ["WIP limit", sprint.wipLimit === null ? undefined : String(sprint.wipLimit)],
-    ["Report", sprint.reportPath ?? undefined],
-    ["Archived", sprint.archived ? "yes" : undefined],
-    ["Revision", String(sprint.revision)],
-  ])}`
-}
-
-export function formatScrumSprintCloseHuman(sprint: ScrumSprintDto, summary: ScrumCloseSummaryDto | null): string {
-  const head = formatScrumSprintWriteHuman(`Closed Sprint ${sprint.number}.`, sprint)
-  if (!summary) {
-    return head
-  }
-
-  return `${head}${renderKeyValueTable([
-    ["Items", String(summary.total)],
-    ["Done", String(summary.done)],
-    ["Closed other", String(summary.closedOther)],
-    ["Not done", String(summary.notDone)],
-    ["Carried over", String(summary.carried)],
-    ["Off-plan", String(summary.offPlan)],
-    ["Carried into", summary.carriedIntoSprintNumber === null ? undefined : `Sprint ${summary.carriedIntoSprintNumber}`],
-  ])}`
 }
 
 export function formatScrumClaimHuman(claim: ScrumClaimDto, actorText: string): string {

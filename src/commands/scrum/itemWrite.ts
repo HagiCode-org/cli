@@ -15,6 +15,7 @@ import {
   collectRepeated,
   heldByOtherNotice,
   parseOneOf,
+  parseScrumDate,
   parseScrumKindRef,
   parseScrumRevision,
   requireOneOf,
@@ -42,7 +43,8 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
     .option("--type <type>", "story, bug or task.")
     .option("--title <text>", "The item title.")
     .option("--description <text>", "What the item is and why.")
-    .option("--initiative <id>", "The initiative it belongs to. Optional.")
+    .option("--milestone <id>", "The milestone it belongs to. Optional.")
+    .option("--due <date>", "The date it is due, as yyyy-MM-dd. Optional.")
     .option("--status <status>", "Start in another status (for example ready). Optional.")
     .option("--repo <name>", "A repository name or URL. Repeat for more.", collectRepeated)
     .option("--acceptance <text>", "An acceptance criterion: text, or a command you will run yourself. Repeat for more.", collectRepeated)
@@ -63,6 +65,7 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
         throw new CliUsageError("--found-in-kind and --found-in-id must be given together.")
       }
 
+      const dueDate = parseScrumDate(options.due, "--due")
       const context = createCommandContext(this, dependencies)
       const actor = await resolveScrumCaller(context.api, scrumActorFlags(options), context.env)
       const write = await context.api.createScrumItem({
@@ -70,7 +73,8 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
         type,
         title,
         description: options.description ?? "",
-        initiativeId: trimmedOrUndefined(options.initiative) ?? null,
+        milestoneId: trimmedOrUndefined(options.milestone) ?? null,
+        dueDate: dueDate ?? null,
         status: status ?? null,
         repos: options.repo ?? [],
         acceptance: options.acceptance ?? [],
@@ -84,7 +88,7 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
       emit(context, write, formatScrumItemWriteHuman("Created item.", storedOf(write.item, "item")))
     })
 
-  addScrumRevisionOption(addScrumWriteBase(item.command("update <item-id>").description("Change an item's title, description, acceptance, repos, severity or initiative.")))
+  addScrumRevisionOption(addScrumWriteBase(item.command("update <item-id>").description("Change an item's title, description, acceptance, repos, severity, milestone or due date.")))
     .option("--title <text>", "A new title.")
     .option("--description <text>", "A new description (an empty string clears it).")
     .option("--acceptance <text>", "Replaces the acceptance list. Repeat for more.", collectRepeated)
@@ -93,7 +97,9 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
     .option("--clear-repos", "Removes every repo.")
     .option("--severity <level>", "For a bug: critical, major, minor or trivial.")
     .option("--clear-severity", "Removes the severity.")
-    .option("--initiative <id|none>", "Move the item into this initiative, or `none` to take it out of its initiative.")
+    .option("--milestone <id|none>", "Move the item into this milestone, or `none` to take it out of its milestone.")
+    .option("--due <date>", "Set the due date, as yyyy-MM-dd.")
+    .option("--clear-due", "Removes the due date.")
     .action(async function scrumItemUpdateAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
       const title = options.title === undefined ? undefined : requireTextOption(options.title, "--title")
       const severity = parseOneOf(options.severity, "--severity", SCRUM_SEVERITIES)
@@ -107,11 +113,15 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
         throw new CliUsageError("--severity and --clear-severity cannot be used together.")
       }
 
-      // `--initiative none` clears the initiative; any other value moves the item into that initiative (goal.md section 13).
-      const initiative = options.initiative === undefined ? undefined : requireTextOption(options.initiative, "--initiative")
-      const clearInitiative = initiative === "none"
+      // `--milestone none` clears the milestone; any other value moves the item into that milestone.
+      const milestone = options.milestone === undefined ? undefined : requireTextOption(options.milestone, "--milestone")
+      const clearMilestone = milestone === "none"
+      const dueDate = parseScrumDate(options.due, "--due")
+      if (dueDate && options.clearDue) {
+        throw new CliUsageError("--due and --clear-due cannot be used together.")
+      }
 
-      const changes = [title, options.description, options.acceptance, options.clearAcceptance, options.repo, options.clearRepos, severity, options.clearSeverity, initiative]
+      const changes = [title, options.description, options.acceptance, options.clearAcceptance, options.repo, options.clearRepos, severity, options.clearSeverity, milestone, dueDate, options.clearDue]
       if (changes.every((value) => value === undefined || value === false)) {
         throw new CliUsageError("Nothing to update: give at least one field to change.")
       }
@@ -129,12 +139,13 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
         acceptance: options.clearAcceptance ? [] : options.acceptance,
         repos: options.clearRepos ? [] : options.repo,
         severity: options.clearSeverity ? null : severity,
-        initiativeId: initiative !== undefined && !clearInitiative ? initiative : undefined,
-        unsetInitiative: clearInitiative,
+        milestoneId: milestone !== undefined && !clearMilestone ? milestone : undefined,
+        unsetMilestone: clearMilestone,
+        dueDate: options.clearDue ? null : dueDate,
         reason: trimmedOrUndefined(options.reason) ?? null,
       })
       assertWriteApplied(write, `Item ${id}`, revision, write.item?.revision ?? null)
-      // The backend returns the item unchanged, with the revision that was sent, when no field differed (K1 fix 2, D-A5).
+      // The backend returns the item unchanged, with the revision that was sent, when no field differed.
       const unchanged = write.item?.revision === revision
       emit(context, write, formatScrumItemWriteHuman(unchanged ? "No change: the item already has these values." : "Updated item.", storedOf(write.item, "item")))
     })
@@ -356,8 +367,8 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
       })
   }
 
-  addScrumWriteBase(item.command("adopt <proposal-id>").description("Adopt a proposal the Scrum does not know yet as a task item, linked to it. Use it for proposals made before Scrum."))
-    .option("--initiative <id>", "The initiative to put it under. Optional.")
+  addScrumWriteBase(item.command("adopt <proposal-id>").description("Adopt a proposal the backlog does not know yet as a task item, linked to it. Use it for proposals made before Scrum."))
+    .option("--milestone <id>", "The milestone to put it under. Optional.")
     .action(async function scrumItemAdoptAction(this: Command, proposalId: string, options: ItemWriteBase & Record<string, any>) {
       const id = requireTextOption(proposalId, "Proposal ID")
       const context = createCommandContext(this, dependencies)
@@ -365,7 +376,7 @@ export function registerScrumItemWriteCommands(item: Command, dependencies: AppD
       const adopted = await context.api.adoptScrumProposal({
         actor,
         proposalId: id,
-        initiativeId: trimmedOrUndefined(options.initiative) ?? null,
+        milestoneId: trimmedOrUndefined(options.milestone) ?? null,
         reason: trimmedOrUndefined(options.reason) ?? null,
       })
       emit(context, adopted, formatScrumItemWriteHuman(`Adopted proposal ${id}.`, adopted))

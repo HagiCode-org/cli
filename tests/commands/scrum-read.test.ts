@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
 import { createDependencies } from "./testHelpers"
-import { createScrumCheckReport, createScrumEvent, createScrumItem, createScrumItemDetail, createScrumSprintDetail } from "./scrumTestHelpers"
+import { createScrumCheckReport, createScrumEvent, createScrumItem, createScrumItemDetail, createScrumMilestone } from "./scrumTestHelpers"
 
 const scrum = (...args: string[]) => ["node", "hagi", "scrum", ...args]
 
@@ -13,21 +13,29 @@ describe("hagi scrum group", () => {
 
     expect(await runCli(scrum("--help"), dependencies)).toBe(0)
     const help = stdout.join("")
-    for (const verb of ["brief", "backlog", "item", "sprint", "feed", "check"]) {
+    for (const verb of ["brief", "backlog", "milestone", "item", "feed", "check"]) {
       expect(help).toMatch(new RegExp(`^\\s+${verb}\\b`, "m"))
     }
     expect(help).not.toMatch(/\b(delete|remove)\b/i)
+    expect(help).not.toMatch(/^\s+sprint\b/m)
   })
 
-  it("lists `show` under item and sprint", async () => {
+  it("lists `show` under item and `list` under milestone", async () => {
     const { dependencies, stdout } = createDependencies()
 
     expect(await runCli(scrum("item", "--help"), dependencies)).toBe(0)
     expect(stdout.join("")).toMatch(/^\s+show\b/m)
 
-    const sprint = createDependencies()
-    expect(await runCli(scrum("sprint", "--help"), sprint.dependencies)).toBe(0)
-    expect(sprint.stdout.join("")).toMatch(/^\s+show\b/m)
+    const milestone = createDependencies()
+    expect(await runCli(scrum("milestone", "--help"), milestone.dependencies)).toBe(0)
+    expect(milestone.stdout.join("")).toMatch(/^\s+list\b/m)
+  })
+
+  it("has no sprint command any more", async () => {
+    const { dependencies, stderr } = createDependencies()
+
+    expect(await runCli(scrum("sprint", "show"), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(stderr.join("")).toMatch(/unknown command/)
   })
 
   it("fails an unknown Scrum verb with a usage error", async () => {
@@ -47,10 +55,13 @@ describe("hagi scrum backlog", () => {
 
     expect(await runCli(scrum("backlog"), dependencies)).toBe(0)
     expect(api.listScrumItems).toHaveBeenCalledWith({
-      initiativeId: undefined,
+      milestoneId: undefined,
       status: undefined,
       owner: undefined,
       archive: undefined,
+      dueFrom: undefined,
+      dueTo: undefined,
+      overdueOnly: false,
     })
     expect(stdout.join("")).toContain("i1")
   })
@@ -60,12 +71,15 @@ describe("hagi scrum backlog", () => {
       listScrumItems: vi.fn().mockResolvedValue([]),
     })
 
-    expect(await runCli(scrum("backlog", "--initiative", "ini-1", "--status", "todo", "--owner", "agent:s-8f2c", "--archive", "all"), dependencies)).toBe(0)
+    expect(await runCli(scrum("backlog", "--milestone", "ms-1", "--status", "todo", "--owner", "agent:s-8f2c", "--archive", "all"), dependencies)).toBe(0)
     expect(api.listScrumItems).toHaveBeenCalledWith({
-      initiativeId: "ini-1",
+      milestoneId: "ms-1",
       status: "todo",
       owner: { kind: "agent", id: "s-8f2c" },
       archive: "all",
+      dueFrom: undefined,
+      dueTo: undefined,
+      overdueOnly: false,
     })
   })
 
@@ -89,6 +103,38 @@ describe("hagi scrum backlog", () => {
     expect(await runCli(scrum("backlog", flag, value), dependencies)).toBe(EXIT_CODES.USAGE)
     expect(stderr.join("")).not.toBe("")
     expect(api.listScrumItems).not.toHaveBeenCalled()
+  })
+
+  it("passes the due-date filters and --overdue through", async () => {
+    const { dependencies, api } = createDependencies({
+      listScrumItems: vi.fn().mockResolvedValue([]),
+    })
+
+    expect(await runCli(scrum("backlog", "--due-from", "2026-12-01", "--due-to", "2026-12-31", "--overdue"), dependencies)).toBe(0)
+    expect(api.listScrumItems).toHaveBeenCalledWith(expect.objectContaining({ dueFrom: "2026-12-01", dueTo: "2026-12-31", overdueOnly: true }))
+  })
+
+  it.each([
+    ["--due-from", "tomorrow"],
+    ["--due-to", "2026-13"],
+    ["--due-from", ""],
+  ])("rejects %s %j before any call", async (flag, value) => {
+    const { dependencies, api, stderr } = createDependencies({ listScrumItems: vi.fn() })
+
+    expect(await runCli(scrum("backlog", flag, value), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(stderr.join("")).toContain(`${flag} must be a date as yyyy-MM-dd`)
+    expect(api.listScrumItems).not.toHaveBeenCalled()
+  })
+
+  it("shows the milestone and due date columns, and flags an overdue item", async () => {
+    const items = [createScrumItem("i3", { milestoneId: "ms-1", dueDate: "2026-12-10", overdue: true }), createScrumItem("i4")]
+    const { dependencies, stdout } = createDependencies({ listScrumItems: vi.fn().mockResolvedValue(items) })
+
+    expect(await runCli(scrum("backlog"), dependencies)).toBe(0)
+    const text = stdout.join("")
+    expect(text).toMatch(/^ID\s+Type\s+Status\s+Responsible\s+Milestone\s+Due\s+Title/m)
+    expect(text).toContain("ms-1")
+    expect(text).toContain("2026-12-10 (overdue)")
   })
 
   it("prints the items as JSON with --json", async () => {
@@ -141,34 +187,37 @@ describe("hagi scrum item show", () => {
   })
 })
 
-describe("hagi scrum sprint show", () => {
-  it("asks for the active or planning sprint when no ID is given", async () => {
+describe("hagi scrum milestone list", () => {
+  it("reads the active milestones and prints target date, days left and progress", async () => {
     const { dependencies, api, stdout } = createDependencies({
-      getScrumSprint: vi.fn().mockResolvedValue(createScrumSprintDetail()),
+      listScrumMilestones: vi.fn().mockResolvedValue([createScrumMilestone(), createScrumMilestone({ id: "m2", title: "Late one", targetDate: "2026-12-10", daysLeft: -5, overdue: true, done: 3, total: 5 })]),
     })
 
-    expect(await runCli(scrum("sprint", "show"), dependencies)).toBe(0)
-    expect(api.getScrumSprint).toHaveBeenCalledWith(null)
-    expect(stdout.join("")).toContain("Sprint 3: active, 1/6 done")
+    expect(await runCli(scrum("milestone", "list"), dependencies)).toBe(0)
+    expect(api.listScrumMilestones).toHaveBeenCalledWith(false)
+    const text = stdout.join("")
+    expect(text).toMatch(/^ID\s+Status\s+Priority\s+Target\s+Progress\s+Title/m)
+    expect(text).toContain("2026-12-31, 16 days left")
+    expect(text).toContain("2026-12-10, overdue by 5 days")
+    expect(text).toContain("3/5")
   })
 
-  it("asks for the named sprint by its ID", async () => {
-    const { dependencies, api } = createDependencies({
-      getScrumSprint: vi.fn().mockResolvedValue(createScrumSprintDetail()),
-    })
+  it("includes archived milestones with --archived", async () => {
+    const { dependencies, api } = createDependencies({ listScrumMilestones: vi.fn().mockResolvedValue([]) })
 
-    expect(await runCli(scrum("sprint", "show", "01HSPRINT"), dependencies)).toBe(0)
-    expect(api.getScrumSprint).toHaveBeenCalledWith("01HSPRINT")
+    expect(await runCli(scrum("milestone", "list", "--archived"), dependencies)).toBe(0)
+    expect(api.listScrumMilestones).toHaveBeenCalledWith(true)
   })
 
-  it("prints the detail as JSON with --json", async () => {
-    const detail = createScrumSprintDetail()
-    const { dependencies, stdout } = createDependencies({
-      getScrumSprint: vi.fn().mockResolvedValue(detail),
-    })
+  it("says so when there are no milestones, and prints JSON with --json", async () => {
+    const empty = createDependencies({ listScrumMilestones: vi.fn().mockResolvedValue([]) })
+    expect(await runCli(scrum("milestone", "list"), empty.dependencies)).toBe(0)
+    expect(empty.stdout.join("")).toBe("No milestones.\n")
 
-    expect(await runCli(scrum("sprint", "show", "--json"), dependencies)).toBe(0)
-    expect(JSON.parse(stdout.join(""))).toEqual(detail)
+    const milestones = [createScrumMilestone()]
+    const json = createDependencies({ listScrumMilestones: vi.fn().mockResolvedValue(milestones) })
+    expect(await runCli(scrum("milestone", "list", "--json"), json.dependencies)).toBe(0)
+    expect(JSON.parse(json.stdout.join(""))).toEqual(milestones)
   })
 })
 

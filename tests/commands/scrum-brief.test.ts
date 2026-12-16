@@ -4,9 +4,9 @@ import { describe, expect, it, vi } from "vite-plus/test"
 import { formatJson } from "../../src/formatters/json"
 import { formatScrumBriefHuman } from "../../src/formatters/scrum"
 import { runCli } from "../../src/main"
-import type { ScrumBriefDto, ScrumBriefEntryDto, ScrumItemDto } from "../../src/runtime/scrumMapping"
+import type { ScrumBriefDto, ScrumBriefEntryDto, ScrumBriefMilestoneDto, ScrumItemDto } from "../../src/runtime/scrumMapping"
 import { createDependencies, createSession } from "./testHelpers"
-import { briefEntry, createScrumBrief, createScrumItem, createScrumResponsible, createScrumSprint } from "./scrumTestHelpers"
+import { briefEntry, createScrumBrief, createScrumItem, createScrumResponsible } from "./scrumTestHelpers"
 
 const fixtures = path.resolve(__dirname, "../fixtures/scrum")
 const expectedText = readFileSync(path.join(fixtures, "brief-expected.txt"), "utf8")
@@ -14,33 +14,31 @@ const expectedText = readFileSync(path.join(fixtures, "brief-expected.txt"), "ut
 type Scenario = {
   actor: { kind: "human" | "agent"; id: string; session: string | null }
   sessions: Record<string, string>
-  sprint: { number: number; goal: string; start: string; end: string }
+  today: string
+  milestones: Array<{ id: string; title: string; status: string; targetDate: string | null }>
   items: Array<{
     id: string
     title: string
     status: string
     rank: string
-    inSprint: boolean
+    milestone: string | null
+    dueDate?: string
+    overdue?: boolean
     archived: boolean
     closeReason?: string
     blockedSince?: string
     responsible: { kind: "human" | "agent"; id: string; via?: { kind: string; id: string } } | null
   }>
   expected: {
-    sprint: {
-      number: number
-      goal: string
-      start: string
-      end: string
-      done: number
-      total: number
-    }
+    milestones: ScrumBriefMilestoneDto[]
     mine: string[]
     next: string[]
     attention: Array<{ id: string; reason: string; detail?: string }>
+    due: string[]
     orphanCount: number
     triageCount: number
-    more: { mine: number; next: number; attention: number }
+    overdueCount: number
+    more: { mine: number; next: number; attention: number; due: number }
   }
 }
 
@@ -62,7 +60,10 @@ function briefFromScenario(): ScrumBriefDto {
         archived: entry.archived,
         closeReason: entry.closeReason ?? null,
         blockedSince: entry.blockedSince ?? null,
-        sprintId: entry.inSprint ? "01HSPRINT000000000000000003" : null,
+        milestoneId: entry.milestone,
+        dueDate: entry.dueDate ?? null,
+        // The server derives overdue from today; the scenario names today, so the test derives it the same way.
+        overdue: entry.overdue ?? (entry.dueDate != null && entry.status !== "closed" && !entry.archived && entry.dueDate < scenario.today),
         responsible: entry.responsible ? createScrumResponsible(entry.responsible.kind, entry.responsible.id, entry.responsible.via ?? null) : null,
       }),
     )
@@ -79,23 +80,17 @@ function briefFromScenario(): ScrumBriefDto {
 
   const { expected } = scenario
   return createScrumBrief({
-    sprint: {
-      id: "01HSPRINT000000000000000003",
-      number: expected.sprint.number,
-      goal: expected.sprint.goal,
-      start: expected.sprint.start,
-      end: expected.sprint.end,
-      done: expected.sprint.done,
-      total: expected.sprint.total,
-    },
+    milestones: expected.milestones,
     mine: { entries: expected.mine.map((id) => entryOf(id)), more: expected.more.mine },
     next: { entries: expected.next.map((id) => entryOf(id)), more: expected.more.next },
     attention: {
       entries: expected.attention.map((entry) => entryOf(entry.id, entry.reason, entry.detail ?? null)),
       more: expected.more.attention,
     },
+    due: { entries: expected.due.map((id) => entryOf(id)), more: expected.more.due },
     orphanCount: expected.orphanCount,
     triageCount: expected.triageCount,
+    overdueCount: expected.overdueCount,
   })
 }
 
@@ -118,7 +113,7 @@ describe("golden brief fixture", () => {
   })
 })
 
-describe("brief text: block reason and triage line (goal.md section 15)", () => {
+describe("brief text: block reason and triage line ", () => {
   const blocked = (reason: string, detail: string | null) =>
     briefEntry(
       createScrumItem("i09", {
@@ -233,31 +228,52 @@ describe("hagi scrum brief command", () => {
     expect(api.getScrumBrief).not.toHaveBeenCalled()
   })
 
-  it("says there is no active sprint when the backend has none", async () => {
+  it("says there are no active milestones when the backend has none", async () => {
     const { dependencies, stdout } = createDependencies({
       getScrumBrief: vi.fn().mockResolvedValue(createScrumBrief()),
     })
 
     expect(await runCli(brief(), dependencies)).toBe(0)
-    expect(stdout.join("")).toContain("No active sprint.")
-    expect(stdout.join("")).not.toContain("Sprint ")
+    expect(stdout.join("")).toContain("No active milestones.")
+    expect(stdout.join("")).not.toContain("Milestones (")
   })
 
-  it("keeps the sprint number and dates as the backend sends them", () => {
-    const sprint = createScrumSprint({ number: 9, start: "2026-12-01", end: "2026-12-07" })
+  it("shows a milestone's progress and how far its target date is", () => {
+    const text = (milestone: Partial<ScrumBriefMilestoneDto>) =>
+      formatScrumBriefHuman(
+        createScrumBrief({
+          milestones: [{ id: "m", title: "Beta", targetDate: "2026-12-31", done: 2, total: 5, daysLeft: 16, overdue: false, ...milestone }],
+        }),
+      ).split("\n")[1]
+
+    expect(text({})).toBe("- Beta | 2/5 done | 2026-12-31, 16 days left")
+    expect(text({ daysLeft: 1 })).toBe("- Beta | 2/5 done | 2026-12-31, 1 day left")
+    expect(text({ daysLeft: 0 })).toBe("- Beta | 2/5 done | 2026-12-31, due today")
+    expect(text({ daysLeft: -1, overdue: true })).toBe("- Beta | 2/5 done | 2026-12-31, overdue by 1 day")
+    expect(text({ targetDate: null, daysLeft: null })).toBe("- Beta | 2/5 done | no target date")
+  })
+
+  it("lists the due items with their date, and flags the overdue ones", () => {
     const text = formatScrumBriefHuman(
       createScrumBrief({
-        sprint: {
-          id: sprint.id,
-          number: 9,
-          goal: "g",
-          start: "2026-12-01",
-          end: "2026-12-07",
-          done: 0,
-          total: 0,
+        due: {
+          entries: [
+            briefEntry(createScrumItem("a", { title: "Late", status: "todo", dueDate: "2026-12-10", overdue: true })),
+            briefEntry(createScrumItem("b", { title: "Soon", status: "ready", dueDate: "2026-12-18" })),
+          ],
+          more: 1,
         },
+        overdueCount: 1,
       }),
     )
-    expect(text.split("\n")[0]).toBe("Sprint 9 (2026-12-01 to 2026-12-07): 0/0 done")
+    expect(text).toContain("Due (3)\n- todo | Late | due 2026-12-10 (overdue)\n- ready | Soon | due 2026-12-18\n- 1 more\n")
+    // The one overdue item is already listed, so the total line stays out.
+    expect(text).not.toContain("Overdue:")
+  })
+
+  it("adds an Overdue line only when more items are overdue than the Due section lists", () => {
+    const listed = briefEntry(createScrumItem("a", { title: "Late", dueDate: "2026-12-10", overdue: true }))
+    const text = formatScrumBriefHuman(createScrumBrief({ due: { entries: [listed], more: 0 }, overdueCount: 4 }))
+    expect(text).toContain("Overdue: 4 in total\n")
   })
 })

@@ -5,8 +5,8 @@ import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
 import { createDependencies, createSession } from "./testHelpers"
-import { createScrumItem, createScrumItemDetail, createScrumSprint, createScrumSprintDetail } from "./scrumTestHelpers"
-import type { ScrumInitiativeDto } from "../../src/runtime/scrumMapping"
+import { createScrumItem, createScrumItemDetail, createScrumMilestone } from "./scrumTestHelpers"
+import type { ScrumMilestoneDto } from "../../src/runtime/scrumMapping"
 
 const scrum = (...args: string[]) => ["node", "hagi", "scrum", ...args]
 const SCRUM_COMMANDS_DIR = join(__dirname, "..", "..", "src", "commands", "scrum")
@@ -17,28 +17,8 @@ const itemWrite = (overrides: Parameters<typeof createScrumItem>[1] = {}) => ({
   item: createScrumItem("item-1", { revision: 2, ...overrides }),
 })
 
-const sprintWrite = (overrides: Parameters<typeof createScrumSprint>[0] = {}) => ({
-  succeeded: true,
-  conflict: null,
-  sprint: createScrumSprint({ revision: 4, ...overrides }),
-})
-
-const createScrumInitiative = (id: string, overrides: Partial<ScrumInitiativeDto> = {}): ScrumInitiativeDto => ({
-  id,
-  title: `Initiative ${id}`,
-  goal: "",
-  scopeNote: "",
-  acceptance: "",
-  priority: "p2",
-  status: "planned",
-  createdBy: null,
-  createdAt: null,
-  updatedAt: null,
-  archived: false,
-  archivedAt: null,
-  revision: 1,
-  ...overrides,
-})
+const createMilestone = (id: string, overrides: Partial<ScrumMilestoneDto> = {}): ScrumMilestoneDto =>
+  createScrumMilestone({ id, title: `Milestone ${id}`, goal: "", priority: "p2", status: "planned", revision: 1, targetDate: null, daysLeft: null, total: 0, done: 0, ...overrides })
 
 const HUMAN = { kind: "human", id: "local", session: null }
 const AGENT = { kind: "agent", id: "codex", session: "s-a" }
@@ -50,9 +30,8 @@ describe("hagi scrum write verbs: surface", () => {
 
   it("lists every write verb under its group and no delete verb anywhere", async () => {
     const expected: Record<string, string[]> = {
-      initiative: ["create", "set-status", "archive", "unarchive"],
+      milestone: ["list", "create", "update", "set-status", "archive", "unarchive"],
       item: ["create", "update", "rank", "set-status", "assign", "claim", "close", "reopen", "archive", "unarchive", "link", "unlink", "adopt", "hand-to-agent"],
-      sprint: ["plan", "update", "add", "remove", "start", "close", "archive", "unarchive"],
     }
 
     for (const [group, verbs] of Object.entries(expected)) {
@@ -79,7 +58,8 @@ describe("hagi scrum item create", () => {
       type: "bug",
       title: "Crash on save",
       description: "",
-      initiativeId: null,
+      milestoneId: null,
+      dueDate: null,
       status: null,
       repos: [],
       acceptance: [],
@@ -108,8 +88,10 @@ describe("hagi scrum item create", () => {
           "T",
           "--description",
           "D",
-          "--initiative",
-          "ini-1",
+          "--milestone",
+          "ms-1",
+          "--due",
+          "2026-12-24",
           "--status",
           "ready",
           "--repo",
@@ -143,7 +125,8 @@ describe("hagi scrum item create", () => {
       type: "bug",
       title: "T",
       description: "D",
-      initiativeId: "ini-1",
+      milestoneId: "ms-1",
+      dueDate: "2026-12-24",
       status: "ready",
       repos: ["hagicode-core", "web"],
       acceptance: ["tests pass", "npm test"],
@@ -450,11 +433,11 @@ describe("hagi scrum item archive, link, adopt and hand-to-agent", () => {
       adoptScrumProposal: vi.fn().mockResolvedValue(createScrumItem("item-adopt", { title: "Old proposal" })),
     })
 
-    expect(await runCli(scrum("item", "adopt", "p-old", "--initiative", "ini-1"), dependencies)).toBe(0)
+    expect(await runCli(scrum("item", "adopt", "p-old", "--milestone", "ms-1"), dependencies)).toBe(0)
     expect(api.adoptScrumProposal).toHaveBeenCalledWith({
       actor: HUMAN,
       proposalId: "p-old",
-      initiativeId: "ini-1",
+      milestoneId: "ms-1",
       reason: null,
     })
     expect(stdout.join("")).toContain("Adopted proposal p-old.")
@@ -488,198 +471,73 @@ describe("hagi scrum item archive, link, adopt and hand-to-agent", () => {
   })
 })
 
-describe("hagi scrum sprint writes", () => {
-  it("plans a sprint with optional goal and dates, and rejects a malformed date before any call", async () => {
-    const { dependencies, api } = createDependencies({
-      planScrumSprint: vi.fn().mockResolvedValue(sprintWrite({ status: "planning" })),
-    })
-
-    expect(await runCli(scrum("sprint", "plan", "--goal", "voice works", "--start", "2026-12-01", "--end", "2026-12-07"), dependencies)).toBe(0)
-    expect(api.planScrumSprint).toHaveBeenCalledWith({
-      actor: HUMAN,
-      goal: "voice works",
-      start: "2026-12-01",
-      end: "2026-12-07",
-      reason: null,
-    })
-
-    expect(await runCli(scrum("sprint", "plan", "--start", "12/01/2026"), dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(await runCli(scrum("sprint", "plan", "--end", ""), dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(api.planScrumSprint).toHaveBeenCalledTimes(1)
-  })
-
-  it("updates goal, dates and WIP limit, and clears the limit with --clear-wip-limit", async () => {
-    const { dependencies, api } = createDependencies({
-      updateScrumSprint: vi.fn().mockResolvedValue(sprintWrite()),
-    })
-
-    expect(await runCli(scrum("sprint", "update", "sp-1", "--wip-limit", "3", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.updateScrumSprint).toHaveBeenLastCalledWith(
-      expect.objectContaining({
-        sprintId: "sp-1",
-        expectedRevision: 4,
-        wipLimit: 3,
-        goal: undefined,
-      }),
-    )
-
-    expect(await runCli(scrum("sprint", "update", "sp-1", "--clear-wip-limit", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.updateScrumSprint).toHaveBeenLastCalledWith(expect.objectContaining({ wipLimit: null }))
-
-    expect(await runCli(scrum("sprint", "update", "sp-1", "--goal", "", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.updateScrumSprint).toHaveBeenLastCalledWith(expect.objectContaining({ goal: "" }))
-
-    for (const args of [
-      ["sprint", "update", "sp-1"],
-      ["sprint", "update", "sp-1", "--start", ""],
-      ["sprint", "update", "sp-1", "--wip-limit", "0"],
-      ["sprint", "update", "sp-1", "--wip-limit", "2", "--clear-wip-limit"],
-    ]) {
-      const fresh = createDependencies({ updateScrumSprint: vi.fn() })
-      expect(await runCli(scrum(...args), fresh.dependencies)).toBe(EXIT_CODES.USAGE)
-      expect(fresh.api.updateScrumSprint).not.toHaveBeenCalled()
-    }
-  })
-
-  it("adds and removes an item using the sprint revision, and reads the sprint when none is given", async () => {
-    const { dependencies, api } = createDependencies({
-      getScrumSprint: vi.fn().mockResolvedValue(createScrumSprintDetail({ sprint: createScrumSprint({ revision: 6 }) })),
-      addScrumSprintItem: vi.fn().mockResolvedValue(sprintWrite({ revision: 7 })),
-      unplanScrumSprintItem: vi.fn().mockResolvedValue(sprintWrite({ revision: 8 })),
-    })
-
-    expect(await runCli(scrum("sprint", "add", "sp-1", "item-1"), dependencies)).toBe(0)
-    expect(api.getScrumSprint).toHaveBeenCalledWith("sp-1")
-    expect(api.addScrumSprintItem).toHaveBeenCalledWith({
-      actor: HUMAN,
-      sprintId: "sp-1",
-      itemId: "item-1",
-      expectedRevision: 6,
-      reason: null,
-    })
-
-    expect(await runCli(scrum("sprint", "remove", "sp-1", "item-1", "--revision", "7"), dependencies)).toBe(0)
-    expect(api.unplanScrumSprintItem).toHaveBeenCalledWith({
-      actor: HUMAN,
-      sprintId: "sp-1",
-      itemId: "item-1",
-      expectedRevision: 7,
-      reason: null,
-    })
-  })
-
-  it("starts a sprint with a goal, and closes it with the summary printed", async () => {
-    const closed = {
-      ...sprintWrite({ status: "closed", number: 3 }),
-      summary: {
-        total: 4,
-        done: 2,
-        closedOther: 0,
-        notDone: 2,
-        carried: 2,
-        offPlan: 1,
-        carriedIntoSprintNumber: 4,
-      },
-    }
+describe("hagi scrum milestone writes", () => {
+  it("creates a milestone with a priority, and needs a title and a priority", async () => {
     const { dependencies, api, stdout } = createDependencies({
-      startScrumSprint: vi.fn().mockResolvedValue(sprintWrite({ status: "active" })),
-      closeScrumSprint: vi.fn().mockResolvedValue(closed),
-    })
-
-    expect(await runCli(scrum("sprint", "start", "sp-1", "--goal", "ship it", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.startScrumSprint).toHaveBeenCalledWith(expect.objectContaining({ sprintId: "sp-1", goal: "ship it", expectedRevision: 4 }))
-
-    expect(await runCli(scrum("sprint", "close", "sp-1", "--revision", "4"), dependencies)).toBe(0)
-    const output = stdout.join("")
-    expect(output).toContain("Closed Sprint 3.")
-    expect(output).toContain("Carried into")
-    expect(output).toContain("Sprint 4")
-  })
-
-  it("archives and unarchives a sprint", async () => {
-    const { dependencies, api } = createDependencies({
-      archiveScrumSprint: vi.fn().mockResolvedValue(sprintWrite({ archived: true })),
-      unarchiveScrumSprint: vi.fn().mockResolvedValue(sprintWrite({ archived: false })),
-    })
-
-    expect(await runCli(scrum("sprint", "archive", "sp-1", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.archiveScrumSprint).toHaveBeenCalledWith({
-      actor: HUMAN,
-      sprintId: "sp-1",
-      expectedRevision: 4,
-      reason: null,
-    })
-    expect(await runCli(scrum("sprint", "unarchive", "sp-1", "--revision", "4"), dependencies)).toBe(0)
-    expect(api.unarchiveScrumSprint).toHaveBeenCalledTimes(1)
-  })
-})
-
-describe("hagi scrum initiative writes", () => {
-  it("creates an initiative with a priority, and needs a title and a priority", async () => {
-    const { dependencies, api, stdout } = createDependencies({
-      createScrumInitiative: vi.fn().mockResolvedValue({
+      createScrumMilestone: vi.fn().mockResolvedValue({
         succeeded: true,
         conflict: null,
-        initiative: createScrumInitiative("ini-1", { title: "Voice input" }),
+        milestone: createMilestone("ms-1", { title: "Voice input" }),
       }),
     })
 
-    expect(await runCli(scrum("initiative", "create", "--title", "Voice input", "--priority", "p1"), dependencies)).toBe(0)
-    expect(api.createScrumInitiative).toHaveBeenCalledWith({
+    expect(await runCli(scrum("milestone", "create", "--title", "Voice input", "--priority", "p1"), dependencies)).toBe(0)
+    expect(api.createScrumMilestone).toHaveBeenCalledWith({
       actor: HUMAN,
       title: "Voice input",
       goal: "",
       scopeNote: "",
       acceptance: "",
       priority: "p1",
+      targetDate: null,
       reason: null,
     })
-    expect(stdout.join("")).toContain("Created an initiative.")
+    expect(stdout.join("")).toContain("Created a milestone.")
 
     for (const args of [
-      ["initiative", "create", "--priority", "p1"],
-      ["initiative", "create", "--title", "T"],
-      ["initiative", "create", "--title", "T", "--priority", "urgent"],
+      ["milestone", "create", "--priority", "p1"],
+      ["milestone", "create", "--title", "T"],
+      ["milestone", "create", "--title", "T", "--priority", "urgent"],
     ]) {
-      const fresh = createDependencies({ createScrumInitiative: vi.fn() })
+      const fresh = createDependencies({ createScrumMilestone: vi.fn() })
       expect(await runCli(scrum(...args), fresh.dependencies)).toBe(EXIT_CODES.USAGE)
-      expect(fresh.api.createScrumInitiative).not.toHaveBeenCalled()
+      expect(fresh.api.createScrumMilestone).not.toHaveBeenCalled()
     }
   })
 
-  it("sets status, archives and unarchives, reading the revision from the initiative list", async () => {
+  it("sets status, archives and unarchives, reading the revision from the milestone list", async () => {
     const write = {
       succeeded: true,
       conflict: null,
-      initiative: createScrumInitiative("ini-1", { revision: 3 }),
+      milestone: createMilestone("ms-1", { revision: 3 }),
     }
     const { dependencies, api } = createDependencies({
-      listScrumInitiatives: vi.fn().mockResolvedValue([createScrumInitiative("ini-1", { revision: 3 })]),
-      setScrumInitiativeStatus: vi.fn().mockResolvedValue(write),
-      archiveScrumInitiative: vi.fn().mockResolvedValue(write),
-      unarchiveScrumInitiative: vi.fn().mockResolvedValue(write),
+      listScrumMilestones: vi.fn().mockResolvedValue([createMilestone("ms-1", { revision: 3 })]),
+      setScrumMilestoneStatus: vi.fn().mockResolvedValue(write),
+      archiveScrumMilestone: vi.fn().mockResolvedValue(write),
+      unarchiveScrumMilestone: vi.fn().mockResolvedValue(write),
     })
 
-    expect(await runCli(scrum("initiative", "set-status", "ini-1", "--status", "active"), dependencies)).toBe(0)
-    expect(api.listScrumInitiatives).toHaveBeenCalledWith(true)
-    expect(api.setScrumInitiativeStatus).toHaveBeenCalledWith(expect.objectContaining({ initiativeId: "ini-1", expectedRevision: 3, status: "active" }))
+    expect(await runCli(scrum("milestone", "set-status", "ms-1", "--status", "active"), dependencies)).toBe(0)
+    expect(api.listScrumMilestones).toHaveBeenCalledWith(true)
+    expect(api.setScrumMilestoneStatus).toHaveBeenCalledWith(expect.objectContaining({ milestoneId: "ms-1", expectedRevision: 3, status: "active" }))
 
-    expect(await runCli(scrum("initiative", "archive", "ini-1", "--revision", "3"), dependencies)).toBe(0)
-    expect(api.archiveScrumInitiative).toHaveBeenCalledWith({
+    expect(await runCli(scrum("milestone", "archive", "ms-1", "--revision", "3"), dependencies)).toBe(0)
+    expect(api.archiveScrumMilestone).toHaveBeenCalledWith({
       actor: HUMAN,
-      initiativeId: "ini-1",
+      milestoneId: "ms-1",
       expectedRevision: 3,
       reason: null,
     })
-    expect(await runCli(scrum("initiative", "unarchive", "ini-1", "--revision", "3"), dependencies)).toBe(0)
-    expect(api.unarchiveScrumInitiative).toHaveBeenCalledTimes(1)
+    expect(await runCli(scrum("milestone", "unarchive", "ms-1", "--revision", "3"), dependencies)).toBe(0)
+    expect(api.unarchiveScrumMilestone).toHaveBeenCalledTimes(1)
 
     const fresh = createDependencies({
-      listScrumInitiatives: vi.fn().mockResolvedValue([]),
-      setScrumInitiativeStatus: vi.fn(),
+      listScrumMilestones: vi.fn().mockResolvedValue([]),
+      setScrumMilestoneStatus: vi.fn(),
     })
-    expect(await runCli(scrum("initiative", "set-status", "missing", "--status", "done"), fresh.dependencies)).toBe(EXIT_CODES.HTTP_NOT_FOUND)
-    expect(fresh.api.setScrumInitiativeStatus).not.toHaveBeenCalled()
+    expect(await runCli(scrum("milestone", "set-status", "missing", "--status", "done"), fresh.dependencies)).toBe(EXIT_CODES.HTTP_NOT_FOUND)
+    expect(fresh.api.setScrumMilestoneStatus).not.toHaveBeenCalled()
   })
 })
 
@@ -706,11 +564,11 @@ describe("hagi scrum write actor and failures", () => {
   it("passes a backend rule refusal through as a failure", async () => {
     const { dependencies, stderr } = createDependencies({
       getScrumItem: vi.fn().mockResolvedValue(createScrumItemDetail(createScrumItem("item-1", { revision: 2 }))),
-      closeScrumItem: vi.fn().mockRejectedValue(new ConnectError("Close the sprint item first.", Code.FailedPrecondition)),
+      closeScrumItem: vi.fn().mockRejectedValue(new ConnectError("Close the child item first.", Code.FailedPrecondition)),
     })
 
     expect(await runCli(scrum("item", "close", "item-1", "--outcome", "done", "--note", "n", "--revision", "2"), dependencies)).not.toBe(0)
-    expect(stderr.join("")).toContain("Close the sprint item first.")
+    expect(stderr.join("")).toContain("Close the child item first.")
   })
 
   it("reports a missing item when reading its revision, and writes nothing", async () => {

@@ -7,8 +7,7 @@ import type {
   ScrumItemDetailDto,
   ScrumItemDto,
   ScrumResponsibleDto,
-  ScrumSprintDetailDto,
-  ScrumSprintDto,
+  ScrumMilestoneDto,
 } from "../../src/runtime/scrumMapping"
 
 /** A Scrum item in the DTO shape the facade returns; every field is set so tests cannot pass by accident. */
@@ -18,7 +17,7 @@ export function createScrumItem(id: string, overrides: Partial<ScrumItemDto> = {
     type: "story",
     title: `Item ${id}`,
     description: "",
-    initiativeId: null,
+    milestoneId: null,
     rank: "a1",
     status: "todo",
     closeReason: null,
@@ -30,10 +29,7 @@ export function createScrumItem(id: string, overrides: Partial<ScrumItemDto> = {
     repos: [],
     acceptance: [],
     links: [],
-    sprintHistory: [],
-    sprintId: null,
-    planned: false,
-    carriedOver: false,
+    dueDate: null,
     responsible: null,
     createdBy: null,
     createdAt: null,
@@ -44,6 +40,7 @@ export function createScrumItem(id: string, overrides: Partial<ScrumItemDto> = {
     archivedAt: null,
     blockedSince: null,
     revision: 1,
+    overdue: false,
     ...overrides,
   }
 }
@@ -52,39 +49,26 @@ export function createScrumResponsible(kind: string, id: string, via: { kind: st
   return { kind, id, via }
 }
 
-export function createScrumSprint(overrides: Partial<ScrumSprintDto> = {}): ScrumSprintDto {
+export function createScrumMilestone(overrides: Partial<ScrumMilestoneDto> = {}): ScrumMilestoneDto {
   return {
-    id: "01HSPRINT000000000000000003",
-    number: 3,
+    id: "01HMILESTONE00000000000001",
+    title: "Voice input beta",
     goal: "voice input works",
-    start: "2026-11-24",
-    end: "2026-11-30",
+    scopeNote: "",
+    acceptance: "",
+    priority: "p1",
     status: "active",
-    wipLimit: null,
-    committed: [],
-    reportPath: null,
-    startedAt: "2026-11-24T08:00:00Z",
-    closedAt: null,
+    createdBy: null,
+    createdAt: "2026-11-24T08:00:00Z",
+    updatedAt: "2026-11-24T08:00:00Z",
     archived: false,
     archivedAt: null,
     revision: 2,
-    ...overrides,
-  }
-}
-
-export function createScrumSprintDetail(overrides: Partial<ScrumSprintDetailDto> = {}): ScrumSprintDetailDto {
-  return {
-    sprint: createScrumSprint(),
-    done: 1,
+    targetDate: "2026-12-31",
     total: 6,
-    offPlan: 0,
-    inProgress: 2,
-    wipExceeded: false,
+    done: 1,
     overdue: false,
-    daysLeft: 4,
-    items: [],
-    closeSummary: null,
-    reportMarkdown: null,
+    daysLeft: 16,
     ...overrides,
   }
 }
@@ -116,12 +100,14 @@ function section(entries: ScrumBriefEntryDto[], more = 0): ScrumBriefSectionDto 
 
 export function createScrumBrief(overrides: Partial<ScrumBriefDto> = {}): ScrumBriefDto {
   return {
-    sprint: null,
+    milestones: [],
     mine: section([]),
     next: section([]),
     attention: section([]),
+    due: section([]),
     orphanCount: 0,
     triageCount: 0,
+    overdueCount: 0,
     ...overrides,
   }
 }

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vite-plus/test"
-import { formatScrumBriefHuman, formatScrumCheckHuman, formatScrumFeedHuman, formatScrumItemDetailHuman, formatScrumItemsHuman, formatScrumSprintDetailHuman } from "../../src/formatters/scrum"
+import { formatScrumBriefHuman, formatScrumCheckHuman, formatScrumFeedHuman, formatScrumItemDetailHuman, formatScrumItemsHuman, formatScrumMilestonesHuman, formatScrumMilestoneWriteHuman } from "../../src/formatters/scrum"
 import {
   briefEntry,
   createScrumBrief,
@@ -7,25 +7,15 @@ import {
   createScrumEvent,
   createScrumItem,
   createScrumItemDetail,
+  createScrumMilestone,
   createScrumResponsible,
-  createScrumSprintDetail,
 } from "../commands/scrumTestHelpers"
 
-const sprintHeader = {
-  id: "sprint-3",
-  number: 3,
-  goal: "voice input",
-  start: "2026-11-24",
-  end: "2026-11-30",
-  done: 1,
-  total: 6,
-}
-
 describe("scrum brief text", () => {
-  it("prints the sprint header, the goal and the three sections in order", () => {
+  it("prints the milestones and the sections in order", () => {
     const text = formatScrumBriefHuman(
       createScrumBrief({
-        sprint: sprintHeader,
+        milestones: [{ id: "m1", title: "Beta", targetDate: "2026-12-31", done: 1, total: 6, daysLeft: 16, overdue: false }],
         mine: {
           entries: [
             briefEntry(
@@ -45,24 +35,25 @@ describe("scrum brief text", () => {
     )
 
     expect(text.split("\n")).toEqual([
-      "Sprint 3 (2026-11-24 to 2026-11-30): 1/6 done",
-      "Goal: voice input",
+      "Milestones (1)",
+      "- Beta | 1/6 done | 2026-12-31, 16 days left",
       "Mine (1)",
       "- in-progress | Mine | session s-1",
       "Next (0)",
       "- none",
       "Attention (0)",
       "- none",
+      "Due (0)",
+      "- none",
       "",
     ])
   })
 
-  it("writes the no-sprint line and no sprint header when there is no active sprint", () => {
+  it("writes the no-milestone line when there is no active milestone", () => {
     const text = formatScrumBriefHuman(createScrumBrief())
 
-    expect(text).toContain("No active sprint.\n")
-    expect(text).not.toMatch(/^Sprint /m)
-    expect(text).not.toMatch(/^Goal:/m)
+    expect(text).toContain("No active milestones.\n")
+    expect(text).not.toMatch(/^Milestones /m)
   })
 
   it("counts the items beyond a section limit and says how many more there are", () => {
@@ -136,21 +127,24 @@ describe("scrum brief text", () => {
   })
 })
 
-describe("scrum item and sprint text", () => {
-  it("lists items as a table with the responsible party and the sprint", () => {
+describe("scrum item and milestone text", () => {
+  it("lists items as a table with the responsible party, milestone and due date", () => {
     const text = formatScrumItemsHuman([
       createScrumItem("01A", {
         title: "First",
         status: "ready",
-        sprintId: "sprint-3",
+        milestoneId: "ms-3",
+        dueDate: "2026-12-20",
         responsible: createScrumResponsible("agent", "claude", { kind: "session", id: "s-8f2c" }),
       }),
     ])
 
     const [header, rule, row] = text.trimEnd().split("\n")
-    expect(header).toMatch(/^ID\s+Type\s+Status\s+Responsible\s+Sprint\s+Title$/)
+    expect(header).toMatch(/^ID\s+Type\s+Status\s+Responsible\s+Milestone\s+Due\s+Title$/)
     expect(rule).toMatch(/^-+/)
     expect(row).toContain("agent:claude via session s-8f2c")
+    expect(row).toContain("ms-3")
+    expect(row).toContain("2026-12-20")
     expect(row.trim().endsWith("First")).toBe(true)
   })
 
@@ -158,39 +152,52 @@ describe("scrum item and sprint text", () => {
     expect(formatScrumItemsHuman([])).toBe("No items.\n")
   })
 
-  it("shows an item with its links, history and whether it is lost", () => {
+  it("shows an item with its milestone, due date, links and whether it is lost", () => {
     const item = createScrumItem("01B", {
       title: "Detail",
       status: "in-progress",
       acceptance: ["tests pass", "docs updated"],
       responsible: createScrumResponsible("agent", "claude", { kind: "session", id: "s-gone" }),
       links: [{ kind: "proposal", id: "p-1", role: "related", linkedAt: null, linkedBy: null }],
-      sprintHistory: [{ sprintId: "s", number: 2, outcome: "carried" }],
+      milestoneId: "ms-3",
+      dueDate: "2026-12-10",
+      overdue: true,
     })
     const text = formatScrumItemDetailHuman(createScrumItemDetail(item, { viaState: "missing", orphaned: true }))
 
     expect(text.split("\n")[0]).toBe("Item 01B: Detail")
     expect(text).toMatch(/Acceptance\s+tests pass; docs updated/)
     expect(text).toMatch(/Links\s+proposal p-1 \(related\)/)
-    expect(text).toMatch(/Sprint history\s+Sprint 2 carried/)
+    expect(text).toMatch(/Milestone\s+ms-3/)
+    expect(text).toMatch(/Due\s+2026-12-10 \(overdue\)/)
     expect(text).toMatch(/Owner state\s+missing/)
     expect(text).toMatch(/Attention\s+orphaned/)
   })
 
-  it("shows the sprint header, the counts and its items", () => {
-    const detail = createScrumSprintDetail({
-      items: [createScrumItem("01C", { title: "In sprint", status: "in-progress" })],
-    })
-    const text = formatScrumSprintDetailHuman(detail)
+  it("lists milestones with target date, days left and progress", () => {
+    const text = formatScrumMilestonesHuman([
+      createScrumMilestone({ id: "m1", title: "Beta", done: 2, total: 8 }),
+      createScrumMilestone({ id: "m2", title: "Archived", archived: true, status: "done", targetDate: null, daysLeft: null }),
+    ])
 
-    expect(text.split("\n")[0]).toBe("Sprint 3: active, 1/6 done")
-    expect(text).toMatch(/Days left\s+4/)
-    expect(text).toMatch(/Dates\s+2026-11-24 to 2026-11-30/)
-    expect(text).toContain("In sprint")
+    const [header, , first, second] = text.trimEnd().split("\n")
+    expect(header).toMatch(/^ID\s+Status\s+Priority\s+Target\s+Progress\s+Title$/)
+    expect(first).toContain("2026-12-31, 16 days left")
+    expect(first).toContain("2/8")
+    expect(second).toContain("done (archived)")
+    expect(second).toContain("no target date")
   })
 
-  it("says a sprint has no items when it has none", () => {
-    expect(formatScrumSprintDetailHuman(createScrumSprintDetail())).toContain("No items in this sprint.")
+  it("says there are no milestones when the list is empty", () => {
+    expect(formatScrumMilestonesHuman([])).toBe("No milestones.\n")
+  })
+
+  it("shows a written milestone with its target date and progress", () => {
+    const text = formatScrumMilestoneWriteHuman("Updated the milestone.", createScrumMilestone({ daysLeft: 0, targetDate: "2026-12-15" }))
+
+    expect(text.split("\n")[0]).toBe("Updated the milestone.")
+    expect(text).toMatch(/Target date\s+2026-12-15, due today/)
+    expect(text).toMatch(/Progress\s+1\/6 done/)
   })
 })
 

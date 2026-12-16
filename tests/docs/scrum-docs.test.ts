@@ -94,11 +94,11 @@ describe("scrum docs match the CLI help", () => {
   it("load the command tree from the real help", async () => {
     await load([])
     const top = subcommands(helpByPath.get("")!)
-    expect(top).toEqual(["brief", "backlog", "initiative", "item", "sprint", "settings", "feed", "check"])
+    expect(top).toEqual(["brief", "backlog", "milestone", "item", "settings", "feed", "check"])
     expect(subcommands(helpByPath.get("item")!)).toEqual(
       expect.arrayContaining(["show", "create", "update", "rank", "set-status", "assign", "claim", "close", "reopen", "archive", "unarchive", "link", "unlink", "adopt", "hand-to-agent"]),
     )
-    expect(subcommands(helpByPath.get("sprint")!)).toEqual(expect.arrayContaining(["show", "plan", "update", "add", "remove", "start", "close", "archive", "unarchive"]))
+    expect(subcommands(helpByPath.get("milestone")!)).toEqual(expect.arrayContaining(["list", "create", "update", "set-status", "archive", "unarchive"]))
   })
 
   it("names only commands that exist, and only options that the named command has", () => {
@@ -172,12 +172,12 @@ describe("scrum docs match the CLI help", () => {
 })
 
 describe("scrum skill and README wiring", () => {
-  it("mentions Scrum in the first six lines of SKILL.md, and its description has Scrum, Backlog and Sprint", () => {
+  it("mentions Scrum in the first six lines of SKILL.md, and its description has Scrum, Backlog and Milestone", () => {
     const head = skill.split("\n").slice(0, 6).join("\n")
     expect(head).toMatch(/scrum/i)
 
     const description = skill.match(/^description: (.*)$/m)?.[1] ?? ""
-    for (const word of ["Scrum", "Backlog", "Sprint"]) {
+    for (const word of ["Scrum", "Backlog", "Milestone"]) {
       expect(description, word).toContain(word)
     }
   })

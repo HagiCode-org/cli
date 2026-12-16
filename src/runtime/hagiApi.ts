@@ -466,18 +466,14 @@ import {
   mapScrumClaim,
   mapScrumEvent,
   mapScrumHandToAgentWrite,
-  mapScrumInitiative,
-  mapScrumInitiativeWrite,
   mapScrumItem,
   mapScrumItemDetail,
   mapScrumItemWrite,
+  mapScrumMilestone,
+  mapScrumMilestoneWrite,
   mapScrumReferenceMatch,
   mapScrumSettings,
   mapScrumSettingsWrite,
-  mapScrumSprint,
-  mapScrumSprintCloseWrite,
-  mapScrumSprintDetail,
-  mapScrumSprintWrite,
   scrumActorToProto,
   scrumArchiveFilterToProto,
   scrumFeedLimitToProto,
@@ -488,50 +484,42 @@ import {
   scrumResponsibleToProto,
   scrumResult,
   scrumRevisionToProto,
+  scrumDueDateToProto,
   scrumSeverityToProto,
-  scrumWipLimitToProto,
+  scrumTargetDateToProto,
   type AdoptScrumProposalInput,
   type AssignScrumItemInput,
   type ClaimScrumItemInput,
   type CloseScrumItemInput,
-  type CreateScrumInitiativeInput,
+  type CreateScrumMilestoneInput,
   type CreateScrumItemInput,
   type HandScrumItemToAgentInput,
-  type PlanScrumSprintInput,
   type RankScrumItemInput,
   type ReopenScrumItemInput,
   type ScrumActorInput,
   type ScrumFeedInput,
-  type ScrumInitiativeArchiveInput,
+  type ScrumMilestoneArchiveInput,
   type ScrumItemArchiveInput,
   type ScrumItemLinkInput,
   type ScrumItemListInput,
-  type ScrumSprintItemInput,
-  type ScrumSprintLifecycleInput,
-  type SetScrumInitiativeStatusInput,
+  type SetScrumMilestoneStatusInput,
   type SetScrumItemStatusInput,
-  type StartScrumSprintInput,
-  type UpdateScrumInitiativeInput,
+  type UpdateScrumMilestoneInput,
   type UpdateScrumItemInput,
   type UpdateScrumSettingsInput,
-  type UpdateScrumSprintInput,
   type ScrumBriefDto,
   type ScrumCheckReportDto,
   type ScrumClaimDto,
   type ScrumEventDto,
   type ScrumHandToAgentWriteDto,
-  type ScrumInitiativeDto,
-  type ScrumInitiativeWriteDto,
+  type ScrumMilestoneDto,
+  type ScrumMilestoneWriteDto,
   type ScrumItemDetailDto,
   type ScrumItemDto,
   type ScrumItemWriteDto,
   type ScrumReferenceMatchDto,
   type ScrumSettingsDto,
   type ScrumSettingsWriteDto,
-  type ScrumSprintDetailDto,
-  type ScrumSprintDto,
-  type ScrumSprintCloseWriteDto,
-  type ScrumSprintWriteDto,
 } from "./scrumMapping"
 import { CliOperationFailedError } from "./errors"
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
@@ -1534,26 +1522,23 @@ export interface HagiApi {
 
   // ----- Scrum (`hagicode.project.v1.ScrumService`). Writes return their result; a refused rule is thrown. -----
 
-  /** The read-only brief for the caller: the active sprint, the caller's items, the suggested next items and what needs a look. */
+  /** The read-only brief for the caller: the active milestones, the caller's items, the suggested next items, what is due and what needs a look. */
   getScrumBrief(actor: ScrumActorInput): Promise<ScrumBriefDto>
   listScrumItems(input?: ScrumItemListInput): Promise<ScrumItemDto[]>
   getScrumItem(itemId: string): Promise<ScrumItemDetailDto>
   /** The items that link to, or are responsible through, the given proposal or session. */
   listScrumItemsByReference(kind: string, id: string): Promise<ScrumReferenceMatchDto[]>
-  listScrumInitiatives(includeArchived?: boolean): Promise<ScrumInitiativeDto[]>
-  /** The sprint with this id; without an id, the active sprint or else the planning one. The backend answers NotFound when there is none. */
-  getScrumSprint(sprintId?: string | null): Promise<ScrumSprintDetailDto>
-  listScrumSprints(includeArchived?: boolean): Promise<ScrumSprintDto[]>
+  listScrumMilestones(includeArchived?: boolean): Promise<ScrumMilestoneDto[]>
   getScrumSettings(): Promise<ScrumSettingsDto>
   listScrumFeed(input: ScrumFeedInput): Promise<ScrumEventDto[]>
   /** Checks the Scrum files and reports what it finds. It never writes. */
   checkScrum(): Promise<ScrumCheckReportDto>
 
-  createScrumInitiative(input: CreateScrumInitiativeInput): Promise<ScrumInitiativeWriteDto>
-  updateScrumInitiative(input: UpdateScrumInitiativeInput): Promise<ScrumInitiativeWriteDto>
-  setScrumInitiativeStatus(input: SetScrumInitiativeStatusInput): Promise<ScrumInitiativeWriteDto>
-  archiveScrumInitiative(input: ScrumInitiativeArchiveInput): Promise<ScrumInitiativeWriteDto>
-  unarchiveScrumInitiative(input: ScrumInitiativeArchiveInput): Promise<ScrumInitiativeWriteDto>
+  createScrumMilestone(input: CreateScrumMilestoneInput): Promise<ScrumMilestoneWriteDto>
+  updateScrumMilestone(input: UpdateScrumMilestoneInput): Promise<ScrumMilestoneWriteDto>
+  setScrumMilestoneStatus(input: SetScrumMilestoneStatusInput): Promise<ScrumMilestoneWriteDto>
+  archiveScrumMilestone(input: ScrumMilestoneArchiveInput): Promise<ScrumMilestoneWriteDto>
+  unarchiveScrumMilestone(input: ScrumMilestoneArchiveInput): Promise<ScrumMilestoneWriteDto>
 
   createScrumItem(input: CreateScrumItemInput): Promise<ScrumItemWriteDto>
   updateScrumItem(input: UpdateScrumItemInput): Promise<ScrumItemWriteDto>
@@ -1572,15 +1557,6 @@ export interface HagiApi {
   adoptScrumProposal(input: AdoptScrumProposalInput): Promise<ScrumItemDto>
   /** Creates a proposal or a session for the item and links it as the responsible party. */
   handScrumItemToAgent(input: HandScrumItemToAgentInput): Promise<ScrumHandToAgentWriteDto>
-
-  planScrumSprint(input: PlanScrumSprintInput): Promise<ScrumSprintWriteDto>
-  updateScrumSprint(input: UpdateScrumSprintInput): Promise<ScrumSprintWriteDto>
-  addScrumSprintItem(input: ScrumSprintItemInput): Promise<ScrumSprintWriteDto>
-  unplanScrumSprintItem(input: ScrumSprintItemInput): Promise<ScrumSprintWriteDto>
-  startScrumSprint(input: StartScrumSprintInput): Promise<ScrumSprintWriteDto>
-  closeScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintCloseWriteDto>
-  archiveScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintWriteDto>
-  unarchiveScrumSprint(input: ScrumSprintLifecycleInput): Promise<ScrumSprintWriteDto>
 
   updateScrumSettings(input: UpdateScrumSettingsInput): Promise<ScrumSettingsWriteDto>
 
@@ -2238,10 +2214,13 @@ export function createGrpcHagiApi(): HagiApi {
     getScrumBrief: async (actor) => scrumResult(scrum().getScrumBrief({ actor: scrumActorToProto(actor) }), mapScrumBrief),
     listScrumItems: async (input = {}) => {
       const response = await scrum().listScrumItems({
-        initiativeId: input.initiativeId ?? undefined,
+        milestoneId: input.milestoneId ?? undefined,
         status: input.status ?? undefined,
         ...scrumOwnerFilterToProto(input.owner),
         archive: scrumArchiveFilterToProto(input.archive),
+        dueFrom: input.dueFrom ?? undefined,
+        dueTo: input.dueTo ?? undefined,
+        overdueOnly: input.overdueOnly ?? false,
       })
       return response.result.map(mapScrumItem)
     },
@@ -2250,14 +2229,9 @@ export function createGrpcHagiApi(): HagiApi {
       const response = await scrum().listScrumItemsByReference({ kind, id })
       return response.result.map(mapScrumReferenceMatch)
     },
-    listScrumInitiatives: async (includeArchived = false) => {
-      const response = await scrum().listScrumInitiatives({ includeArchived })
-      return response.result.map(mapScrumInitiative)
-    },
-    getScrumSprint: async (sprintId) => scrumResult(scrum().getScrumSprint({ sprintId: sprintId ?? undefined }), mapScrumSprintDetail),
-    listScrumSprints: async (includeArchived = false) => {
-      const response = await scrum().listScrumSprints({ includeArchived })
-      return response.result.map(mapScrumSprint)
+    listScrumMilestones: async (includeArchived = false) => {
+      const response = await scrum().listScrumMilestones({ includeArchived })
+      return response.result.map(mapScrumMilestone)
     },
     getScrumSettings: async () => scrumResult(scrum().getScrumSettings({}), mapScrumSettings),
     listScrumFeed: async (input) => {
@@ -2272,64 +2246,66 @@ export function createGrpcHagiApi(): HagiApi {
     },
     checkScrum: async () => scrumResult(scrum().checkScrum({}), mapScrumCheckReport),
 
-    createScrumInitiative: async (input) =>
+    createScrumMilestone: async (input) =>
       scrumResult(
-        scrum().createScrumInitiative({
+        scrum().createScrumMilestone({
           actor: scrumActorToProto(input.actor),
           title: input.title,
           goal: input.goal,
           scopeNote: input.scopeNote,
           acceptance: input.acceptance,
           priority: input.priority,
+          targetDate: input.targetDate ?? undefined,
           reason: input.reason ?? undefined,
         }),
-        mapScrumInitiativeWrite,
+        mapScrumMilestoneWrite,
       ),
-    updateScrumInitiative: async (input) =>
+    updateScrumMilestone: async (input) =>
       scrumResult(
-        scrum().updateScrumInitiative({
+        scrum().updateScrumMilestone({
           actor: scrumActorToProto(input.actor),
-          initiativeId: input.initiativeId,
+          milestoneId: input.milestoneId,
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
           title: input.title,
           goal: input.goal,
           scopeNote: input.scopeNote,
           acceptance: input.acceptance,
           priority: input.priority,
+          ...scrumTargetDateToProto(input.targetDate),
           reason: input.reason ?? undefined,
         }),
-        mapScrumInitiativeWrite,
+        mapScrumMilestoneWrite,
       ),
-    setScrumInitiativeStatus: async (input) =>
+    setScrumMilestoneStatus: async (input) =>
       scrumResult(
-        scrum().setScrumInitiativeStatus({
+        scrum().setScrumMilestoneStatus({
           actor: scrumActorToProto(input.actor),
-          initiativeId: input.initiativeId,
+          milestoneId: input.milestoneId,
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
           status: input.status,
           reason: input.reason ?? undefined,
         }),
-        mapScrumInitiativeWrite,
+        mapScrumMilestoneWrite,
       ),
-    archiveScrumInitiative: async (input) =>
+    archiveScrumMilestone: async (input) =>
       scrumResult(
-        scrum().archiveScrumInitiative({
+        scrum().archiveScrumMilestone({
           actor: scrumActorToProto(input.actor),
-          initiativeId: input.initiativeId,
+          milestoneId: input.milestoneId,
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumInitiativeWrite,
+        mapScrumMilestoneWrite,
       ),
-    unarchiveScrumInitiative: async (input) =>
+    unarchiveScrumMilestone: async (input) =>
       scrumResult(
-        scrum().unarchiveScrumInitiative({
+        scrum().unarchiveScrumMilestone({
           actor: scrumActorToProto(input.actor),
-          initiativeId: input.initiativeId,
+          milestoneId: input.milestoneId,
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
           reason: input.reason ?? undefined,
         }),
-        mapScrumInitiativeWrite,
+        mapScrumMilestoneWrite,
       ),
 
     createScrumItem: async (input) =>
@@ -2339,7 +2315,8 @@ export function createGrpcHagiApi(): HagiApi {
           type: input.type,
           title: input.title,
           description: input.description,
-          initiativeId: input.initiativeId ?? undefined,
+          milestoneId: input.milestoneId ?? undefined,
+          dueDate: input.dueDate ?? undefined,
           status: input.status ?? undefined,
           repos: input.repos,
           acceptance: input.acceptance,
@@ -2362,8 +2339,9 @@ export function createGrpcHagiApi(): HagiApi {
           ...scrumItemAcceptanceToProto(input.acceptance),
           ...scrumItemReposToProto(input.repos),
           ...scrumSeverityToProto(input.severity),
-          initiativeId: input.initiativeId,
-          unsetInitiative: input.unsetInitiative ?? false,
+          milestoneId: input.milestoneId,
+          unsetMilestone: input.unsetMilestone ?? false,
+          ...scrumDueDateToProto(input.dueDate),
           reason: input.reason ?? undefined,
         }),
         mapScrumItemWrite,
@@ -2475,7 +2453,7 @@ export function createGrpcHagiApi(): HagiApi {
         scrum().adoptScrumProposal({
           actor: scrumActorToProto(input.actor),
           proposalId: input.proposalId,
-          initiativeId: input.initiativeId ?? undefined,
+          milestoneId: input.milestoneId ?? undefined,
           reason: input.reason ?? undefined,
         }),
         mapScrumItem,
@@ -2493,103 +2471,12 @@ export function createGrpcHagiApi(): HagiApi {
         mapScrumHandToAgentWrite,
       ),
 
-    planScrumSprint: async (input) =>
-      scrumResult(
-        scrum().planScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          goal: input.goal ?? undefined,
-          start: input.start ?? undefined,
-          end: input.end ?? undefined,
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    updateScrumSprint: async (input) =>
-      scrumResult(
-        scrum().updateScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          goal: input.goal,
-          start: input.start,
-          end: input.end,
-          ...scrumWipLimitToProto(input.wipLimit),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    addScrumSprintItem: async (input) =>
-      scrumResult(
-        scrum().addScrumSprintItem({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    unplanScrumSprintItem: async (input) =>
-      scrumResult(
-        scrum().unplanScrumSprintItem({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          itemId: input.itemId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    startScrumSprint: async (input) =>
-      scrumResult(
-        scrum().startScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          start: input.start ?? undefined,
-          end: input.end ?? undefined,
-          goal: input.goal ?? undefined,
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    closeScrumSprint: async (input) =>
-      scrumResult(
-        scrum().closeScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintCloseWrite,
-      ),
-    archiveScrumSprint: async (input) =>
-      scrumResult(
-        scrum().archiveScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-    unarchiveScrumSprint: async (input) =>
-      scrumResult(
-        scrum().unarchiveScrumSprint({
-          actor: scrumActorToProto(input.actor),
-          sprintId: input.sprintId,
-          expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
-        mapScrumSprintWrite,
-      ),
-
     updateScrumSettings: async (input) =>
       scrumResult(
         scrum().updateScrumSettings({
           actor: scrumActorToProto(input.actor),
           expectedRevision: scrumRevisionToProto(input.expectedRevision),
-          sprintLengthDays: input.sprintLengthDays,
+          dueSoonDays: input.dueSoonDays,
           defaultDefinitionOfDone: input.defaultDefinitionOfDone,
           reason: input.reason ?? undefined,
         }),

@@ -24,7 +24,7 @@ const WHO_VALUES = ["all", "agent", "me"] as const
 export function registerScrumFeedCommand(parent: Command, dependencies: AppDependencies): void {
   addJsonOption(addScrumActorOptions(parent.command("feed").description("Show the Scrum event stream, newest first: who changed what and when.")))
     .option("--who <who>", "all (the default), agent, or me (the caller given by the actor flags).")
-    .option("--target-kind <kind>", "Only events about this kind of object (initiative, item or sprint).")
+    .option("--target-kind <kind>", "Only events about this kind of object (milestone or item).")
     .option("--target-id <id>", "Only events about this object. Needs --target-kind.")
     .option("--limit <n>", "How many events to show (0 or unset means 50; the maximum is 500).")
     .action(async function scrumFeedAction(this: Command, options: ScrumFeedOptions) {
@@ -60,8 +60,8 @@ export function registerScrumFeedCommand(parent: Command, dependencies: AppDepen
 }
 
 /**
- * Display names for the targets the events are about: titles of items and initiatives, and `Sprint N`. The lookups are for display
- * only. When one fails, its targets are shown by ID, so the feed still prints (K1 fix 2, D-A1).
+ * Display names for the targets the events are about: titles of items and milestones. The lookups are for display
+ * only. When one fails, its targets are shown by ID, so the feed still prints.
  */
 async function scrumTargetNames(api: HagiApi, events: ScrumEventDto[]): Promise<ScrumTargetNames> {
   const kinds = new Set(events.flatMap((event) => (event.target ? [event.target.kind] : [])))
@@ -72,15 +72,9 @@ async function scrumTargetNames(api: HagiApi, events: ScrumEventDto[]): Promise<
     }
   }
 
-  if (kinds.has("initiative")) {
-    for (const initiative of await lookup(() => api.listScrumInitiatives(true))) {
-      names.set(`initiative:${initiative.id}`, initiative.title)
-    }
-  }
-
-  if (kinds.has("sprint")) {
-    for (const sprint of await lookup(() => api.listScrumSprints(true))) {
-      names.set(`sprint:${sprint.id}`, `Sprint ${sprint.number}`)
+  if (kinds.has("milestone")) {
+    for (const milestone of await lookup(() => api.listScrumMilestones(true))) {
+      names.set(`milestone:${milestone.id}`, milestone.title)
     }
   }
 

@@ -53,6 +53,7 @@ beforeAll(async () => {
               mine: create(ScrumBriefSectionSchema, { entries: [], more: 0 }),
               next: create(ScrumBriefSectionSchema, { entries: [], more: 0 }),
               attention: create(ScrumBriefSectionSchema, { entries: [], more: 0 }),
+              due: create(ScrumBriefSectionSchema, { entries: [], more: 0 }),
               orphanCount: 1,
             }),
           })
@@ -137,7 +138,7 @@ describe("Scrum facade coverage", () => {
     const api = createGrpcHagiApi() as unknown as Record<string, unknown>
     const rpcs = ScrumService.methods.map((method) => method.localName)
 
-    expect(rpcs.length).toBe(38)
+    expect(rpcs.length).toBe(28)
     expect(rpcs.filter((name) => typeof api[name] !== "function")).toEqual([])
   })
 
@@ -145,13 +146,13 @@ describe("Scrum facade coverage", () => {
     const api = createGrpcHagiApi() as unknown as Record<string, unknown>
     const scrumNames = Object.keys(api).filter((name) => name.includes("Scrum"))
 
-    expect(scrumNames.length).toBe(38)
+    expect(scrumNames.length).toBe(28)
     expect(scrumNames.filter((name) => /delete|remove/i.test(name))).toEqual([])
   })
 })
 
 describe("Scrum facade calls", () => {
-  it("sends the actor and returns the brief with no sprint", async () => {
+  it("sends the actor and returns the brief with no milestones", async () => {
     const api: HagiApi = createGrpcHagiApi()
 
     const brief = await api.getScrumBrief(actor)
@@ -164,7 +165,7 @@ describe("Scrum facade calls", () => {
         }),
       },
     ])
-    expect(brief).toMatchObject({ sprint: null, orphanCount: 1, mine: { entries: [], more: 0 } })
+    expect(brief).toMatchObject({ milestones: [], overdueCount: 0, orphanCount: 1, mine: { entries: [], more: 0 } })
   })
 
   it("lists items with the unowned filter and maps each item", async () => {

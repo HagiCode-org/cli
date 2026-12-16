@@ -6,12 +6,12 @@ import { addJsonOption, createCommandContext, requireOptionValue, type AppDepend
 import { registerScrumItemWriteCommands } from "./itemWrite"
 
 /**
- * The `item` group. C3 adds the write verbs to this group; the reads live here so both share one place.
+ * The `item` group. The reads live here; the write verbs are added from `itemWrite.ts`.
  */
 export function registerScrumItemCommand(scrum: Command, dependencies: AppDependencies): void {
   const item = scrum.command("item").description("Show and change Scrum items: create, update, claim, assign, close, archive and link them.")
 
-  addJsonOption(item.command("show <item-id>").description("Show an item with its links, sprint history and whether it is lost.")).action(async function scrumItemShowAction(
+  addJsonOption(item.command("show <item-id>").description("Show an item with its milestone, due date, links and whether it is lost.")).action(async function scrumItemShowAction(
     this: Command,
     itemId: string,
   ) {

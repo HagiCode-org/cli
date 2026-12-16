@@ -4,13 +4,13 @@ import { EXIT_CODES } from "../../src/runtime/errors"
 import type { ScrumSettingsDto, ScrumSettingsWriteDto } from "../../src/runtime/scrumMapping"
 import { createDependencies } from "./testHelpers"
 
-/** goal.md section 13 (C5): `hagi scrum settings show` and `settings update` (sprint length, definition of done, revision). */
+/** `hagi scrum settings show` and `settings update` (due-soon window, definition of done, revision). */
 
 const scrum = (...args: string[]) => ["node", "hagi", "scrum", ...args]
 
 function settings(overrides: Partial<ScrumSettingsDto> = {}): ScrumSettingsDto {
   return {
-    sprintLengthDays: 7,
+    dueSoonDays: 7,
     defaultDefinitionOfDone: "Tests pass and the change is reviewed",
     revision: 2,
     updatedAt: "2026-11-30T09:00:00Z",
@@ -31,17 +31,17 @@ describe("hagi scrum settings show", () => {
     expect(await runCli(scrum("settings", "show"), dependencies)).toBe(0)
     expect(api.getScrumSettings).toHaveBeenCalledTimes(1)
     const text = stdout.join("")
-    expect(text).toContain("Sprint length")
+    expect(text).toContain("Due soon window")
     expect(text).toContain("7 days")
     expect(text).toContain("Tests pass and the change is reviewed")
     expect(text).toContain("Revision")
   })
 
-  it('shows "none" for an empty definition of done and the singular for a one-day sprint', async () => {
+  it('shows "none" for an empty definition of done and the singular for a one-day window', async () => {
     const { dependencies, stdout } = createDependencies({
       getScrumSettings: vi.fn().mockResolvedValue(
         settings({
-          sprintLengthDays: 1,
+          dueSoonDays: 1,
           defaultDefinitionOfDone: "",
           revision: 0,
           updatedAt: null,
@@ -66,16 +66,16 @@ describe("hagi scrum settings show", () => {
 })
 
 describe("hagi scrum settings update", () => {
-  it("sends the sprint length with the revision read from the flag", async () => {
+  it("sends the due-soon window with the revision read from the flag", async () => {
     const { dependencies, api, stdout } = createDependencies({
-      updateScrumSettings: vi.fn().mockResolvedValue(writeOf(settings({ sprintLengthDays: 14, revision: 3 }))),
+      updateScrumSettings: vi.fn().mockResolvedValue(writeOf(settings({ dueSoonDays: 14, revision: 3 }))),
     })
 
-    expect(await runCli(scrum("settings", "update", "--sprint-length-days", "14", "--revision", "2", "--actor", "human"), dependencies)).toBe(0)
+    expect(await runCli(scrum("settings", "update", "--due-soon-days", "14", "--revision", "2", "--actor", "human"), dependencies)).toBe(0)
     expect(api.updateScrumSettings).toHaveBeenCalledWith({
       actor: { kind: "human", id: "local", session: null },
       expectedRevision: 2,
-      sprintLengthDays: 14,
+      dueSoonDays: 14,
       defaultDefinitionOfDone: undefined,
       reason: null,
     })
@@ -91,7 +91,7 @@ describe("hagi scrum settings update", () => {
     expect(api.updateScrumSettings).toHaveBeenCalledWith(
       expect.objectContaining({
         defaultDefinitionOfDone: "",
-        sprintLengthDays: undefined,
+        dueSoonDays: undefined,
         reason: "no longer used",
       }),
     )
@@ -103,16 +103,16 @@ describe("hagi scrum settings update", () => {
       updateScrumSettings: vi.fn().mockResolvedValue(writeOf(settings({ revision: 1 }))),
     })
 
-    expect(await runCli(scrum("settings", "update", "--sprint-length-days", "10", "--actor", "human"), dependencies)).toBe(0)
+    expect(await runCli(scrum("settings", "update", "--due-soon-days", "10", "--actor", "human"), dependencies)).toBe(0)
     expect(api.getScrumSettings).toHaveBeenCalledTimes(1)
-    expect(api.updateScrumSettings).toHaveBeenCalledWith(expect.objectContaining({ expectedRevision: 0, sprintLengthDays: 10 }))
+    expect(api.updateScrumSettings).toHaveBeenCalledWith(expect.objectContaining({ expectedRevision: 0, dueSoonDays: 10 }))
   })
 
-  it("refuses a sprint length outside 1 to 365, or not a whole number, before any call", async () => {
+  it("refuses a due-soon window outside 1 to 365, or not a whole number, before any call", async () => {
     const { dependencies, api } = createDependencies({ updateScrumSettings: vi.fn() })
 
     for (const bad of ["0", "366", "2.5", "ten", "-3"]) {
-      expect(await runCli(scrum("settings", "update", "--sprint-length-days", bad, "--actor", "human"), dependencies), bad).toBe(EXIT_CODES.USAGE)
+      expect(await runCli(scrum("settings", "update", "--due-soon-days", bad, "--actor", "human"), dependencies), bad).toBe(EXIT_CODES.USAGE)
     }
     expect(api.updateScrumSettings).not.toHaveBeenCalled()
   })
@@ -135,7 +135,7 @@ describe("hagi scrum settings update", () => {
       updateScrumSettings: vi.fn().mockResolvedValue(refused),
     })
 
-    expect(await runCli(scrum("settings", "update", "--sprint-length-days", "5", "--revision", "2", "--actor", "human"), dependencies)).toBe(EXIT_CODES.OPERATION_FAILED)
+    expect(await runCli(scrum("settings", "update", "--due-soon-days", "5", "--revision", "2", "--actor", "human"), dependencies)).toBe(EXIT_CODES.OPERATION_FAILED)
     expect(stderr.join("")).toContain("the stored revision is 4, you sent 2")
     expect(stderr.join("")).toContain("Nothing was changed")
   })
