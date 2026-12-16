@@ -55,7 +55,7 @@ describe("hagi skill trigger keywords", () => {
       "hagi proposal list",
       "hagi plan list",
       "hagi skills local list",
-      "hagi scrum brief",
+      "hagi backlog brief",
       "hagi agent lock acquire",
       "auto-compose-commit",
       "Change state only when asked",

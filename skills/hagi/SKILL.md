@@ -1,6 +1,6 @@
 ---
 name: hagi
-description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, scheduled plans, installed skills, local Saga initialization, creation, checks, writes, or read-only queries, the personal Scrum (Backlog, Milestone), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、HagiCode 环境。"
+description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, scheduled plans, installed skills, local Saga initialization, creation, checks, writes, or read-only queries, the personal Backlog (items, Milestone, due dates), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、HagiCode 环境。"
 ---
 
 # Hagi
@@ -11,7 +11,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 
 1. **Check where you are.** Look for `HAGI_SESSION_ID`, `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH` and `HAGI_API_BASE_URL` in the environment (`HAGI_CLI_PATH` and `HAGI_CLI_DIR` name the built-in `hagi`). If any is set, you are inside HagiCode. Report an absent variable as absent; do not guess a value.
 2. **Choose the runner.** The server bundles `hagi` in the same version as itself. Run `hagi` (its directory, `HAGI_CLI_DIR`, is first on `PATH`), or `"$HAGI_CLI_PATH"` when `hagi` is not found. Search for the built-in copy only through those two variables; do not install a CLI. Outside HagiCode, use a `hagi` on `PATH`.
-3. **Read before you change.** Start with the read-only command that matches the question, for example `hagi project repositories --id "$HAGI_PROJECT_ID" --json` or `hagi scrum brief`. Read [`references/session-data.md`](references/session-data.md) first for any question about the user's own data.
+3. **Read before you change.** Start with the read-only command that matches the question, for example `hagi project repositories --id "$HAGI_PROJECT_ID" --json` or `hagi backlog brief`. Read [`references/session-data.md`](references/session-data.md) first for any question about the user's own data.
 4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions and plan `confirm` or `cancel-trigger` all need an explicit request.
 
 ## Use it proactively
@@ -25,7 +25,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | Which skills are installed, user versus built-in (装了哪些技能) | `hagi skills local list --json`; read `origin` and `builtIn.enabled`; do not scan skill folders |
 | Skill Kits, their base skills, or Self Evolution settings (技能套件) | `hagi skills kit list --json` and `hagi skills kit get --kit <name-or-id> --json`; `hagi skills kit evolution get --json` |
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
-| You are about to start work that may span sessions (待办、迭代) | `hagi scrum brief` first; claim and link an item only when the work is worth tracking |
+| You are about to start work that may span sessions (待办、迭代) | `hagi backlog brief` first; claim and link an item only when the work is worth tracking |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
 | The user asks to commit or publish uncommitted changes (提交代码) | `hagi commit plan`, then `hagi commit apply` with your grouping and messages (cheapest), or `hagi commit auto` to let the backend model write them; or Super Commit through `hagitask create --prompt-id auto-compose-commit.<locale>` |
 | The user asks to enable or disable a built-in skill | `hagi skills local enable` or `disable`; see Core rules |
@@ -54,7 +54,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 8. Local Saga initialization, creation, list, status, item queries, marking a planning session (`mark`), ownership, checks, freeze, ticks, status writes, amendments, archive, or creating and recording Saga Worker sessions (`session create`) -> read [`references/saga.md`](references/saga.md)
 9. A shared resource that other agents also use, or any `hagi agent lock` command -> read [`references/resource-lock.md`](references/resource-lock.md)
 10. Editing a project's `.hagicode/monospecs.yaml` directly (initialize it, add repositories from URLs, reorder them with `ui.collapseToMore`) -> use the built-in `monospecs` skill. Use `hagi project monospecs ...` instead when the backend should read, write or clone for the project (see [`references/cli-usage.md`](references/cli-usage.md#monospecs-commands))
-11. The personal Scrum: the brief before starting work, the Backlog, items, milestones, due dates, the event feed, or any `hagi scrum` command -> read [`references/scrum.md`](references/scrum.md) before the first write
+11. The personal Backlog: the brief before starting work, the item list, milestones, due dates, the event feed, or any `hagi backlog` command -> read [`references/backlog.md`](references/backlog.md) before the first write
 
 When `hagi` is loaded as a built-in skill inside a HagiCode session, read item 7 first for any question about the user's own data or skills, before the other references.
 
@@ -105,7 +105,7 @@ The current top-level command families are:
 - `saga`
 - `hero`
 - `usage`
-- `scrum`
+- `backlog`
 - `commit`
 - `git`
 - `magpie`
@@ -114,7 +114,7 @@ The current top-level command families are:
 
 `hagi saga` works on host-local Saga files: `saga init`, `saga new`, `saga list`, `saga status`, or `saga items`, and `saga method <name>`, plus `mark`, the ownership, check and write commands (`claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, `archive`), `session create`, `session list`, `log append`, and backend read queries `remote list|summary|file`. With `--path` they need no backend, except `session create` and `remote`. Creating a Worker changes state: run `session create` only when the user or a Saga run explicitly asks for it. Read [`references/saga.md`](references/saga.md) before the first Saga write; it has the full command overview, tokens, offline behavior and read-only query guarantees.
 
-`hagi scrum` runs the personal Scrum: `brief`, `backlog`, `milestone`, `item`, `settings`, `feed` and `check`. Read the brief (`hagi scrum brief`) before starting work; the reads never change anything, and every write goes through the backend and is recorded in the feed with the actor. Scrum has no delete command. See [`references/scrum.md`](references/scrum.md) for when to use it, the item, proposal and Saga split, and the command reference.
+`hagi backlog` runs the personal Backlog: `brief`, `list`, `milestone`, `item`, `settings`, `feed` and `check`. Read the brief (`hagi backlog brief`) before starting work; the reads never change anything, and every write goes through the backend and is recorded in the feed with the actor. Backlog has no delete command. See [`references/backlog.md`](references/backlog.md) for when to use it, the item, proposal and Saga split, and the command reference.
 
 `project repositories --id <project-id>` is read-only. It lists one project's repositories with each path relative to the project root (for example `repos/cli`). Those paths are the values a proposal's `Repository scope` names; see [`references/proposal-flow.md`](references/proposal-flow.md#repository-scope).
 
@@ -151,7 +151,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/openspec-workflow.md`](references/openspec-workflow.md) - the OpenSpec stage each proposal command starts, stage boundaries, who drives each step, and the monitoring rule
 - [`references/super-commit.md`](references/super-commit.md) - Super Commit: `hagi commit plan`, `apply` and `auto` without a session, starting a session by prompt id, its options, result reading and the explicit-request rule
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
-- [`references/scrum.md`](references/scrum.md) - the personal Scrum: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi scrum` command
+- [`references/backlog.md`](references/backlog.md) - the personal Backlog: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi backlog` command
 - [`references/saga.md`](references/saga.md) - local initialization, creation, ownership, checks, Saga writes, Saga Worker sessions (`session create`), and read-only queries
 - [`references/local-development.md`](references/local-development.md) - maintainer-only development, build, and repository internals
 - [`references/validation.md`](references/validation.md) - targeted verification after documentation or code changes
