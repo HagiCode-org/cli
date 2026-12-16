@@ -1,18 +1,18 @@
 Milestones (2)
-- Voice input beta | 1/6 done | 2026-12-31, 16 days left
-- Scrum data layer | 3/5 done | 2026-12-10, overdue by 5 days
+- Voice input and the backlog data layer | 1/6 done | 2026-11-30, 3 days left
+- Someday | 0/0 done | no target date
 Mine (2)
 - in-progress | Alt key voice input | session s-8f2c
 - in-review | Data layer proposal | session s-8f2c
 Next (3)
 - in-progress | Unify error messages | orphaned (session s-dead ended)
-- todo | Daily report summary | no owner
+- todo | Daily report goal | no owner
 - ready | hagi scrum command | no owner
 Attention (3)
 - in-review | Data layer proposal | waiting for review
 - blocked | Voice input drops characters | blocked longest: waiting on audio driver fix
 - in-progress | Unify error messages | orphaned (session s-dead ended)
 Due (2)
-- in-progress | Unify error messages | due 2026-12-10 (overdue)
-- todo | Daily report summary | due 2026-12-18
+- in-progress | Alt key voice input | due 2026-11-26 (overdue)
+- todo | Daily report goal | due 2026-11-29
 To triage: 1
