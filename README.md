@@ -174,7 +174,7 @@ hagi
 |-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
 |-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
 |   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply
-|-- scrum     brief | backlog | initiative create | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | sprint show | plan | update | add | remove | start | close | archive | unarchive | feed | check
+|-- scrum     brief | backlog | milestone list | create | update | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | settings show | update | feed | check
 `-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
 ```
 
@@ -858,7 +858,7 @@ hagi hero delete --hero "Reviewer" --yes
 
 ## Scrum Commands
 
-`hagi scrum` is the personal Scrum: a Backlog of items grouped by initiatives and planned into Sprints, with an event feed that records who made each change, a human or an agent. Every command goes through the backend. Read the brief before starting work; it only reads. There is no delete command: close, archive or take an item out of a Sprint instead. The agent-facing guide, with when to use Scrum and the item, proposal and Saga split, is in [`skills/hagi/references/scrum.md`](skills/hagi/references/scrum.md).
+`hagi scrum` is the personal Scrum: a Backlog of items grouped by milestones, with a due date on an item and a target date on a milestone and with an event feed that records who made each change, a human or an agent. Every command goes through the backend. Read the brief before starting work; it only reads. There is no delete command: close, archive or take an item out of its milestone instead. The agent-facing guide, with when to use Scrum and the item, proposal and Saga split, is in [`skills/hagi/references/scrum.md`](skills/hagi/references/scrum.md).
 
 ```bash
 hagi scrum brief
@@ -869,17 +869,16 @@ hagi scrum item link <item-id> --kind proposal --id <proposal-id>
 hagi scrum item set-status <item-id> --status in-review
 hagi scrum item close <item-id> --outcome done --note "Shipped in the proposal."
 hagi scrum item archive <item-id>
-hagi scrum item update <item-id> --initiative <initiative-id>
-hagi scrum initiative update <initiative-id> --priority p0
-hagi scrum settings update --sprint-length-days 14
-hagi scrum sprint plan --goal "Voice input works" --start 2026-11-30 --end 2026-12-06
-hagi scrum sprint add <sprint-id> <item-id>
-hagi scrum sprint report 3
+hagi scrum item update <item-id> --milestone <milestone-id> --due 2026-12-24
+hagi scrum milestone create --title "Voice input" --priority p1 --target-date 2026-12-31
+hagi scrum milestone list
+hagi scrum backlog --overdue
+hagi scrum settings update --due-soon-days 7
 hagi scrum feed --who agent --limit 20
 hagi scrum check --json
 ```
 
-The brief's Attention section shows a blocked item with its block reason (`blocked longest: <reason>`), and ends with `To triage: N` when bugs in draft are waiting. `item close` and `item set-status` print a `Note: held by <kind>:<id> (was <status>).` line when another party holds the item and it is in progress or in review; the change still happens. `sprint report <id|number>` prints a closed sprint's report. Repeated `item rank --top` moves make rank keys longer; there is no limit, and that is accepted.
+The brief's Attention section shows a blocked item with its block reason (`blocked longest: <reason>`), and ends with `To triage: N` when bugs in draft are waiting. `item close` and `item set-status` print a `Note: held by <kind>:<id> (was <status>).` line when another party holds the item and it is in progress or in review; the change still happens. Repeated `item rank --top` moves make rank keys longer; there is no limit, and that is accepted.
 
 Writes take `--actor human|agent`, `--session <id>`, `--agent <name>` and `--reason <text>`. An agent is recorded by its name (`--agent`, else the short name of its session's executor, such as `claude`) and its session; without `--actor`, `--session` or `--agent`, `HAGI_SESSION_ID` marks an agent and its absence marks `human`. Run `hagi scrum --help` for every command. If `hagi scrum` reports `unknown command`, run the built-in `hagi` instead (`"$HAGI_CLI_PATH"`), because the one that ran is older than this reference.
 
