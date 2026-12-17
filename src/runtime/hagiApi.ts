@@ -1215,6 +1215,10 @@ export type UserSkillBaseDto = {
   failedSkills: number
   scanIssues?: Array<{ path: string; code: string }>
   routingRules?: UserSkillRoutingRuleDto[]
+  /** Base-folder scan Kit id; absent when every skill sits in a nested Git repository. */
+  scanKitId?: string | null
+  /** One scan Kit per Git scope (nearest `.git` above a skill, bounded by the base folder). */
+  scanKits?: Array<{ id: string; label: string; scopePath: string; readySkills: number }>
 }
 
 export type UserSkillBaseListResultDto = {

@@ -20,6 +20,7 @@ function formatBaseSummary(base: UserSkillBaseDto): string {
     ["readySkills", String(base.readySkills)],
     ["failedSkills", String(base.failedSkills)],
     ["excludedFolders", base.excludedFolders && base.excludedFolders.length > 0 ? base.excludedFolders.join(", ") : undefined],
+    ["scanKits", base.scanKits && base.scanKits.length > 0 ? base.scanKits.map((kit) => kit.id).join(", ") : undefined],
   ])
   const skills = base.skills ?? []
   const skillsTable =
