@@ -37,4 +37,13 @@ export type PCode_Application_Contracts_Dto_PathValidationResponseDto = {
    * Commit policy from monospecs.yaml (commit_when_archive).
    */
   monoSpecsCommitWhenArchive?: boolean | null
+  /**
+   * Project name from .hagicode/project.yaml (name), when the file exists and the value is usable.
+   */
+  projectManifestName?: string | null
+  /**
+   * Project-relative path of the icon image from .hagicode/project.yaml (icon). Only set when the file is an
+   * allowlisted image inside the project root.
+   */
+  projectManifestIcon?: string | null
 }
