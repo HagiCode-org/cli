@@ -429,6 +429,7 @@ hagi skills kit delete --kit "Platform Team" --yes
 ```
 
 - `skills kit delete` requires `--yes`; if Heroes are bound to the kit, pass `--confirmed-bound-heroes <n>` matching the current bound Hero count (otherwise the backend refuses with exit `29`).
+- A scan Kit (kind `scan`, read-only) is generated per registered skill base and per Git scope: a skill belongs to the nearest folder at or above it, up to the base folder, that holds a `.git` entry, and skills outside any nested repository belong to the base folder. A base folder with skills in several child repositories therefore yields one scan Kit per repository and no Kit of its own. The base-folder Kit keeps the id `scan-<baseId>`; any other Kit is `scan-<baseId>.<hash>` and reports its scope in `sourceScope`. `skills base list` shows the ids under `scanKits` (`--json` adds `scanKitId`, `scanKits[].scopePath` and each skill's `scanKitId`). Skill keys `<baseId>/<slug>` do not change. A Hero still bound to `scan-<baseId>` of a split base loads the skills of every scan Kit of that base.
 - `skills kit base-skills set` also accepts `--input <path-or->` (a JSON array or `{ baseSkills: [...] }`) or `--clear`. `add` and `remove` preserve existing manual base skills without re-sending rule-only members.
 - `skills kit evolution get` and `set` default to the Global Skill Kit when `--kit` is omitted (`--window-days` 1-90, `--max-sessions` 1-1000, `--dry-run` / `--no-dry-run`). `reset` clears a custom kit's override back to inheritance.
 
