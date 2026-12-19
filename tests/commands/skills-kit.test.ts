@@ -96,6 +96,98 @@ describe("hagi skills kit", () => {
     expect(JSON.parse(renamed.stdout.join("")).kit.name).toBe("Platform")
   })
 
+  describe("kit files", () => {
+    const scanKit = () =>
+      createSkillKit({ id: "scan-base1", name: "Team Skills", kind: "scan", description: "Our skills", files: [{ name: "kit.json", sizeBytes: "40" }], baseSkills: [] })
+    const withScanKit = (overrides = {}) =>
+      createDependencies({
+        listSkillKits: vi.fn().mockResolvedValue([createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }), scanKit()]),
+        ...overrides,
+      })
+    const avif = () => Uint8Array.from([0, 0, 0, 28, 0x66, 0x74, 0x79, 0x70, 0x61, 0x76, 0x69, 0x66, 0, 0, 0, 0])
+
+    it("lists the kit files and the description of a scan Kit", async () => {
+      const run = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "list", "--kit", "scan-base1"], run.dependencies)).toBe(0)
+      const output = run.stdout.join("")
+      expect(output).toContain("Description: Our skills")
+      expect(output).toContain("Kit files (1)")
+      expect(output).toContain("kit.json")
+    })
+
+    it("refuses a Kit that is not a scan Kit", async () => {
+      const run = createDependencies()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "list", "--kit", "Backend Team"], run.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(run.stderr.join("")).toContain("not a scan Kit")
+    })
+
+    it("writes kit.json from --description with the schema version", async () => {
+      const run = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", "--name", "kit.json", "--description", " Our skills ", "--json"], run.dependencies)).toBe(0)
+      const [kitId, name, content] = run.api.putSkillKitFile.mock.calls[0]
+      expect(kitId).toBe("scan-base1")
+      expect(name).toBe("kit.json")
+      expect(JSON.parse(new TextDecoder().decode(content))).toEqual({ schemaVersion: 1, description: "Our skills" })
+    })
+
+    it("writes icon.avif from a file and refuses a file that is not AVIF or is too large", async () => {
+      const good = join(tempDir, "icon.avif")
+      await writeFile(good, avif())
+      const run = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", "--name", "icon.avif", "--file", good], run.dependencies)).toBe(0)
+      expect(run.api.putSkillKitFile).toHaveBeenCalledTimes(1)
+
+      const bad = join(tempDir, "bad.avif")
+      await writeFile(bad, "not an image at all")
+      const notAvif = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", "--name", "icon.avif", "--file", bad], notAvif.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(notAvif.stderr.join("")).toContain("valid AVIF")
+      expect(notAvif.api.putSkillKitFile).not.toHaveBeenCalled()
+
+      const big = join(tempDir, "big.avif")
+      await writeFile(big, Buffer.concat([Buffer.from(avif()), Buffer.alloc(31 * 1024)]))
+      const tooBig = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", "--name", "icon.avif", "--file", big], tooBig.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(tooBig.stderr.join("")).toContain("limit is 30720 bytes")
+    })
+
+    it("refuses an unknown file name, a missing source and a --description for another file", async () => {
+      for (const args of [
+        ["--name", "other.txt", "--description", "x"],
+        ["--name", "kit.json"],
+        ["--name", "README.md", "--description", "x"],
+      ]) {
+        const run = withScanKit()
+        expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", ...args], run.dependencies)).toBe(EXIT_CODES.USAGE)
+        expect(run.api.putSkillKitFile).not.toHaveBeenCalled()
+      }
+    })
+
+    it("refuses a kit.json whose description is over 500 characters", async () => {
+      const run = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "set", "--kit", "scan-base1", "--name", "kit.json", "--description", "x".repeat(501)], run.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(run.api.putSkillKitFile).not.toHaveBeenCalled()
+    })
+
+    it("reads a text file to stdout, saves icon.avif only with --out, and deletes only with --yes", async () => {
+      const read = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "get", "--kit", "scan-base1", "--name", "README.md"], read.dependencies)).toBe(0)
+      expect(read.stdout.join("")).toContain("# Team Skills")
+
+      const icon = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "get", "--kit", "scan-base1", "--name", "icon.avif"], icon.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(icon.api.getSkillKitFile).not.toHaveBeenCalled()
+
+      const refused = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "remove", "--kit", "scan-base1", "--name", "README.md"], refused.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(refused.api.deleteSkillKitFile).not.toHaveBeenCalled()
+
+      const removed = withScanKit()
+      expect(await runCli(["node", "hagi", "skills", "kit", "files", "remove", "--kit", "scan-base1", "--name", "README.md", "--yes"], removed.dependencies)).toBe(0)
+      expect(removed.api.deleteSkillKitFile).toHaveBeenCalledWith("scan-base1", "README.md")
+    })
+  })
+
   it("refuses create or rename with a blank --name before any API call", async () => {
     const created = createDependencies()
     expect(await runCli(["node", "hagi", "skills", "kit", "create", "--name", "   "], created.dependencies)).toBe(EXIT_CODES.USAGE)

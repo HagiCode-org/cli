@@ -1,3 +1,4 @@
+import { readFile, writeFile } from "node:fs/promises"
 import { Option, type Command } from "commander"
 import { formatJson } from "../../formatters/json"
 import {
@@ -10,6 +11,7 @@ import { addJsonOption, createCommandContext, requireOptionValue, type AppDepend
 import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
 import type { SkillKitBaseSkillInputDto, SkillKitDto } from "../../runtime/hagiApi"
 import { loadStructuredJson } from "../../runtime/inputLoader"
+import { buildKitJson, KIT_FILE_NAMES, requireKitFileName, validateKitFile } from "../../runtime/skillKitFiles"
 import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
 
 const BUILT_IN_SOURCE = "builtIn"
@@ -318,6 +320,114 @@ function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDepend
   })
 }
 
+function ensureScanKit(kit: SkillKitDto): void {
+  if (kit.kind !== "scan") {
+    throw new CliUsageError(
+      `Skill Kit "${kit.name}" (${kit.id}) is not a scan Kit, so it has no kit files. Only the Skill Kits generated from a skill base (id scan-<baseId>) hold kit.json, icon.avif and README.md.`,
+    )
+  }
+}
+
+function registerFilesCommands(kitCommand: Command, dependencies: AppDependencies): void {
+  const files = kitCommand
+    .command("files")
+    .description(`Read, write or delete the kit files (${KIT_FILE_NAMES.join(", ")}) of a scan Skill Kit, the Kit generated from a skill base.`)
+
+  addJsonOption(
+    files
+      .command("list")
+      .description("List the kit files of a scan Skill Kit with their sizes and the Kit description. Read-only.")
+      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id (scan-<baseId>)."),
+  ).action(async function filesListAction(this: Command, options: { kit: string }) {
+    requireSkillKitReference(options.kit)
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureScanKit(kit)
+
+    context.io.stdout(context.outputJson ? formatJson({ kit }) : formatSkillKitDetailHuman(kit))
+  })
+
+  addJsonOption(
+    files
+      .command("get")
+      .description("Read one kit file. Text files print to stdout; icon.avif needs --out. Read-only.")
+      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id.")
+      .requiredOption("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
+      .option("--out <path>", "Write the file to this path instead of stdout."),
+  ).action(async function filesGetAction(this: Command, options: { kit: string; name: string; out?: string }) {
+    requireSkillKitReference(options.kit)
+    const name = requireKitFileName(options.name)
+    if (name === "icon.avif" && !options.out) {
+      throw new CliUsageError("icon.avif is a binary image; pass --out <path> to save it.")
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureScanKit(kit)
+    const file = await context.api.getSkillKitFile(kit.id, name)
+
+    if (options.out) {
+      await writeFile(options.out, file.content)
+      context.io.stdout(context.outputJson ? formatJson({ file: { name, bytes: file.content.length, path: options.out } }) : `Wrote ${name} (${file.content.length} bytes) to ${options.out}.`)
+      return
+    }
+
+    const text = new TextDecoder().decode(file.content)
+    context.io.stdout(context.outputJson ? formatJson({ file: { name, bytes: file.content.length, content: text } }) : text)
+  })
+
+  addJsonOption(
+    files
+      .command("set")
+      .description("Write one kit file of a scan Skill Kit after checking it locally (name, size, AVIF format, kit.json fields). Use --description to write kit.json.")
+      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id.")
+      .requiredOption("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
+      .option("--file <path>", "Local file whose bytes are the new content.")
+      .option("--description <text>", "Only for kit.json: write { schemaVersion: 1, description } (at most 500 characters)."),
+  ).action(async function filesSetAction(this: Command, options: { kit: string; name: string; file?: string; description?: string }) {
+    requireSkillKitReference(options.kit)
+    const name = requireKitFileName(options.name)
+    if ((options.file === undefined) === (options.description === undefined)) {
+      throw new CliUsageError("set needs exactly one of --file or --description.")
+    }
+    if (options.description !== undefined && name !== "kit.json") {
+      throw new CliUsageError("--description only writes kit.json; use --file for the other files.")
+    }
+
+    const content = options.description !== undefined ? buildKitJson(options.description) : new Uint8Array(await readFile(requireOptionValue(options.file, "--file")))
+    validateKitFile(name, content)
+
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureScanKit(kit)
+    const updated = await context.api.putSkillKitFile(kit.id, name, content)
+
+    context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
+  })
+
+  addJsonOption(
+    files
+      .command("remove")
+      .description("Delete one kit file of a scan Skill Kit. Requires --yes.")
+      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id.")
+      .requiredOption("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
+      .option("--yes", "Confirm deletion. Without it nothing is deleted."),
+  ).action(async function filesRemoveAction(this: Command, options: { kit: string; name: string; yes?: boolean }) {
+    requireSkillKitReference(options.kit)
+    const name = requireKitFileName(options.name)
+    const context = createCommandContext(this, dependencies)
+    const kit = await resolveSkillKit(context.api, options.kit)
+    ensureScanKit(kit)
+
+    if (options.yes !== true) {
+      throw new CliUsageError(`Refusing to delete ${name} of Skill Kit ${kit.name} (${kit.id}) without --yes. Nothing was deleted.`)
+    }
+
+    const updated = await context.api.deleteSkillKitFile(kit.id, name)
+    context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
+  })
+}
+
 function registerEvolutionCommands(kitCommand: Command, dependencies: AppDependencies): void {
   const evolution = kitCommand.command("evolution").description("Read, set, or reset Self Evolution review settings for the Global Skill Kit or a custom Skill Kit.")
 
@@ -481,5 +591,6 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
   })
 
   registerBaseSkillsCommands(kitCommand, dependencies)
+  registerFilesCommands(kitCommand, dependencies)
   registerEvolutionCommands(kitCommand, dependencies)
 }

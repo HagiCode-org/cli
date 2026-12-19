@@ -48,9 +48,10 @@ hagi skills base list --json                 # the registered bases, with status
 hagi skills base add ...                     # register a folder as a base (flags: hagi skills base add --help)
 hagi skills base rescan ...                  # re-read the folder after you add or change a skill
 hagi skills local list --json                # each skill's status: ready, invalid or conflict
+hagi skills check --path <skill-folder>      # offline check before you register or rescan: front matter, slug, icon
 ```
 
-After writing, rescan and read the status. `ready` is the goal. `invalid` means the front matter or `SKILL.md` cannot be loaded: fix the file. `conflict` means another skill already owns the slug (a built-in skill wins over every base, and an earlier base wins over a later one): rename the folder and the `name`. Changes apply to agent runs that start afterwards.
+Run `hagi skills check --path <skill-folder>` first; it needs no backend and exits `30` on an error the server would report as `invalid`. After writing, rescan and read the status. `ready` is the goal. `invalid` means the front matter or `SKILL.md` cannot be loaded: fix the file. `conflict` means another skill already owns the slug (a built-in skill wins over every base, and an earlier base wins over a later one): rename the folder and the `name`. Changes apply to agent runs that start afterwards.
 
 ## Group skills into a Skill Kit
 
@@ -66,7 +67,17 @@ Choose the kind by who owns the kit:
   ```
 
   A member is a built-in slug (`--built-in`) or an installed skill written `<baseId>/<slug>` (`--installed`). A kit can list a skill that another kit lists; a skill may be in no kit or in several. A custom kit has no picture and no description file.
-- **Scan kit**: generated, not created. Registering a skill base makes the server generate one scan kit per Git scope of the base: a skill belongs to the nearest folder above it that holds a `.git` entry, or to the base folder (`scan-<baseId>`, and `scan-<baseId>.<hash>` for a child repository). Its members are the skills found there. What the user can edit are its **kit files**: `kit.json` (`{"schemaVersion": 1, "description": "..."}`, description at most 500 characters), `icon.avif` and `README.md`. Set them from the web client's Skill Kit page; there is no CLI command for kit files.
+- **Scan kit**: generated, not created. Registering a skill base makes the server generate one scan kit per Git scope of the base: a skill belongs to the nearest folder above it that holds a `.git` entry, or to the base folder (`scan-<baseId>`, and `scan-<baseId>.<hash>` for a child repository). Its members are the skills found there. What the user can edit are its **kit files**: `kit.json` (`{"schemaVersion": 1, "description": "..."}`, description at most 500 characters), `icon.avif` and `README.md`. Set them with `hagi skills kit files` (or from the web client's Skill Kit page):
+
+  ```bash
+  hagi skills kit files list --kit scan-<baseId>
+  hagi skills kit files set --kit scan-<baseId> --name kit.json --description "What these skills are for"
+  hagi skills kit files set --kit scan-<baseId> --name icon.avif --file ./icon.avif
+  hagi skills kit files get --kit scan-<baseId> --name README.md
+  hagi skills kit files remove --kit scan-<baseId> --name README.md --yes
+  ```
+
+  The command checks the name, the size (`kit.json` 16 KiB, `icon.avif` 30 KiB, `README.md` 64 KiB), that the icon is an AVIF and that `kit.json` has `schemaVersion` 1, before it calls the server. A Kit that is not a scan Kit is refused.
 - **Routing rules**: when a skill base should load kits by folder, add rules with `hagi skills base rules` (a JSON array of `{ folder?, kitIds, exclusive? }`; see `--help`).
 
 Then bind the kit so it loads:
@@ -83,7 +94,7 @@ Every kind has one fixed place and one limit. The server sends the file to the c
 | Picture | Where | Limits |
 | --- | --- | --- |
 | User skill | `icon.avif`, `icon.webp`, `icon.png`, `icon.svg` or `icon.jpg` directly in the skill folder | At most 128 KiB; the bytes must match the extension |
-| Scan kit | `icon.avif` as a kit file (saved through the web client) | A valid AVIF, at most 30 KiB; draw it 256x256 and square |
+| Scan kit | `icon.avif` as a kit file (`hagi skills kit files set --name icon.avif --file <path>`, or the web client) | A valid AVIF, at most 30 KiB; draw it 256x256 and square |
 | Custom kit | none | Not supported |
 | Built-in skill | `content/.icons/<slug>.avif` in the `built-in-skills` repository, outside the skill folder | 256x256 AVIF, at most 30 KiB |
 | Built-in kit | `content/.kits/<kit-id>/icon.avif`, declared by `"icon": "icon.avif"` in `kit.json` | 256x256 AVIF, at most 30 KiB |

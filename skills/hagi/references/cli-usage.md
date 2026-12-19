@@ -96,9 +96,9 @@ hagi
 |-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id | convert-prompt
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
-|-- skills    local list | enable | disable | detail
+|-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
-|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | evolution get | set | reset
+|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
@@ -426,11 +426,19 @@ hagi skills kit evolution get --kit "Platform Team"
 hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit evolution reset --kit "Platform Team"
 hagi skills kit delete --kit "Platform Team" --yes
+hagi skills kit files list --kit scan-base-1
+hagi skills kit files set --kit scan-base-1 --name kit.json --description "Team skills for the backend"
+hagi skills kit files set --kit scan-base-1 --name icon.avif --file ./icon.avif
+hagi skills kit files get --kit scan-base-1 --name icon.avif --out ./icon.avif
+hagi skills kit files remove --kit scan-base-1 --name README.md --yes
+hagi skills check --path ./my-skill
 ```
 
 - `skills kit delete` requires `--yes`; if Heroes are bound to the kit, pass `--confirmed-bound-heroes <n>` matching the current bound Hero count (otherwise the backend refuses with exit `29`).
 - A scan Kit (kind `scan`, read-only) is generated per registered skill base and per Git scope: a skill belongs to the nearest folder at or above it, up to the base folder, that holds a `.git` entry, and skills outside any nested repository belong to the base folder. A base folder with skills in several child repositories therefore yields one scan Kit per repository and no Kit of its own. The base-folder Kit keeps the id `scan-<baseId>`; any other Kit is `scan-<baseId>.<hash>` and reports its scope in `sourceScope`. `skills base list` shows the ids under `scanKits` (`--json` adds `scanKitId`, `scanKits[].scopePath` and each skill's `scanKitId`). Skill keys `<baseId>/<slug>` do not change. A Hero still bound to `scan-<baseId>` of a split base loads the skills of every scan Kit of that base.
 - `skills kit base-skills set` also accepts `--input <path-or->` (a JSON array or `{ baseSkills: [...] }`) or `--clear`. `add` and `remove` preserve existing manual base skills without re-sending rule-only members.
+- `skills kit files` reads and writes the three kit files of a scan Kit: `kit.json` (limit 16 KiB), `icon.avif` (30 KiB, a valid AVIF, draw it 256x256) and `README.md` (64 KiB). `set` takes `--file <path>`, or `--description <text>` for `kit.json` (writes `{ "schemaVersion": 1, "description": ... }`, description at most 500 characters), and checks name, size and format before any backend call. `get` prints a text file; `icon.avif` needs `--out`. `remove` needs `--yes`. A Kit that is not a scan Kit is refused with exit `2`.
+- `skills check [--path <folder>]` checks one skill folder on disk and needs no backend: front matter `name` and `description`, `name` is kebab-case and equals the folder name, and an `icon.*` of at most 128 KiB whose bytes match its extension. It exits `30` on an error; run it before `skills base rescan`.
 - `skills kit evolution get` and `set` default to the Global Skill Kit when `--kit` is omitted (`--window-days` 1-90, `--max-sessions` 1-1000, `--dry-run` / `--no-dry-run`). `reset` clears a custom kit's override back to inheritance.
 
 ## Agent lock commands

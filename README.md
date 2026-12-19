@@ -164,9 +164,9 @@ hagi
 |-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id | convert-prompt
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
-|-- skills    local list | enable | disable | detail
+|-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
-|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | evolution get | set | reset
+|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |-- commit    plan | apply | auto
@@ -869,9 +869,17 @@ hagi skills kit evolution get --kit "Platform Team"
 hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit evolution reset --kit "Platform Team"
 hagi skills kit delete --kit "Platform Team" --yes
+hagi skills kit files list --kit scan-base-1
+hagi skills kit files set --kit scan-base-1 --name kit.json --description "Team skills for the backend"
+hagi skills kit files set --kit scan-base-1 --name icon.avif --file ./icon.avif
+hagi skills kit files get --kit scan-base-1 --name icon.avif --out ./icon.avif
+hagi skills kit files remove --kit scan-base-1 --name README.md --yes
+hagi skills check --path ./my-skill
 ```
 
 `skills kit delete` requires `--yes`, and when Heroes are bound to the kit the backend requires `--confirmed-bound-heroes <n>` matching the bound Hero count.
+
+`skills kit files` reads and writes the three kit files of a scan Kit: `kit.json` (limit 16 KiB), `icon.avif` (30 KiB, a valid AVIF) and `README.md` (64 KiB). `set` takes `--file <path>`, or `--description <text>` for `kit.json` (at most 500 characters), and checks name, size and format before any backend call. `get` prints a text file; `icon.avif` needs `--out`. `remove` needs `--yes`. A Kit that is not a scan Kit is refused with exit `2`. `skills check [--path <folder>]` checks one skill folder on disk without a backend (front matter `name` and `description`, `name` equal to the folder name, `icon.*` size and format) and exits `30` on an error.
 
 A scan Kit (kind `scan`, read-only) is generated per registered skill base and per Git scope: a skill belongs to the nearest folder at or above it, up to the base folder, that holds a `.git` entry, and skills outside any nested repository belong to the base folder. A base folder with skills in several child repositories therefore yields one scan Kit per repository and no Kit of its own. The base-folder Kit keeps the id `scan-<baseId>`; any other Kit is `scan-<baseId>.<hash>` and reports its scope in `sourceScope`. `skills base list` shows the ids under `scanKits` (`--json` adds `scanKitId`, `scanKits[].scopePath` and each skill's `scanKitId`). Skill keys `<baseId>/<slug>` do not change. A Hero still bound to `scan-<baseId>` of a split base loads the skills of every scan Kit of that base.
 

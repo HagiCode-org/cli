@@ -6,6 +6,7 @@ import type {
   SkillKitBaseSkillDto,
   SkillKitDto,
   SkillKitEvolutionSettingsStateDto,
+  SkillKitFileDto,
   SkillKitSkippedRuleMemberDto,
 } from "../runtime/hagiApi"
 import { renderKeyValueTable, renderTable, type TableColumn } from "./table"
@@ -138,6 +139,17 @@ export function formatSkillKitDetailHuman(kit: SkillKitDto): string {
   ])
 
   const sections = [header.trimEnd()]
+  if (kit.description) {
+    sections.push(`Description: ${kit.description}`)
+  }
+  const kitFiles = kit.files ?? []
+  if (kitFiles.length > 0) {
+    const fileColumns: TableColumn<SkillKitFileDto>[] = [
+      { header: "File", value: (item) => item.name },
+      { header: "Bytes", value: (item) => String(item.sizeBytes) },
+    ]
+    sections.push(`Kit files (${kitFiles.length})\n${renderTable(fileColumns, kitFiles)}`)
+  }
   if (kit.id === "default") {
     sections.push("The Global Skill Kit uses the global built-in and non-exclusive installed skills.")
   } else if (baseSkills.length === 0) {

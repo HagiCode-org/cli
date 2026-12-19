@@ -71,6 +71,10 @@ import {
   AddUserSkillBaseResponseSchema,
   CreateSkillKitRequestDtoSchema,
   CreateSkillKitResponseSchema,
+  DeleteSkillKitFileResponseSchema,
+  GetSkillKitFileResponseSchema,
+  PutSkillKitFileRequestDtoSchema,
+  PutSkillKitFileResponseSchema,
   GetBuiltInSkillDetailResponseSchema,
   GetLocalSkillsResponseSchema,
   GetSkillKitEvolutionSettingsResponseSchema,
@@ -930,6 +934,17 @@ export type SkillKitDto = {
   name: string
   baseSkills?: SkillKitBaseSkillDto[]
   skippedRuleMembers?: SkillKitSkippedRuleMemberDto[]
+  /** "default", "builtIn", "scan" or "custom". Absent on older servers. */
+  kind?: string | null
+  readOnly?: boolean
+  description?: string | null
+  /** The kit files a scan kit holds (`kit.json`, `icon.avif`, `README.md`). Empty for any other kind. */
+  files?: SkillKitFileDto[]
+}
+
+export type SkillKitFileDto = {
+  name: string
+  sizeBytes: number | string
 }
 
 /** A manual base skill entry sent when replacing a custom Skill Kit's base skills. */
@@ -1500,6 +1515,12 @@ export interface HagiApi {
   renameSkillKit(kitId: string, name: string): Promise<SkillKitDto>
   /** Deletes a custom Skill Kit. Pass `confirmedBoundHeroCount` when Heroes are bound to it. */
   deleteSkillKit(kitId: string, confirmedBoundHeroCount?: number): Promise<void>
+  /** Writes one kit file (`kit.json`, `icon.avif` or `README.md`) of a scan Kit and returns the Kit. */
+  putSkillKitFile(kitId: string, name: string, content: Uint8Array): Promise<SkillKitDto>
+  /** Reads one kit file of a scan Kit. */
+  getSkillKitFile(kitId: string, name: string): Promise<{ name: string; content: Uint8Array }>
+  /** Deletes one kit file of a scan Kit and returns the Kit. */
+  deleteSkillKitFile(kitId: string, name: string): Promise<SkillKitDto>
   /** Replaces the manual base skill references of a custom Skill Kit. */
   setSkillKitBaseSkills(kitId: string, baseSkills: SkillKitBaseSkillInputDto[]): Promise<SkillKitDto>
   /** Reads the effective Self Evolution settings of a kit (or the Global Skill Kit when `kitId` is omitted). */
@@ -2118,6 +2139,23 @@ export function createGrpcHagiApi(): HagiApi {
       skillKitCall(async () => {
         await skills().deleteSkillKit(confirmedBoundHeroCount !== undefined ? { kitId, confirmedBoundHeroCount } : { kitId })
       }),
+    putSkillKitFile: async (kitId, name, content) =>
+      skillKitCall(() =>
+        result(
+          PutSkillKitFileResponseSchema,
+          skills().putSkillKitFile({
+            kitId,
+            body: dtoToProto(PutSkillKitFileRequestDtoSchema, { name, content: Buffer.from(content).toString("base64") }),
+          }),
+        ),
+      ),
+    getSkillKitFile: async (kitId, name) =>
+      skillKitCall(async () => {
+        const file = await result<{ name: string; content: string }>(GetSkillKitFileResponseSchema, skills().getSkillKitFile({ kitId, name }))
+        return { name: file.name, content: new Uint8Array(Buffer.from(file.content ?? "", "base64")) }
+      }),
+    deleteSkillKitFile: async (kitId, name) =>
+      skillKitCall(() => result(DeleteSkillKitFileResponseSchema, skills().deleteSkillKitFile({ kitId, name }))),
     setSkillKitBaseSkills: async (kitId, baseSkills) =>
       skillKitCall(() =>
         result(

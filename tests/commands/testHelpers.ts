@@ -925,6 +925,11 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     createSkillKit: vi.fn().mockImplementation(async (name: string) => createSkillKit({ id: "kit-created", name, baseSkills: [] })),
     renameSkillKit: vi.fn().mockImplementation(async (kitId: string, name: string) => createSkillKit({ id: kitId, name })),
     deleteSkillKit: vi.fn().mockResolvedValue(undefined),
+    putSkillKitFile: vi.fn().mockImplementation(async (kitId: string, name: string, content: Uint8Array) =>
+      createSkillKit({ id: kitId, name: "Team Skills", kind: "scan", files: [{ name, sizeBytes: String(content.length) }] }),
+    ),
+    getSkillKitFile: vi.fn().mockImplementation(async (_kitId: string, name: string) => ({ name, content: new TextEncoder().encode("# Team Skills\n") })),
+    deleteSkillKitFile: vi.fn().mockImplementation(async (kitId: string) => createSkillKit({ id: kitId, name: "Team Skills", kind: "scan", files: [] })),
     setSkillKitBaseSkills: vi.fn().mockImplementation(async (kitId: string, baseSkills) =>
       createSkillKit({
         id: kitId,
