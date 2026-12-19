@@ -110,7 +110,7 @@ describe("CLI Batch 4 parity completion commands", () => {
     expect(api.persistHagiInput).toHaveBeenCalledWith({ content: "hello", sourceContext: "cli" })
   })
 
-  it("supports system version index/validate, tips, promotes, and app image/message storage management", async () => {
+  it("supports system version index/validate, promotes, and app image/message storage management", async () => {
     const { dependencies, api } = createDependencies()
 
     expect(await runCli(["node", "hagi", "system", "version", "--index"], dependencies)).toBe(0)
@@ -118,9 +118,6 @@ describe("CLI Batch 4 parity completion commands", () => {
 
     expect(await runCli(["node", "hagi", "system", "version", "--validate-channel", "stable"], dependencies)).toBe(0)
     expect(api.validateChannelOrdering).toHaveBeenCalledWith("stable")
-
-    expect(await runCli(["node", "hagi", "system", "tips"], dependencies)).toBe(0)
-    expect(api.getSystemTips).toHaveBeenCalledTimes(1)
 
     expect(await runCli(["node", "hagi", "system", "promotes"], dependencies)).toBe(0)
     expect(api.getSystemPromotes).toHaveBeenCalledTimes(1)

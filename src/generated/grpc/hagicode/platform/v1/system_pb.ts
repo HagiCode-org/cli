@@ -16,7 +16,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/platform/v1/system.proto.
  */
 export const file_hagicode_platform_v1_system: GenFile = /*@__PURE__*/
-  fileDesc("CiFoYWdpY29kZS9wbGF0Zm9ybS92MS9zeXN0ZW0ucHJvdG8SFGhhZ2ljb2RlLnBsYXRmb3JtLnYxIh0KG0dldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdCJaChxHZXRDb250YWluZXJTZXR0aW5nc1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbnRhaW5lclNldHRpbmdzRHRvIhoKGEdldERlcGxveW1lbnRJbmZvUmVxdWVzdCJUChlHZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkRlcGxveW1lbnRJbmZvRHRvIjAKDkdldFRpcHNSZXF1ZXN0EhMKBmxvY2FsZRgBIAEoCUgAiAEBQgkKB19sb2NhbGUiSAoPR2V0VGlwc1Jlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlRpcHNSZXNwb25zZUR0byI0ChJHZXRQcm9tb3Rlc1JlcXVlc3QSEwoGbG9jYWxlGAEgASgJSACIAQFCCQoHX2xvY2FsZSJQChNHZXRQcm9tb3Rlc1Jlc3BvbnNlEjkKBnJlc3VsdBgBIAEoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlByb21vdGVzUmVzcG9uc2VEdG8iHgocR2V0SGVyb1N5c3RlbVNldHRpbmdzUmVxdWVzdCJcCh1HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8iXQoUQ29udGFpbmVyU2V0dGluZ3NEdG8SEAoIZGF0YV9kaXIYASABKAkSEgoKbW91bnRfcGF0aBgCIAEoCRIfChdmaXJzdF9ydW5fY2hlY2tfZW5hYmxlZBgDIAEoCCI5CgtUaXBFbnRyeUR0bxIKCgJpZBgBIAEoCRIMCgR0ZXh0GAIgASgJEhAKCGNhdGVnb3J5GAMgASgJIn4KD1RpcHNSZXNwb25zZUR0bxIWCg5zY2hlbWFfdmVyc2lvbhgBIAEoCRIOCgZsb2NhbGUYAiABKAkSEgoKdXBkYXRlZF9hdBgDIAEoCRIvCgR0aXBzGAQgAygLMiEuaGFnaWNvZGUucGxhdGZvcm0udjEuVGlwRW50cnlEdG8iPQoPUHJvbW90ZUltYWdlRHRvEgsKA3VybBgBIAEoCRINCgV3aWR0aBgCIAEoBRIOCgZoZWlnaHQYAyABKAUiqgEKDlByb21vdGVJdGVtRHRvEgoKAmlkGAEgASgJEg0KBXRpdGxlGAIgASgJEhMKC2Rlc2NyaXB0aW9uGAMgASgJEhYKCWN0YV9sYWJlbBgEIAEoCUgAiAEBEgwKBGxpbmsYBSABKAkSNAoFaW1hZ2UYBiABKAsyJS5oYWdpY29kZS5wbGF0Zm9ybS52MS5Qcm9tb3RlSW1hZ2VEdG9CDAoKX2N0YV9sYWJlbCJuChNQcm9tb3Rlc1Jlc3BvbnNlRHRvEg4KBmxvY2FsZRgBIAEoCRISCgp1cGRhdGVkX2F0GAIgASgJEjMKBWl0ZW1zGAMgAygLMiQuaGFnaWNvZGUucGxhdGZvcm0udjEuUHJvbW90ZUl0ZW1EdG8i7gEKD0FnZW50Q2xpSWNvbkR0bxIRCglhdmF0YXJfaWQYASABKAkSMgoOdXBkYXRlZF9hdF91dGMYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEloKFHByZXZpZXdfdXJsc19ieV9zaXplGAMgAygLMjwuaGFnaWNvZGUucGxhdGZvcm0udjEuQWdlbnRDbGlJY29uRHRvLlByZXZpZXdVcmxzQnlTaXplRW50cnkaOAoWUHJldmlld1VybHNCeVNpemVFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBIpUGChZIZXJvQWdlbnRDbGlTZXR0aW5nRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSDgoGZmFtaWx5GAMgASgJEhEKBGljb24YBCABKAlIAIgBARIUCgxzb3VyY2VfbGFiZWwYBSABKAkSFQoNcHJvdmlkZXJfdHlwZRgGIAEoCRISCgpzb3J0X29yZGVyGAcgASgFEhQKDGlzX3JlYWRfb25seRgIIAEoCBJfChJkZWZhdWx0X3BhcmFtZXRlcnMYCSADKAsyQy5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSEgoKaXNfZW5hYmxlZBgKIAEoCBIPCgdpc19iZXRhGAsgASgIEhgKEGlzX2NsaV9hdmFpbGFibGUYDCABKAgSGAoLY2xpX3ZlcnNpb24YDSABKAlIAYgBARI6CgtjdXN0b21faWNvbhgOIAEoCzIlLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkFnZW50Q2xpSWNvbkR0bxIaChJzdXBwb3J0ZWRfZmVhdHVyZXMYDyADKAkSKAobYnVpbHRfaW5fc2tpbGxzX3JlYXNvbl9jb2RlGBAgASgJSAKIAQESJAoXaW1hZ2VfaW5wdXRfcmVhc29uX2NvZGUYESABKAlIA4gBARIkChxtb2RlbF9pbWFnZV9pbnB1dHNfYXZhaWxhYmxlGBIgASgIElAKEm1vZGVsX2ltYWdlX2lucHV0cxgTIAMoCzI0LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCBwoFX2ljb25CDgoMX2NsaV92ZXJzaW9uQh4KHF9idWlsdF9pbl9za2lsbHNfcmVhc29uX2NvZGVCGgoYX2ltYWdlX2lucHV0X3JlYXNvbl9jb2RlIn0KHkhlcm9BZ2VudENsaU1vZGVsSW1hZ2VJbnB1dER0bxIQCghwcm92aWRlchgBIAEoCRIQCghtb2RlbF9pZBgCIAEoCRINCgVpbnB1dBgDIAEoCRIYCgtyZWFzb25fY29kZRgEIAEoCUgAiAEBQg4KDF9yZWFzb25fY29kZSJ/ChtIZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SCwoDa2V5GAEgASgJEhMKC2lzX3JlcXVpcmVkGAIgASgIEhQKDGlzX3JlYWRfb25seRgDIAEoCBIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBQg4KDF9kZXNjcmlwdGlvbiKeBQoTSGVyb01vZGVsU2V0dGluZ0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmZhbWlseRgDIAEoCRIUCgxhZ2VudF9jbGlfaWQYBCABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgFIAEoCRIUCgdzdW1tYXJ5GAYgASgJSACIAQESEQoEaWNvbhgHIAEoCUgBiAEBEhQKDHNvdXJjZV9sYWJlbBgIIAEoCRISCgpzb3J0X29yZGVyGAkgASgFEhYKDnN1cHBvcnRzX2ltYWdlGAogASgIEhQKDGlzX3JlYWRfb25seRgLIAEoCBITCgtpc19lZGl0YWJsZRgMIAEoCBIOCgZzb3VyY2UYDSABKAkSGgoSc291cmNlX3RlbXBsYXRlX2lkGA4gASgJEiMKG2NvbXBhdGlibGVfcHJpbWFyeV9mYW1pbGllcxgPIAMoCRJcChJkZWZhdWx0X3BhcmFtZXRlcnMYECADKAsyQC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxTZXR0aW5nRHRvLkRlZmF1bHRQYXJhbWV0ZXJzRW50cnkSTAoRZmllbGRfY29uc3RyYWludHMYESADKAsyMS5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxGaWVsZENvbnN0cmFpbnREdG8SSwoTbWFncGllX2NhcGFiaWxpdGllcxgSIAEoCzIuLmhhZ2ljb2RlLmNvbmZpZy52MS5NYWdwaWVNb2RlbENhdGFsb2dFbnRyeUR0bxo4ChZEZWZhdWx0UGFyYW1ldGVyc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCCgoIX3N1bW1hcnlCBwoFX2ljb24iyQIKEkhlcm9Nb2RlbEJyYW5jaER0bxIUCgxhZ2VudF9jbGlfaWQYASABKAkSFgoOYWdlbnRfY2xpX25hbWUYAiABKAkSGAoQYWdlbnRfY2xpX2ZhbWlseRgDIAEoCRJHChRzeXN0ZW1fZGVmYXVsdF9pdGVtcxgEIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SPwoMY3VzdG9tX2l0ZW1zGAUgAygLMikuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsU2V0dGluZ0R0bxIcChRtb2RlbF9jYXRhbG9nX3NvdXJjZRgHIAEoCUoECAYQB0oECAgQCVIcdXNlX29tbmlfcm91dGVfbW9kZWxfY2F0YWxvZ1IZb21uaV9yb3V0ZV9jYXRhbG9nX3N0YXR1cyKRAQoRSGVyb1NvdWxQcmVzZXREdG8SCgoCaWQYASABKAkSFgoJbGFiZWxfa2V5GAIgASgJSACIAQESGAoLc3VtbWFyeV9rZXkYAyABKAlIAYgBARIMCgRzb3VsGAQgASgJEhIKCnNvcnRfb3JkZXIYBSABKAVCDAoKX2xhYmVsX2tleUIOCgxfc3VtbWFyeV9rZXki0wEKFU1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxIOCgZzb3VyY2UYASABKAkSDwoHdmVyc2lvbhgCIAEoCRIwCgxwdWJsaXNoZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEi0KCWxvYWRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEAoIaXNfc3RhbGUYBSABKAgSFwoKbGFzdF9lcnJvchgGIAEoCUgAiAEBQg0KC19sYXN0X2Vycm9yImEKHE9wZW5Db2RlTW9kZWxDYXRhbG9nRW50cnlEdG8SEwoLcHJvdmlkZXJfaWQYASABKAkSEAoIbW9kZWxfaWQYAiABKAkSGgoScXVhbGlmaWVkX21vZGVsX2lkGAMgASgJIt8CCh1PcGVuQ29kZU1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxJDCgdlbnRyaWVzGAEgAygLMjIuaGFnaWNvZGUucGxhdGZvcm0udjEuT3BlbkNvZGVNb2RlbENhdGFsb2dFbnRyeUR0bxI1ChFsYXN0X2F0dGVtcHRlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPgoabGFzdF9zdWNjZXNzZnVsX3JlZnJlc2hfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGlzX3N0YWxlGAQgASgIEg4KBnNvdXJjZRgFIAEoCRIXCgpsYXN0X2Vycm9yGAYgASgJSACIAQESIAoTcmVmcmVzaF9kdXJhdGlvbl9tcxgHIAEoBUgBiAEBQg0KC19sYXN0X2Vycm9yQhYKFF9yZWZyZXNoX2R1cmF0aW9uX21zItEFChVIZXJvU3lzdGVtU2V0dGluZ3NEdG8SQAoKYWdlbnRfY2xpcxgBIAMoCzIsLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9BZ2VudENsaVNldHRpbmdEdG8SOQoGbW9kZWxzGAIgAygLMikuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsU2V0dGluZ0R0bxJACg5tb2RlbF9icmFuY2hlcxgDIAMoCzIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbEJyYW5jaER0bxJiChRjb21wYXRpYmlsaXR5X21hdHJpeBgEIAMoCzJELmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9TeXN0ZW1TZXR0aW5nc0R0by5Db21wYXRpYmlsaXR5TWF0cml4RW50cnkSPQoMc291bF9wcmVzZXRzGAYgAygLMicuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb1NvdWxQcmVzZXREdG8SQgoNbW9kZWxfY2F0YWxvZxgHIAEoCzIrLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxJUChdvcGVuX2NvZGVfbW9kZWxfY2F0YWxvZxgIIAEoCzIzLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nU3RhdHVzRHRvGlIKGENvbXBhdGliaWxpdHlNYXRyaXhFbnRyeRILCgNrZXkYASABKAkSJQoFdmFsdWUYAiABKAsyFi5nb29nbGUucHJvdG9idWYuVmFsdWU6AjgBSgQIBRAGSgQICRAKSgQIChALSgQICxAMUg10cmFpdF9wcmVzZXRzUhNvbW5pX3JvdXRlX3NldHRpbmdzUhJvbW5pX3JvdXRlX3J1bnRpbWVSGG9tbmlfcm91dGVfbW9kZWxfY2F0YWxvZzLDBAoNU3lzdGVtU2VydmljZRJ9ChRHZXRDb250YWluZXJTZXR0aW5ncxIxLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdBoyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldENvbnRhaW5lclNldHRpbmdzUmVzcG9uc2USdAoRR2V0RGVwbG95bWVudEluZm8SLi5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1JlcXVlc3QaLy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlElYKB0dldFRpcHMSJC5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRUaXBzUmVxdWVzdBolLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFRpcHNSZXNwb25zZRJiCgtHZXRQcm9tb3RlcxIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVxdWVzdBopLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVzcG9uc2USgAEKFUdldEhlcm9TeXN0ZW1TZXR0aW5ncxIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEhlcm9TeXN0ZW1TZXR0aW5nc1JlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_platform_v1_version, file_hagicode_config_v1_magpie]);
+  fileDesc("CiFoYWdpY29kZS9wbGF0Zm9ybS92MS9zeXN0ZW0ucHJvdG8SFGhhZ2ljb2RlLnBsYXRmb3JtLnYxIh0KG0dldENvbnRhaW5lclNldHRpbmdzUmVxdWVzdCJaChxHZXRDb250YWluZXJTZXR0aW5nc1Jlc3BvbnNlEjoKBnJlc3VsdBgBIAEoCzIqLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkNvbnRhaW5lclNldHRpbmdzRHRvIhoKGEdldERlcGxveW1lbnRJbmZvUmVxdWVzdCJUChlHZXREZXBsb3ltZW50SW5mb1Jlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkRlcGxveW1lbnRJbmZvRHRvIjQKEkdldFByb21vdGVzUmVxdWVzdBITCgZsb2NhbGUYASABKAlIAIgBAUIJCgdfbG9jYWxlIlAKE0dldFByb21vdGVzUmVzcG9uc2USOQoGcmVzdWx0GAEgASgLMikuaGFnaWNvZGUucGxhdGZvcm0udjEuUHJvbW90ZXNSZXNwb25zZUR0byIeChxHZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXF1ZXN0IlwKHUdldEhlcm9TeXN0ZW1TZXR0aW5nc1Jlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9TeXN0ZW1TZXR0aW5nc0R0byJdChRDb250YWluZXJTZXR0aW5nc0R0bxIQCghkYXRhX2RpchgBIAEoCRISCgptb3VudF9wYXRoGAIgASgJEh8KF2ZpcnN0X3J1bl9jaGVja19lbmFibGVkGAMgASgIIj0KD1Byb21vdGVJbWFnZUR0bxILCgN1cmwYASABKAkSDQoFd2lkdGgYAiABKAUSDgoGaGVpZ2h0GAMgASgFIqoBCg5Qcm9tb3RlSXRlbUR0bxIKCgJpZBgBIAEoCRINCgV0aXRsZRgCIAEoCRITCgtkZXNjcmlwdGlvbhgDIAEoCRIWCgljdGFfbGFiZWwYBCABKAlIAIgBARIMCgRsaW5rGAUgASgJEjQKBWltYWdlGAYgASgLMiUuaGFnaWNvZGUucGxhdGZvcm0udjEuUHJvbW90ZUltYWdlRHRvQgwKCl9jdGFfbGFiZWwibgoTUHJvbW90ZXNSZXNwb25zZUR0bxIOCgZsb2NhbGUYASABKAkSEgoKdXBkYXRlZF9hdBgCIAEoCRIzCgVpdGVtcxgDIAMoCzIkLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLlByb21vdGVJdGVtRHRvIu4BCg9BZ2VudENsaUljb25EdG8SEQoJYXZhdGFyX2lkGAEgASgJEjIKDnVwZGF0ZWRfYXRfdXRjGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJaChRwcmV2aWV3X3VybHNfYnlfc2l6ZRgDIAMoCzI8LmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkFnZW50Q2xpSWNvbkR0by5QcmV2aWV3VXJsc0J5U2l6ZUVudHJ5GjgKFlByZXZpZXdVcmxzQnlTaXplRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4ASKVBgoWSGVyb0FnZW50Q2xpU2V0dGluZ0R0bxIKCgJpZBgBIAEoCRIMCgRuYW1lGAIgASgJEg4KBmZhbWlseRgDIAEoCRIRCgRpY29uGAQgASgJSACIAQESFAoMc291cmNlX2xhYmVsGAUgASgJEhUKDXByb3ZpZGVyX3R5cGUYBiABKAkSEgoKc29ydF9vcmRlchgHIAEoBRIUCgxpc19yZWFkX29ubHkYCCABKAgSXwoSZGVmYXVsdF9wYXJhbWV0ZXJzGAkgAygLMkMuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb0FnZW50Q2xpU2V0dGluZ0R0by5EZWZhdWx0UGFyYW1ldGVyc0VudHJ5EhIKCmlzX2VuYWJsZWQYCiABKAgSDwoHaXNfYmV0YRgLIAEoCBIYChBpc19jbGlfYXZhaWxhYmxlGAwgASgIEhgKC2NsaV92ZXJzaW9uGA0gASgJSAGIAQESOgoLY3VzdG9tX2ljb24YDiABKAsyJS5oYWdpY29kZS5wbGF0Zm9ybS52MS5BZ2VudENsaUljb25EdG8SGgoSc3VwcG9ydGVkX2ZlYXR1cmVzGA8gAygJEigKG2J1aWx0X2luX3NraWxsc19yZWFzb25fY29kZRgQIAEoCUgCiAEBEiQKF2ltYWdlX2lucHV0X3JlYXNvbl9jb2RlGBEgASgJSAOIAQESJAocbW9kZWxfaW1hZ2VfaW5wdXRzX2F2YWlsYWJsZRgSIAEoCBJQChJtb2RlbF9pbWFnZV9pbnB1dHMYEyADKAsyNC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlNb2RlbEltYWdlSW5wdXREdG8aOAoWRGVmYXVsdFBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgcKBV9pY29uQg4KDF9jbGlfdmVyc2lvbkIeChxfYnVpbHRfaW5fc2tpbGxzX3JlYXNvbl9jb2RlQhoKGF9pbWFnZV9pbnB1dF9yZWFzb25fY29kZSJ9Ch5IZXJvQWdlbnRDbGlNb2RlbEltYWdlSW5wdXREdG8SEAoIcHJvdmlkZXIYASABKAkSEAoIbW9kZWxfaWQYAiABKAkSDQoFaW5wdXQYAyABKAkSGAoLcmVhc29uX2NvZGUYBCABKAlIAIgBAUIOCgxfcmVhc29uX2NvZGUifwobSGVyb01vZGVsRmllbGRDb25zdHJhaW50RHRvEgsKA2tleRgBIAEoCRITCgtpc19yZXF1aXJlZBgCIAEoCBIUCgxpc19yZWFkX29ubHkYAyABKAgSGAoLZGVzY3JpcHRpb24YBCABKAlIAIgBAUIOCgxfZGVzY3JpcHRpb24ingUKE0hlcm9Nb2RlbFNldHRpbmdEdG8SCgoCaWQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZmYW1pbHkYAyABKAkSFAoMYWdlbnRfY2xpX2lkGAQgASgJEhgKEGFnZW50X2NsaV9mYW1pbHkYBSABKAkSFAoHc3VtbWFyeRgGIAEoCUgAiAEBEhEKBGljb24YByABKAlIAYgBARIUCgxzb3VyY2VfbGFiZWwYCCABKAkSEgoKc29ydF9vcmRlchgJIAEoBRIWCg5zdXBwb3J0c19pbWFnZRgKIAEoCBIUCgxpc19yZWFkX29ubHkYCyABKAgSEwoLaXNfZWRpdGFibGUYDCABKAgSDgoGc291cmNlGA0gASgJEhoKEnNvdXJjZV90ZW1wbGF0ZV9pZBgOIAEoCRIjChtjb21wYXRpYmxlX3ByaW1hcnlfZmFtaWxpZXMYDyADKAkSXAoSZGVmYXVsdF9wYXJhbWV0ZXJzGBAgAygLMkAuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsU2V0dGluZ0R0by5EZWZhdWx0UGFyYW1ldGVyc0VudHJ5EkwKEWZpZWxkX2NvbnN0cmFpbnRzGBEgAygLMjEuaGFnaWNvZGUucGxhdGZvcm0udjEuSGVyb01vZGVsRmllbGRDb25zdHJhaW50RHRvEksKE21hZ3BpZV9jYXBhYmlsaXRpZXMYEiABKAsyLi5oYWdpY29kZS5jb25maWcudjEuTWFncGllTW9kZWxDYXRhbG9nRW50cnlEdG8aOAoWRGVmYXVsdFBhcmFtZXRlcnNFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQgoKCF9zdW1tYXJ5QgcKBV9pY29uIskCChJIZXJvTW9kZWxCcmFuY2hEdG8SFAoMYWdlbnRfY2xpX2lkGAEgASgJEhYKDmFnZW50X2NsaV9uYW1lGAIgASgJEhgKEGFnZW50X2NsaV9mYW1pbHkYAyABKAkSRwoUc3lzdGVtX2RlZmF1bHRfaXRlbXMYBCADKAsyKS5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxTZXR0aW5nRHRvEj8KDGN1c3RvbV9pdGVtcxgFIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SHAoUbW9kZWxfY2F0YWxvZ19zb3VyY2UYByABKAlKBAgGEAdKBAgIEAlSHHVzZV9vbW5pX3JvdXRlX21vZGVsX2NhdGFsb2dSGW9tbmlfcm91dGVfY2F0YWxvZ19zdGF0dXMikQEKEUhlcm9Tb3VsUHJlc2V0RHRvEgoKAmlkGAEgASgJEhYKCWxhYmVsX2tleRgCIAEoCUgAiAEBEhgKC3N1bW1hcnlfa2V5GAMgASgJSAGIAQESDAoEc291bBgEIAEoCRISCgpzb3J0X29yZGVyGAUgASgFQgwKCl9sYWJlbF9rZXlCDgoMX3N1bW1hcnlfa2V5ItMBChVNb2RlbENhdGFsb2dTdGF0dXNEdG8SDgoGc291cmNlGAEgASgJEg8KB3ZlcnNpb24YAiABKAkSMAoMcHVibGlzaGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBItCglsb2FkZWRfYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhAKCGlzX3N0YWxlGAUgASgIEhcKCmxhc3RfZXJyb3IYBiABKAlIAIgBAUINCgtfbGFzdF9lcnJvciJhChxPcGVuQ29kZU1vZGVsQ2F0YWxvZ0VudHJ5RHRvEhMKC3Byb3ZpZGVyX2lkGAEgASgJEhAKCG1vZGVsX2lkGAIgASgJEhoKEnF1YWxpZmllZF9tb2RlbF9pZBgDIAEoCSLfAgodT3BlbkNvZGVNb2RlbENhdGFsb2dTdGF0dXNEdG8SQwoHZW50cmllcxgBIAMoCzIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLk9wZW5Db2RlTW9kZWxDYXRhbG9nRW50cnlEdG8SNQoRbGFzdF9hdHRlbXB0ZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEj4KGmxhc3Rfc3VjY2Vzc2Z1bF9yZWZyZXNoX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIQCghpc19zdGFsZRgEIAEoCBIOCgZzb3VyY2UYBSABKAkSFwoKbGFzdF9lcnJvchgGIAEoCUgAiAEBEiAKE3JlZnJlc2hfZHVyYXRpb25fbXMYByABKAVIAYgBAUINCgtfbGFzdF9lcnJvckIWChRfcmVmcmVzaF9kdXJhdGlvbl9tcyLRBQoVSGVyb1N5c3RlbVNldHRpbmdzRHRvEkAKCmFnZW50X2NsaXMYASADKAsyLC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvQWdlbnRDbGlTZXR0aW5nRHRvEjkKBm1vZGVscxgCIAMoCzIpLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Nb2RlbFNldHRpbmdEdG8SQAoObW9kZWxfYnJhbmNoZXMYAyADKAsyKC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvTW9kZWxCcmFuY2hEdG8SYgoUY29tcGF0aWJpbGl0eV9tYXRyaXgYBCADKAsyRC5oYWdpY29kZS5wbGF0Zm9ybS52MS5IZXJvU3lzdGVtU2V0dGluZ3NEdG8uQ29tcGF0aWJpbGl0eU1hdHJpeEVudHJ5Ej0KDHNvdWxfcHJlc2V0cxgGIAMoCzInLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkhlcm9Tb3VsUHJlc2V0RHRvEkIKDW1vZGVsX2NhdGFsb2cYByABKAsyKy5oYWdpY29kZS5wbGF0Zm9ybS52MS5Nb2RlbENhdGFsb2dTdGF0dXNEdG8SVAoXb3Blbl9jb2RlX21vZGVsX2NhdGFsb2cYCCABKAsyMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5PcGVuQ29kZU1vZGVsQ2F0YWxvZ1N0YXR1c0R0bxpSChhDb21wYXRpYmlsaXR5TWF0cml4RW50cnkSCwoDa2V5GAEgASgJEiUKBXZhbHVlGAIgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlOgI4AUoECAUQBkoECAkQCkoECAoQC0oECAsQDFINdHJhaXRfcHJlc2V0c1ITb21uaV9yb3V0ZV9zZXR0aW5nc1ISb21uaV9yb3V0ZV9ydW50aW1lUhhvbW5pX3JvdXRlX21vZGVsX2NhdGFsb2cy6wMKDVN5c3RlbVNlcnZpY2USfQoUR2V0Q29udGFpbmVyU2V0dGluZ3MSMS5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRDb250YWluZXJTZXR0aW5nc1JlcXVlc3QaMi5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRDb250YWluZXJTZXR0aW5nc1Jlc3BvbnNlEnQKEUdldERlcGxveW1lbnRJbmZvEi4uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0RGVwbG95bWVudEluZm9SZXF1ZXN0Gi8uaGFnaWNvZGUucGxhdGZvcm0udjEuR2V0RGVwbG95bWVudEluZm9SZXNwb25zZRJiCgtHZXRQcm9tb3RlcxIoLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVxdWVzdBopLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldFByb21vdGVzUmVzcG9uc2USgAEKFUdldEhlcm9TeXN0ZW1TZXR0aW5ncxIyLmhhZ2ljb2RlLnBsYXRmb3JtLnYxLkdldEhlcm9TeXN0ZW1TZXR0aW5nc1JlcXVlc3QaMy5oYWdpY29kZS5wbGF0Zm9ybS52MS5HZXRIZXJvU3lzdGVtU2V0dGluZ3NSZXNwb25zZUIqqgInUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlBsYXRmb3JtLlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_platform_v1_version, file_hagicode_config_v1_magpie]);
 
 /**
  * @generated from message hagicode.platform.v1.GetContainerSettingsRequest
@@ -79,40 +79,6 @@ export const GetDeploymentInfoResponseSchema: GenMessage<GetDeploymentInfoRespon
   messageDesc(file_hagicode_platform_v1_system, 3);
 
 /**
- * @generated from message hagicode.platform.v1.GetTipsRequest
- */
-export type GetTipsRequest = Message<"hagicode.platform.v1.GetTipsRequest"> & {
-  /**
-   * @generated from field: optional string locale = 1;
-   */
-  locale?: string | undefined;
-};
-
-/**
- * Describes the message hagicode.platform.v1.GetTipsRequest.
- * Use `create(GetTipsRequestSchema)` to create a new message.
- */
-export const GetTipsRequestSchema: GenMessage<GetTipsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 4);
-
-/**
- * @generated from message hagicode.platform.v1.GetTipsResponse
- */
-export type GetTipsResponse = Message<"hagicode.platform.v1.GetTipsResponse"> & {
-  /**
-   * @generated from field: hagicode.platform.v1.TipsResponseDto result = 1;
-   */
-  result?: TipsResponseDto | undefined;
-};
-
-/**
- * Describes the message hagicode.platform.v1.GetTipsResponse.
- * Use `create(GetTipsResponseSchema)` to create a new message.
- */
-export const GetTipsResponseSchema: GenMessage<GetTipsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 5);
-
-/**
  * @generated from message hagicode.platform.v1.GetPromotesRequest
  */
 export type GetPromotesRequest = Message<"hagicode.platform.v1.GetPromotesRequest"> & {
@@ -127,7 +93,7 @@ export type GetPromotesRequest = Message<"hagicode.platform.v1.GetPromotesReques
  * Use `create(GetPromotesRequestSchema)` to create a new message.
  */
 export const GetPromotesRequestSchema: GenMessage<GetPromotesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 6);
+  messageDesc(file_hagicode_platform_v1_system, 4);
 
 /**
  * @generated from message hagicode.platform.v1.GetPromotesResponse
@@ -144,7 +110,7 @@ export type GetPromotesResponse = Message<"hagicode.platform.v1.GetPromotesRespo
  * Use `create(GetPromotesResponseSchema)` to create a new message.
  */
 export const GetPromotesResponseSchema: GenMessage<GetPromotesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 7);
+  messageDesc(file_hagicode_platform_v1_system, 5);
 
 /**
  * @generated from message hagicode.platform.v1.GetHeroSystemSettingsRequest
@@ -157,7 +123,7 @@ export type GetHeroSystemSettingsRequest = Message<"hagicode.platform.v1.GetHero
  * Use `create(GetHeroSystemSettingsRequestSchema)` to create a new message.
  */
 export const GetHeroSystemSettingsRequestSchema: GenMessage<GetHeroSystemSettingsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 8);
+  messageDesc(file_hagicode_platform_v1_system, 6);
 
 /**
  * @generated from message hagicode.platform.v1.GetHeroSystemSettingsResponse
@@ -174,7 +140,7 @@ export type GetHeroSystemSettingsResponse = Message<"hagicode.platform.v1.GetHer
  * Use `create(GetHeroSystemSettingsResponseSchema)` to create a new message.
  */
 export const GetHeroSystemSettingsResponseSchema: GenMessage<GetHeroSystemSettingsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 9);
+  messageDesc(file_hagicode_platform_v1_system, 7);
 
 /**
  * @generated from message hagicode.platform.v1.ContainerSettingsDto
@@ -201,66 +167,7 @@ export type ContainerSettingsDto = Message<"hagicode.platform.v1.ContainerSettin
  * Use `create(ContainerSettingsDtoSchema)` to create a new message.
  */
 export const ContainerSettingsDtoSchema: GenMessage<ContainerSettingsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 10);
-
-/**
- * @generated from message hagicode.platform.v1.TipEntryDto
- */
-export type TipEntryDto = Message<"hagicode.platform.v1.TipEntryDto"> & {
-  /**
-   * @generated from field: string id = 1;
-   */
-  id: string;
-
-  /**
-   * @generated from field: string text = 2;
-   */
-  text: string;
-
-  /**
-   * @generated from field: string category = 3;
-   */
-  category: string;
-};
-
-/**
- * Describes the message hagicode.platform.v1.TipEntryDto.
- * Use `create(TipEntryDtoSchema)` to create a new message.
- */
-export const TipEntryDtoSchema: GenMessage<TipEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 11);
-
-/**
- * @generated from message hagicode.platform.v1.TipsResponseDto
- */
-export type TipsResponseDto = Message<"hagicode.platform.v1.TipsResponseDto"> & {
-  /**
-   * @generated from field: string schema_version = 1;
-   */
-  schemaVersion: string;
-
-  /**
-   * @generated from field: string locale = 2;
-   */
-  locale: string;
-
-  /**
-   * @generated from field: string updated_at = 3;
-   */
-  updatedAt: string;
-
-  /**
-   * @generated from field: repeated hagicode.platform.v1.TipEntryDto tips = 4;
-   */
-  tips: TipEntryDto[];
-};
-
-/**
- * Describes the message hagicode.platform.v1.TipsResponseDto.
- * Use `create(TipsResponseDtoSchema)` to create a new message.
- */
-export const TipsResponseDtoSchema: GenMessage<TipsResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 12);
+  messageDesc(file_hagicode_platform_v1_system, 8);
 
 /**
  * @generated from message hagicode.platform.v1.PromoteImageDto
@@ -287,7 +194,7 @@ export type PromoteImageDto = Message<"hagicode.platform.v1.PromoteImageDto"> & 
  * Use `create(PromoteImageDtoSchema)` to create a new message.
  */
 export const PromoteImageDtoSchema: GenMessage<PromoteImageDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 13);
+  messageDesc(file_hagicode_platform_v1_system, 9);
 
 /**
  * @generated from message hagicode.platform.v1.PromoteItemDto
@@ -329,7 +236,7 @@ export type PromoteItemDto = Message<"hagicode.platform.v1.PromoteItemDto"> & {
  * Use `create(PromoteItemDtoSchema)` to create a new message.
  */
 export const PromoteItemDtoSchema: GenMessage<PromoteItemDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 14);
+  messageDesc(file_hagicode_platform_v1_system, 10);
 
 /**
  * @generated from message hagicode.platform.v1.PromotesResponseDto
@@ -356,7 +263,7 @@ export type PromotesResponseDto = Message<"hagicode.platform.v1.PromotesResponse
  * Use `create(PromotesResponseDtoSchema)` to create a new message.
  */
 export const PromotesResponseDtoSchema: GenMessage<PromotesResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 15);
+  messageDesc(file_hagicode_platform_v1_system, 11);
 
 /**
  * @generated from message hagicode.platform.v1.AgentCliIconDto
@@ -383,7 +290,7 @@ export type AgentCliIconDto = Message<"hagicode.platform.v1.AgentCliIconDto"> & 
  * Use `create(AgentCliIconDtoSchema)` to create a new message.
  */
 export const AgentCliIconDtoSchema: GenMessage<AgentCliIconDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 16);
+  messageDesc(file_hagicode_platform_v1_system, 12);
 
 /**
  * @generated from message hagicode.platform.v1.HeroAgentCliSettingDto
@@ -490,7 +397,7 @@ export type HeroAgentCliSettingDto = Message<"hagicode.platform.v1.HeroAgentCliS
  * Use `create(HeroAgentCliSettingDtoSchema)` to create a new message.
  */
 export const HeroAgentCliSettingDtoSchema: GenMessage<HeroAgentCliSettingDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 17);
+  messageDesc(file_hagicode_platform_v1_system, 13);
 
 /**
  * The image input of one model in the user's Pi model configuration. Clients treat a model that is not listed as unknown.
@@ -524,7 +431,7 @@ export type HeroAgentCliModelImageInputDto = Message<"hagicode.platform.v1.HeroA
  * Use `create(HeroAgentCliModelImageInputDtoSchema)` to create a new message.
  */
 export const HeroAgentCliModelImageInputDtoSchema: GenMessage<HeroAgentCliModelImageInputDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 18);
+  messageDesc(file_hagicode_platform_v1_system, 14);
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelFieldConstraintDto
@@ -556,7 +463,7 @@ export type HeroModelFieldConstraintDto = Message<"hagicode.platform.v1.HeroMode
  * Use `create(HeroModelFieldConstraintDtoSchema)` to create a new message.
  */
 export const HeroModelFieldConstraintDtoSchema: GenMessage<HeroModelFieldConstraintDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 19);
+  messageDesc(file_hagicode_platform_v1_system, 15);
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelSettingDto
@@ -658,7 +565,7 @@ export type HeroModelSettingDto = Message<"hagicode.platform.v1.HeroModelSetting
  * Use `create(HeroModelSettingDtoSchema)` to create a new message.
  */
 export const HeroModelSettingDtoSchema: GenMessage<HeroModelSettingDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 20);
+  messageDesc(file_hagicode_platform_v1_system, 16);
 
 /**
  * @generated from message hagicode.platform.v1.HeroModelBranchDto
@@ -700,7 +607,7 @@ export type HeroModelBranchDto = Message<"hagicode.platform.v1.HeroModelBranchDt
  * Use `create(HeroModelBranchDtoSchema)` to create a new message.
  */
 export const HeroModelBranchDtoSchema: GenMessage<HeroModelBranchDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 21);
+  messageDesc(file_hagicode_platform_v1_system, 17);
 
 /**
  * @generated from message hagicode.platform.v1.HeroSoulPresetDto
@@ -737,7 +644,7 @@ export type HeroSoulPresetDto = Message<"hagicode.platform.v1.HeroSoulPresetDto"
  * Use `create(HeroSoulPresetDtoSchema)` to create a new message.
  */
 export const HeroSoulPresetDtoSchema: GenMessage<HeroSoulPresetDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 22);
+  messageDesc(file_hagicode_platform_v1_system, 18);
 
 /**
  * @generated from message hagicode.platform.v1.ModelCatalogStatusDto
@@ -779,7 +686,7 @@ export type ModelCatalogStatusDto = Message<"hagicode.platform.v1.ModelCatalogSt
  * Use `create(ModelCatalogStatusDtoSchema)` to create a new message.
  */
 export const ModelCatalogStatusDtoSchema: GenMessage<ModelCatalogStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 23);
+  messageDesc(file_hagicode_platform_v1_system, 19);
 
 /**
  * @generated from message hagicode.platform.v1.OpenCodeModelCatalogEntryDto
@@ -806,7 +713,7 @@ export type OpenCodeModelCatalogEntryDto = Message<"hagicode.platform.v1.OpenCod
  * Use `create(OpenCodeModelCatalogEntryDtoSchema)` to create a new message.
  */
 export const OpenCodeModelCatalogEntryDtoSchema: GenMessage<OpenCodeModelCatalogEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 24);
+  messageDesc(file_hagicode_platform_v1_system, 20);
 
 /**
  * @generated from message hagicode.platform.v1.OpenCodeModelCatalogStatusDto
@@ -853,7 +760,7 @@ export type OpenCodeModelCatalogStatusDto = Message<"hagicode.platform.v1.OpenCo
  * Use `create(OpenCodeModelCatalogStatusDtoSchema)` to create a new message.
  */
 export const OpenCodeModelCatalogStatusDtoSchema: GenMessage<OpenCodeModelCatalogStatusDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 25);
+  messageDesc(file_hagicode_platform_v1_system, 21);
 
 /**
  * @generated from message hagicode.platform.v1.HeroSystemSettingsDto
@@ -900,7 +807,7 @@ export type HeroSystemSettingsDto = Message<"hagicode.platform.v1.HeroSystemSett
  * Use `create(HeroSystemSettingsDtoSchema)` to create a new message.
  */
 export const HeroSystemSettingsDtoSchema: GenMessage<HeroSystemSettingsDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_platform_v1_system, 26);
+  messageDesc(file_hagicode_platform_v1_system, 22);
 
 /**
  * @generated from service hagicode.platform.v1.SystemService
@@ -925,16 +832,6 @@ export const SystemService: GenService<{
     methodKind: "unary";
     input: typeof GetDeploymentInfoRequestSchema;
     output: typeof GetDeploymentInfoResponseSchema;
-  },
-  /**
-   * Tips for a locale (zh-CN when omitted).
-   *
-   * @generated from rpc hagicode.platform.v1.SystemService.GetTips
-   */
-  getTips: {
-    methodKind: "unary";
-    input: typeof GetTipsRequestSchema;
-    output: typeof GetTipsResponseSchema;
   },
   /**
    * Promotions for a locale (zh-CN when omitted).

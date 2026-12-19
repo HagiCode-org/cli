@@ -1137,7 +1137,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     getHeroAvatarCatalog: vi.fn().mockResolvedValue({ packages: [] }),
     setAvatarPluginEnablement: vi.fn().mockResolvedValue({ packages: [] }),
     clearAgentCliIcon: vi.fn().mockResolvedValue({ id: "claude-code", cleared: true }),
-    getSystemTips: vi.fn().mockResolvedValue({ items: [] }),
     getSystemPromotes: vi.fn().mockResolvedValue({ items: [] }),
     getVoiceReminderCatalog: vi.fn().mockResolvedValue({ catalogVersion: "1", plugins: [], voices: [] }),
     getChatProfile: vi.fn().mockResolvedValue({ nickname: "Dev", hasCustomNickname: false, hasCustomAvatar: false }),

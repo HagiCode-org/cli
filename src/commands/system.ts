@@ -83,11 +83,6 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
       emitObject(context, await context.api.getVersionInfo())
     })
 
-  addJsonOption(system.command("tips").description("Read server tips for the workspace.")).action(async function systemTipsAction(this: Command) {
-    const context = createCommandContext(this, dependencies)
-    emitRecord(context, await context.api.getSystemTips())
-  })
-
   addJsonOption(system.command("promotes").description("Read server promotions and announcements.")).action(
     async function systemPromotesAction(this: Command) {
       const context = createCommandContext(this, dependencies)

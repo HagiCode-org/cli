@@ -445,7 +445,6 @@ import {
   GetDeploymentInfoResponseSchema,
   GetHeroSystemSettingsResponseSchema,
   GetPromotesResponseSchema,
-  GetTipsResponseSchema,
   SystemService,
 } from "../generated/grpc/hagicode/platform/v1/system_pb"
 import { GetSystemInfoResponseSchema, SystemInfoService } from "../generated/grpc/hagicode/system/v1/system_info_pb"
@@ -1730,7 +1729,6 @@ export interface HagiApi {
   getHeroAvatarCatalog(): Promise<Record<string, unknown>>
   setAvatarPluginEnablement(catalogKey: string, isEnabled: boolean): Promise<Record<string, unknown>>
   clearAgentCliIcon(id: string): Promise<{ id: string; cleared: true }>
-  getSystemTips(): Promise<Record<string, unknown>>
   getSystemPromotes(): Promise<Record<string, unknown>>
   getVoiceReminderCatalog(): Promise<Record<string, unknown>>
   getChatProfile(): Promise<Record<string, unknown>>
@@ -2853,7 +2851,6 @@ export function createGrpcHagiApi(): HagiApi {
       await heroSettings().clearAgentCliIcon({ id })
       return { id, cleared: true }
     },
-    getSystemTips: async () => result(GetTipsResponseSchema, system().getTips({})),
     getSystemPromotes: async () => result(GetPromotesResponseSchema, system().getPromotes({})),
     getVoiceReminderCatalog: async () => result(GetVoiceReminderCatalogResponseSchema, notifications().getVoiceReminderCatalog({})),
     getChatProfile: async () => result(GetChatProfileResponseSchema, chatProfile().getChatProfile({})),
