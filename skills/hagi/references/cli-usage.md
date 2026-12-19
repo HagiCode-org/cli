@@ -105,7 +105,7 @@ hagi
 |-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | doubao | images | hagi-input
-|-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
+|-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
 
