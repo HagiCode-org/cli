@@ -1,0 +1,37 @@
+# MonoSpecs and project files
+
+Two files describe a HagiCode project on disk. Edit them with `hagi`, not by hand: the commands validate the whole file before they write, keep every comment, key and quoting you did not touch, and refuse a change that would make the file invalid. No backend is needed, so they work in any session and offline.
+
+| File | What it is | Command |
+| --- | --- | --- |
+| `.hagicode/monospecs.yaml` (project root) | The repository inventory: paths, clone URLs, display names, tags, `metadata.workflow`, `ui.collapseToMore`, order. | `hagi monospecs ...` |
+| `.hagicode/monospecs.local.yaml` | Per-machine clone URL overrides (a LAN mirror). Git-ignored. Read by `hagi monospecs show`; never written. | edit by hand |
+| `<repository>/.hagicode/project.yaml` (one per repository) | `name`, `icon` and `skillKits`, the Skill Kits that sessions working in that repository load. | `hagi project-file ...` |
+
+Choose the command by the question:
+
+- What is configured: `hagi monospecs show --json`; `hagi project-file show --root repos/<name> --json`.
+- Is it valid: `hagi monospecs validate`; `hagi project-file validate --root repos/<name>`. Exit `30` means an error; read every line it prints.
+- Always validate after an edit you made another way, and use `--dry-run` first when unsure.
+
+## monospecs.yaml
+
+- `hagi monospecs init` creates it only when missing.
+- `hagi monospecs add <url...>` adds repositories as `repos/<name>`, in the order given; it does not clone. Pass the public GitHub URL. A LAN or mirror URL is refused: the committed `url` is always the public one, and a mirror goes in `monospecs.local.yaml` with `urlPrefixRewrite`. Convert a mirror URL to the matching GitHub URL (check it exists with `gh api repos/<owner>/<repo>`), and stop to ask when no GitHub repository exists.
+- `hagi monospecs set <path> ...` changes one entry. `--workflow <form>` sets `metadata.workflow` to a name from the built-in `repo-workflow` skill, the only valid names; set it only when the user asked. `--collapse-to-more true|false` sets `ui.collapseToMore`. `--github-visibility`, `--github-description`, `--github-homepage` and `--github-topic` write `metadata.github`, which `pnpm run repo-metadata:update` in the monorepo applies to GitHub; `public` always follows the visibility. `add` also takes `--code`, `--icon`, `--workflow`, `--tag` and `--collapse-to-more`, so one `add` writes a complete entry.
+- `hagi monospecs remove <path>` removes the entry and leaves the checkout alone. `hagi monospecs config --commit-when-archive true|false` changes the top-level flag.
+- Reordering by activity. Run `hagi monospecs activity --json` (read-only: last commit, commits in 30 days, uncommitted files, unpushed commits). Put the frequently or recently active repositories first with `collapseToMore` false, and long-inactive ones later with `collapseToMore` true; keep fewer than 10 non-collapsed. Show the user the evidence and the proposed order, wait for an explicit confirmation, then run `hagi monospecs reorder <paths...>` and `hagi monospecs set <path> --collapse-to-more ...`. When activity cannot be read, keep the order and the values.
+- Adding an entry does not clone it. Cloning goes through the backend (`hagi project monospecs clone`, see [`cli-usage.md`](cli-usage.md#monospecs-commands)) or the monorepo's own clone script; run it only when asked.
+
+## project.yaml
+
+- `hagi project-file set --root repos/<name> --add-skill-kit <id>` adds a Kit; `--remove-skill-kit`, `--clear-skill-kits` and `--skill-kit <id>` (replace the whole list) are the others. `--name` and `--icon` set the project name and icon; `--icon` must be an existing image file inside the repository.
+- `--root` is the repository directory (for example `repos/cli`). Without it the current directory is used and parent directories are not searched, because every repository has its own `project.yaml`.
+- The server drops an unusable value (an over-long name, an icon that is missing or unsafe, a Kit id with whitespace) without telling anyone. `validate` reports each one, so run it after any change.
+- Kit ids are not checked against the installed Kits. List them with `hagi skills kit list --json` when the backend is reachable; an id that matches no Kit has no effect.
+
+## Rules
+
+- Do not edit either file with a text editor or `sed` when `hagi` can do the change.
+- Stay inside the project root. Do not commit, push or publish unless the user asked; before any commit in a MonoSpecs repository, check its `metadata.workflow` with the built-in `repo-workflow` skill.
+- Exit codes: `2` usage error, `30` invalid file or refused change. In both, nothing was written.

@@ -1,0 +1,34 @@
+version: "1.0"
+commit_when_archive: true
+
+# Workspace mode is disabled.
+# workspace: ".hagicode.code-workspace"
+
+repositories:
+- path: "repos/web"
+  code: "03"
+  url: "https://github.com/acme/web.git"
+  displayName: "Frontend"
+  tags: [ frontend, react ]
+  metadata:
+    workflow: "local-hub-source"
+    github:
+      public: false
+      description: "A very long description that must not be folded onto several lines by the YAML writer when the file is saved again."
+  ui:
+    collapseToMore: false
+
+- path: "repos/core"
+  url: "https://github.com/acme/core"
+  displayName: "Backend"
+  tags: [ backend ]
+
+- path: "repos/docs"
+  url: "https://github.com/acme/docs.git"
+  displayName: "Docs"
+  tags: []
+
+# - path: "repos/later"
+#   url: "https://github.com/acme/later.git"
+#   ui:
+#     collapseToMore: true

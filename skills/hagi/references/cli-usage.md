@@ -105,7 +105,7 @@ hagi
 |-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | doubao | images | hagi-input
-|-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
+|-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
 
@@ -153,7 +153,7 @@ An unknown project id exits with code `24` and prints no list.
 
 ## MonoSpecs commands
 
-`project monospecs` manages a project's MonoSpecs configuration (`monospecs.yaml`) and the local checkouts of its repositories. The CLI only sends requests; the backend reads and writes files and runs Git on its own host. To edit `.hagicode/monospecs.yaml` directly in a project root instead (initialize it, add repositories from URLs, reorder them by activity), use the built-in `monospecs` skill; no CLI call is needed for that.
+`project monospecs` manages a project's MonoSpecs configuration (`monospecs.yaml`) and the local checkouts of its repositories. The CLI only sends requests; the backend reads and writes files and runs Git on its own host. To edit `.hagicode/monospecs.yaml` or a repository's `.hagicode/project.yaml` directly on disk (initialize, add repositories from URLs, set the workflow label, reorder, Skill Kits), use `hagi monospecs ...` and `hagi project-file ...` instead; they need no backend. See [`project-files.md`](project-files.md).
 
 - `show --id <id>` prints the document: version, repo directory, config path, commit-when-archive, and one row per repository with its local Git state. A repository that is not a valid Git checkout is marked `missing or not a Git repository`. `--yaml` adds the YAML preview; `--json` emits the same fields plus `code` and `metadata`.
 - `init --id <id>` initializes the configuration; an already initialized project returns its document.

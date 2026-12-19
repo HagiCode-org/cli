@@ -153,6 +153,8 @@ $ echo $?
 
 ```text
 hagi
+|-- monospecs  show | validate | init | add | remove | set | config | reorder | activity   (local file, no backend)
+|-- project-file  show | validate | set   (local file, no backend)
 |-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
 |-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
@@ -235,7 +237,44 @@ Delete the demo project:
 hagi project delete --id "$DEMO_PROJECT_ID"
 ```
 
-## MonoSpecs Commands
+## Local File Commands: `monospecs` and `project-file`
+
+`hagi monospecs` edits `.hagicode/monospecs.yaml` and `hagi project-file` edits a repository's `.hagicode/project.yaml` **directly on disk**. They never contact the backend, need no base URL and work offline. Every write loads the file, changes only what you name (other keys, comments, key order and quoting stay byte for byte), validates the whole result, and writes through a temporary file. An invalid result writes nothing and exits `30` with every error. `--dry-run` validates and shows the result without writing; `--json` prints JSON.
+
+`--root <directory>` selects the project root. `monospecs` defaults to the nearest parent of the current directory that holds `.hagicode/monospecs.yaml`; `project-file` defaults to the current directory only, because each repository has its own `project.yaml`.
+
+| Command | Purpose |
+| --- | --- |
+| `monospecs show` | Version, `commit_when_archive`, every repository with its effective clone URL (after `monospecs.local.yaml`), and the findings. |
+| `monospecs validate` | Validate. Exits `30` on an error; warnings (an unknown workflow name, a LAN URL, a missing `displayName`) do not fail. |
+| `monospecs init` | Create the file with no repositories. An existing valid file is left unchanged. |
+| `monospecs add <url...>` | Add repositories as `repos/<name>`, in the order given. `--path`, `--display-name`, `--code` and `--icon` for a single URL; `--workflow <form>`; `--collapse-to-more`; repeatable `--tag`; `--github-visibility`, `--github-description`, `--github-homepage` and repeatable `--github-topic` write `metadata.github`. Nothing is cloned. |
+| `monospecs remove <path>` | Remove an entry. The checkout on disk is untouched. |
+| `monospecs set <path>` | Change one entry: `--url`, `--display-name`, `--code`, `--icon`, `--tag` / `--clear-tags`, `--workflow <form>` / `--clear-workflow`, `--collapse-to-more <true\|false>`, `--optional <true\|false>`, and the same `--github-*` options (`public` always follows `--github-visibility`). |
+| `monospecs config` | `--version`, `--commit-when-archive <true\|false>`. |
+| `monospecs reorder <path...>` | Move the listed repositories to the front, in that order; the rest keep their relative order. |
+| `monospecs activity` | Read-only Git activity of cloned repositories: last commit, commits in 30 days, uncommitted files, unpushed commits. It never fetches. |
+| `project-file show` | The `name`, `icon` and `skillKits` the server would use. |
+| `project-file validate` | Exits `30` when a value is unusable; the server drops such a value without a message. A missing file is valid. |
+| `project-file set` | `--name` / `--clear-name`, `--icon <path>` / `--clear-icon`, `--skill-kit <id>` (replace the list), `--add-skill-kit`, `--remove-skill-kit`, `--clear-skill-kits`. Creates the file when it is missing. |
+
+Rules the commands enforce, taken from the backend's own readers:
+
+- `monospecs.yaml`: `version` and `repositories` are required; every entry needs a unique `path` and a unique `url`. A path is relative, at most 256 characters, has no shell metacharacters and stays inside the project root. `metadata.workflow` must be one of `local-hub-source`, `local-hub-source-2way`, `local-hub-source-fork`, `public-source`, `readonly-clone`, `own-branch`, `nested`, `unmanaged`. `add` and `set --url` refuse a LAN or mirror URL; put a mirror in `.hagicode/monospecs.local.yaml` (`urlPrefixRewrite`), which these commands only read.
+- `project.yaml`: at most 64 KiB; `name` at most 200 characters without control characters; `icon` an existing `.avif`, `.png`, `.webp` or `.svg` file of at most 10 MiB inside the repository (a link that leaves it is refused); `skillKits` at most 20 Kit ids, each at most 128 characters without whitespace, unique without regard to case. Whether a Kit id exists is not checked; an id that matches no Kit has no effect.
+
+```bash
+hagi monospecs show --json
+hagi monospecs add https://github.com/example/api.git --workflow local-hub-source --tag backend
+hagi monospecs set repos/api --collapse-to-more true
+hagi monospecs reorder repos/web repos/api --dry-run
+hagi project-file set --root repos/api --add-skill-kit backend-design
+hagi project-file validate --root repos/api
+```
+
+Exit codes: `2` usage error (nothing written), `30` invalid file or refused change (nothing written). Cloning and checkout removal still go through the backend: see `project monospecs` below.
+
+## MonoSpecs Commands (backend)
 
 `project monospecs` manages a project's MonoSpecs configuration (`monospecs.yaml`) and the local checkouts of its repositories. The CLI only sends requests: the backend reads and writes the files and runs Git on its own host, so `--base-url` may point at a remote backend.
 
