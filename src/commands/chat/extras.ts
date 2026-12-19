@@ -11,13 +11,4 @@ export function registerChatExtrasCommands(chat: Command, dependencies: AppDepen
     const context = createCommandContext(this, dependencies)
     emitRecord(context, await context.api.updateSessionCessionId(sessionId))
   })
-
-  addJsonOption(chat.command("convert-prompt").description("Read the generated convert-to-proposal skill prompt for a chat session."))
-    .requiredOption("--session-id <id>", "Chat session id.")
-    .option("--locale <locale>", "Optional locale override (e.g. zh-CN or en-US).")
-    .action(async function chatConvertPromptAction(this: Command, raw: { sessionId: string; locale?: string }) {
-      const sessionId = requireOptionValue(raw.sessionId, "--session-id")
-      const context = createCommandContext(this, dependencies)
-      emitRecord(context, await context.api.getConvertToProposalHagiSkillPrompt(sessionId, raw.locale?.trim() || undefined))
-    })
 }

@@ -24,8 +24,12 @@ describe("CLI Batch 2 completion commands", () => {
     expect(await runCli(["node", "hagi", "project", "vaults", "--project-id", "proj-1"], dependencies)).toBe(0)
     expect(api.getProjectVaults).toHaveBeenCalledWith("proj-1")
 
+    const beforeGitWatch = stdout.length
     expect(await runCli(["node", "hagi", "project", "git-watch", "--project-id", "proj-1", "--json"], dependencies)).toBe(0)
     expect(api.getProjectGitWatchStatus).toHaveBeenCalledWith("proj-1")
+    const gitWatch = JSON.parse(stdout.slice(beforeGitWatch).join(""))
+    expect(gitWatch).toEqual({ monitoredRepositories: ["/repos/web"], repositoryCount: 1, gitAutoRefreshEnabled: true })
+    expect(gitWatch).not.toHaveProperty("maxMonitoredRepositories")
 
     expect(await runCli(["node", "hagi", "project", "openspec", "--project-id", "proj-1"], dependencies)).toBe(0)
     expect(api.listOpenSpecChanges).toHaveBeenCalledWith({ projectId: "proj-1", projectPath: undefined })

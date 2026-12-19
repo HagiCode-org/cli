@@ -282,7 +282,6 @@ import {
   PostMessageRequestSchema,
   PostSessionMessageResponseSchema,
   QueuedMessageSteerRequestDtoSchema,
-  GetConvertToProposalHagiSkillPromptResponseSchema,
   SessionMessagingService,
   SessionSteerRequestDtoSchema,
   SteerQueuedMessageResponseSchema,
@@ -1741,7 +1740,6 @@ export interface HagiApi {
   validateChannelOrdering(channel: string): Promise<Record<string, unknown>>
   createDemoProject(): Promise<Record<string, unknown>>
   persistHagiInput(body: { content?: string; sourceContext?: string; timestamp?: string }): Promise<Record<string, unknown>>
-  getConvertToProposalHagiSkillPrompt(sessionId: string, locale?: string): Promise<Record<string, unknown>>
   listSharedCustomAvatars(): Promise<unknown[]>
   deleteSharedCustomAvatar(avatarId: string): Promise<unknown[]>
   reorderSharedCustomAvatars(avatarIds: string[]): Promise<unknown[]>
@@ -2863,11 +2861,6 @@ export function createGrpcHagiApi(): HagiApi {
             timestamp: body.timestamp ?? new Date().toISOString(),
           }),
         }),
-      ),
-    getConvertToProposalHagiSkillPrompt: async (sessionId, locale) =>
-      result(
-        GetConvertToProposalHagiSkillPromptResponseSchema,
-        sessionMessaging().getConvertToProposalHagiSkillPrompt({ sessionId, ...(locale ? { locale } : {}) }),
       ),
     listSharedCustomAvatars: async () => result(ListSharedCustomAvatarsResponseSchema, heroes().listSharedCustomAvatars({})),
     deleteSharedCustomAvatar: async (avatarId) => result(DeleteSharedCustomAvatarResponseSchema, heroes().deleteSharedCustomAvatar({ avatarId })),

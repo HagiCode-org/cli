@@ -50,9 +50,6 @@ describe("CLI Batch 4 parity completion commands", () => {
     expect(await runCli(["node", "hagi", "chat", "cession-id", "--session-id", "sess-1"], dependencies)).toBe(0)
     expect(api.updateSessionCessionId).toHaveBeenCalledWith("sess-1")
 
-    expect(await runCli(["node", "hagi", "chat", "convert-prompt", "--session-id", "sess-1", "--locale", "zh-CN"], dependencies)).toBe(0)
-    expect(api.getConvertToProposalHagiSkillPrompt).toHaveBeenCalledWith("sess-1", "zh-CN")
-
     expect(
       await runCli(
         ["node", "hagi", "skills", "preset", "gallery-install", "--id", "skill-1", "--source", "github", "--slug", "demo-skill"],

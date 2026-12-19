@@ -23,7 +23,6 @@ describe("registerChatCommands (src/commands/chat.ts)", () => {
       "archive",
       "cancel",
       "cession-id",
-      "convert-prompt",
       "create",
       "delete",
       "get",
