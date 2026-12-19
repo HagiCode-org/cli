@@ -8,9 +8,9 @@ For what the archive commit does, and how it differs from Super Commit, see [ope
 
 ## Check the workflow form first
 
-Before you start a Super Commit, and before you choose `--need-push`, `--pull-rebase` or `--target-branch-mode`, read the target repository's `metadata.workflow` in `.hagicode/monospecs.yaml` and follow that form with the built-in `repo-workflow` skill. The form decides where the commits should be pushed, whether to pull with rebase first and whether to stay off the current branch.
+Before you start a Super Commit, and before you choose `--need-push`, `--pull-rebase` or `--target-branch-mode`, read the target repository's workflow form and follow it with the built-in `repo-workflow` skill. The form is the `workflow` setting of the `hagicode-extend` Kit in the repository's own `.hagicode/project.yaml` (the session's `<kit_scope>` list shows it); a server without that list falls back to `metadata.workflow` in `.hagicode/monospecs.yaml`. The form decides where the commits should be pushed, whether to pull with rebase first and whether to stay off the current branch.
 
-If the repository has no `metadata.workflow`, the name is not a known form, or the Git state contradicts the form, ask the user before you start. The user's explicit instruction for this run still wins, but tell them when it differs from the form. This check changes nothing by itself: start a Super Commit only when the user asked for one (see "Explicit request").
+If the repository declares no workflow form, the name is not a known form, or the Git state contradicts the form, ask the user before you start. The user's explicit instruction for this run still wins, but tell them when it differs from the form. This check changes nothing by itself: start a Super Commit only when the user asked for one (see "Explicit request").
 
 ## Commit without a session: `hagi commit`
 

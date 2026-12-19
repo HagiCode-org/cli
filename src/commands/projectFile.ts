@@ -9,6 +9,7 @@ import {
   assertProjectFileValid,
   loadProjectFile,
   PROJECT_FILE_RELATIVE_PATH,
+  settingProblem,
   summarizeProjectFile,
   type ProjectFileSummary,
   type SetProjectFileInput,
@@ -22,10 +23,29 @@ function collect(value: string, previous: string[]): string[] {
   return [...previous, value]
 }
 
+function formatKit(id: string, settings: Record<string, string> | undefined): string {
+  const pairs = Object.entries(settings ?? {}).map(([key, value]) => `${key}=${value}`)
+  return pairs.length > 0 ? `${id} (${pairs.join(", ")})` : id
+}
+
+/** Parses `kit:key=value` (the value may be empty to remove the setting). */
+function parseKitSetting(text: string): { kit: string; key: string; value: string } {
+  const match = /^([^:=\s]+):([^=\s]+)=(.*)$/.exec(text.trim())
+  if (!match) {
+    throw new CliUsageError(`--kit-setting expects <kit-id>:<key>=<value>, got "${text}".`)
+  }
+  const [, kit, key, value] = match
+  const problem = value === "" ? undefined : settingProblem(key, value)
+  if (problem) {
+    throw new CliUsageError(problem)
+  }
+  return { kit, key, value }
+}
+
 export function formatProjectFileHuman(summary: ProjectFileSummary): string {
   const lines = [`Project file: ${summary.file}${summary.exists ? "" : " (missing)"}`]
   if (summary.exists) {
-    lines.push(`  name: ${summary.name ?? "-"}`, `  icon: ${summary.icon ?? "-"}`, `  skillKits: ${summary.skillKits.length > 0 ? summary.skillKits.join(", ") : "-"}`)
+    lines.push(`  name: ${summary.name ?? "-"}`, `  icon: ${summary.icon ?? "-"}`, `  skillKits: ${summary.skillKits.length > 0 ? summary.skillKits.map((id) => formatKit(id, summary.skillKitSettings[id])).join(", ") : "-"}`)
   }
   const findings = summary.findings.length > 0 ? `\n${formatFindings(summary.findings)}\n` : ""
   return `${lines.join("\n")}\n${findings}`
@@ -62,12 +82,13 @@ export function registerProjectFileCommands(program: Command, dependencies: AppD
         .option("--skill-kit <id>", "Replace skillKits with these Kit ids. Repeatable.", collect, [])
         .option("--add-skill-kit <id>", "Add a Kit id. Repeatable.", collect, [])
         .option("--remove-skill-kit <id>", "Remove a Kit id. Repeatable.", collect, [])
-        .option("--clear-skill-kits", "Remove skillKits."),
+        .option("--clear-skill-kits", "Remove skillKits.")
+        .option("--kit-setting <kit:key=value>", "Set one setting of a declared Kit, such as hagicode-extend:workflow=local-hub-source; an empty value removes it. Repeatable.", collect, []),
     ),
     ROOT_HELP,
   ).action(function projectFileSet(
     this: Command,
-    options: { root?: string; name?: string; clearName?: boolean; icon?: string; clearIcon?: boolean; skillKit: string[]; addSkillKit: string[]; removeSkillKit: string[]; clearSkillKits?: boolean },
+    options: { root?: string; name?: string; clearName?: boolean; icon?: string; clearIcon?: boolean; skillKit: string[]; addSkillKit: string[]; removeSkillKit: string[]; clearSkillKits?: boolean; kitSetting: string[] },
   ) {
     const input: SetProjectFileInput = {
       name: options.name,
@@ -78,10 +99,11 @@ export function registerProjectFileCommands(program: Command, dependencies: AppD
       addSkillKits: options.addSkillKit,
       removeSkillKits: options.removeSkillKit,
       clearSkillKits: options.clearSkillKits,
+      kitSettings: options.kitSetting.map(parseKitSetting),
     }
-    const hasChange = input.name !== undefined || input.clearName || input.icon !== undefined || input.clearIcon || input.skillKits !== undefined || input.addSkillKits!.length > 0 || input.removeSkillKits!.length > 0 || input.clearSkillKits
+    const hasChange = input.name !== undefined || input.clearName || input.icon !== undefined || input.clearIcon || input.skillKits !== undefined || input.addSkillKits!.length > 0 || input.removeSkillKits!.length > 0 || input.clearSkillKits || input.kitSettings!.length > 0
     if (!hasChange) {
-      throw new CliUsageError("Provide at least one change: --name, --clear-name, --icon, --clear-icon, --skill-kit, --add-skill-kit, --remove-skill-kit, --clear-skill-kits.")
+      throw new CliUsageError("Provide at least one change: --name, --clear-name, --icon, --clear-icon, --skill-kit, --add-skill-kit, --remove-skill-kit, --clear-skill-kits, --kit-setting.")
     }
     if ((input.name !== undefined && input.clearName) || (input.icon !== undefined && input.clearIcon)) {
       throw new CliUsageError("A value and its --clear option cannot be used together.")
