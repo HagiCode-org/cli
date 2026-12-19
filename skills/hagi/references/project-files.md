@@ -1,17 +1,18 @@
 # MonoSpecs and project files
 
-Two files describe a HagiCode project on disk. Edit them with `hagi`, not by hand: the commands validate the whole file before they write, keep every comment, key and quoting you did not touch, and refuse a change that would make the file invalid. No backend is needed, so they work in any session and offline.
+These files describe a HagiCode project on disk. Edit them with `hagi`, not by hand: the commands validate the whole file before they write, keep every comment, key and quoting you did not touch, and refuse a change that would make the file invalid. No backend is needed, so they work in any session and offline.
 
 | File | What it is | Command |
 | --- | --- | --- |
 | `.hagicode/monospecs.yaml` (project root) | The repository inventory: paths, clone URLs, display names, tags, `metadata.workflow`, `ui.collapseToMore`, order. | `hagi monospecs ...` |
 | `.hagicode/monospecs.local.yaml` | Per-machine clone URL overrides (a LAN mirror). Git-ignored. Read by `hagi monospecs show`; never written. | edit by hand |
 | `<repository>/.hagicode/project.yaml` (one per repository) | `name`, `icon` and `skillKits`, the Skill Kits that sessions working in that repository load. An entry is a Kit id, or `kit-id: { key: value }` to give the Kit settings. Each file speaks only for its own directory (the project root may have one too); nothing is inherited. `hagicode-extend` takes the repository's Git workflow form as `workflow`. | `hagi project-file ...` |
+| `.hagicode/prompts/index.yaml` (project root) | The index of the prompt files in `.hagicode/prompts/`: each entry's `size`, `sha256`, `version` and `modifiedAt`, derived from the file. Rebuilt, not written by hand. | `hagi prompts index ...` |
 
 Choose the command by the question:
 
 - What is configured: `hagi monospecs show --json`; `hagi project-file show --root repos/<name> --json`.
-- Is it valid: `hagi monospecs validate`; `hagi project-file validate --root repos/<name>`. Exit `30` means an error; read every line it prints.
+- Is it valid: `hagi monospecs validate`; `hagi project-file validate --root repos/<name>`; is the prompt index current: `hagi prompts index --check`. Exit `30` means an error; read every line it prints.
 - Always validate after an edit you made another way, and use `--dry-run` first when unsure.
 
 ## monospecs.yaml
@@ -30,8 +31,14 @@ Choose the command by the question:
 - The server drops an unusable value (an over-long name, an icon that is missing or unsafe, a Kit id with whitespace) without telling anyone. `validate` reports each one, so run it after any change.
 - Kit ids are not checked against the installed Kits. List them with `hagi skills kit list --json` when the backend is reachable; an id that matches no Kit has no effect.
 
+## prompts index
+
+- `hagi prompts index` rebuilds `.hagicode/prompts/index.yaml` from the prompt files: `size` and `sha256` from the bytes, `version` from the file's frontmatter (kept as written), `modifiedAt` from the last commit, or from the file's mtime while it has uncommitted edits. It rewrites only the values that changed, so run it after editing a prompt, and it changes nothing when the index is already current.
+- `hagi prompts index --check` writes nothing and exits `30` when an entry no longer matches its file (missing file, checksum, size or version). `modifiedAt` is not compared, because it follows Git state rather than content. Use `--dry-run` to see the changes first.
+- The index lists only the top-level prompts. A prompt that is not listed is not checked.
+
 ## Rules
 
-- Do not edit either file with a text editor or `sed` when `hagi` can do the change.
+- Do not edit the index or either project file with a text editor or `sed` when `hagi` can do the change.
 - Stay inside the project root. Do not commit, push or publish unless the user asked; before any commit in a MonoSpecs repository, check its workflow form (the `workflow` setting of its `hagicode-extend` Kit) with the built-in `repo-workflow` skill.
 - Exit codes: `2` usage error, `30` invalid file or refused change. In both, nothing was written.
