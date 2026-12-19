@@ -155,6 +155,7 @@ $ echo $?
 hagi
 |-- monospecs  show | validate | init | add | remove | set | config | reorder | activity   (local file, no backend)
 |-- project-file  show | validate | set   (local file, no backend)
+|-- prompts   index [--check]   (local file, no backend)
 |-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
 |-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
@@ -237,9 +238,9 @@ Delete the demo project:
 hagi project delete --id "$DEMO_PROJECT_ID"
 ```
 
-## Local File Commands: `monospecs` and `project-file`
+## Local File Commands: `monospecs`, `project-file` and `prompts`
 
-`hagi monospecs` edits `.hagicode/monospecs.yaml` and `hagi project-file` edits a repository's `.hagicode/project.yaml` **directly on disk**. They never contact the backend, need no base URL and work offline. Every write loads the file, changes only what you name (other keys, comments, key order and quoting stay byte for byte), validates the whole result, and writes through a temporary file. An invalid result writes nothing and exits `30` with every error. `--dry-run` validates and shows the result without writing; `--json` prints JSON.
+`hagi monospecs` edits `.hagicode/monospecs.yaml` and `hagi project-file` edits a repository's `.hagicode/project.yaml` **directly on disk**. `hagi prompts index` rebuilds the checksums in `.hagicode/prompts/index.yaml` the same way. They never contact the backend, need no base URL and work offline. Every write loads the file, changes only what you name (other keys, comments, key order and quoting stay byte for byte), validates the whole result, and writes through a temporary file. An invalid result writes nothing and exits `30` with every error. `--dry-run` validates and shows the result without writing; `--json` prints JSON.
 
 `--root <directory>` selects the project root. `monospecs` defaults to the nearest parent of the current directory that holds `.hagicode/monospecs.yaml`; `project-file` defaults to the current directory only, because each repository has its own `project.yaml`.
 
@@ -257,6 +258,7 @@ hagi project delete --id "$DEMO_PROJECT_ID"
 | `project-file show` | The `name`, `icon` and `skillKits` the server would use. |
 | `project-file validate` | Exits `30` when a value is unusable; the server drops such a value without a message. A missing file is valid. |
 | `project-file set` | `--name` / `--clear-name`, `--icon <path>` / `--clear-icon`, `--skill-kit <id>` (replace the list), `--add-skill-kit`, `--remove-skill-kit`, `--clear-skill-kits`. Creates the file when it is missing. |
+| `prompts index` | Rebuild each `prompts:` entry of `.hagicode/prompts/index.yaml` from its file: `size`, `sha256`, `version` (kept as written in the prompt's frontmatter) and `modifiedAt` (last commit time, or mtime while the file has uncommitted edits). Only changed values are rewritten; comments and every other line stay as they are, and `updatedAt` moves only when something changed. A listed file that is missing fails with nothing written. `--check` writes nothing and exits `30` when an entry no longer matches its file; `modifiedAt` is not compared. Run from anywhere inside a project that has the index; `--root <directory>` selects it. |
 
 Rules the commands enforce, taken from the backend's own readers:
 
