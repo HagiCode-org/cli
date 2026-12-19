@@ -8,6 +8,7 @@ import { registerHagiTaskCommands } from "./commands/hagitask"
 import { registerMagpieCommands } from "./commands/magpie"
 import { registerMonoSpecsCommands } from "./commands/monospecs"
 import { registerPlanCommands } from "./commands/plan"
+import { registerPromptsCommands } from "./commands/prompts"
 import { registerProjectCommands } from "./commands/project"
 import { registerProjectFileCommands } from "./commands/projectFile"
 import { registerProposalCommands } from "./commands/proposal"
@@ -51,6 +52,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   addGlobalApiOptions(program)
   registerProjectCommands(program, dependencies)
   registerMonoSpecsCommands(program, dependencies)
+  registerPromptsCommands(program, dependencies)
   registerProjectFileCommands(program, dependencies)
   registerProposalCommands(program, dependencies)
   registerVaultCommands(program, dependencies)

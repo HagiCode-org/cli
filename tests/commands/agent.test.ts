@@ -56,7 +56,7 @@ describe("hagi agent group", () => {
     const { dependencies } = createDependencies()
     const names = createCliApp(dependencies).commands.map((command) => command.name())
 
-    expect(names).toEqual(["project", "monospecs", "project-file", "proposal", "vault", "chat", "hagitask", "plan", "skills", "agent", "saga", "hero", "usage", "backlog", "commit", "git", "magpie", "config", "system"])
+    expect(names).toEqual(["project", "monospecs", "prompts", "project-file", "proposal", "vault", "chat", "hagitask", "plan", "skills", "agent", "saga", "hero", "usage", "backlog", "commit", "git", "magpie", "config", "system"])
     expect(names).not.toContain("lock")
   })
 
