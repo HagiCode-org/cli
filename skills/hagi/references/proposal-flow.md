@@ -255,6 +255,41 @@ make the cli faster" \
 
 After a skipped create, the next step is `hagi proposal generate --session-id <session-id> --proposal-content-language <language>`. The CLI does not start generation on its own.
 
+## Revision flow
+
+A message sent into an existing proposal session during review is feedback on the proposal, not a lifecycle command. Handle it in this order. The lifecycle rules above still apply: nothing here starts `execute`, `archive` or `complete` on its own.
+
+### 1. Classify
+
+Classify the message as exactly one of:
+
+- **Modification**: asks for a change, for example "make section 2 shorter" or "split this task".
+- **Question**: asks about the proposal without asking for a change. Answer it and modify no OpenSpec file.
+- **Approval**: approves the proposal, for example "Approve and execute". Modify no OpenSpec file. Run `hagi proposal execute --session-id <session-id> --json` only when the message asks to execute. A plain approval without that request is answered, and the execute step is left to the user.
+
+### 2. Locate the target (modifications only)
+
+The change folder is `openspec/changes/<proposal-name>/`. A file path in a quote is relative to that folder.
+
+1. **Quote first.** A quotation block has the form `> text (file:Lx-y)` or `> text (file:Lx)`. Open `file` and read lines `x` to `y`. Lines can move after an edit, so when the quoted text is not on those lines, search for the quoted text in the same file.
+2. **Fuzzy match second.** Without a quote, or when the quote no longer matches, match the wording of the message against the OpenSpec files of the change (`proposal.md`, `design.md`, `tasks.md` and `specs/**/*.md`). Prefer the file the wording points to, such as tasks for "the second task".
+3. **Ambiguous.** When the quoted text is not in the named file, or several positions match about equally well, the target is ambiguous. Go to the clarifying question below. Do not guess.
+
+### 3. Apply
+
+Make the smallest edit that fulfils the modification, in the file that holds the target. Keep the rest of the file as it was. Do not change the proposal's scope or goals beyond what the message asks.
+
+### 4. Reply
+
+After a successful modification, reply with a summary only:
+
+- one line per changed file, saying what changed in it
+- no repeated file content and no restatement of the request
+
+### Clarifying question
+
+Ask a follow-up only when the target is ambiguous. Ask exactly one question. Name the candidate positions, with their file and line range, and let the user choose. Modify nothing until the user answers. When the target is clear, make the change without asking for confirmation.
+
 ## Validation focus
 
 After each lifecycle step:
