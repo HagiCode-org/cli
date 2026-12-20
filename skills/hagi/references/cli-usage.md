@@ -94,7 +94,7 @@ hagi
 |-- vault     list | create | update | delete
 |   `-- files list | preview
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
-|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
+|-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
 |-- skills    local list | enable | disable | detail | check
@@ -216,6 +216,8 @@ hagi chat messages --session-id <session-id> --page 2 --page-size 50 --order des
 hagi proposal get --session-id <session-id> --json
 hagi proposal messages --session-id <session-id> --page 2 --page-size 50 --order desc --json
 ```
+
+`chat rename --session-id <id> --title <title>` changes only the title: it reads the session and writes description, status and metadata back unchanged. `--json` prints `{ session }`. `proposal rename` changes the proposal name, not the title, and there is no proposal title command: a proposal title is tied to its proposal name, so use `proposal optimize-description` to change both.
 
 - `chat messages`, `proposal messages`, and `hagitask messages` share paging. Without flags: page 1, descending, page size omitted (backend default **50**, maximum **200**).
 - `--page` and `--page-size` accept positive safe integers. `--order` accepts only `asc` or `desc`; ascending pages are not locally reversed. Partial paging options keep the other defaults.
