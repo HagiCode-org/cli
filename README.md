@@ -166,7 +166,7 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
-|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
@@ -869,6 +869,9 @@ hagi cadence trigger list --project-id "$PROJECT_ID"
 hagi cadence trigger get --project-id "$PROJECT_ID" --id trg-code-sweep
 hagi cadence task list --project-id "$PROJECT_ID" --json
 hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep --outcome skipped --page-size 20
+hagi cadence firing list --project-id "$PROJECT_ID" --state waiting_for_confirmation
+hagi cadence firing confirm --project-id "$PROJECT_ID" --firing-id fir-7f3a
+hagi cadence firing cancel --project-id "$PROJECT_ID" --firing-id fir-7f3a
 ```
 
 `list` also prints the files the backend could not use. `firing list` reads the firing log newest first; pass the printed `--continuation-token` for the next page. Filters are `--trigger-id`, `--task-id`, `--outcome`, `--from`, `--to` (RFC 3339) and `--page-size` (1 to 500).
