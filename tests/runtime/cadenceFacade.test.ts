@@ -1,5 +1,5 @@
 import { create, type Message } from "@bufbuild/protobuf"
-import { createRouterTransport, type Transport } from "@connectrpc/connect"
+import { Code, ConnectError, createRouterTransport, type Transport } from "@connectrpc/connect"
 import { beforeEach, describe, expect, it, vi } from "vite-plus/test"
 import { DeciderService } from "../../src/generated/grpc/hagicode/cadence/v1/decider_pb"
 import { FiringRecordSchema, FiringService } from "../../src/generated/grpc/hagicode/cadence/v1/firing_pb"
@@ -14,7 +14,24 @@ vi.mock("../../src/runtime/grpc/transport", async (importOriginal) => ({
   getGrpcTransport: () => transportHolder.current,
 }))
 
-const seen: { create?: Message; list?: Message; bind?: Message; task?: Message; fire?: Message } = {}
+const seen: { create?: Message; saved?: Message; list?: Message; bind?: Message; task?: Message; fire?: Message; confirm?: Message; cancel?: Message } = {}
+
+/** A confirmation record as the backend writes it, for the wire tests. */
+function confirmationRecord(projectId: string, firingId: string, state: string, reasonCode: string) {
+  return create(FiringRecordSchema, {
+    recordId: `${firingId}-c`,
+    firingId,
+    triggerId: "night",
+    projectId,
+    triggerKind: "scheduled",
+    outcome: state === "confirmed" ? "confirmed" : "skipped",
+    role: "confirmation",
+    confirmationState: state,
+    reasonCode,
+    expiresAt: { seconds: 1766113200n },
+    startedAt: { seconds: 1766109600n },
+  })
+}
 
 beforeEach(() => {
   for (const key of Object.keys(seen)) {
@@ -24,8 +41,10 @@ beforeEach(() => {
     service(TriggerService, {
       createTrigger: (request) => {
         seen.create = request
-        return { result: create(TriggerSchema, { ...request.body, id: "night", schemaVersion: "1.0", projectId: request.projectId }) }
+        seen.saved = create(TriggerSchema, { ...request.body, id: "night", schemaVersion: "1.0", projectId: request.projectId })
+        return { result: seen.saved }
       },
+      getTrigger: () => ({ result: seen.saved }),
       bindHagiTask: (request) => {
         seen.bind = request
         return { result: create(TriggerSchema, { id: request.id, bindings: [{ hagiTaskId: request.hagiTaskId, enabled: request.enabled ?? true }] }) }
@@ -52,6 +71,17 @@ beforeEach(() => {
             nextToken: "tok",
           },
         }
+      },
+      confirmFiring: (request) => {
+        seen.confirm = request
+        if (request.firingId === "expired") {
+          throw new ConnectError("Firing expired has expired.", Code.FailedPrecondition)
+        }
+        return { records: [confirmationRecord(request.projectId, request.firingId, "confirmed", "manual_confirmation_confirmed")] }
+      },
+      cancelFiring: (request) => {
+        seen.cancel = request
+        return { records: [confirmationRecord(request.projectId, request.firingId, "canceled", "manual_confirmation_canceled")] }
       },
     })
     service(HagiTaskDefinitionService, {
@@ -113,5 +143,79 @@ describe("Cadence facade over the wire", () => {
 
     expect(seen.fire).toMatchObject({ triggerId: "night", hagiTaskId: "report", sessionId: "s-1" })
     expect(result).toMatchObject({ accepted: false, reason: "not-bound", dispatched: false })
+  })
+
+  it("round-trips a manualConfirmation gate through create and get, with its defaults absent", async () => {
+    const document = {
+      name: "Claude window worker",
+      enabled: true,
+      wake: { type: "usageSnapshotUpdated", pollMinutes: 15 },
+      gates: [
+        { type: "quota", window: "five_hour", minRemainingPercent: 30, maxMinutesBeforeReset: 60 },
+        { type: "manualConfirmation", timeoutMinutes: 60, skipDuringUnattendedHours: true },
+      ],
+      decider: { mode: "none" },
+    }
+
+    const created = await api.createCadenceTrigger("p-1", document)
+    const read = await api.getCadenceTrigger("p-1", "night")
+
+    expect((seen.create as { body?: { gates?: unknown } }).body?.gates).toMatchObject([
+      { type: "quota", minRemainingPercent: 30, maxMinutesBeforeReset: 60 },
+      { type: "manualConfirmation", timeoutMinutes: 60, skipDuringUnattendedHours: true },
+    ])
+    expect(created.gates).toMatchObject([
+      { type: "quota", window: "five_hour", minRemainingPercent: 30, maxMinutesBeforeReset: 60 },
+      { type: "manualConfirmation", timeoutMinutes: 60, skipDuringUnattendedHours: true },
+    ])
+    expect(read.gates).toEqual(created.gates)
+
+    const bare = await api.createCadenceTrigger("p-1", { name: "Bare", enabled: true, wake: { type: "usageSnapshotUpdated" }, gates: [{ type: "manualConfirmation" }] })
+    expect(bare.gates[0]).toMatchObject({ type: "manualConfirmation" })
+    expect(bare.gates[0].timeoutMinutes).toBeUndefined()
+    expect(bare.gates[0].skipDuringUnattendedHours).toBeUndefined()
+  })
+
+  it("sends the confirmation state filter and reads the confirmation fields of records", async () => {
+    const page = await api.listCadenceFirings({ projectId: "p-1", confirmationState: "waiting_for_confirmation" })
+
+    expect(seen.list).toMatchObject({ projectId: "p-1", confirmationState: "waiting_for_confirmation" })
+    expect(page.records[0]).toMatchObject({ outcome: "skipped", gate: "quota" })
+  })
+
+  it("confirms a firing over the wire and reads back its records", async () => {
+    const action = await api.confirmCadenceFiring("p-1", "fir-9")
+
+    expect(seen.confirm).toMatchObject({ projectId: "p-1", firingId: "fir-9" })
+    expect(action).toEqual({
+      firingId: "fir-9",
+      records: [
+        {
+          recordId: "fir-9-c",
+          firingId: "fir-9",
+          triggerId: "night",
+          projectId: "p-1",
+          triggerKind: "scheduled",
+          outcome: "confirmed",
+          role: "confirmation",
+          confirmationState: "confirmed",
+          reasonCode: "manual_confirmation_confirmed",
+          expiresAt: "2025-12-19T03:00:00Z",
+          startedAt: "2025-12-19T02:00:00Z",
+          detail: {},
+        },
+      ],
+    })
+  })
+
+  it("cancels a firing over the wire", async () => {
+    const action = await api.cancelCadenceFiring("p-1", "fir-9")
+
+    expect(seen.cancel).toMatchObject({ projectId: "p-1", firingId: "fir-9" })
+    expect(action.records[0]).toMatchObject({ confirmationState: "canceled", reasonCode: "manual_confirmation_canceled" })
+  })
+
+  it("surfaces a refused confirm as a FailedPrecondition error", async () => {
+    await expect(api.confirmCadenceFiring("p-1", "expired")).rejects.toMatchObject({ code: Code.FailedPrecondition })
   })
 })

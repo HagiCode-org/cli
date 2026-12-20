@@ -3,6 +3,7 @@ import type {
   CadenceBindingView,
   CadenceDeciderFireInput,
   CadenceDeciderFireResult,
+  CadenceFiringActionResult,
   CadenceFiringPage,
   CadenceTaskDefinition,
   CadenceTaskDefinitionList,
@@ -489,7 +490,12 @@ import {
   FireResponseSchema,
   DeciderService,
 } from "../generated/grpc/hagicode/cadence/v1/decider_pb"
-import { FiringService, ListFiringsResponseSchema } from "../generated/grpc/hagicode/cadence/v1/firing_pb"
+import {
+  CancelFiringResponseSchema,
+  ConfirmFiringResponseSchema,
+  FiringService,
+  ListFiringsResponseSchema,
+} from "../generated/grpc/hagicode/cadence/v1/firing_pb"
 import {
   CreateHagiTaskDefinitionResponseSchema,
   GetHagiTaskDefinitionResponseSchema,
@@ -1628,6 +1634,10 @@ export interface HagiApi {
   fireCadenceTrigger(projectId: string, id: string): Promise<CadenceTriggerFireResult>
   /** Reads the firing log, newest first. */
   listCadenceFirings(input: ListCadenceFiringsInput): Promise<CadenceFiringPage>
+  /** Confirms a firing that waits for manual confirmation. A refusal (not waiting, expired, a gate no longer passes) is an error and the firing stays waiting. */
+  confirmCadenceFiring(projectId: string, firingId: string): Promise<CadenceFiringActionResult>
+  /** Cancels a firing that waits for manual confirmation. A firing that is not waiting is an error. */
+  cancelCadenceFiring(projectId: string, firingId: string): Promise<CadenceFiringActionResult>
   listCadenceTasks(projectId: string): Promise<CadenceTaskDefinitionList>
   getCadenceTask(projectId: string, id: string): Promise<CadenceTaskDefinition>
   createCadenceTask(projectId: string, body: unknown): Promise<CadenceTaskDefinitionSaveResult>
@@ -2013,6 +2023,12 @@ async function result<T>(schema: GenMessage<Message>, response: Promise<Message>
   return resultOf<T>(schema, await response)
 }
 
+/** Confirm and cancel answer with the firing's records directly, not under `result`. */
+async function firingActionResult(firingId: string, schema: GenMessage<Message>, response: Promise<Message>): Promise<CadenceFiringActionResult> {
+  const { records } = protoToDto<{ records?: CadenceFiringActionResult["records"] }>(schema, await response)
+  return { firingId, records: records ?? [] }
+}
+
 /**
  * The time range and filters of the telemetry reads, in the request shape. Times are RFC 3339 text; an end status of
  * UNSPECIFIED means no end status filter.
@@ -2305,8 +2321,11 @@ export function createGrpcHagiApi(): HagiApi {
           to: input.to ? timestampFromDate(new Date(input.to)) : undefined,
           pageSize: input.pageSize,
           continuationToken: input.continuationToken,
+          confirmationState: input.confirmationState,
         }),
       ),
+    confirmCadenceFiring: async (projectId, firingId) => firingActionResult(firingId, ConfirmFiringResponseSchema, cadenceFirings().confirmFiring({ projectId, firingId })),
+    cancelCadenceFiring: async (projectId, firingId) => firingActionResult(firingId, CancelFiringResponseSchema, cadenceFirings().cancelFiring({ projectId, firingId })),
     listCadenceTasks: async (projectId) => result(ListHagiTaskDefinitionsResponseSchema, cadenceTasks().listHagiTaskDefinitions({ projectId })),
     getCadenceTask: async (projectId, id) => result(GetHagiTaskDefinitionResponseSchema, cadenceTasks().getHagiTaskDefinition({ projectId, id })),
     createCadenceTask: async (projectId, body) =>

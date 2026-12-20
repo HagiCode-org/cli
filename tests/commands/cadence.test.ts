@@ -1,3 +1,4 @@
+import { Code, ConnectError } from "@connectrpc/connect"
 import { describe, expect, it, vi } from "vite-plus/test"
 import { describeWake, formatCadenceTaskHuman, formatCadenceTaskListHuman } from "../../src/formatters/cadence"
 import { runCli } from "../../src/main"
@@ -287,3 +288,200 @@ describe("cadence formatters for interval windows and scenario prompts", () => {
     expect(list).toContain("evolution.en-US")
   })
 })
+
+/** The acceptance configuration of a claude-window trigger, as `hagi cadence trigger create --input` receives it. */
+const acceptanceTrigger = {
+  name: "Claude window worker",
+  enabled: true,
+  wake: { type: "usageSnapshotUpdated", pollMinutes: 15 },
+  gates: [
+    { type: "quota", window: "five_hour", minRemainingPercent: 30, maxMinutesBeforeReset: 60 },
+    { type: "manualConfirmation", timeoutMinutes: 60, skipDuringUnattendedHours: true },
+  ],
+  decider: { mode: "none" },
+}
+
+describe("hagi cadence trigger with a manualConfirmation gate", () => {
+  it("sends the acceptance configuration unchanged on create", async () => {
+    const { dependencies, api, stdout } = createDependencies({
+      createCadenceTrigger: vi.fn().mockResolvedValue({ id: "claude-window-worker", ...acceptanceTrigger, schemaVersion: "1.0", projectId: "p", bindings: [] }),
+    })
+
+    expect(await runCli(cadence("trigger", "create", "--project-id", "p", "--input", JSON.stringify(acceptanceTrigger)), dependencies)).toBe(0)
+    expect(api.createCadenceTrigger).toHaveBeenCalledExactlyOnceWith("p", acceptanceTrigger)
+    expect(stdout.join("")).toContain("quota >=30% left, reset within 60 min; manual confirmation, timeout 60 min, skipped during unattended hours")
+  })
+
+  it("prints the gate with its default timeout and no unattended skip", async () => {
+    const { dependencies, stdout } = createDependencies({
+      getCadenceTrigger: vi.fn().mockResolvedValue({
+        id: "t",
+        schemaVersion: "1.0",
+        name: "T",
+        projectId: "p",
+        enabled: true,
+        gates: [{ type: "manualConfirmation" }],
+        bindings: [],
+      }),
+    })
+
+    expect(await runCli(cadence("trigger", "get", "--project-id", "p", "--id", "t"), dependencies)).toBe(0)
+    expect(stdout.join("")).toContain("manual confirmation, timeout 60 min")
+    expect(stdout.join("")).not.toContain("skipped during unattended hours")
+  })
+
+  it("prints the acceptance trigger as JSON on get, with both gate fields", async () => {
+    const saved = { id: "claude-window-worker", schemaVersion: "1.0", projectId: "p", bindings: [], ...acceptanceTrigger }
+    const { dependencies, stdout } = createDependencies({ getCadenceTrigger: vi.fn().mockResolvedValue(saved) })
+
+    expect(await runCli(cadence("trigger", "get", "--project-id", "p", "--id", "claude-window-worker", "--json"), dependencies)).toBe(0)
+    expect(JSON.parse(stdout.join("")).trigger.gates[1]).toEqual({ type: "manualConfirmation", timeoutMinutes: 60, skipDuringUnattendedHours: true })
+  })
+})
+
+describe("hagi cadence firing confirmation", () => {
+  const confirmedRecords = [
+    {
+      recordId: "c1",
+      firingId: "fir-9",
+      triggerId: "claude-window-worker",
+      projectId: "p",
+      triggerKind: "scheduled",
+      outcome: "waiting",
+      role: "confirmation",
+      confirmationState: "confirmed",
+      reasonCode: "manual_confirmation_confirmed",
+      expiresAt: "2026-12-19T03:00:00Z",
+      startedAt: "2026-12-19T02:00:00Z",
+    },
+    {
+      recordId: "r1",
+      firingId: "fir-9",
+      triggerId: "claude-window-worker",
+      projectId: "p",
+      hagiTaskId: "report",
+      triggerKind: "scheduled",
+      outcome: "created",
+      sessionId: "session-8",
+      startedAt: "2026-12-19T02:30:00Z",
+    },
+  ]
+
+  it("confirms a waiting firing and prints its records", async () => {
+    const { dependencies, api, stdout } = createDependencies({
+      confirmCadenceFiring: vi.fn().mockResolvedValue({ firingId: "fir-9", records: confirmedRecords }),
+    })
+
+    expect(await runCli(cadence("firing", "confirm", "--project-id", "p", "--firing-id", "fir-9"), dependencies)).toBe(0)
+    expect(api.confirmCadenceFiring).toHaveBeenCalledExactlyOnceWith("p", "fir-9")
+    expect(stdout.join("")).toContain("Firing fir-9 confirmed")
+    expect(stdout.join("")).toContain("manual_confirmation_confirmed")
+    expect(stdout.join("")).toContain("session-8")
+  })
+
+  it("prints the confirm result as JSON", async () => {
+    const { dependencies, stdout } = createDependencies({
+      confirmCadenceFiring: vi.fn().mockResolvedValue({ firingId: "fir-9", records: confirmedRecords }),
+    })
+
+    expect(await runCli(cadence("firing", "confirm", "--project-id", "p", "--firing-id", "fir-9", "--json"), dependencies)).toBe(0)
+    expect(JSON.parse(stdout.join(""))).toEqual({ firingId: "fir-9", records: confirmedRecords })
+  })
+
+  it("cancels a waiting firing and starts nothing", async () => {
+    const canceled = [{ ...confirmedRecords[0], confirmationState: "canceled", reasonCode: "manual_confirmation_canceled", outcome: "skipped" }]
+    const { dependencies, api, stdout } = createDependencies({
+      cancelCadenceFiring: vi.fn().mockResolvedValue({ firingId: "fir-9", records: canceled }),
+    })
+
+    expect(await runCli(cadence("firing", "cancel", "--project-id", "p", "--firing-id", "fir-9"), dependencies)).toBe(0)
+    expect(api.cancelCadenceFiring).toHaveBeenCalledExactlyOnceWith("p", "fir-9")
+    expect(stdout.join("")).toContain("Firing fir-9 canceled")
+    expect(stdout.join("")).toContain("manual_confirmation_canceled")
+    expect(api.confirmCadenceFiring).not.toHaveBeenCalled()
+  })
+
+  it("exits non-zero and prints the refusal when a confirm is refused, and does not print success", async () => {
+    const { dependencies, stdout, stderr } = createDependencies({
+      confirmCadenceFiring: vi.fn().mockRejectedValue(new ConnectError("Firing fir-9 has expired.", Code.FailedPrecondition)),
+    })
+
+    const exitCode = await runCli(cadence("firing", "confirm", "--project-id", "p", "--firing-id", "fir-9"), dependencies)
+
+    expect(exitCode).not.toBe(0)
+    expect(stdout.join("")).not.toContain("confirmed")
+    expect(stderr.join("")).toContain("Firing fir-9 has expired.")
+  })
+
+  it("exits non-zero when a cancel is refused for a firing that is not waiting", async () => {
+    const { dependencies, stderr } = createDependencies({
+      cancelCadenceFiring: vi.fn().mockRejectedValue(new ConnectError("Firing fir-9 is not waiting.", Code.FailedPrecondition)),
+    })
+
+    expect(await runCli(cadence("firing", "cancel", "--project-id", "p", "--firing-id", "fir-9", "--json"), dependencies)).not.toBe(0)
+    expect(stderr.join("")).toContain("Firing fir-9 is not waiting.")
+  })
+
+  it("requires --firing-id before any backend call", async () => {
+    const { dependencies, api } = createDependencies()
+
+    expect(await runCli(cadence("firing", "confirm", "--project-id", "p"), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(await runCli(cadence("firing", "cancel", "--project-id", "p"), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(api.confirmCadenceFiring).not.toHaveBeenCalled()
+    expect(api.cancelCadenceFiring).not.toHaveBeenCalled()
+  })
+})
+
+describe("hagi cadence firing list with confirmation", () => {
+  it("passes the confirmation state filter", async () => {
+    const { dependencies, api } = createDependencies()
+
+    expect(await runCli(cadence("firing", "list", "--project-id", "p", "--state", "waiting_for_confirmation"), dependencies)).toBe(0)
+    expect(api.listCadenceFirings).toHaveBeenCalledExactlyOnceWith(expect.objectContaining({ projectId: "p", confirmationState: "waiting_for_confirmation" }))
+  })
+
+  it("refuses an unknown state before any backend call", async () => {
+    const { dependencies, api } = createDependencies()
+
+    expect(await runCli(cadence("firing", "list", "--project-id", "p", "--state", "pending"), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(api.listCadenceFirings).not.toHaveBeenCalled()
+  })
+
+  it("shows the state, expiry and reason code of confirmation records", async () => {
+    const { dependencies, stdout } = createDependencies({
+      listCadenceFirings: vi.fn().mockResolvedValue({
+        records: [
+          {
+            recordId: "c1",
+            firingId: "fir-9",
+            triggerId: "claude-window-worker",
+            projectId: "p",
+            triggerKind: "scheduled",
+            outcome: "waiting",
+            role: "confirmation",
+            confirmationState: "waiting_for_confirmation",
+            reasonCode: "manual_confirmation_required",
+            expiresAt: "2026-12-19T03:00:00Z",
+            startedAt: "2026-12-19T02:00:00Z",
+          },
+        ],
+        problems: [],
+      }),
+    })
+
+    expect(await runCli(cadence("firing", "list", "--project-id", "p"), dependencies)).toBe(0)
+    expect(stdout.join("")).toContain("Confirmation")
+    expect(stdout.join("")).toContain("waiting_for_confirmation")
+    expect(stdout.join("")).toContain("2026-12-19T03:00:00Z")
+    expect(stdout.join("")).toContain("manual_confirmation_required")
+  })
+
+  it("keeps the table unchanged when no record carries a confirmation field", async () => {
+    const { dependencies, stdout } = createDependencies()
+
+    expect(await runCli(cadence("firing", "list", "--project-id", "p"), dependencies)).toBe(0)
+    expect(stdout.join("")).not.toContain("Confirmation")
+    expect(stdout.join("")).not.toContain("Expires")
+  })
+})
+

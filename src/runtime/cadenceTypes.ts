@@ -25,7 +25,7 @@ export type CadenceWake = {
 }
 
 export type CadenceGate = {
-  /** quota, timeWindow, sinceLastFiring or relation. */
+  /** quota, timeWindow, sinceLastFiring, relation or manualConfirmation. manualConfirmation is always the last gate. */
   type: string
   window?: string
   minRemainingPercent?: number
@@ -36,6 +36,10 @@ export type CadenceGate = {
   hagiTaskId?: string
   outcome?: string
   triggerId?: string
+  /** manualConfirmation: 1 to 1440. Absent means 60. */
+  timeoutMinutes?: number
+  /** manualConfirmation: when true, a firing inside unattended hours runs without waiting. */
+  skipDuringUnattendedHours?: boolean
 }
 
 export type CadenceTriggerBinding = {
@@ -96,13 +100,25 @@ export type CadenceFiringRecord = {
   occurrences?: number
   eventType?: string
   eventKey?: string
-  /** decider, fire or rejected. */
+  /** decider, fire, rejected or confirmation. */
   role?: string
   deciderSessionId?: string
   deciderDetail?: string
+  /** Confirmation records only: waiting_for_confirmation, confirmed, canceled or timed_out. */
+  confirmationState?: string
+  /** Stable reason code for the closed states, for example manual_confirmation_timeout. */
+  reasonCode?: string
+  /** Confirmation records only: the instant after which the firing times out. */
+  expiresAt?: string
 }
 
 export type CadenceTriggerFireResult = {
+  firingId: string
+  records: CadenceFiringRecord[]
+}
+
+/** The records of one firing after a confirm or a cancel, including its confirmation record. */
+export type CadenceFiringActionResult = {
   firingId: string
   records: CadenceFiringRecord[]
 }
@@ -124,6 +140,8 @@ export type ListCadenceFiringsInput = {
   to?: string
   pageSize?: number
   continuationToken?: string
+  /** waiting_for_confirmation, confirmed, canceled or timed_out: only confirmation records in that state. */
+  confirmationState?: string
 }
 
 export type CadenceTaskDefinition = {

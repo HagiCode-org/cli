@@ -881,6 +881,8 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     listCadenceBindings: vi.fn().mockResolvedValue([{ hagiTaskId: "report", enabled: true, missing: false }]),
     fireCadenceTrigger: vi.fn().mockResolvedValue({ firingId: "fir-1", records: [] }),
     listCadenceFirings: vi.fn().mockResolvedValue({ records: [], problems: [] }),
+    confirmCadenceFiring: vi.fn().mockResolvedValue({ firingId: "fir-1", records: [] }),
+    cancelCadenceFiring: vi.fn().mockResolvedValue({ firingId: "fir-1", records: [] }),
     listCadenceTasks: vi.fn().mockResolvedValue({ definitions: [createCadenceTask("report")], problems: [] }),
     getCadenceTask: vi.fn().mockResolvedValue(createCadenceTask("report")),
     createCadenceTask: vi.fn().mockResolvedValue({ definition: createCadenceTask("report"), warnings: [] }),

@@ -2,6 +2,7 @@ import type {
   CadenceBindingView,
   CadenceDeciderFireResult,
   CadenceFileProblem,
+  CadenceFiringActionResult,
   CadenceFiringPage,
   CadenceFiringRecord,
   CadenceGate,
@@ -58,6 +59,8 @@ function describeGate(gate: CadenceGate): string {
       return `sinceLastFiring >=${gate.minMinutes ?? "?"} min`
     case "relation":
       return `relation ${gate.hagiTaskId ?? "?"} last ${gate.outcome ?? "?"}`
+    case "manualConfirmation":
+      return `manual confirmation, timeout ${gate.timeoutMinutes ?? 60} min${gate.skipDuringUnattendedHours ? ", skipped during unattended hours" : ""}`
     default:
       return gate.type
   }
@@ -179,19 +182,35 @@ function recordReason(record: CadenceFiringRecord): string {
   return parts.filter(Boolean).join(" ") || "-"
 }
 
+/** The confirmation columns appear only when a record carries one, so logs without confirmations print as before. */
+function hasConfirmationFields(records: CadenceFiringRecord[]): boolean {
+  return records.some((record) => record.confirmationState !== undefined || record.reasonCode !== undefined || record.expiresAt !== undefined)
+}
+
 export function formatCadenceFiringRecordsHuman(records: CadenceFiringRecord[]): string {
-  return renderTable(
-    [
-      { header: "Started", value: (record) => record.startedAt },
-      { header: "Trigger", value: (record) => record.triggerId },
-      { header: "HagiTask", value: recordTarget },
-      { header: "Kind", value: (record) => record.triggerKind },
-      { header: "Outcome", value: (record) => record.outcome },
-      { header: "Reason", value: recordReason },
-      { header: "Session", value: (record) => record.sessionId ?? "-" },
-    ],
-    records,
-  )
+  const columns = [
+    { header: "Started", value: (record: CadenceFiringRecord) => record.startedAt },
+    { header: "Trigger", value: (record: CadenceFiringRecord) => record.triggerId },
+    { header: "HagiTask", value: recordTarget },
+    { header: "Kind", value: (record: CadenceFiringRecord) => record.triggerKind },
+    { header: "Outcome", value: (record: CadenceFiringRecord) => record.outcome },
+    { header: "Reason", value: recordReason },
+  ]
+  if (hasConfirmationFields(records)) {
+    columns.push(
+      { header: "Confirmation", value: (record: CadenceFiringRecord) => record.confirmationState ?? "-" },
+      { header: "Expires", value: (record: CadenceFiringRecord) => record.expiresAt ?? "-" },
+      { header: "Code", value: (record: CadenceFiringRecord) => record.reasonCode ?? "-" },
+    )
+  }
+  columns.push({ header: "Session", value: (record: CadenceFiringRecord) => record.sessionId ?? "-" })
+  return renderTable(columns, records)
+}
+
+/** The records of a firing after `hagi cadence firing confirm` or `cancel`, under a line that names the result. */
+export function formatCadenceFiringActionHuman(action: CadenceFiringActionResult, result: "confirmed" | "canceled"): string {
+  const body = action.records.length === 0 ? "No records were returned.\n" : `${formatCadenceFiringRecordsHuman(action.records)}\n`
+  return `Firing ${action.firingId} ${result}\n${body}`
 }
 
 export function formatCadenceFiringPageHuman(page: CadenceFiringPage): string {

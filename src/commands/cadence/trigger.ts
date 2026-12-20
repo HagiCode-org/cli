@@ -11,6 +11,21 @@ import { addProjectIdOption, loadDocumentObject, requireProjectId, type ProjectO
 
 type IdOptions = ProjectOption & { id: string }
 
+/**
+ * The acceptance configuration of a claude-window trigger: wake on a usage snapshot, pass a quota gate, then wait for a person.
+ * manualConfirmation must be the last gate and at most one per trigger.
+ */
+const MANUAL_CONFIRMATION_EXAMPLE = `{
+  "name": "Claude window worker",
+  "enabled": true,
+  "wake": { "type": "usageSnapshotUpdated", "pollMinutes": 15 },
+  "gates": [
+    { "type": "quota", "window": "five_hour", "minRemainingPercent": 30, "maxMinutesBeforeReset": 60 },
+    { "type": "manualConfirmation", "timeoutMinutes": 60, "skipDuringUnattendedHours": true }
+  ],
+  "decider": { "mode": "none" }
+}`
+
 function addIdOption(command: Command, what: string): Command {
   return command.requiredOption("--id <id>", `${what} id.`)
 }
@@ -51,11 +66,15 @@ export function registerCadenceTriggerCommands(cadence: Command, dependencies: A
       trigger
         .command("create")
         .description(
-          "Create a trigger from a JSON document: { id?, name, description?, enabled, wake, gates?, decider?, fire?, bindings? }. The server sets schemaVersion and projectId. An empty id is derived from the name.",
+          "Create a trigger from a JSON document: { id?, name, description?, enabled, wake, gates?, decider?, fire?, bindings? }. The server sets schemaVersion and projectId. An empty id is derived from the name. A manualConfirmation gate (timeoutMinutes 1 to 1440, default 60; skipDuringUnattendedHours, default false) must be the last gate, and at most one is allowed.",
         ),
     ),
   )
     .requiredOption("--input <file|->", "Trigger JSON file path, or - to read from stdin.")
+    .addHelpText(
+      "after",
+      `\nExample document (a quota gate, then a manual confirmation that waits for a person, skipped in unattended hours):\n${MANUAL_CONFIRMATION_EXAMPLE}\n\nA firing that reaches the manualConfirmation gate waits for \`hagi cadence firing confirm\` or \`cancel\`, or times out.\n`,
+    )
     .action(async function cadenceTriggerCreateAction(this: Command, options: ProjectOption & { input: string }) {
       const context = createCommandContext(this, dependencies)
       const created = await context.api.createCadenceTrigger(requireProjectId(options), await loadDocumentObject(options.input))
