@@ -97,6 +97,7 @@ hagi
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
@@ -410,6 +411,16 @@ hagi plan update --id "$PLAN_ID" --every 2h --json
 ```
 
 The README's `## Plan Commands` section has a recurring HagiTask example and the full `update`, `enable`, `disable` and `delete` workflow, and its "Interval plans" subsection lists the flags.
+
+## Cadence commands
+
+`hagi cadence` (节律) manages saved, time-free HagiTask definitions and the triggers that fire them. Unlike scheduled plans, a definition holds no schedule. All commands except `fire` take `--project-id <id>`; `create` and `update` take `--input <file|->`. The command reference, the document shapes and the decider call are in [`cadence.md`](cadence.md).
+
+```bash
+hagi cadence trigger list --project-id "$PROJECT_ID"
+hagi cadence trigger run --project-id "$PROJECT_ID" --id trg-code-sweep
+hagi cadence firing list --project-id "$PROJECT_ID" --outcome skipped --page-size 20
+```
 
 ## Skills commands
 

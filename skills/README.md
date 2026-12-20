@@ -24,6 +24,7 @@ Repository-local commands under `repos/cli` are maintainer workflows only.
 - [`hagi/references/session-data.md`](hagi/references/session-data.md) - inside a HagiCode session: read-only data commands and the actions that need an explicit request
 - [`hagi/references/project-files.md`](hagi/references/project-files.md) - `hagi monospecs` and `hagi project-file`: editing `monospecs.yaml` and `project.yaml` directly, with validation
 - [`hagi/references/skills-and-kits.md`](hagi/references/skills-and-kits.md) - creating your own skill or Skill Kit: where each kind lives, `hagi skills` commands, status, binding and pictures
+- [`hagi/references/cadence.md`](hagi/references/cadence.md) - `hagi cadence` (节律): definitions, triggers, the firing log and the decider `fire` call
 - [`hagi/references/proposal-flow.md`](hagi/references/proposal-flow.md) - explicit proposal lifecycle guidance
 - [`hagi/references/openspec-workflow.md`](hagi/references/openspec-workflow.md) - the OpenSpec stage each proposal command starts and how to follow a run
 - [`hagi/references/resource-lock.md`](hagi/references/resource-lock.md) - the shared resource lock: owner, exit codes, the watcher protocol and requisition rules

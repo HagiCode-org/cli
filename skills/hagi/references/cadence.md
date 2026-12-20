@@ -1,0 +1,90 @@
+# Cadence (节律)
+
+Cadence keeps reusable HagiTask **definitions** in a project and fires them from **triggers**: on a schedule, on an event, by hand, or on a model's decision. `hagi cadence` is its command line. It is a separate feature from scheduled plans (`hagi plan`): a definition holds no schedule, and Cadence never reads or writes `.hagicode/plans/`.
+
+| Term | Meaning |
+| --- | --- |
+| Definition | A saved, time-free HagiTask: a preset, its input, a repository scope and one hero. Id `ht-<slug>`. Command family `cadence task`. |
+| Trigger | When to fire and which definitions to fire: a wake, optional gates, a decider and a fire policy. It binds definitions by id and holds no task content. Id `trg-<slug>`. Command family `cadence trigger`. |
+| Firing | One occurrence of a trigger, scheduled or manual. It writes one record per binding to the firing log. Command `cadence firing list`. |
+| Decider | A trigger with `decider.mode: session` starts a model session that picks which bound definitions fire, with `cadence fire`. |
+
+Every command except `cadence fire` needs `--project-id <id>`. All of them take `--json`.
+
+## Commands
+
+```text
+hagi cadence
+|-- trigger  list | get | create | update | delete | enable | disable | bind | unbind | bindings | run
+|-- task     list | get | create | update | delete | run
+|-- firing   list
+`-- fire     --trigger-id <id> --task-id <id> [--session <id>]
+```
+
+```bash
+hagi cadence trigger list --project-id "$PROJECT_ID" --json
+hagi cadence trigger get --project-id "$PROJECT_ID" --id trg-code-sweep
+hagi cadence task list --project-id "$PROJECT_ID" --json
+hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep --outcome skipped --page-size 20
+```
+
+`list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`pending`, `created`, `failed`, `skipped`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500).
+
+## Writing a definition or a trigger
+
+`create` and `update` take a JSON document with `--input <file|->` (a file, `-` for stdin, or inline JSON). The backend writes `schemaVersion` and `projectId` itself, and derives an empty `id` from the name. `update` replaces the whole object and cannot change the id.
+
+```json
+{
+  "name": "Code sweep",
+  "presetTaskId": "preset-code-sweep",
+  "presetTaskInput": { "topic": "api" },
+  "scope": { "repositories": { "main": { "mode": "explicit", "items": [{ "path": "repos/api", "accessType": "write" }] } } },
+  "agent": { "heroId": "<hero-id>" },
+  "preflight": { "runtime": "bash", "file": "checks/guard.sh", "timeoutSeconds": 45 }
+}
+```
+
+```json
+{
+  "name": "Code sweep",
+  "enabled": true,
+  "wake": { "type": "weekly", "time": "09:00", "timeZone": "America/Los_Angeles", "daysOfWeek": ["mon", "tue", "wed", "thu", "fri"] },
+  "gates": [{ "type": "quota", "minRemainingPercent": 30 }],
+  "decider": { "mode": "none" },
+  "fire": { "maxPerFiring": 5, "overlap": "skip" },
+  "bindings": [{ "hagiTaskId": "ht-code-sweep", "enabled": true }]
+}
+```
+
+- Keys are camelCase. A task-content key (`presetTaskId`, `scope`, `agent`, `preflight`) belongs to a definition, not a trigger, and a schedule key belongs to a trigger, not a definition. The backend refuses the other side's keys.
+- A name must not hold a clock time, a time zone or a frequency word (`daily`, `nightly`, `每天`): the wake already says when.
+- Wake types: `once`, `daily`, `weekly`, `interval` (5 to 10080 minutes), and the event wakes `usageSnapshotUpdated` and `firingCompleted` (with `source.triggerId`). Gate types: `quota`, `timeWindow`, `sinceLastFiring`, `relation`.
+- `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
+- To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
+
+## Running things by hand
+
+Run these only when the user asks; they create sessions.
+
+- `cadence task run --id <definition-id>` creates one HagiTask session from the definition. The definition is not changed. The output says whether the first message was sent; `skipReason` is `preflight` or `metadata` when it was not.
+- `cadence trigger run --id <trigger-id>` fires the trigger now, even when it is disabled. Gates are not evaluated, and `overlap: skip` still applies. It prints the firing id and the records it wrote.
+- A disabled trigger is never fired by the scheduler, but both manual runs still work.
+
+## Decider call: `cadence fire`
+
+Inside the decider session of a trigger with `decider.mode: session`, `hagi cadence fire --trigger-id <id> --task-id <definition-id>` fires one bound definition. The caller is `--session`, else `HAGI_SESSION_ID`; the project comes from that session, so there is no `--project-id`. Without a session id the command exits 2 before any call.
+
+A refusal is a normal backend answer, not a transport error. The command prints it, then exits 30. Reasons: `not-decider`, `firing-closed`, `not-bound`, `binding-disabled`, `definition-missing`, `definition-invalid`, `already-fired`, `max-per-firing`, `overlap`, `creation-failed`. A decider fires each definition at most once per firing, and refused calls do not count toward `maxPerFiring`. Do not run `cadence fire` outside a decider session.
+
+## Reading a firing record
+
+| Field | Meaning |
+| --- | --- |
+| `outcome` | `pending`, `created`, `failed`, `skipped`, `decided`, `none-chosen` or `rejected`. |
+| `reason`, `gate`, `gateReason` | Why a record was skipped, failed or rejected; a gate skip names the gate and its reason code. `occurrences` is how many wakes a gate skip stands for. |
+| `triggerKind` | `scheduled` or `manual`. |
+| `role` | `decider` for the decider's own record, `fire` for an accepted call, `rejected` for a refused one. Absent on plain firings. |
+| `sessionId`, `deciderSessionId` | The session that was created, and the decider that made the firing. |
+
+A gate skip is not a firing: it does not count for `overlap`, `sinceLastFiring` or `relation`.
