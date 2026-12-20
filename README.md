@@ -162,7 +162,7 @@ hagi
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
-|-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
+|-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
@@ -492,13 +492,14 @@ hagi chat messages --session-id "$CHAT_ID" --page 2 --page-size 50 --order desc 
 
 `chat get` is a plain read: JSON is `{ session }`, and human output uses the shared session summary. It has no `--wait`; there is no `chat answer` command.
 
-Send a message, archive, and delete:
+Send a message, rename, archive, and delete:
 
 ```bash
 hagi chat send --session-id "$CHAT_ID" --content "Summarize the current diff"
 hagi chat send --session-id "$CHAT_ID" --content "Summarize the current diff" --steer
 HAGI_SEND_STEER=1 hagi chat send --session-id "$CHAT_ID" --content "Summarize the current diff"
 hagi chat send --session-id "$CHAT_ID" --content "Summarize the current diff" --no-steer
+hagi chat rename --session-id "$CHAT_ID" --title "New title"
 hagi chat archive --session-id "$CHAT_ID"
 hagi chat delete --session-id "$CHAT_ID"
 ```
