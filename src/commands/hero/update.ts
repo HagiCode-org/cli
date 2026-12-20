@@ -5,7 +5,7 @@ import { formatHeroDetailHuman, toHeroDetailView } from "../../formatters/hero"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../runtime/commandContext"
 import type { HeroRecordDto, HeroWriteDto } from "../../runtime/hagiApi"
 import { CliUsageError } from "../../runtime/errors"
-import { executorTypeForAgentCli, loadHero } from "../../runtime/heroLookup"
+import { ANTIGRAVITY_EXECUTOR_TYPE, executorTypeForAgentCli, loadHero } from "../../runtime/heroLookup"
 import { requireSkillKitReference, resolveHeroSkillKitIds } from "../../runtime/skillKitLookup"
 import { parseWholeNumber } from "./options"
 
@@ -20,8 +20,11 @@ export type HeroUpdateOptions = {
   model?: string
   skillKit?: string[]
   clearSkillKit?: boolean
+  effort?: string
+  clearEffort?: boolean
   json?: boolean
 }
+
 
 /**
  * Every field of a Hero, in the shape `UpdateHero` takes, including its skill map. `hero update` does not send this map as
@@ -92,11 +95,19 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
         collectRepeatable,
         [],
       )
-      .option("--clear-skill-kit", "Clear the Hero's custom Skill Kit binding so it uses the Global Skill Kit."),
+      .option("--clear-skill-kit", "Clear the Hero's custom Skill Kit binding so it uses the Global Skill Kit.")
+      .option("--effort <level>", "Antigravity Heroes only: the effort the Antigravity provider runs with, kept apart from the model. The value is passed on as written.")
+      .option("--clear-effort", "Antigravity Heroes only: drop the effort so the provider default applies."),
   ).action(async function heroUpdateAction(this: Command, options: HeroUpdateOptions) {
     // Every check that needs no backend call runs first, so a bad invocation changes nothing and reads nothing.
     if (options.enable === true && options.disable === true) {
       throw new CliUsageError("Pass --enable or --disable, not both.")
+    }
+    if (options.effort !== undefined && options.clearEffort === true) {
+      throw new CliUsageError("Pass --effort or --clear-effort, not both.")
+    }
+    if (options.effort !== undefined && options.effort.trim() === "") {
+      throw new CliUsageError("--effort needs a nonblank value.")
     }
     const skillKitRefs = options.skillKit ?? []
     if (skillKitRefs.length > 0 && options.clearSkillKit === true) {
@@ -110,9 +121,10 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
     }
     const sortOrder = parseWholeNumber(options.sortOrder, "--sort-order")
     const enabled = options.enable === true ? true : options.disable === true ? false : undefined
-    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model, skillKitRefs.length > 0 ? skillKitRefs : undefined, options.clearSkillKit].some((value) => value !== undefined)
+    const effortChange = options.clearEffort === true || options.effort !== undefined
+    const requested = [options.name, options.description, enabled, sortOrder, options.cli, options.model, skillKitRefs.length > 0 ? skillKitRefs : undefined, options.clearSkillKit, effortChange ? true : undefined].some((value) => value !== undefined)
     if (!requested) {
-      throw new CliUsageError("hero update needs at least one change: --name, --description, --enable, --disable, --sort-order, --cli, --model, --skill-kit or --clear-skill-kit.")
+      throw new CliUsageError("hero update needs at least one change: --name, --description, --enable, --disable, --sort-order, --cli, --model, --skill-kit, --clear-skill-kit, --effort or --clear-effort.")
     }
 
     const context = createCommandContext(this, dependencies)
@@ -148,6 +160,23 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
         skillKitIds: newKitIds,
         skillKitIdsOmitted: false,
       }
+    }
+
+    if (effortChange) {
+      // Checked against the executor the Hero has after this call, so `--cli` and `--effort` can be given together.
+      if (body.executorType !== ANTIGRAVITY_EXECUTOR_TYPE) {
+        throw new CliUsageError(`--effort applies to Antigravity Heroes only; this Hero runs ${body.executorType || "an unknown executor"}.`)
+      }
+      if (!body.configuration) {
+        throw new CliUsageError("This Hero has no configuration to hold an effort setting.")
+      }
+      const additionalSettings: Record<string, string | null> = { ...((body.configuration.additionalSettings as Record<string, string | null> | null | undefined) ?? {}) }
+      if (options.clearEffort === true) {
+        delete additionalSettings.effort
+      } else {
+        additionalSettings.effort = (options.effort ?? "").trim()
+      }
+      body.configuration = { ...body.configuration, additionalSettings }
     }
 
     const updated = await context.api.updateHero(current.id ?? "", body)

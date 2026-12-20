@@ -74,3 +74,6 @@ export async function executorTypeForAgentCli(api: HagiApi, agentCliId: string):
 
   return agentCli.providerType
 }
+
+/** The executor type of an Antigravity Hero. Only these Heroes take an effort setting. */
+export const ANTIGRAVITY_EXECUTOR_TYPE = "AntigravityCli"

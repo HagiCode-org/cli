@@ -1,5 +1,6 @@
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
 import type { HeroEquipmentCatalogDto, HeroRecordDto, HeroSkillRowDto } from "../runtime/hagiApi"
+import { ANTIGRAVITY_EXECUTOR_TYPE } from "../runtime/heroLookup"
 
 /** One Hero a chat can run with, as `hagi hero list --json` prints it. */
 export interface HeroListItem {
@@ -71,6 +72,8 @@ export interface HeroDetailView {
   heroId: string
   name: string
   executorType: string
+  /** The effort of an Antigravity Hero. Null for every other executor, and for an Antigravity Hero with none set. */
+  effort: string | null
   isEnabled: boolean
   isBuiltIn: boolean
   isReadOnly: boolean
@@ -95,10 +98,15 @@ export function toHeroDetailView(hero: HeroRecordDto): HeroDetailView {
   const listed = (hero.configuration?.skillKitIds ?? []).filter((id) => id !== "")
   const skillKitIds = listed.length > 0 ? listed : hero.configuration?.skillKitId ? [hero.configuration.skillKitId] : []
 
+  const executorType = String(hero.executorType ?? "")
+  const effortValue = (hero.configuration?.additionalSettings as Record<string, string | null> | null | undefined)?.effort
+  const effort = executorType === ANTIGRAVITY_EXECUTOR_TYPE && typeof effortValue === "string" && effortValue !== "" ? effortValue : null
+
   return {
     heroId: hero.id ?? "",
     name: hero.name,
-    executorType: String(hero.executorType ?? ""),
+    executorType,
+    effort,
     isEnabled: hero.isEnabled === true,
     isBuiltIn: hero.isBuiltIn === true,
     isReadOnly: hero.isReadOnly === true,
@@ -126,6 +134,7 @@ export function formatHeroDetailHuman(view: HeroDetailView): string {
     `  Sort order: ${view.sortOrder}`,
     `  AgentCLI:   ${view.cliEquipmentId}`,
     `  Model:      ${view.modelEquipmentId}`,
+    ...(view.executorType === ANTIGRAVITY_EXECUTOR_TYPE ? [`  Effort:     ${view.effort ?? "-"}`] : []),
     `  Style:      ${view.styleEquipmentId ?? "-"}`,
     `  Soul:       ${view.soulCatalogId ?? "-"}`,
     `  ${view.skillKitIds.length > 1 ? "Skill kits: " : "Skill kit:  "}${view.skillKitIds.length > 0 ? view.skillKitIds.join(", ") : "-"}`,

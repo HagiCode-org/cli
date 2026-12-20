@@ -93,6 +93,7 @@ hagi
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
+|-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
@@ -243,6 +244,17 @@ hagi hagitask create --title "Worker 3" --project-id <project-id> --prompt-id <p
 - Backend limits: at most 16 entries; a key of 1 to 64 characters matching `^[a-z][a-z0-9._-]{0,63}$`; a value of 1 to 512 characters with no control characters. The backend's message is printed as it is, and the session is not created.
 - Write-once: the entries are set at creation and cannot be changed later. Do not put secrets in them: every reader of the session can see them.
 - Output: `--json` of `chat create`, `chat list`, `proposal create` and `proposal get` carries `userMetadata` (an object of string values) when the session has entries. The human output adds one `userMetadata` line, keys sorted. A session without entries has no `userMetadata` field.
+
+## Session commands
+
+`hagi session` works on any session (chat, proposal or HagiTask). Read-only; the only file it writes is the `--output` of `telemetry export`.
+
+- `session continuation --session-id <id> --target-kind <proposal|session|hagitask> [--locale <locale>] [--next-step <text>]...` prints the continuation text, `Edit scope` and `Reference scope`. `--target-kind` is required and checked before any call. `--json` prints the response. The backend may summarize first.
+- `session telemetry get --session-id <id>` prints one record: startup, end status, loaded skills, invocations, tool calls, edited files, tokens and turns, and a `Dynamic Skill Kits` block with the `dynamic-kit` selection entries. Collection off is reported as such, not as zero statistics.
+- `session telemetry list --from <time> --to <time>` pages summaries (`--from` inclusive, `--to` exclusive, RFC 3339). Filters: `--agent-cli`, `--model`, `--hero`, `--end-status running|interrupted|failed|completed`; paging: `--page-size`, `--continuation-token`.
+- `session telemetry export --from <time> --to <time> [--output <file>]` prints or writes every full record of the range as JSON.
+
+Exit `2` covers a missing or invalid flag (bad time, `--from` not before `--to`, unknown target or end status) before any backend call.
 
 ## HagiTask commands
 
@@ -426,6 +438,7 @@ hagi skills kit evolution get --kit "Platform Team"
 hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit evolution reset --kit "Platform Team"
 hagi skills kit delete --kit "Platform Team" --yes
+hagi skills kit loads-for-every-hero --kit "Platform Team" --enable
 hagi skills kit files list --kit scan-base-1
 hagi skills kit files set --kit scan-base-1 --name kit.json --description "Team skills for the backend"
 hagi skills kit files set --kit scan-base-1 --name icon.avif --file ./icon.avif
@@ -434,6 +447,7 @@ hagi skills kit files remove --kit scan-base-1 --name README.md --yes
 hagi skills check --path ./my-skill
 ```
 
+- `skills kit loads-for-every-hero --kit <name-or-id> --enable|--disable` turns the load for every Hero on or off, in addition to the Kits each Hero is bound to. `kit list` and `kit get` show it as `Every Hero` (`loadsForEveryHero` in JSON). The core kit always loads for every Hero. Exactly one flag is required (exit `2` otherwise).
 - `skills kit delete` requires `--yes`; if Heroes are bound to the kit, pass `--confirmed-bound-heroes <n>` matching the current bound Hero count (otherwise the backend refuses with exit `29`).
 - A scan Kit (kind `scan`, read-only) is generated per registered skill base and per Git scope: a skill belongs to the nearest folder at or above it, up to the base folder, that holds a `.git` entry, and skills outside any nested repository belong to the base folder. A base folder with skills in several child repositories therefore yields one scan Kit per repository and no Kit of its own. The base-folder Kit keeps the id `scan-<baseId>`; any other Kit is `scan-<baseId>.<hash>` and reports its scope in `sourceScope`. `skills base list` shows the ids under `scanKits` (`--json` adds `scanKitId`, `scanKits[].scopePath` and each skill's `scanKitId`). Skill keys `<baseId>/<slug>` do not change. A Hero still bound to `scan-<baseId>` of a split base loads the skills of every scan Kit of that base.
 - `skills kit base-skills set` also accepts `--input <path-or->` (a JSON array or `{ baseSkills: [...] }`) or `--clear`. `add` and `remove` preserve existing manual base skills without re-sending rule-only members.
@@ -480,7 +494,7 @@ Every command supports `--json`. In `--json` mode stdout is one JSON document an
 
 - `hero create --name <name> --cli <equipment-id> --model <equipment-id> [--description <text>] [--disabled] [--sort-order <n>] [--soul-catalog-id <id>] [--skill-kit <name-or-id>]...` creates one Hero. Repeat `--skill-kit` to bind up to 10 Skill Kits in order; `default` alone is the Global Skill Kit and cannot be mixed with other kits. The three required options are checked before any backend call; the command never invents equipment ids. The executor type comes from the chosen AgentCLI in the settings, so an `--cli` id the settings do not list is exit `2` with the ids to use. A Hero is enabled unless `--disabled` is given. `--json` prints `{ created: { heroId, name } }`.
 - `hero batch-create --count <n> --cli <equipment-id> --model <equipment-id> [--name <name>]...` creates `n` Heroes, from `1` to `10`, one line per Hero. Repeat `--name` to pass names; without it the backend picks them. `--json` prints `{ created: [{ heroId, name }] }`.
-- `hero update --hero <ref> [--name <name>] [--description <text>] [--enable | --disable] [--sort-order <n>] [--cli <equipment-id>] [--model <equipment-id>] [--skill-kit <name-or-id>]... [--clear-skill-kit]` changes only the fields you pass (repeated `--skill-kit` replaces the whole ordered kit list; `--skill-kit` and `--clear-skill-kit` are exclusive). The CLI reads the Hero first and sends every other field back unchanged, so its skill states, traits, soul, Skill Kit binding (unless changed) and avatar stay as they are. With no change option it is exit `2` and nothing is read or sent. `--cli` also sets the executor type. `--json` prints `{ hero: {...} }`.
+- `hero update --hero <ref> [--name <name>] [--description <text>] [--enable | --disable] [--sort-order <n>] [--cli <equipment-id>] [--model <equipment-id>] [--skill-kit <name-or-id>]... [--clear-skill-kit]` changes only the fields you pass (repeated `--skill-kit` replaces the whole ordered kit list; `--skill-kit` and `--clear-skill-kit` are exclusive). The CLI reads the Hero first and sends every other field back unchanged, so its skill states, traits, soul, Skill Kit binding (unless changed) and avatar stay as they are. With no change option it is exit `2` and nothing is read or sent. `--cli` also sets the executor type. `--effort <level>` and `--clear-effort` set or drop the `effort` of an Antigravity Hero (executor `AntigravityCli`) and are refused with exit `2` on any other executor; they can be combined with `--cli` in the same call. `--json` prints `{ hero: {...} }`.
 - `hero clone --hero <ref>` asks the backend to clone the Hero. `--json` prints `{ cloned: { heroId, name } }`.
 - `hero delete --hero <ref> --yes` deletes the Hero. The Hero's persona files and scenario membership go with it, so `--yes` is required: without it the command exits `2`, prints the Hero's name and id, and deletes nothing. A built-in or read-only Hero is refused by the backend (exit `29`). `--json` prints `{ deleted: { heroId, name } }`.
 

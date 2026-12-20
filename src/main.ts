@@ -2,6 +2,7 @@ import { Command, CommanderError } from "commander"
 import { registerAgentCommands } from "./commands/agent"
 import { registerChatCommands } from "./commands/chat"
 import { registerCommitCommands } from "./commands/commit"
+import { registerSessionCommands } from "./commands/session"
 import { registerConfigCommands } from "./commands/config"
 import { registerGitCommands } from "./commands/git"
 import { registerHagiTaskCommands } from "./commands/hagitask"
@@ -57,6 +58,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerProposalCommands(program, dependencies)
   registerVaultCommands(program, dependencies)
   registerChatCommands(program, dependencies)
+  registerSessionCommands(program, dependencies)
   registerHagiTaskCommands(program, dependencies)
   registerPlanCommands(program, dependencies)
   registerSkillsCommands(program, dependencies)

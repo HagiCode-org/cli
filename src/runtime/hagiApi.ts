@@ -1,6 +1,6 @@
 import { Code, ConnectError, createClient } from "@connectrpc/connect"
 import type { Message } from "@bufbuild/protobuf"
-import { timestampDate, type Timestamp } from "@bufbuild/protobuf/wkt"
+import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
 import type { GenMessage } from "@bufbuild/protobuf/codegenv2"
 import {
   CloneMonoSpecsRepositoriesResponseSchema,
@@ -98,6 +98,8 @@ import {
   SetUserSkillBaseRoutingRulesResponseSchema,
   SetUserSkillEnabledRequestDtoSchema,
   SetUserSkillEnabledResponseSchema,
+  SetSkillKitLoadsForEveryHeroRequestDtoSchema,
+  SetSkillKitLoadsForEveryHeroResponseSchema,
   SkillGalleryService,
   SkillKitEvolutionSettingsDtoSchema,
 } from "../generated/grpc/hagicode/community/v1/skill_gallery_pb"
@@ -277,6 +279,7 @@ import {
   CancelPendingMessageResponseSchema,
   CancelScheduledMessageResponseSchema,
   CancelSessionResponseSchema,
+  GetSessionContinuationResponseSchema,
   GetSessionMessagesResponseSchema,
   GetSessionProcessingStatusResponseSchema,
   PostMessageRequestSchema,
@@ -288,6 +291,13 @@ import {
   SteerSessionResponseSchema,
   SubmitSessionAnnotationsResponseSchema,
 } from "../generated/grpc/hagicode/session/v1/session_messaging_pb"
+import {
+  ExportSessionTelemetryResponseSchema,
+  GetSessionTelemetryResponseSchema,
+  ListSessionTelemetryResponseSchema,
+  SessionTelemetryEndStatus,
+  SessionTelemetryService,
+} from "../generated/grpc/hagicode/session/v1/session_telemetry_pb"
 import {
   GetSessionProcessTreeResponseSchema,
   SessionProcessTreeService,
@@ -939,6 +949,10 @@ export type SkillKitDto = {
   description?: string | null
   /** The kit files a scan kit holds (`kit.json`, `icon.avif`, `README.md`). Empty for any other kind. */
   files?: SkillKitFileDto[]
+  /** True when the kit loads for every Hero, in addition to the kits a Hero is bound to. Absent on older servers. */
+  loadsForEveryHero?: boolean
+  /** Descriptive tags of the kit. Empty when none are declared or on older servers. */
+  tags?: string[]
 }
 
 export type SkillKitFileDto = {
@@ -1343,11 +1357,110 @@ export type PresetTaskRequirementCheckResponseDto = {
   }>
 }
 
+/** A repository or vault a continuation may edit or only reference. `missing` is true when it no longer exists. */
+export type SessionContinuationScopeDto = {
+  repositories?: Array<{ path: string; name: string; missing: boolean; projectId?: string | null }>
+  vaults?: Array<{ id: string; name: string; missing: boolean }>
+}
+
+/** The continuation text of a session, read through `GetSessionContinuation`. */
+export type SessionContinuationResponseDto = {
+  outcome: string
+  text: string
+  sourceSessionId: string
+  projectId: string
+  editScope?: SessionContinuationScopeDto
+  referenceScope?: SessionContinuationScopeDto
+}
+
+export type SessionContinuationInput = {
+  targetKind: string
+  locale?: string
+  nextSteps?: string[]
+}
+
+/** Aggregated statistics of one session, in the protobuf JSON names. Counts are numbers; times are RFC 3339 text. */
+export type SessionTelemetryRecordDto = {
+  sessionId: string
+  versions?: { schemaVersion: number; collectorVersion: string }
+  startedAt?: string | null
+  lastEventAt?: string | null
+  endStatus: string
+  startup?: { hero: string; agentCli: string; model: string; scenarioKey: string; phase: string }
+  loadedSkills: Array<{ name: string; source: string; kit: string }>
+  skillInvocations: Array<{ name: string; phase: string; count: number }>
+  tools: Array<{ tool: string; toolkit: string; callCount: number; successCount: number; failureCount: number }>
+  editedFiles: Array<{ extension: string; domain: string; count: number }>
+  models: Array<{
+    model: string
+    inputTokens?: number | null
+    outputTokens?: number | null
+    cacheReadTokens?: number | null
+    cacheWriteTokens?: number | null
+    estimatedCostUsd?: number | null
+  }>
+  volume?: { messageCount: number; streamingIncrementCount: number; totalBytes: number }
+  process?: { turnCount?: number | null; elapsedMs?: number | null; userCorrections?: number | null }
+  /** Extension entries; the `dynamic-kit` namespace carries the dynamic Skill Kit selection of the session. */
+  extensions: Array<{ extensionNamespace: string; key: string; counter?: number | null; label?: string | null }>
+  completeness: Array<{ metricGroup: string; state: string }>
+}
+
+/** A session telemetry summary, as `ListSessionTelemetry` returns it. */
+export type SessionTelemetrySummaryDto = {
+  sessionId: string
+  versions?: { schemaVersion: number; collectorVersion: string }
+  startedAt?: string | null
+  updatedAt?: string | null
+  startup?: { hero: string; agentCli: string; model: string; scenarioKey: string; phase: string }
+  endStatus: string
+  completeness: Array<{ metricGroup: string; state: string }>
+}
+
+export type SessionTelemetryReadDto = {
+  collectionStatus: string
+  record?: SessionTelemetryRecordDto | null
+}
+
+export type SessionTelemetryListDto = {
+  collectionStatus: string
+  items: SessionTelemetrySummaryDto[]
+  continuationToken: string
+}
+
+export type SessionTelemetryExportDto = {
+  collectionStatus: string
+  records: SessionTelemetryRecordDto[]
+}
+
+/** The filters shared by the list and export reads. `from` is inclusive and `to` exclusive, both as RFC 3339 text. */
+export type SessionTelemetryRangeInput = {
+  from: string
+  to: string
+  agentCli?: string
+  model?: string
+  hero?: string
+  endStatus?: SessionTelemetryEndStatus
+}
+
+export type SessionTelemetryListInput = SessionTelemetryRangeInput & {
+  pageSize?: number
+  continuationToken?: string
+}
+
 export interface HagiApi {
   listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
   getSession(sessionId: string): Promise<PCode_Models_SessionResponseDto>
   /** Reads one page of a session's messages through the `GetSessionMessages` RPC. */
   getSessionMessages(sessionId: string, options?: SessionMessagesInput): Promise<PCode_Application_Contracts_Dto_MessageListResponseDto>
+  /** Reads the continuation text of a session through `GetSessionContinuation`. Read-only; the backend may summarize the conversation. */
+  getSessionContinuation(sessionId: string, input: SessionContinuationInput): Promise<SessionContinuationResponseDto>
+  /** Reads the telemetry record of one session through `GetSessionTelemetry`. Read-only. */
+  getSessionTelemetry(sessionId: string): Promise<SessionTelemetryReadDto>
+  /** Lists telemetry summaries in a start-time range through `ListSessionTelemetry`. Read-only. */
+  listSessionTelemetry(input: SessionTelemetryListInput): Promise<SessionTelemetryListDto>
+  /** Reads every full telemetry record in a start-time range through `ExportSessionTelemetry`. Read-only. */
+  exportSessionTelemetry(input: SessionTelemetryRangeInput): Promise<SessionTelemetryExportDto>
   createProposalSession(requestBody: CreateProposalSessionBody): Promise<PCode_Models_SessionResponseDto>
   createChatSession(requestBody: CreateChatSessionBody): Promise<PCode_Models_SessionResponseDto>
   /** Creates a session from a HagiTask preset task id or prompt id. The backend validates the structured input. */
@@ -1522,6 +1635,8 @@ export interface HagiApi {
   deleteSkillKitFile(kitId: string, name: string): Promise<SkillKitDto>
   /** Replaces the manual base skill references of a custom Skill Kit. */
   setSkillKitBaseSkills(kitId: string, baseSkills: SkillKitBaseSkillInputDto[]): Promise<SkillKitDto>
+  /** Turns on or off loading a Skill Kit for every Hero, through `SetSkillKitLoadsForEveryHero`. */
+  setSkillKitLoadsForEveryHero(kitId: string, loadsForEveryHero: boolean): Promise<SkillKitDto>
   /** Reads the effective Self Evolution settings of a kit (or the Global Skill Kit when `kitId` is omitted). */
   getSkillKitEvolutionSettings(kitId?: string): Promise<SkillKitEvolutionSettingsStateDto>
   /** Saves Self Evolution settings for a kit (or the Global Skill Kit when `kitId` is omitted). */
@@ -1809,6 +1924,7 @@ const skills = () => createClient(SkillGalleryService, getGrpcTransport())
 const statistics = () => createClient(StatisticsService, getGrpcTransport())
 const sessions = () => createClient(SessionsService, getGrpcTransport())
 const sessionMessaging = () => createClient(SessionMessagingService, getGrpcTransport())
+const sessionTelemetry = () => createClient(SessionTelemetryService, getGrpcTransport())
 const sessionProcessTree = () => createClient(SessionProcessTreeService, getGrpcTransport())
 const sessionWorkspace = () => createClient(SessionWorkspaceService, getGrpcTransport())
 const sessionProposal = () => createClient(SessionProposalService, getGrpcTransport())
@@ -1824,6 +1940,21 @@ const backlog = () => createClient(BacklogService, getGrpcTransport())
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
 async function result<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T> {
   return resultOf<T>(schema, await response)
+}
+
+/**
+ * The time range and filters of the telemetry reads, in the request shape. Times are RFC 3339 text; an end status of
+ * UNSPECIFIED means no end status filter.
+ */
+function telemetryRangeRequest(input: SessionTelemetryRangeInput) {
+  return {
+    from: timestampFromDate(new Date(input.from)),
+    to: timestampFromDate(new Date(input.to)),
+    agentCli: input.agentCli,
+    model: input.model,
+    hero: input.hero,
+    endStatus: input.endStatus ?? SessionTelemetryEndStatus.UNSPECIFIED,
+  }
 }
 
 /** The fields of `HeroSystemSettingsDto` the equipment lookup reads, in the protobuf JSON names. */
@@ -1926,6 +2057,35 @@ export function createGrpcHagiApi(): HagiApi {
           order: options.order,
         }),
       ),
+    getSessionContinuation: async (sessionId, input) =>
+      result(
+        GetSessionContinuationResponseSchema,
+        sessionMessaging().getSessionContinuation({
+          sessionId,
+          targetKind: input.targetKind,
+          locale: input.locale,
+          nextSteps: input.nextSteps ?? [],
+        }),
+      ),
+    getSessionTelemetry: async (sessionId) => protoToDto<SessionTelemetryReadDto>(GetSessionTelemetryResponseSchema, await sessionTelemetry().getSessionTelemetry({ sessionId })),
+    listSessionTelemetry: async (input) =>
+      protoToDto<SessionTelemetryListDto>(
+        ListSessionTelemetryResponseSchema,
+        await sessionTelemetry().listSessionTelemetry({
+          ...telemetryRangeRequest(input),
+          pageSize: input.pageSize ?? 0,
+          continuationToken: input.continuationToken ?? "",
+        }),
+      ),
+    exportSessionTelemetry: async (input) => {
+      const collected: SessionTelemetryExportDto = { collectionStatus: "", records: [] }
+      for await (const response of sessionTelemetry().exportSessionTelemetry({ ...telemetryRangeRequest(input), pageSize: 0, continuationToken: "" })) {
+        const page = protoToDto<SessionTelemetryExportDto>(ExportSessionTelemetryResponseSchema, response)
+        collected.collectionStatus = page.collectionStatus
+        collected.records.push(...(page.records ?? []))
+      }
+      return collected
+    },
     createProposalSession: async (requestBody) => result(OpenSessionResponseSchema, sessions().openSession({ body: dtoToProto(CreateSessionRequestSchema, requestBody) })),
     createChatSession: async (requestBody) => result(OpenChatSessionResponseSchema, sessions().openChatSession({ body: dtoToProto(CreateChatSessionRequestSchema, requestBody) })),
     createHagiTaskSession: async (requestBody) => result(StartHagiTaskSessionResponseSchema, sessions().startHagiTaskSession({ body: dtoToProto(CreateHagiTaskSessionRequestSchema, requestBody) })),
@@ -2154,6 +2314,16 @@ export function createGrpcHagiApi(): HagiApi {
       }),
     deleteSkillKitFile: async (kitId, name) =>
       skillKitCall(() => result(DeleteSkillKitFileResponseSchema, skills().deleteSkillKitFile({ kitId, name }))),
+    setSkillKitLoadsForEveryHero: async (kitId, loadsForEveryHero) =>
+      skillKitCall(() =>
+        result(
+          SetSkillKitLoadsForEveryHeroResponseSchema,
+          skills().setSkillKitLoadsForEveryHero({
+            kitId,
+            body: dtoToProto(SetSkillKitLoadsForEveryHeroRequestDtoSchema, { loadsForEveryHero }),
+          }),
+        ),
+      ),
     setSkillKitBaseSkills: async (kitId, baseSkills) =>
       skillKitCall(() =>
         result(

@@ -109,6 +109,7 @@ export function formatSkillKitsHuman(kits: SkillKitDto[]): string {
     { header: "Name", value: (kit) => kit.name },
     { header: "Base skills", value: (kit) => (kit.id === "default" ? "global" : String((kit.baseSkills ?? []).length)) },
     { header: "Skipped", value: (kit) => String((kit.skippedRuleMembers ?? []).length) },
+    { header: "Every Hero", value: (kit) => (kit.loadsForEveryHero === true ? "yes" : "no") },
   ]
 
   return `Skill Kits (${kits.length})\n${renderTable(columns, kits)}\n`
@@ -136,6 +137,7 @@ export function formatSkillKitDetailHuman(kit: SkillKitDto): string {
     ["id", kit.id],
     ["name", kit.name],
     ["baseSkills", kit.id === "default" ? "global" : String(baseSkills.length)],
+    ["loadsForEveryHero", kit.loadsForEveryHero === true ? "yes" : "no"],
   ])
 
   const sections = [header.trimEnd()]

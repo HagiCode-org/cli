@@ -754,6 +754,17 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     listSessions: vi.fn().mockResolvedValue({ sessions: [createSession("session-1")] }),
     getSession: vi.fn().mockResolvedValue(createSession("session-1")),
     getSessionMessages: vi.fn().mockResolvedValue(createMessageList()),
+    getSessionContinuation: vi.fn().mockResolvedValue({
+      outcome: "ready",
+      text: "Continue the telemetry work.",
+      sourceSessionId: "session-1",
+      projectId: "project-1",
+      editScope: { repositories: [], vaults: [] },
+      referenceScope: { repositories: [], vaults: [] },
+    }),
+    getSessionTelemetry: vi.fn().mockResolvedValue({ collectionStatus: "SESSION_TELEMETRY_COLLECTION_STATUS_ENABLED", record: null }),
+    listSessionTelemetry: vi.fn().mockResolvedValue({ collectionStatus: "SESSION_TELEMETRY_COLLECTION_STATUS_ENABLED", items: [], continuationToken: "" }),
+    exportSessionTelemetry: vi.fn().mockResolvedValue({ collectionStatus: "SESSION_TELEMETRY_COLLECTION_STATUS_ENABLED", records: [] }),
     createProposalSession: vi.fn().mockResolvedValue(createSession("session-2")),
     createChatSession: vi.fn().mockResolvedValue(createSession("chat-1", PCode_Models_SessionType.CHAT)),
     createHagiTaskSession: vi.fn().mockResolvedValue(createSession("hagitask-1", PCode_Models_SessionType.CHAT)),
@@ -930,6 +941,9 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     ),
     getSkillKitFile: vi.fn().mockImplementation(async (_kitId: string, name: string) => ({ name, content: new TextEncoder().encode("# Team Skills\n") })),
     deleteSkillKitFile: vi.fn().mockImplementation(async (kitId: string) => createSkillKit({ id: kitId, name: "Team Skills", kind: "scan", files: [] })),
+    setSkillKitLoadsForEveryHero: vi.fn().mockImplementation(async (kitId: string, loadsForEveryHero: boolean) =>
+      createSkillKit({ id: kitId, name: "Team Skills", kind: "custom", loadsForEveryHero }),
+    ),
     setSkillKitBaseSkills: vi.fn().mockImplementation(async (kitId: string, baseSkills) =>
       createSkillKit({
         id: kitId,

@@ -100,6 +100,7 @@ The current top-level command families are:
 - `proposal`
 - `vault`
 - `chat`
+- `session`
 - `hagitask`
 - `plan`
 - `skills`
@@ -125,6 +126,8 @@ Scheduled plans (`hagi plan`) save a proposal or HagiTask input with a schedule:
 HagiTask sessions (`hagi hagitask`) run a preset task with a structured input. Read the schema first (`hagitask schema --task-id <id>`), write the input from it, then `create`. The backend rejects any input key the schema does not list; repositories, vaults and projects are scope flags, not input keys. `send` posts a follow-up message, and `--steer` inserts it into a running turn. See [`references/cli-usage.md`](references/cli-usage.md#hagitask-commands) and [`references/cli-usage.md`](references/cli-usage.md#steer-for-send-commands).
 
 `chat get`, `proposal get`, and `hagitask get` read one session by ID; only proposal and HagiTask `get` support `--wait`, and there is no `chat answer`. All three families share `messages`, which pages with `--page`, `--page-size`, `--order` or `--last <n>`. See [`references/cli-usage.md`](references/cli-usage.md#chat-reads-and-message-paging).
+
+`session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries a session's outcome into a new target, with its edit and reference scopes; `session telemetry get|list|export` reads the aggregated statistics of any session (dynamic Skill Kit selection included), without message bodies or file contents. Both are read-only. See [`references/session-data.md`](references/session-data.md#session-continuation-and-telemetry).
 
 To recover context in a fresh provider thread, use the explicit HagiCode session ID, read `chat get` and `chat messages` (`proposal` for proposals), and never guess context, credentials or a backend address. Do not create another session, self-send, answer, or trigger a lifecycle action to resume. See [`references/session-data.md`](references/session-data.md#recovering-context-in-a-fresh-provider-thread).
 

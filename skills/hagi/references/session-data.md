@@ -145,6 +145,17 @@ files, and its `state` and `note` may come from a valid stored state in `runtime
 when the files also derive `running`). Its `updatedAt` is not the stored execution heartbeat in `runtime/status.json`. `init` installs resources and `new` creates a Saga, so run either only
 when the user explicitly asks for that change. Contract and lifecycle operations run through `hagi saga` with the execution token rules in `references/saga.md`.
 
+### Session continuation and telemetry
+
+```bash
+hagi session continuation --session-id <session-id> --target-kind proposal --locale zh-CN --json
+hagi session telemetry get --session-id <session-id> --json
+hagi session telemetry list --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:00Z --end-status failed --json
+hagi session telemetry export --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:00Z --output <file>
+```
+
+`session continuation` gives the text for a new proposal, session or HagiTask, with `editScope` (repositories and vaults the target may change) and `referenceScope` (only referenced). The backend may summarize the conversation first, so it can be slow. `session telemetry` reads counts and labels only: loaded skills (a `dynamic` source row carries the kit), tool calls, edited files, tokens per model and the `dynamic-kit` selection entries. Times are RFC 3339 and `--to` is exclusive. When collection is off, the output says so and carries no statistics; do not read that as zero.
+
 ### Skills
 
 ```bash

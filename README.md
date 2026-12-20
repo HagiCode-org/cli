@@ -163,11 +163,12 @@ hagi
 |-- vault     list | create | update | delete
 |   `-- files list | preview
 |-- chat      list | get | messages | create | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
+|-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
-|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
+|   |-- kit   list | get | create | rename | delete | loads-for-every-hero | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |-- commit    plan | apply | auto
@@ -257,7 +258,7 @@ hagi project delete --id "$DEMO_PROJECT_ID"
 | `monospecs activity` | Read-only Git activity of cloned repositories: last commit, commits in 30 days, uncommitted files, unpushed commits. It never fetches. |
 | `project-file show` | The `name`, `icon` and `skillKits` the server would use. |
 | `project-file validate` | Exits `30` when a value is unusable; the server drops such a value without a message. A missing file is valid. |
-| `project-file set` | `--name` / `--clear-name`, `--icon <path>` / `--clear-icon`, `--skill-kit <id>` (replace the list), `--add-skill-kit`, `--remove-skill-kit`, `--clear-skill-kits`. Creates the file when it is missing. |
+| `project-file set` | `--name` / `--clear-name`, `--icon <path>` / `--clear-icon`, `--skill-kit <id>` (replace the list), `--add-skill-kit`, `--remove-skill-kit`, `--clear-skill-kits`, `--kit-setting <kit:key=value>` (one setting of a declared Kit, such as `hagicode-extend:workflow=local-hub-source`; an empty value removes it). Creates the file when it is missing. |
 | `prompts index` | Rebuild each `prompts:` entry of `.hagicode/prompts/index.yaml` from its file: `size`, `sha256`, `version` (kept as written in the prompt's frontmatter) and `modifiedAt` (last commit time, or mtime while the file has uncommitted edits). Only changed values are rewritten; comments and every other line stay as they are, and `updatedAt` moves only when something changed. A listed file that is missing fails with nothing written. `--check` writes nothing and exits `30` when an entry no longer matches its file; `modifiedAt` is not compared. Run from anywhere inside a project that has the index; `--root <directory>` selects it. |
 
 Rules the commands enforce, taken from the backend's own readers:
@@ -525,6 +526,24 @@ printf '{"role":"worker","master":"%s"}' "$MASTER_ID" | hagi chat create --title
 - Metadata is write-once: it is set when the session is created and cannot be changed later. Every reader of the session can see it, so do not put secrets in it.
 - The entries come back as `userMetadata` in the `--json` output of `chat create`, `chat list`, `proposal create` and `proposal get`. The human output adds one `userMetadata` line, keys sorted, when there are entries. A session without metadata has no `userMetadata` field.
 
+
+## Session Commands
+
+`hagi session` reads any session, whether a chat, a proposal or a HagiTask run; the session id is the same in every family. Both commands are read-only: they write nothing and create no file, except `session telemetry export --output`, which writes the JSON you name.
+
+- `session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries the session's outcome into a new target, with the repositories and vaults it may edit (`Edit scope`) and those it may only reference (`Reference scope`). `--locale` sets the language, and `--next-step <text>` (repeatable) adds steps to the text. The backend may summarize the conversation first, so this can take a while.
+- `session telemetry get --session-id <id>` prints the aggregated statistics of one session: startup (Hero, AgentCLI, model), end status, loaded skills, skill invocations, tool calls, edited files, tokens per model and turns. A record holds counts and labels only, never message bodies, command contents, file contents or paths. The `Dynamic Skill Kits` block lists the dynamic Skill Kits the session loaded and the selector's entries for them (`dynamic-kit` namespace). When collection is switched off on the backend, the command says so and prints no zero statistics.
+- `session telemetry list --from <time> --to <time>` pages through summaries whose session started in the range (`--from` inclusive, `--to` exclusive, RFC 3339). Filter with `--agent-cli`, `--model`, `--hero` and `--end-status <running|interrupted|failed|completed>`; `--page-size` and `--continuation-token` page through the results.
+- `session telemetry export --from <time> --to <time> [--output <file>]` reads every full record of the range as one JSON document, on stdout or in the file.
+
+```bash
+hagi session continuation --session-id "$SESSION_ID" --target-kind proposal --locale zh-CN --next-step "Write the tests" --json
+hagi session telemetry get --session-id "$SESSION_ID" --json
+hagi session telemetry list --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:00Z --end-status failed --page-size 50
+hagi session telemetry export --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:00Z --output ./telemetry.json
+```
+
+Exit codes: `2` for a missing or invalid flag (a bad time, `--from` not before `--to`, an unknown target or end status) before any backend call.
 
 ## HagiTask Commands
 
@@ -871,6 +890,7 @@ hagi skills kit evolution get --kit "Platform Team"
 hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit evolution reset --kit "Platform Team"
 hagi skills kit delete --kit "Platform Team" --yes
+hagi skills kit loads-for-every-hero --kit "Platform Team" --enable
 hagi skills kit files list --kit scan-base-1
 hagi skills kit files set --kit scan-base-1 --name kit.json --description "Team skills for the backend"
 hagi skills kit files set --kit scan-base-1 --name icon.avif --file ./icon.avif
@@ -880,6 +900,8 @@ hagi skills check --path ./my-skill
 ```
 
 `skills kit delete` requires `--yes`, and when Heroes are bound to the kit the backend requires `--confirmed-bound-heroes <n>` matching the bound Hero count.
+
+`skills kit loads-for-every-hero --kit <name-or-id> --enable|--disable` turns on or off loading a Kit for every Hero, in addition to the Kits each Hero is bound to. `kit list` and `kit get` show the state as `Every Hero` (`loadsForEveryHero` in `--json`). The core kit always loads for every Hero, so its state does not change. Exactly one of `--enable` or `--disable` is required (exit `2` otherwise).
 
 `skills kit files` reads and writes the three kit files of a scan Kit: `kit.json` (limit 16 KiB), `icon.avif` (30 KiB, a valid AVIF) and `README.md` (64 KiB). `set` takes `--file <path>`, or `--description <text>` for `kit.json` (at most 500 characters), and checks name, size and format before any backend call. `get` prints a text file; `icon.avif` needs `--out`. `remove` needs `--yes`. A Kit that is not a scan Kit is refused with exit `2`. `skills check [--path <folder>]` checks one skill folder on disk without a backend (front matter `name` and `description`, `name` equal to the folder name, `icon.*` size and format) and exits `30` on an error.
 
@@ -900,10 +922,13 @@ Low quota is a successful reading: `ready` and `low` both exit `0`. Exit `34` me
 
 `hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`, and bind Skill Kits with `--skill-kit <name-or-id>` (repeat it to bind up to 10 kits in order; on `update` the list replaces the current binding; `default` alone means the Global Skill Kit; `--clear-skill-kit` on `update` unbinds). `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
 
+An Antigravity Hero (executor `AntigravityCli`) has an `effort` setting, kept apart from its model: `hero update --effort <level>` sets it and `--clear-effort` drops it, so the provider default applies. The value is passed on as written and the backend decides which levels the provider accepts. `hero get` shows the `Effort` line for such a Hero only. `--effort` on any other executor is refused with exit `2` before any change. `--effort` may be combined with `--cli` in the same call, so a Hero switched to Antigravity can take its effort at once.
+
 ```bash
 hagi hero list --all --json
 hagi hero equipment list --json
 hagi hero skills list --hero "Reviewer" --json
+hagi hero update --hero "Scout" --effort high
 hagi hero delete --hero "Reviewer" --yes
 ```
 

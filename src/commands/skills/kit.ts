@@ -541,6 +541,30 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
 
   addJsonOption(
     kitCommand
+      .command("loads-for-every-hero")
+      .description("Turn on or off loading a Skill Kit for every Hero, in addition to the Kits each Hero is bound to. The core kit always loads for every Hero.")
+      .requiredOption("--kit <name-or-id>", "Skill Kit name or id.")
+      .addOption(new Option("--enable", "Load the kit for every Hero."))
+      .addOption(new Option("--disable", "Stop loading the kit for every Hero; Heroes bound to it still load it.")),
+  ).action(async function kitLoadsForEveryHeroAction(this: Command, options: { kit: string; enable?: boolean; disable?: boolean }) {
+    requireSkillKitReference(options.kit)
+    if (options.enable === options.disable) {
+      throw new CliUsageError("Pass --enable or --disable, exactly one.")
+    }
+
+    const context = createCommandContext(this, dependencies)
+    const target = await resolveSkillKit(context.api, options.kit)
+    const kit = await context.api.setSkillKitLoadsForEveryHero(target.id, options.enable === true)
+
+    context.io.stdout(
+      context.outputJson
+        ? formatJson({ kit })
+        : `Skill Kit ${kit.name} (${kit.id}) loads for every Hero: ${kit.loadsForEveryHero === true ? "yes" : "no"}.\n`,
+    )
+  })
+
+  addJsonOption(
+    kitCommand
       .command("create")
       .description("Create a custom Skill Kit.")
       .requiredOption("--name <name>", "Name of the new Skill Kit."),
