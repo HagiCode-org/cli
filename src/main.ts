@@ -8,6 +8,7 @@ import { registerGitCommands } from "./commands/git"
 import { registerHagiTaskCommands } from "./commands/hagitask"
 import { registerMagpieCommands } from "./commands/magpie"
 import { registerMonoSpecsCommands } from "./commands/monospecs"
+import { registerCadenceCommands } from "./commands/cadence"
 import { registerPlanCommands } from "./commands/plan"
 import { registerPromptsCommands } from "./commands/prompts"
 import { registerProjectCommands } from "./commands/project"
@@ -61,6 +62,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerSessionCommands(program, dependencies)
   registerHagiTaskCommands(program, dependencies)
   registerPlanCommands(program, dependencies)
+  registerCadenceCommands(program, dependencies)
   registerSkillsCommands(program, dependencies)
   registerAgentCommands(program, dependencies)
   registerSagaCommands(program, dependencies)

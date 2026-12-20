@@ -1,4 +1,18 @@
 import { Code, ConnectError, createClient } from "@connectrpc/connect"
+import type {
+  CadenceBindingView,
+  CadenceDeciderFireInput,
+  CadenceDeciderFireResult,
+  CadenceFiringPage,
+  CadenceTaskDefinition,
+  CadenceTaskDefinitionList,
+  CadenceTaskDefinitionRunResult,
+  CadenceTaskDefinitionSaveResult,
+  CadenceTrigger,
+  CadenceTriggerFireResult,
+  CadenceTriggerList,
+  ListCadenceFiringsInput,
+} from "./cadenceTypes"
 import type { Message } from "@bufbuild/protobuf"
 import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
 import type { GenMessage } from "@bufbuild/protobuf/codegenv2"
@@ -471,6 +485,33 @@ import {
   VersionInfoService,
   VersionService,
 } from "../generated/grpc/hagicode/platform/v1/version_pb"
+import {
+  FireResponseSchema,
+  DeciderService,
+} from "../generated/grpc/hagicode/cadence/v1/decider_pb"
+import { FiringService, ListFiringsResponseSchema } from "../generated/grpc/hagicode/cadence/v1/firing_pb"
+import {
+  CreateHagiTaskDefinitionResponseSchema,
+  GetHagiTaskDefinitionResponseSchema,
+  HagiTaskDefinitionSchema,
+  HagiTaskDefinitionService,
+  ListHagiTaskDefinitionsResponseSchema,
+  RunHagiTaskDefinitionOnceResponseSchema,
+  UpdateHagiTaskDefinitionResponseSchema,
+} from "../generated/grpc/hagicode/cadence/v1/hagitask_definition_pb"
+import {
+  BindHagiTaskResponseSchema,
+  CreateTriggerResponseSchema,
+  FireTriggerResponseSchema,
+  GetTriggerResponseSchema,
+  ListBindingsResponseSchema,
+  ListTriggersResponseSchema,
+  SetTriggerEnabledResponseSchema,
+  TriggerSchema,
+  TriggerService,
+  UnbindHagiTaskResponseSchema,
+  UpdateTriggerResponseSchema,
+} from "../generated/grpc/hagicode/cadence/v1/trigger_pb"
 import { BacklogService } from "../generated/grpc/hagicode/project/v1/backlog_pb"
 import {
   mapBacklogBrief,
@@ -1570,6 +1611,32 @@ export interface HagiApi {
   ): Promise<PCode_Application_Contracts_Dto_MonoSpecsCloneRepositoriesResponseDto>
   /** Deletes the local checkout of one configured repository on the backend host. Dirty checkouts are refused unless forced. */
   removeMonoSpecsRepositoryCheckout(id: string, path: string, force: boolean): Promise<PCode_Application_Contracts_Dto_MonoSpecsRemoveCheckoutResponseDto>
+  /** Lists the Cadence triggers of a project, and the trigger files that could not be used. */
+  listCadenceTriggers(projectId: string): Promise<CadenceTriggerList>
+  getCadenceTrigger(projectId: string, id: string): Promise<CadenceTrigger>
+  /** Creates a trigger from a document. The server sets the schema version and the project id. */
+  createCadenceTrigger(projectId: string, body: unknown): Promise<CadenceTrigger>
+  /** Replaces a whole trigger, bindings included. */
+  updateCadenceTrigger(projectId: string, id: string, body: unknown): Promise<CadenceTrigger>
+  deleteCadenceTrigger(projectId: string, id: string): Promise<void>
+  setCadenceTriggerEnabled(projectId: string, id: string, enabled: boolean): Promise<CadenceTrigger>
+  /** Adds one binding under the project gate; other bindings are not overwritten. */
+  bindCadenceTask(projectId: string, id: string, hagiTaskId: string, enabled?: boolean): Promise<CadenceTrigger>
+  unbindCadenceTask(projectId: string, id: string, hagiTaskId: string): Promise<CadenceTrigger>
+  listCadenceBindings(projectId: string, id: string): Promise<CadenceBindingView[]>
+  /** Fires the trigger now, outside its schedule. */
+  fireCadenceTrigger(projectId: string, id: string): Promise<CadenceTriggerFireResult>
+  /** Reads the firing log, newest first. */
+  listCadenceFirings(input: ListCadenceFiringsInput): Promise<CadenceFiringPage>
+  listCadenceTasks(projectId: string): Promise<CadenceTaskDefinitionList>
+  getCadenceTask(projectId: string, id: string): Promise<CadenceTaskDefinition>
+  createCadenceTask(projectId: string, body: unknown): Promise<CadenceTaskDefinitionSaveResult>
+  updateCadenceTask(projectId: string, id: string, body: unknown): Promise<CadenceTaskDefinitionSaveResult>
+  deleteCadenceTask(projectId: string, id: string): Promise<void>
+  /** Creates one HagiTask session from the definition by hand. The definition is not changed. */
+  runCadenceTask(projectId: string, id: string): Promise<CadenceTaskDefinitionRunResult>
+  /** The call a decider session makes to fire a bound HagiTask definition of its own trigger. A refusal is a normal result. */
+  cadenceDeciderFire(input: CadenceDeciderFireInput): Promise<CadenceDeciderFireResult>
   listPlans(): Promise<PCode_Web_Controllers_ScheduledPlanResponse[]>
   getPlan(id: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
   createPlan(requestBody: PCode_Web_Controllers_ScheduledPlanSaveRequest): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
@@ -1912,6 +1979,10 @@ const serverTime = () => createClient(TimeService, getGrpcTransport())
 const sessionScope = () => createClient(SessionScopeService, getGrpcTransport())
 const vaults = () => createClient(VaultService, getGrpcTransport())
 const scheduledPlans = () => createClient(ScheduledPlansService, getGrpcTransport())
+const cadenceTriggers = () => createClient(TriggerService, getGrpcTransport())
+const cadenceFirings = () => createClient(FiringService, getGrpcTransport())
+const cadenceTasks = () => createClient(HagiTaskDefinitionService, getGrpcTransport())
+const cadenceDecider = () => createClient(DeciderService, getGrpcTransport())
 const presetTasks = () => createClient(PresetTasksService, getGrpcTransport())
 const heroes = () => createClient(HeroService, getGrpcTransport())
 const heroSettings = () => createClient(HeroSettingsService, getGrpcTransport())
@@ -2205,6 +2276,50 @@ export function createGrpcHagiApi(): HagiApi {
         }),
       ),
     removeMonoSpecsRepositoryCheckout: async (id, path, force) => result(RemoveMonoSpecsRepositoryCheckoutResponseSchema, projects().removeMonoSpecsRepositoryCheckout({ projectId: id, path, force })),
+    listCadenceTriggers: async (projectId) => result(ListTriggersResponseSchema, cadenceTriggers().listTriggers({ projectId })),
+    getCadenceTrigger: async (projectId, id) => result(GetTriggerResponseSchema, cadenceTriggers().getTrigger({ projectId, id })),
+    createCadenceTrigger: async (projectId, body) =>
+      result(CreateTriggerResponseSchema, cadenceTriggers().createTrigger({ projectId, body: dtoToProto(TriggerSchema, body) })),
+    updateCadenceTrigger: async (projectId, id, body) =>
+      result(UpdateTriggerResponseSchema, cadenceTriggers().updateTrigger({ projectId, id, body: dtoToProto(TriggerSchema, body) })),
+    deleteCadenceTrigger: async (projectId, id) => {
+      await cadenceTriggers().deleteTrigger({ projectId, id })
+    },
+    setCadenceTriggerEnabled: async (projectId, id, enabled) =>
+      result(SetTriggerEnabledResponseSchema, cadenceTriggers().setTriggerEnabled({ projectId, id, enabled })),
+    bindCadenceTask: async (projectId, id, hagiTaskId, enabled) =>
+      result(BindHagiTaskResponseSchema, cadenceTriggers().bindHagiTask({ projectId, id, hagiTaskId, enabled })),
+    unbindCadenceTask: async (projectId, id, hagiTaskId) =>
+      result(UnbindHagiTaskResponseSchema, cadenceTriggers().unbindHagiTask({ projectId, id, hagiTaskId })),
+    listCadenceBindings: async (projectId, id) => result(ListBindingsResponseSchema, cadenceTriggers().listBindings({ projectId, id })),
+    fireCadenceTrigger: async (projectId, id) => result(FireTriggerResponseSchema, cadenceTriggers().fireTrigger({ projectId, id })),
+    listCadenceFirings: async (input) =>
+      result(
+        ListFiringsResponseSchema,
+        cadenceFirings().listFirings({
+          projectId: input.projectId,
+          triggerId: input.triggerId,
+          hagiTaskId: input.hagiTaskId,
+          outcome: input.outcome,
+          from: input.from ? timestampFromDate(new Date(input.from)) : undefined,
+          to: input.to ? timestampFromDate(new Date(input.to)) : undefined,
+          pageSize: input.pageSize,
+          continuationToken: input.continuationToken,
+        }),
+      ),
+    listCadenceTasks: async (projectId) => result(ListHagiTaskDefinitionsResponseSchema, cadenceTasks().listHagiTaskDefinitions({ projectId })),
+    getCadenceTask: async (projectId, id) => result(GetHagiTaskDefinitionResponseSchema, cadenceTasks().getHagiTaskDefinition({ projectId, id })),
+    createCadenceTask: async (projectId, body) =>
+      result(CreateHagiTaskDefinitionResponseSchema, cadenceTasks().createHagiTaskDefinition({ projectId, body: dtoToProto(HagiTaskDefinitionSchema, body) })),
+    updateCadenceTask: async (projectId, id, body) =>
+      result(UpdateHagiTaskDefinitionResponseSchema, cadenceTasks().updateHagiTaskDefinition({ projectId, id, body: dtoToProto(HagiTaskDefinitionSchema, body) })),
+    deleteCadenceTask: async (projectId, id) => {
+      await cadenceTasks().deleteHagiTaskDefinition({ projectId, id })
+    },
+    runCadenceTask: async (projectId, id) =>
+      result(RunHagiTaskDefinitionOnceResponseSchema, cadenceTasks().runHagiTaskDefinitionOnce({ projectId, id })),
+    cadenceDeciderFire: async (input) =>
+      result(FireResponseSchema, cadenceDecider().fire({ triggerId: input.triggerId, hagiTaskId: input.hagiTaskId, sessionId: input.sessionId })),
     listPlans: async () => result(ListScheduledPlansResponseSchema, scheduledPlans().listScheduledPlans({})),
     getPlan: async (id) => result(GetScheduledPlanResponseSchema, scheduledPlans().getScheduledPlan({ id })),
     createPlan: async (requestBody) => result(CreateScheduledPlanResponseSchema, scheduledPlans().createScheduledPlan({ body: dtoToProto(ScheduledPlanSaveRequestSchema, requestBody) })),

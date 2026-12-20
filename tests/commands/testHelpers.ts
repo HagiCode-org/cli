@@ -1,3 +1,4 @@
+import type { CadenceTaskDefinition, CadenceTrigger } from "../../src/runtime/cadenceTypes"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import { vi } from "vite-plus/test"
@@ -869,6 +870,24 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     createProject: vi.fn().mockResolvedValue(createProject("project-2")),
     updateProject: vi.fn().mockResolvedValue({ ...createProject("project-1"), description: "updated" }),
     deleteProject: vi.fn().mockResolvedValue(undefined),
+    listCadenceTriggers: vi.fn().mockResolvedValue({ triggers: [createCadenceTrigger("night")], problems: [] }),
+    getCadenceTrigger: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    createCadenceTrigger: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    updateCadenceTrigger: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    deleteCadenceTrigger: vi.fn().mockResolvedValue(undefined),
+    setCadenceTriggerEnabled: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    bindCadenceTask: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    unbindCadenceTask: vi.fn().mockResolvedValue(createCadenceTrigger("night")),
+    listCadenceBindings: vi.fn().mockResolvedValue([{ hagiTaskId: "report", enabled: true, missing: false }]),
+    fireCadenceTrigger: vi.fn().mockResolvedValue({ firingId: "fir-1", records: [] }),
+    listCadenceFirings: vi.fn().mockResolvedValue({ records: [], problems: [] }),
+    listCadenceTasks: vi.fn().mockResolvedValue({ definitions: [createCadenceTask("report")], problems: [] }),
+    getCadenceTask: vi.fn().mockResolvedValue(createCadenceTask("report")),
+    createCadenceTask: vi.fn().mockResolvedValue({ definition: createCadenceTask("report"), warnings: [] }),
+    updateCadenceTask: vi.fn().mockResolvedValue({ definition: createCadenceTask("report"), warnings: [] }),
+    deleteCadenceTask: vi.fn().mockResolvedValue(undefined),
+    runCadenceTask: vi.fn().mockResolvedValue({ sessionId: "session-9", dispatched: true }),
+    cadenceDeciderFire: vi.fn().mockResolvedValue({ accepted: true, sessionId: "session-9", dispatched: true }),
     listPlans: vi.fn().mockResolvedValue([createPlan("plan-1")]),
     getPlan: vi.fn().mockResolvedValue(createPlan("plan-1")),
     createPlan: vi.fn().mockResolvedValue(createPlan("plan-2")),
@@ -1264,5 +1283,31 @@ export function createLockStatus(overrides: Partial<LockStatusDto> = {}): LockSt
     checkInWindow: { earliestAt: "2026-11-07T10:02:00.000Z", latestAt: "2026-11-07T10:10:00.000Z" },
     turnWindow: null,
     ...overrides,
+  }
+}
+
+export function createCadenceTrigger(id: string): CadenceTrigger {
+  return {
+    id,
+    schemaVersion: "1.0",
+    name: `Trigger ${id}`,
+    projectId: "project-1",
+    enabled: true,
+    wake: { type: "daily", time: "02:00", timeZone: "Asia/Shanghai" },
+    gates: [],
+    decider: { mode: "none" },
+    bindings: [{ hagiTaskId: "report", enabled: true }],
+  }
+}
+
+export function createCadenceTask(id: string): CadenceTaskDefinition {
+  return {
+    id,
+    schemaVersion: "1.0",
+    name: `Task ${id}`,
+    projectId: "project-1",
+    presetTaskId: "preset-1",
+    presetTaskInput: {},
+    agent: { heroId: "hero-1" },
   }
 }
