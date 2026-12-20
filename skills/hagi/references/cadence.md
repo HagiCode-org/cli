@@ -17,7 +17,7 @@ Every command except `cadence fire` needs `--project-id <id>`. All of them take 
 hagi cadence
 |-- trigger  list | get | create | update | delete | enable | disable | bind | unbind | bindings | run
 |-- task     list | get | create | update | delete | run
-|-- firing   list
+|-- firing   list | confirm | cancel
 `-- fire     --trigger-id <id> --task-id <id> [--session <id>]
 ```
 
@@ -28,7 +28,7 @@ hagi cadence task list --project-id "$PROJECT_ID" --json
 hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep --outcome skipped --page-size 20
 ```
 
-`list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`pending`, `created`, `failed`, `skipped`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500).
+`list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`pending`, `created`, `failed`, `skipped`, `waiting`), `--state` (`waiting_for_confirmation`, `confirmed`, `canceled`, `timed_out`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500). The confirmation columns (state, expiry, reason code) appear only when a printed record carries them.
 
 ## Writing a definition or a trigger
 
@@ -59,7 +59,7 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 
 - Keys are camelCase. A task-content key (`presetTaskId`, `promptId`, `scriptKey`, `scope`, `agent`, `preflight`) belongs to a definition, not a trigger, and a schedule key belongs to a trigger, not a definition. The backend refuses the other side's keys. For an Evolution scenario task without a preset, set `promptId` (e.g. `evolution.en-US`) and optional `scriptKey` (`hagitask.evolution`) instead of `presetTaskId`.
 - A name must not hold a clock time, a time zone or a frequency word (`daily`, `nightly`, `每天`): the wake already says when.
-- Wake types: `once`, `daily`, `weekly`, `interval` (5 to 10080 minutes, optional `anchorAt`, `windowStart`, and `windowEnd`: ISO 8601 instants with offsets fixing the grid and inclusive window bounds, with `windowStart < windowEnd` and `windowStart <= anchorAt < windowEnd`), and the event wakes `usageSnapshotUpdated` and `firingCompleted` (with `source.triggerId`). Gate types: `quota`, `timeWindow`, `sinceLastFiring`, `relation`.
+- Wake types: `once`, `daily`, `weekly`, `interval` (5 to 10080 minutes, optional `anchorAt`, `windowStart`, and `windowEnd`: ISO 8601 instants with offsets fixing the grid and inclusive window bounds, with `windowStart < windowEnd` and `windowStart <= anchorAt < windowEnd`), and the event wakes `usageSnapshotUpdated` and `firingCompleted` (with `source.triggerId`). Gate types: `quota`, `timeWindow`, `sinceLastFiring`, `relation`, `manualConfirmation`.
 - `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
 - To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 
@@ -81,10 +81,23 @@ A refusal is a normal backend answer, not a transport error. The command prints 
 
 | Field | Meaning |
 | --- | --- |
-| `outcome` | `pending`, `created`, `failed`, `skipped`, `decided`, `none-chosen` or `rejected`. |
+| `outcome` | `pending`, `created`, `failed`, `skipped`, `decided`, `none-chosen`, `rejected`, `waiting` or `confirmed`. |
 | `reason`, `gate`, `gateReason` | Why a record was skipped, failed or rejected; a gate skip names the gate and its reason code. `occurrences` is how many wakes a gate skip stands for. |
 | `triggerKind` | `scheduled` or `manual`. |
 | `role` | `decider` for the decider's own record, `fire` for an accepted call, `rejected` for a refused one. Absent on plain firings. |
 | `sessionId`, `deciderSessionId` | The session that was created, and the decider that made the firing. |
+| `confirmationState`, `reasonCode`, `expiresAt` | Set on confirmation records and the records of a confirmed firing: the state, the stable reason code (for example `manual_confirmation_timeout`) and, while waiting, the instant it times out. Absent on older records. |
 
 A gate skip is not a firing: it does not count for `overlap`, `sinceLastFiring` or `relation`.
+
+## Manual confirmation
+
+The gate `{ "type": "manualConfirmation", "timeoutMinutes": 60, "skipDuringUnattendedHours": true }` makes a firing wait for a person after every gate before it has passed. It must be the last gate, and at most one is allowed; `timeoutMinutes` is 1 to 1440 and defaults to 60, and `skipDuringUnattendedHours` defaults to false. Inside unattended hours with the option set, the firing runs at once and its records carry `manual_confirmation_skipped_unattended_hours`.
+
+Outside that case the firing waits as a confirmation record (`role` `confirmation`, `confirmationState` `waiting_for_confirmation`, `reasonCode` `manual_confirmation_required`, `expiresAt`). Then:
+
+- `hagi cadence firing confirm --project-id <id> --firing-id <id>` runs it. The expiry and the preceding gates are checked again; a refusal exits non-zero and the firing stays waiting.
+- `hagi cadence firing cancel --project-id <id> --firing-id <id>` ends it as `canceled` (`manual_confirmation_canceled`) and starts nothing. Only a waiting firing can be cancelled.
+- Past `expiresAt` it becomes `timed_out` (`manual_confirmation_timeout`) and can no longer be confirmed.
+
+Both commands take `--json`. A firing waiting for confirmation counts as neither a run nor a skip for `overlap`, `sinceLastFiring` or `relation`.
