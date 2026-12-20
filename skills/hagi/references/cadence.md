@@ -57,9 +57,9 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 }
 ```
 
-- Keys are camelCase. A task-content key (`presetTaskId`, `scope`, `agent`, `preflight`) belongs to a definition, not a trigger, and a schedule key belongs to a trigger, not a definition. The backend refuses the other side's keys.
+- Keys are camelCase. A task-content key (`presetTaskId`, `promptId`, `scriptKey`, `scope`, `agent`, `preflight`) belongs to a definition, not a trigger, and a schedule key belongs to a trigger, not a definition. The backend refuses the other side's keys. For an Evolution scenario task without a preset, set `promptId` (e.g. `evolution.en-US`) and optional `scriptKey` (`hagitask.evolution`) instead of `presetTaskId`.
 - A name must not hold a clock time, a time zone or a frequency word (`daily`, `nightly`, `每天`): the wake already says when.
-- Wake types: `once`, `daily`, `weekly`, `interval` (5 to 10080 minutes), and the event wakes `usageSnapshotUpdated` and `firingCompleted` (with `source.triggerId`). Gate types: `quota`, `timeWindow`, `sinceLastFiring`, `relation`.
+- Wake types: `once`, `daily`, `weekly`, `interval` (5 to 10080 minutes, optional `anchorAt`, `windowStart`, and `windowEnd`: ISO 8601 instants with offsets fixing the grid and inclusive window bounds, with `windowStart < windowEnd` and `windowStart <= anchorAt < windowEnd`), and the event wakes `usageSnapshotUpdated` and `firingCompleted` (with `source.triggerId`). Gate types: `quota`, `timeWindow`, `sinceLastFiring`, `relation`.
 - `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
 - To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 
