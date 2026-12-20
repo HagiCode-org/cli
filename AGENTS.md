@@ -37,7 +37,7 @@ Requires Node.js 24+.
 
 - `dev-bin/hagi`, `dev-bin/hagi.cmd`: source launchers (tsx on `src/cli.ts`). A server run from source (Local 0) finds them through `BundledHagiLocator` in `repos/hagicode-core` and reports `HAGI_CLI_PATH`; they are not in the npm package and not bundled into a server package.
 - `src/`: CLI source (bin entry: `dist/cli.js`)
-- `src/commands/`: one command family per file/dir (agent, chat, hagitask, hero, plan, project, proposal, saga, backlog, session, skills, usage, vault)
+- `src/commands/`: one command family per file/dir (agent, cadence, chat, hagitask, hero, plan, project, proposal, saga, backlog, session, skills, usage, vault)
 - `src/formatters/`: human table and deterministic `--json` output
 - `src/runtime/`: API runtime, `HagiApi` facade (`hagiApi.ts`, one gRPC call per method), `grpc/` transport and proto-to-DTO mapper, error mapping (`ConnectError` to exit codes)
 - `src/generated/grpc/`: generated gRPC stubs (`buf generate`), committed; regenerate instead of hand-editing

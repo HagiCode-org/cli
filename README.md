@@ -166,6 +166,7 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
@@ -858,6 +859,45 @@ hagi plan cancel-trigger --id "$PLAN_ID" --json
 `plan get --json` and `plan list --json` carry `lastTriggeredResetAt` and `pendingQuotaTrigger` (`{ "raisedAt", "windowResetAt" }`), each `null` when absent. Both are server-owned: a reused `plan get --json` document sent with `--input` does not send them back.
 
 `plan update` keeps `schedule.quotaReset` when the schedule is not replaced, such as a plain update, `--name` or `--time-zone`. Passing any interval flag (`--window-start`, `--window-end`, `--first-at`, `--every`) replaces the whole schedule with an interval schedule, which drops `quotaReset`.
+
+## Cadence Commands
+
+Cadence (节律) keeps reusable HagiTask definitions in a project and fires them from triggers: on a schedule, on an event, by hand, or on a model's decision. A definition names a preset, its input, a repository scope and one hero, and holds no schedule; a trigger holds the wake, the gates, the decider and the bindings to definitions. This is separate from scheduled plans (`hagi plan`): Cadence never reads or writes `.hagicode/plans/`. Every command except `fire` needs `--project-id <id>`, and every command accepts `--json`.
+
+```bash
+hagi cadence trigger list --project-id "$PROJECT_ID"
+hagi cadence trigger get --project-id "$PROJECT_ID" --id trg-code-sweep
+hagi cadence task list --project-id "$PROJECT_ID" --json
+hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep --outcome skipped --page-size 20
+```
+
+`list` also prints the files the backend could not use. `firing list` reads the firing log newest first; pass the printed `--continuation-token` for the next page. Filters are `--trigger-id`, `--task-id`, `--outcome`, `--from`, `--to` (RFC 3339) and `--page-size` (1 to 500).
+
+### Create and change
+
+`trigger create|update` and `task create|update` read a JSON document with `--input <file>` or `--input -` for stdin. The backend sets `schemaVersion` and `projectId` and derives an empty `id` from the name; `update` replaces the whole object and cannot change the id. `task create|update` print the backend's warnings.
+
+```bash
+hagi cadence task create --project-id "$PROJECT_ID" --input code-sweep-task.json
+hagi cadence trigger create --project-id "$PROJECT_ID" --input code-sweep-trigger.json
+hagi cadence trigger bind --project-id "$PROJECT_ID" --id trg-code-sweep --task-id ht-code-sweep
+hagi cadence trigger disable --project-id "$PROJECT_ID" --id trg-code-sweep
+```
+
+`trigger bind` and `trigger unbind` change only the binding list, so two writers do not overwrite each other; `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
+
+### Run by hand
+
+```bash
+hagi cadence task run --project-id "$PROJECT_ID" --id ht-code-sweep
+hagi cadence trigger run --project-id "$PROJECT_ID" --id trg-code-sweep
+```
+
+`task run` creates one HagiTask session from a definition and prints whether the first message was sent. `trigger run` fires a trigger now, even when it is disabled; gates are not evaluated and `overlap: skip` still applies. It prints the firing id and the records it wrote.
+
+### Decider call
+
+Inside the decider session of a trigger with `decider.mode: session`, `hagi cadence fire --trigger-id <id> --task-id <definition-id>` fires one bound definition. The caller is `--session`, else `HAGI_SESSION_ID`; the project comes from that session. A refusal (`not-decider`, `firing-closed`, `not-bound`, `already-fired`, `max-per-firing`, ...) is printed and the command exits 30. See the [Cadence reference](skills/hagi/references/cadence.md) for the document shapes and the reasons.
 
 ## Skills Commands
 
