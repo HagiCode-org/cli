@@ -30,6 +30,7 @@ describe("registerChatCommands (src/commands/chat.ts)", () => {
       "messages",
       "process",
       "queue",
+      "rename",
       "send",
       "switch-agent",
       "workspace",

@@ -6,6 +6,7 @@ import { registerChatExtrasCommands } from "./chat/extras"
 import { registerChatGetCommand } from "./chat/get"
 import { registerChatListCommand } from "./chat/list"
 import { registerChatMessagesCommand } from "./chat/messages"
+import { registerChatRenameCommand } from "./chat/rename"
 import { registerChatSendCommand } from "./chat/send"
 import { registerSessionAnswerCommand } from "./session/sessionAnswer"
 import { registerSessionControlCommands } from "./session/sessionControls"
@@ -18,6 +19,7 @@ export function registerChatCommands(program: Command, dependencies: AppDependen
   registerChatGetCommand(chat, dependencies)
   registerChatMessagesCommand(chat, dependencies)
   registerChatCreateCommand(chat, dependencies)
+  registerChatRenameCommand(chat, dependencies)
   registerChatArchiveCommand(chat, dependencies)
   registerChatDeleteCommand(chat, dependencies)
   registerChatSendCommand(chat, dependencies)
