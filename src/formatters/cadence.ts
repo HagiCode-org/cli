@@ -29,8 +29,16 @@ export function describeWake(wake?: CadenceWake): string {
       return `daily ${wake.time ?? "?"}${zone}`
     case "weekly":
       return `weekly ${(wake.daysOfWeek ?? []).join(",")} ${wake.time ?? "?"}${zone}`
-    case "interval":
-      return `every ${wake.everyMinutes ?? "?"} min`
+    case "interval": {
+      const parts = [`every ${wake.everyMinutes ?? "?"} min`]
+      if (wake.anchorAt) {
+        parts.push(`from ${wake.anchorAt}`)
+      }
+      if (wake.windowStart || wake.windowEnd) {
+        parts.push(`(window ${wake.windowStart ?? ".."}..${wake.windowEnd ?? ".."})`)
+      }
+      return parts.join(" ")
+    }
     case "firingCompleted":
       return `after firing of ${wake.source?.triggerId ?? "?"} (poll ${wake.pollMinutes ?? 15} min)`
     case "usageSnapshotUpdated":
@@ -125,7 +133,9 @@ export function formatCadenceTaskHuman(task: CadenceTaskDefinition): string {
     ["ID", task.id],
     ["Name", task.name],
     ["Description", task.description],
-    ["Preset task", task.presetTaskId],
+    ["Preset task", task.presetTaskId || undefined],
+    ["Prompt ID", task.promptId],
+    ["Script key", task.scriptKey],
     ["Hero", task.agent?.heroId],
     ["Preflight", task.preflight ? `${task.preflight.runtime} ${task.preflight.file} (${task.preflight.timeoutSeconds ?? 30}s)` : undefined],
   ])
@@ -139,7 +149,7 @@ export function formatCadenceTaskListHuman(list: CadenceTaskDefinitionList): str
           [
             { header: "ID", value: (task) => task.id },
             { header: "Name", value: (task) => task.name },
-            { header: "Preset task", value: (task) => task.presetTaskId },
+            { header: "Preset task", value: (task) => task.presetTaskId || task.promptId || "-" },
             { header: "Hero", value: (task) => task.agent?.heroId ?? "-" },
           ],
           list.definitions,

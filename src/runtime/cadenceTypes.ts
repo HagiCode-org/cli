@@ -17,6 +17,9 @@ export type CadenceWake = {
   timeZone?: string
   daysOfWeek?: string[]
   everyMinutes?: number
+  anchorAt?: string
+  windowStart?: string
+  windowEnd?: string
   pollMinutes?: number
   source?: { triggerId: string }
 }
@@ -130,6 +133,8 @@ export type CadenceTaskDefinition = {
   description?: string
   projectId: string
   presetTaskId: string
+  promptId?: string
+  scriptKey?: string
   presetTaskInput?: Record<string, unknown>
   scope?: unknown
   agent?: { heroId: string }

@@ -1,4 +1,5 @@
 import { describe, expect, it, vi } from "vite-plus/test"
+import { describeWake, formatCadenceTaskHuman, formatCadenceTaskListHuman } from "../../src/formatters/cadence"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
 import { createCadenceTask, createDependencies } from "./testHelpers"
@@ -252,5 +253,37 @@ describe("hagi cadence fire (decider call)", () => {
     expect(await runCli(cadence("fire", "--trigger-id", "night", "--task-id", "report", "--session", "mine"), dependencies)).toBe(EXIT_CODES.OPERATION_FAILED)
     expect(stdout.join("")).toContain("Fire refused: already-fired")
     expect(stderr.join("")).toContain("already-fired")
+  })
+})
+
+describe("cadence formatters for interval windows and scenario prompts", () => {
+  it("formats interval wake with anchorAt and window bounds", () => {
+    expect(
+      describeWake({
+        type: "interval",
+        everyMinutes: 4320,
+        anchorAt: "2026-11-28T07:00:00Z",
+        windowStart: "2026-11-28T07:00:00Z",
+        windowEnd: "2027-11-28T07:59:00Z",
+      }),
+    ).toBe("every 4320 min from 2026-11-28T07:00:00Z (window 2026-11-28T07:00:00Z..2027-11-28T07:59:00Z)")
+  })
+
+  it("formats Evolution promptId and scriptKey definitions in detail and list views", () => {
+    const task = {
+      ...createCadenceTask(),
+      id: "ht-evo",
+      name: "Self Evolution review",
+      presetTaskId: "",
+      promptId: "evolution.en-US",
+      scriptKey: "hagitask.evolution",
+    }
+    const detail = formatCadenceTaskHuman(task)
+    expect(detail).toContain("evolution.en-US")
+    expect(detail).toContain("hagitask.evolution")
+    expect(detail).not.toContain("Preset task")
+
+    const list = formatCadenceTaskListHuman({ definitions: [task], problems: [] })
+    expect(list).toContain("evolution.en-US")
   })
 })
