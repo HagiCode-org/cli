@@ -20,6 +20,8 @@ pnpm run build
 pnpm test
 pnpm run typecheck
 pnpm run pack:check
+pnpm run verify:single   # build + single-file check (run in CI)
+pnpm run check:registry  # fails on non-registry.npmjs.org tarballs (run in CI)
 pnpm run generate:grpc   # regenerate src/generated/grpc (Connect-ES stubs) from ../hagicode-core/protos (or HAGICODE_PROTO_DIR) with the local buf
 pnpm run generate:grpc:check   # fail when src/generated/grpc differs from a fresh generation
 pnpm run dev <args>  # run the CLI from source via vpx (Vite+) on src/cli.ts; dev-bin/hagi uses tsx
@@ -37,7 +39,7 @@ Requires Node.js 24+.
 
 - `dev-bin/hagi`, `dev-bin/hagi.cmd`: source launchers (tsx on `src/cli.ts`). A server run from source (Local 0) finds them through `BundledHagiLocator` in `repos/hagicode-core` and reports `HAGI_CLI_PATH`; they are not in the npm package and not bundled into a server package.
 - `src/`: CLI source (bin entry: `dist/cli.js`)
-- `src/commands/`: one command family per file/dir (agent, cadence, chat, hagitask, hero, plan, project, proposal, saga, backlog, session, skills, usage, vault)
+- `src/commands/`: one command family per file/dir, all registered in `src/main.ts` (agent, backlog, cadence, chat, commit, config, git, hagitask, hero, magpie, monospecs, plan, project, projectFile, prompts, proposal, saga, session, skills, system, usage, vault)
 - `src/formatters/`: human table and deterministic `--json` output
 - `src/runtime/`: API runtime, `HagiApi` facade (`hagiApi.ts`, one gRPC call per method), `grpc/` transport and proto-to-DTO mapper, error mapping (`ConnectError` to exit codes)
 - `src/generated/grpc/`: generated gRPC stubs (`buf generate`), committed; regenerate instead of hand-editing
