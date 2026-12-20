@@ -12,10 +12,10 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/cadence/v1/firing.proto.
  */
 export const file_hagicode_cadence_v1_firing: GenFile = /*@__PURE__*/
-  fileDesc("CiBoYWdpY29kZS9jYWRlbmNlL3YxL2ZpcmluZy5wcm90bxITaGFnaWNvZGUuY2FkZW5jZS52MSKJBwoMRmlyaW5nUmVjb3JkEhEKCXJlY29yZF9pZBgBIAEoCRIRCglmaXJpbmdfaWQYAiABKAkSEgoKdHJpZ2dlcl9pZBgDIAEoCRISCgpwcm9qZWN0X2lkGAQgASgJEhkKDGhhZ2lfdGFza19pZBgFIAEoCUgAiAEBEhcKCnNlc3Npb25faWQYBiABKAlIAYgBARIUCgx0cmlnZ2VyX2tpbmQYByABKAkSNgoNc2NoZWR1bGVkX2ZvchgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIPCgdvdXRjb21lGAkgASgJEhMKBnJlYXNvbhgKIAEoCUgDiAEBEhQKB21lc3NhZ2UYCyABKAlIBIgBARIuCgpzdGFydGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0CgtmaW5pc2hlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIBYgBARIRCgRnYXRlGA4gASgJSAaIAQESGAoLZ2F0ZV9yZWFzb24YDyABKAlIB4gBARI9CgZkZXRhaWwYECADKAsyLS5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmluZ1JlY29yZC5EZXRhaWxFbnRyeRIYCgtvY2N1cnJlbmNlcxgRIAEoBUgIiAEBEhcKCmV2ZW50X3R5cGUYEiABKAlICYgBARIWCglldmVudF9rZXkYEyABKAlICogBARIRCgRyb2xlGBQgASgJSAuIAQESHwoSZGVjaWRlcl9zZXNzaW9uX2lkGBUgASgJSAyIAQESGwoOZGVjaWRlcl9kZXRhaWwYFiABKAlIDYgBARotCgtEZXRhaWxFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQg8KDV9oYWdpX3Rhc2tfaWRCDQoLX3Nlc3Npb25faWRCEAoOX3NjaGVkdWxlZF9mb3JCCQoHX3JlYXNvbkIKCghfbWVzc2FnZUIOCgxfZmluaXNoZWRfYXRCBwoFX2dhdGVCDgoMX2dhdGVfcmVhc29uQg4KDF9vY2N1cnJlbmNlc0INCgtfZXZlbnRfdHlwZUIMCgpfZXZlbnRfa2V5QgcKBV9yb2xlQhUKE19kZWNpZGVyX3Nlc3Npb25faWRCEQoPX2RlY2lkZXJfZGV0YWlsIkgKDUZpcmluZ1Byb2JsZW0SEQoJZmlsZV9wYXRoGAEgASgJEhMKC2xpbmVfbnVtYmVyGAIgASgFEg8KB21lc3NhZ2UYAyABKAkingEKCkZpcmluZ1BhZ2USMgoHcmVjb3JkcxgBIAMoCzIhLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUmVjb3JkEhcKCm5leHRfdG9rZW4YAiABKAlIAIgBARI0Cghwcm9ibGVtcxgDIAMoCzIiLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUHJvYmxlbUINCgtfbmV4dF90b2tlbiLoAgoSTGlzdEZpcmluZ3NSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSFwoKdHJpZ2dlcl9pZBgCIAEoCUgAiAEBEhkKDGhhZ2lfdGFza19pZBgDIAEoCUgBiAEBEhQKB291dGNvbWUYBCABKAlIAogBARItCgRmcm9tGAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgDiAEBEisKAnRvGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgEiAEBEhYKCXBhZ2Vfc2l6ZRgHIAEoBUgFiAEBEh8KEmNvbnRpbnVhdGlvbl90b2tlbhgIIAEoCUgGiAEBQg0KC190cmlnZ2VyX2lkQg8KDV9oYWdpX3Rhc2tfaWRCCgoIX291dGNvbWVCBwoFX2Zyb21CBQoDX3RvQgwKCl9wYWdlX3NpemVCFQoTX2NvbnRpbnVhdGlvbl90b2tlbiJGChNMaXN0RmlyaW5nc1Jlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUGFnZTJxCg1GaXJpbmdTZXJ2aWNlEmAKC0xpc3RGaXJpbmdzEicuaGFnaWNvZGUuY2FkZW5jZS52MS5MaXN0RmlyaW5nc1JlcXVlc3QaKC5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RGaXJpbmdzUmVzcG9uc2VCKaoCJlBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5DYWRlbmNlLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("CiBoYWdpY29kZS9jYWRlbmNlL3YxL2ZpcmluZy5wcm90bxITaGFnaWNvZGUuY2FkZW5jZS52MSKvCAoMRmlyaW5nUmVjb3JkEhEKCXJlY29yZF9pZBgBIAEoCRIRCglmaXJpbmdfaWQYAiABKAkSEgoKdHJpZ2dlcl9pZBgDIAEoCRISCgpwcm9qZWN0X2lkGAQgASgJEhkKDGhhZ2lfdGFza19pZBgFIAEoCUgAiAEBEhcKCnNlc3Npb25faWQYBiABKAlIAYgBARIUCgx0cmlnZ2VyX2tpbmQYByABKAkSNgoNc2NoZWR1bGVkX2ZvchgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAogBARIPCgdvdXRjb21lGAkgASgJEhMKBnJlYXNvbhgKIAEoCUgDiAEBEhQKB21lc3NhZ2UYCyABKAlIBIgBARIuCgpzdGFydGVkX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI0CgtmaW5pc2hlZF9hdBgNIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIBYgBARIRCgRnYXRlGA4gASgJSAaIAQESGAoLZ2F0ZV9yZWFzb24YDyABKAlIB4gBARI9CgZkZXRhaWwYECADKAsyLS5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmluZ1JlY29yZC5EZXRhaWxFbnRyeRIYCgtvY2N1cnJlbmNlcxgRIAEoBUgIiAEBEhcKCmV2ZW50X3R5cGUYEiABKAlICYgBARIWCglldmVudF9rZXkYEyABKAlICogBARIRCgRyb2xlGBQgASgJSAuIAQESHwoSZGVjaWRlcl9zZXNzaW9uX2lkGBUgASgJSAyIAQESGwoOZGVjaWRlcl9kZXRhaWwYFiABKAlIDYgBARIfChJjb25maXJtYXRpb25fc3RhdGUYFyABKAlIDogBARIYCgtyZWFzb25fY29kZRgYIAEoCUgPiAEBEjMKCmV4cGlyZXNfYXQYGSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSBCIAQEaLQoLRGV0YWlsRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIPCg1faGFnaV90YXNrX2lkQg0KC19zZXNzaW9uX2lkQhAKDl9zY2hlZHVsZWRfZm9yQgkKB19yZWFzb25CCgoIX21lc3NhZ2VCDgoMX2ZpbmlzaGVkX2F0QgcKBV9nYXRlQg4KDF9nYXRlX3JlYXNvbkIOCgxfb2NjdXJyZW5jZXNCDQoLX2V2ZW50X3R5cGVCDAoKX2V2ZW50X2tleUIHCgVfcm9sZUIVChNfZGVjaWRlcl9zZXNzaW9uX2lkQhEKD19kZWNpZGVyX2RldGFpbEIVChNfY29uZmlybWF0aW9uX3N0YXRlQg4KDF9yZWFzb25fY29kZUINCgtfZXhwaXJlc19hdCJICg1GaXJpbmdQcm9ibGVtEhEKCWZpbGVfcGF0aBgBIAEoCRITCgtsaW5lX251bWJlchgCIAEoBRIPCgdtZXNzYWdlGAMgASgJIp4BCgpGaXJpbmdQYWdlEjIKB3JlY29yZHMYASADKAsyIS5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmluZ1JlY29yZBIXCgpuZXh0X3Rva2VuGAIgASgJSACIAQESNAoIcHJvYmxlbXMYAyADKAsyIi5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmluZ1Byb2JsZW1CDQoLX25leHRfdG9rZW4ioAMKEkxpc3RGaXJpbmdzUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEhcKCnRyaWdnZXJfaWQYAiABKAlIAIgBARIZCgxoYWdpX3Rhc2tfaWQYAyABKAlIAYgBARIUCgdvdXRjb21lGAQgASgJSAKIAQESLQoEZnJvbRgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIA4gBARIrCgJ0bxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIBIgBARIWCglwYWdlX3NpemUYByABKAVIBYgBARIfChJjb250aW51YXRpb25fdG9rZW4YCCABKAlIBogBARIfChJjb25maXJtYXRpb25fc3RhdGUYCSABKAlIB4gBAUINCgtfdHJpZ2dlcl9pZEIPCg1faGFnaV90YXNrX2lkQgoKCF9vdXRjb21lQgcKBV9mcm9tQgUKA190b0IMCgpfcGFnZV9zaXplQhUKE19jb250aW51YXRpb25fdG9rZW5CFQoTX2NvbmZpcm1hdGlvbl9zdGF0ZSJGChNMaXN0RmlyaW5nc1Jlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUGFnZSI9ChRDb25maXJtRmlyaW5nUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEhEKCWZpcmluZ19pZBgCIAEoCSJLChVDb25maXJtRmlyaW5nUmVzcG9uc2USMgoHcmVjb3JkcxgBIAMoCzIhLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUmVjb3JkIjwKE0NhbmNlbEZpcmluZ1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIRCglmaXJpbmdfaWQYAiABKAkiSgoUQ2FuY2VsRmlyaW5nUmVzcG9uc2USMgoHcmVjb3JkcxgBIAMoCzIhLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyaW5nUmVjb3JkMr4CCg1GaXJpbmdTZXJ2aWNlEmAKC0xpc3RGaXJpbmdzEicuaGFnaWNvZGUuY2FkZW5jZS52MS5MaXN0RmlyaW5nc1JlcXVlc3QaKC5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RGaXJpbmdzUmVzcG9uc2USZgoNQ29uZmlybUZpcmluZxIpLmhhZ2ljb2RlLmNhZGVuY2UudjEuQ29uZmlybUZpcmluZ1JlcXVlc3QaKi5oYWdpY29kZS5jYWRlbmNlLnYxLkNvbmZpcm1GaXJpbmdSZXNwb25zZRJjCgxDYW5jZWxGaXJpbmcSKC5oYWdpY29kZS5jYWRlbmNlLnYxLkNhbmNlbEZpcmluZ1JlcXVlc3QaKS5oYWdpY29kZS5jYWRlbmNlLnYxLkNhbmNlbEZpcmluZ1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ2FkZW5jZS5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
 
 /**
- * One planned binding of one firing. Outcome is pending, created, failed, skipped, decided, none-chosen or rejected; reason is set for skipped, failed, rejected and none-chosen records.
+ * One planned binding of one firing. Outcome is pending, created, failed, skipped, decided, none-chosen, rejected, waiting or confirmed; reason is set for skipped, failed, rejected and none-chosen records.
  *
  * @generated from message hagicode.cadence.v1.FiringRecord
  */
@@ -141,6 +141,28 @@ export type FiringRecord = Message<"hagicode.cadence.v1.FiringRecord"> & {
    * @generated from field: optional string decider_detail = 22;
    */
   deciderDetail?: string | undefined;
+
+  /**
+   * Set on confirmation records (role confirmation): waiting_for_confirmation, confirmed, canceled or timed_out. Absent on older records.
+   *
+   * @generated from field: optional string confirmation_state = 23;
+   */
+  confirmationState?: string | undefined;
+
+  /**
+   * Stable reason code for the closed states: manual_confirmation_required, manual_confirmation_confirmed, manual_confirmation_canceled,
+   * manual_confirmation_timeout, manual_confirmation_skipped_unattended_hours or overlap_skipped. Absent on older records.
+   *
+   * @generated from field: optional string reason_code = 24;
+   */
+  reasonCode?: string | undefined;
+
+  /**
+   * Set on a waiting confirmation record: the instant after which the firing times out.
+   *
+   * @generated from field: optional google.protobuf.Timestamp expires_at = 25;
+   */
+  expiresAt?: Timestamp | undefined;
 };
 
 /**
@@ -228,7 +250,7 @@ export type ListFiringsRequest = Message<"hagicode.cadence.v1.ListFiringsRequest
   hagiTaskId?: string | undefined;
 
   /**
-   * pending, created, failed or skipped.
+   * pending, created, failed, skipped or waiting.
    *
    * @generated from field: optional string outcome = 4;
    */
@@ -255,6 +277,13 @@ export type ListFiringsRequest = Message<"hagicode.cadence.v1.ListFiringsRequest
    * @generated from field: optional string continuation_token = 8;
    */
   continuationToken?: string | undefined;
+
+  /**
+   * waiting_for_confirmation, confirmed, canceled or timed_out: only confirmation records in that state.
+   *
+   * @generated from field: optional string confirmation_state = 9;
+   */
+  confirmationState?: string | undefined;
 };
 
 /**
@@ -282,6 +311,88 @@ export const ListFiringsResponseSchema: GenMessage<ListFiringsResponse> = /*@__P
   messageDesc(file_hagicode_cadence_v1_firing, 4);
 
 /**
+ * @generated from message hagicode.cadence.v1.ConfirmFiringRequest
+ */
+export type ConfirmFiringRequest = Message<"hagicode.cadence.v1.ConfirmFiringRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: string firing_id = 2;
+   */
+  firingId: string;
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.ConfirmFiringRequest.
+ * Use `create(ConfirmFiringRequestSchema)` to create a new message.
+ */
+export const ConfirmFiringRequestSchema: GenMessage<ConfirmFiringRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_firing, 5);
+
+/**
+ * @generated from message hagicode.cadence.v1.ConfirmFiringResponse
+ */
+export type ConfirmFiringResponse = Message<"hagicode.cadence.v1.ConfirmFiringResponse"> & {
+  /**
+   * The records of the firing after the confirm, including the confirmation record.
+   *
+   * @generated from field: repeated hagicode.cadence.v1.FiringRecord records = 1;
+   */
+  records: FiringRecord[];
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.ConfirmFiringResponse.
+ * Use `create(ConfirmFiringResponseSchema)` to create a new message.
+ */
+export const ConfirmFiringResponseSchema: GenMessage<ConfirmFiringResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_firing, 6);
+
+/**
+ * @generated from message hagicode.cadence.v1.CancelFiringRequest
+ */
+export type CancelFiringRequest = Message<"hagicode.cadence.v1.CancelFiringRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: string firing_id = 2;
+   */
+  firingId: string;
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.CancelFiringRequest.
+ * Use `create(CancelFiringRequestSchema)` to create a new message.
+ */
+export const CancelFiringRequestSchema: GenMessage<CancelFiringRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_firing, 7);
+
+/**
+ * @generated from message hagicode.cadence.v1.CancelFiringResponse
+ */
+export type CancelFiringResponse = Message<"hagicode.cadence.v1.CancelFiringResponse"> & {
+  /**
+   * The records of the firing after the cancel, including the confirmation record.
+   *
+   * @generated from field: repeated hagicode.cadence.v1.FiringRecord records = 1;
+   */
+  records: FiringRecord[];
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.CancelFiringResponse.
+ * Use `create(CancelFiringResponseSchema)` to create a new message.
+ */
+export const CancelFiringResponseSchema: GenMessage<CancelFiringResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_firing, 8);
+
+/**
  * The firing log of a project: one record per planned binding, newest first. Records are read only; they are written by the scheduler
  * and by manual fires.
  *
@@ -295,6 +406,27 @@ export const FiringService: GenService<{
     methodKind: "unary";
     input: typeof ListFiringsRequestSchema;
     output: typeof ListFiringsResponseSchema;
+  },
+  /**
+   * Confirms a firing that waits for manual confirmation. Refused with FAILED_PRECONDITION when the firing is not waiting, has expired,
+   * or a preceding gate no longer passes; the firing then stays waiting.
+   *
+   * @generated from rpc hagicode.cadence.v1.FiringService.ConfirmFiring
+   */
+  confirmFiring: {
+    methodKind: "unary";
+    input: typeof ConfirmFiringRequestSchema;
+    output: typeof ConfirmFiringResponseSchema;
+  },
+  /**
+   * Cancels a firing that waits for manual confirmation. Refused with FAILED_PRECONDITION when the firing is not waiting.
+   *
+   * @generated from rpc hagicode.cadence.v1.FiringService.CancelFiring
+   */
+  cancelFiring: {
+    methodKind: "unary";
+    input: typeof CancelFiringRequestSchema;
+    output: typeof CancelFiringResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_cadence_v1_firing, 0);
