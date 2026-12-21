@@ -6,7 +6,7 @@ Inherits all behavior from `/AGENTS.md` at the monorepo root. Local rules extend
 
 ## Project Context
 
-`@hagicode/cli` provides the published `hagi` command for project, proposal, vault, chat, HagiTask, scheduled plan, and skills management against a HagiCode backend over gRPC-Web (`<base-url>/grpc`). Also carries the canonical embedded Hagi skill under `skills/`.
+`@hagicode/cli` provides the published `hagi` command for project, proposal, vault, chat, HagiTask, and skills management against a HagiCode backend over gRPC-Web (`<base-url>/grpc`). Also carries the canonical embedded Hagi skill under `skills/`.
 
 ## Working Directory
 
@@ -39,7 +39,7 @@ Requires Node.js 24+.
 
 - `dev-bin/hagi`, `dev-bin/hagi.cmd`: source launchers (tsx on `src/cli.ts`). A server run from source (Local 0) finds them through `BundledHagiLocator` in `repos/hagicode-core` and reports `HAGI_CLI_PATH`; they are not in the npm package and not bundled into a server package.
 - `src/`: CLI source (bin entry: `dist/cli.js`)
-- `src/commands/`: one command family per file/dir, all registered in `src/main.ts` (agent, backlog, cadence, chat, commit, config, git, hagitask, hero, magpie, monospecs, plan, project, projectFile, prompts, proposal, saga, session, skills, system, usage, vault)
+- `src/commands/`: one command family per file/dir, all registered in `src/main.ts` (agent, backlog, cadence, chat, commit, config, git, hagitask, hero, magpie, monospecs, project, projectFile, prompts, proposal, saga, session, skills, system, usage, vault)
 - `src/formatters/`: human table and deterministic `--json` output
 - `src/runtime/`: API runtime, `HagiApi` facade (`hagiApi.ts`, one gRPC call per method), `grpc/` transport and proto-to-DTO mapper, error mapping (`ConnectError` to exit codes)
 - `src/generated/grpc/`: generated gRPC stubs (`buf generate`), committed; regenerate instead of hand-editing

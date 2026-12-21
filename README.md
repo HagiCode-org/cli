@@ -2,7 +2,7 @@
 
 [![Node.js](https://img.shields.io/badge/node-%3E%3D24.0.0-339933?logo=node.js&logoColor=white)](https://nodejs.org/)
 
-The HagiCode CLI provides the `hagi` command, built into the HagiCode server package and versioned with the server. It lets you drive a HagiCode backend from a terminal, scripts, or an AI agent without opening the app. Manage projects, proposals (generate, execute, archive, and send), local Sagas, vaults and their files, chat sessions, HagiTasks, scheduled plans, and built-in and Self Evolution skills (local list, enable and disable). Every command supports a shared `--json` output for scripting, and an embedded Hagi skill under [`skills/`](skills/) guides agent workflows.
+The HagiCode CLI provides the `hagi` command, built into the HagiCode server package and versioned with the server. It lets you drive a HagiCode backend from a terminal, scripts, or an AI agent without opening the app. Manage projects, proposals (generate, execute, archive, and send), local Sagas, vaults and their files, chat sessions, HagiTasks, and built-in and Self Evolution skills (local list, enable and disable). Every command supports a shared `--json` output for scripting, and an embedded Hagi skill under [`skills/`](skills/) guides agent workflows.
 
 ## Requirements
 
@@ -165,7 +165,6 @@ hagi
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
-|-- plan      list | get | create | update | enable | disable | delete | run | confirm | cancel-trigger | problems | occurrence list|edit|delete
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
@@ -658,211 +657,9 @@ hagi proposal get --session-id "$PROPOSAL_ID" --wait --json                  # 4
 
 **Migration from AutoTask:** `hagi hagitask create` and `hagi hagitask send` replace `hagi autotask create` and `hagi autotask send`. There is no `autotask` alias, so an `autotask` command now fails as an unknown command. Read the task schema with `hagitask schema` to find the input keys that replace the old flags.
 
-## Plan Commands
-
-A scheduled plan saves a proposal or HagiTask input with a schedule and an agent pool. The backend runs it on that schedule. `plan list` and `plan get` show the plans that exist:
-
-```bash
-hagi plan list
-hagi plan list --json
-hagi plan get --id "$PLAN_ID"
-hagi plan get --id "$PLAN_ID" --json | jq .plan
-```
-
-`plan list` prints one row per plan with its schedule summary, and an explicit message when there are none. `--json` prints `{ "plans": [...] }`, where each entry carries `id`, `type`, `name`, `enabled`, `state`, `nextRunAt`, `schedule`, `agentPool` and `payload` exactly as the backend returns them, plus `preflight` when the plan has one. `plan get --json` prints `{ "plan": {...} }` with the same fields.
-
-### Create a plan
-
-`plan create` reads a plan document with `--input <file>` or `--input -` for stdin. A recurring HagiTask plan:
-
-```json
-{
-  "type": "hagitask",
-  "name": "Nightly review",
-  "enabled": true,
-  "schedule": {
-    "mode": "recurring",
-    "timeZone": "Asia/Shanghai",
-    "startDate": "2026-05-01",
-    "endDate": "2026-05-31",
-    "timeOfDay": "02:00",
-    "repeat": { "rule": "daily", "weekdays": [] }
-  },
-  "agentPool": { "strategy": "random", "agents": [ { "heroId": "5de02573-0000-4000-8000-000000000001" } ] },
-  "payload": {
-    "projectId": "11111111-2222-3333-4444-555555555555",
-    "presetTaskId": "nightly-review"
-  },
-  "preflight": { "runtime": "node", "file": "scripts/check.mjs", "timeoutSeconds": 120 }
-}
-```
-
-A one-time proposal plan runs once at `runAt` and has no time zone or repeat fields:
-
-```json
-{
-  "type": "proposal",
-  "name": "Weekly triage",
-  "schedule": { "mode": "once", "runAt": "2026-06-12T10:30:00Z" },
-  "payload": {
-    "title": "Weekly triage",
-    "chiefComplaint": "Triage the open issues and propose the next sprint",
-    "projectId": "11111111-2222-3333-4444-555555555555"
-  }
-}
-```
-
-```bash
-hagi plan create --input nightly-review.json
-hagi plan create --input weekly-triage.json --disabled
-PLAN_ID=$(hagi plan create --input nightly-review.json --json | json_field '.plan.id')
-```
-
-A plan is **enabled by default**. `create` sends `enabled: true` unless the document sets `enabled` or you pass `--disabled`. `--name` and `--hero-id` replace the document's `name` and agent pool, and `--hero-id` builds the single-agent `random` pool. Server-owned fields (`id`, `createdAt`, `updatedAt`, `state`, `nextRunAt`) in the document are ignored.
-
-### Interval plans
-
-A recurring plan can also fire every few hours inside one window. Give `create` or `update` these flags instead of writing the schedule by hand:
-
-| Flag | Meaning |
-| --- | --- |
-| `--window-start <instant>` | Window start. Triggers start no earlier than this. |
-| `--window-end <instant>` | Window end. A trigger may fall exactly on it. |
-| `--first-at <instant>` | First trigger. It must be at or after the window start and before the window end. |
-| `--every <duration>` | Interval between triggers: `<n>m`, `<n>h` or `<n>d`, such as `90m`, `3h` or `1d`. Sent as whole minutes; the minimum is 5 minutes. |
-| `--time-zone <iana>` | Time zone of the schedule, such as `America/Los_Angeles`. Defaults to the document's, then to this machine's. |
-
-An instant is ISO-8601 with a UTC offset, `Z` or `+hh:mm`/`-hh:mm`, such as `2026-11-14T00:00-08:00`. An instant without an offset, a duration without a unit and a missing flag are usage errors (exit code `2`), and nothing is sent. Order and minimum rules are checked by the backend, and each problem prints under its field name.
-
-```bash
-hagi plan create --input release-watch.json \
-  --window-start 2026-11-14T00:00-08:00 \
-  --window-end 2026-11-14T23:59-08:00 \
-  --first-at 2026-11-14T00:00-08:00 \
-  --every 3h \
-  --time-zone America/Los_Angeles
-```
-
-That plan runs at 00:00, 03:00, 06:00, 09:00, 12:00, 15:00, 18:00 and 21:00 on 14 November, then completes. The `--input` document may leave out `schedule`; the flags build it. A document that already holds an interval schedule keeps it when no schedule flag is passed.
-
-On `update`, the flags change the plan's current interval schedule field by field. `--every 2h` alone keeps the window, first trigger and time zone. On a plan with another rule, all four interval flags are required and they replace the whole schedule. `plan list` and `plan get` show an interval plan as `interval 3h 2026-11-14 00:00..2026-11-14 23:59 first 2026-11-14 00:00 America/Los_Angeles`, with the window in the plan's time zone.
-
-### Preflight check
-
-A plan can carry a preflight check: a runtime, a script file relative to the project root and an optional timeout in seconds. The `nightly-review` document above sets one with `"preflight": { "runtime": "node", "file": "scripts/check.mjs", "timeoutSeconds": 120 }`, as a whole value.
-
-Leave `timeoutSeconds` out when the check needs no timeout. `plan get` shows the check as a `preflight` row, such as `node scripts/check.mjs timeout 120s` (without the timeout part when none is set), and `plan get --json` carries it as `preflight`. A plan without a preflight has no such row or key.
-
-`plan update`, `enable` and `disable` send the stored preflight back unchanged. On `plan update --input`, a `preflight` object replaces the stored one as a whole value, and `"preflight": null` removes it from the plan.
-
-### Update, enable, disable and delete
-
-`plan update` reads the current plan, applies your changes and sends the full plan back, so fields you do not mention keep their values:
-
-```bash
-hagi plan update --id "$PLAN_ID" --name "Nightly review (EU)"
-hagi plan update --id "$PLAN_ID" --input changes.json
-hagi plan update --id "$PLAN_ID" --hero-id 5de02573-0000-4000-8000-000000000002 --enabled
-```
-
-`--input` on update is a **shallow merge** over the top-level keys of the plan (`type`, `name`, `enabled`, `schedule`, `agentPool`, `payload`). Each key in the file replaces the current value as a whole, and keys missing from the file are kept. A `schedule` in the file replaces the whole current schedule, so write the complete object, without the fields you want removed (for example `endDate`). Passing `--enabled` and `--disabled` together is a usage error, and so is an update with no change.
-
-`enable` and `disable` change only the enabled flag. When the plan already has that flag, nothing is sent and the output says so:
-
-```bash
-hagi plan disable --id "$PLAN_ID"
-hagi plan enable --id "$PLAN_ID" --json
-```
-
-Delete a plan. It never runs again:
-
-```bash
-hagi plan delete --id "$PLAN_ID"
-hagi plan delete --id "$PLAN_ID" --json
-```
-
-To change a plan with a text editor, take the current document, edit it and feed it back. Server-owned fields are dropped automatically:
-
-```bash
-hagi plan get --id "$PLAN_ID" --json | jq .plan > plan.json
-# edit plan.json, then:
-hagi plan update --id "$PLAN_ID" --input plan.json
-```
-
-When the backend rejects a plan with 400 (exit code `20`), the CLI prints the summary and then one line per problem, naming its field:
-
-```text
-Scheduled plan is invalid. (status=400)
-  - agentPool: A HagiTask plan needs an agent pool with one agent.
-```
-
-Use `--json` to get the full backend body under `error.details`.
-
-### Run a plan now
-
-`plan run` creates a session from the plan's stored inputs immediately, without waiting for the schedule. It waits for the session and prints its summary, or `{ "session": {...} }` with `--json`:
-
-```bash
-hagi plan run --id "$PLAN_ID"
-```
-
-`plan run --background` starts the same run and returns as soon as the backend accepts it, before the session exists. It prints the plan id and `accepted: true`. The session shows up in the normal session list:
-
-```bash
-hagi plan run --id "$PLAN_ID" --background --json
-```
-
-A manual run does not change the plan's state or next run time. It works for disabled and completed plans, and the next automatic run still happens on the original schedule.
-
-### Quota-reset plans and pending triggers
-
-A plan whose schedule has `"mode": "quotaReset"` runs when a quota window resets, not at a clock time. Its condition sits under `schedule.quotaReset`. A quota-reset plan document for `plan create --input`:
-
-```json
-{
-  "type": "hagitask",
-  "name": "Quota-reset review",
-  "schedule": {
-    "mode": "quotaReset",
-    "quotaReset": {
-      "window": "claudeFiveHour",
-      "minRemainingPercent": 20,
-      "maxMinutesBeforeReset": 60,
-      "requireManualConfirmation": true,
-      "skipConfirmationDuringUnattendedHours": false
-    }
-  },
-  "agentPool": {
-    "strategy": "random",
-    "agents": [{ "heroId": "5de02573-0000-4000-8000-000000000002" }]
-  },
-  "payload": {
-    "title": "Quota-reset review",
-    "message": "Review the day",
-    "projectId": "project-1"
-  }
-}
-```
-
-`plan list` and `plan get` show the schedule on one line, such as `quotaReset claudeFiveHour >=20% <=60m manual`, with `manual` and `skip-unattended` only when those flags are set. `plan get` also shows the last reset the plan ran for (`lastTriggeredReset`) when it has one.
-
-When a trigger waits for manual confirmation, `plan list` marks the State cell as `scheduled (trigger pending)`, and `plan get` adds a `pendingTrigger` row with the time it was raised and the reset it belongs to, followed by the two commands that resolve it. Both take `--id`, and a missing or blank id exits with code `2` before any request:
-
-```bash
-hagi plan confirm --id "$PLAN_ID"
-hagi plan cancel-trigger --id "$PLAN_ID" --json
-```
-
-- `plan confirm` starts the waiting run and prints the accepted run. With `--json` it prints `{ "planId": "...", "accepted": true }`. When the trigger is no longer waiting (already answered, expired or never raised), the backend answers with a conflict and the command exits with code `29`, printing no accepted run.
-- `plan cancel-trigger` drops the waiting trigger without running it and prints the updated plan. With `--json` the plan is under a `plan` key. When nothing is pending, the cancel succeeds with no effect and exits with `0`.
-
-`plan get --json` and `plan list --json` carry `lastTriggeredResetAt` and `pendingQuotaTrigger` (`{ "raisedAt", "windowResetAt" }`), each `null` when absent. Both are server-owned: a reused `plan get --json` document sent with `--input` does not send them back.
-
-`plan update` keeps `schedule.quotaReset` when the schedule is not replaced, such as a plain update, `--name` or `--time-zone`. Passing any interval flag (`--window-start`, `--window-end`, `--first-at`, `--every`) replaces the whole schedule with an interval schedule, which drops `quotaReset`.
-
 ## Cadence Commands
 
-Cadence (节律) keeps reusable HagiTask definitions in a project and fires them from triggers: on a schedule, on an event, by hand, or on a model's decision. A definition names a preset, its input, a repository scope and one hero, and holds no schedule; a trigger holds the wake, the gates, the decider and the bindings to definitions. This is separate from scheduled plans (`hagi plan`): Cadence never reads or writes `.hagicode/plans/`. Every command except `fire` needs `--project-id <id>`, and every command accepts `--json`.
+Cadence (节律) keeps reusable HagiTask definitions in a project and fires them from triggers: on a schedule, on an event, by hand, or on a model's decision. A definition names a preset, its input, a repository scope and one hero, and holds no schedule; a trigger holds the wake, the gates, the decider and the bindings to definitions. Every command except `fire` needs `--project-id <id>`, and every command accepts `--json`.
 
 ```bash
 hagi cadence trigger list --project-id "$PROJECT_ID"
