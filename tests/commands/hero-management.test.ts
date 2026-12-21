@@ -417,6 +417,64 @@ describe("hero update", () => {
     expect(refused.api.updateHero).not.toHaveBeenCalled()
   })
 
+  it("drops the old model's runtime value and summary when --model switches the model", async () => {
+    const stored = createHeroRecord("hero-1", "Coder", {
+      model: "claude-sonnet-5-5",
+      agentCliModelSummary: "Claude Code / Sonnet 5.5",
+      configuration: {
+        agentCliModelSummary: "Claude Code / Sonnet 5.5",
+        cli: { equipmentId: "claude-code", name: "Claude Code" },
+        model: { equipmentId: "sonnet", name: "Sonnet", family: "sonnet", parameters: { model: "claude-sonnet-5-5", effort: "high" } },
+        additionalSettings: { "provider.model": "claude-sonnet-5-5", effort: "high" },
+        builtInSkills: { humanizer: "disabled" },
+      },
+    })
+    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
+
+    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--model", "opus"], created.dependencies)).toBe(0)
+    const body = created.api.updateHero.mock.calls[0][1]
+    expect(body).toMatchObject({ modelEquipmentId: "opus", model: null, agentCliModelSummary: null, cliEquipmentId: "claude-code" })
+    expect(body.configuration.agentCliModelSummary).toBeNull()
+    // The new id and name go in, the old runtime value goes out, and every other parameter stays.
+    expect(body.configuration.model).toEqual({ equipmentId: "opus", name: "Opus", family: "sonnet", parameters: { effort: "high" } })
+    expect(body.configuration.additionalSettings).toEqual({ effort: "high" })
+    expect(body.configuration.cli).toEqual({ equipmentId: "claude-code", name: "Claude Code" })
+    expect(body.configuration.builtInSkills).toBeUndefined()
+  })
+
+  it("keeps the stored model value when --model repeats the current model", async () => {
+    const stored = createHeroRecord("hero-1", "Coder", {
+      model: "claude-sonnet-5-5",
+      configuration: {
+        model: { equipmentId: "sonnet", name: "Sonnet", parameters: { model: "claude-sonnet-5-5" } },
+        additionalSettings: { "provider.model": "claude-sonnet-5-5" },
+      },
+    })
+    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
+
+    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--model", "sonnet"], created.dependencies)).toBe(0)
+    const body = created.api.updateHero.mock.calls[0][1]
+    expect(body).toMatchObject({ modelEquipmentId: "sonnet", model: "claude-sonnet-5-5" })
+    expect(body.configuration.model).toEqual({ equipmentId: "sonnet", name: "Sonnet", parameters: { model: "claude-sonnet-5-5" } })
+    expect(body.configuration.additionalSettings).toEqual({ "provider.model": "claude-sonnet-5-5" })
+    expect(created.api.listHeroEquipment).not.toHaveBeenCalled()
+  })
+
+  it("names an unlisted model by its id and points the AgentCLI at a new one", async () => {
+    const stored = createHeroRecord("hero-1", "Coder", {
+      agentCliModelSummary: "Claude Code / Sonnet",
+      configuration: { agentCliModelSummary: "Claude Code / Sonnet", cli: { equipmentId: "claude-code", name: "Claude Code" }, model: { equipmentId: "sonnet", name: "Sonnet" } },
+    })
+    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
+
+    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--cli", "codex", "--model", "custom-model"], created.dependencies)).toBe(0)
+    const body = created.api.updateHero.mock.calls[0][1]
+    expect(body).toMatchObject({ executorType: "CodexCli", cliEquipmentId: "codex", modelEquipmentId: "custom-model", agentCliModelSummary: null })
+    expect(body.configuration.cli).toEqual({ equipmentId: "codex", name: "Codex" })
+    expect(body.configuration.model).toEqual({ equipmentId: "custom-model", name: "custom-model", parameters: {} })
+    expect(created.api.listHeroEquipment).toHaveBeenCalledTimes(1)
+  })
+
   it("binds and clears a Skill Kit on update, refusing both flags together", async () => {
     const bound = createDependencies()
     expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "Backend Team"], bound.dependencies)).toBe(0)

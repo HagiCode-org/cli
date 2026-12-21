@@ -5,7 +5,7 @@ import { formatHeroDetailHuman, toHeroDetailView } from "../../formatters/hero"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../runtime/commandContext"
 import type { HeroRecordDto, HeroWriteDto } from "../../runtime/hagiApi"
 import { CliUsageError } from "../../runtime/errors"
-import { ANTIGRAVITY_EXECUTOR_TYPE, executorTypeForAgentCli, loadHero } from "../../runtime/heroLookup"
+import { ANTIGRAVITY_EXECUTOR_TYPE, equipmentForUpdate, loadHero } from "../../runtime/heroLookup"
 import { requireSkillKitReference, resolveHeroSkillKitIds } from "../../runtime/skillKitLookup"
 import { parseWholeNumber } from "./options"
 
@@ -76,6 +76,57 @@ export function heroUpdateBodyFrom(hero: HeroRecordDto): HeroWriteDto {
   return body
 }
 
+/** The key of the runtime model override in `configuration.additionalSettings`; the backend rebuilds it from the model parameters. */
+const PROVIDER_MODEL_SETTING = "provider.model"
+
+/**
+ * Points an update body at another model. A stored Hero still carries the old model's runtime value in three places: `model`,
+ * `configuration.model.parameters.model` and the `provider.model` override. The backend refuses a model equipment id whose
+ * runtime value differs from any of them, so all three are dropped and the backend fills the value from the new model's
+ * defaults. The new display name is sent and the stored summary is dropped, so the backend rebuilds the summary from it
+ * instead of keeping the old model's name. Every other model parameter (effort and the like) is kept.
+ */
+export function retargetHeroModel(body: HeroWriteDto, modelEquipmentId: string, modelName: string): void {
+  body.modelEquipmentId = modelEquipmentId
+  body.model = null
+  body.agentCliModelSummary = null
+  if (!body.configuration) {
+    return
+  }
+
+  const configuration: Record<string, unknown> = { ...body.configuration, agentCliModelSummary: null }
+  const currentModel = (configuration.model as Record<string, unknown> | null | undefined) ?? {}
+  const parameters: Record<string, unknown> = { ...((currentModel.parameters as Record<string, unknown> | null | undefined) ?? {}) }
+  delete parameters.model
+  configuration.model = { ...currentModel, equipmentId: modelEquipmentId, name: modelName, parameters }
+  if (configuration.additionalSettings && typeof configuration.additionalSettings === "object") {
+    const additionalSettings: Record<string, unknown> = { ...(configuration.additionalSettings as Record<string, unknown>) }
+    delete additionalSettings[PROVIDER_MODEL_SETTING]
+    configuration.additionalSettings = additionalSettings
+  }
+  body.configuration = configuration
+}
+
+/**
+ * Points an update body at another AgentCLI. The backend rewrites the AgentCLI part of the configuration itself, but keeps a
+ * stored summary as it is; the new display name is sent and the summary dropped, so the summary names the new AgentCLI.
+ */
+export function retargetHeroAgentCli(body: HeroWriteDto, agentCliEquipmentId: string, executorType: string, agentCliName: string): void {
+  body.cliEquipmentId = agentCliEquipmentId
+  body.executorType = executorType
+  body.agentCliModelSummary = null
+  if (!body.configuration) {
+    return
+  }
+
+  const currentCli = (body.configuration.cli as Record<string, unknown> | null | undefined) ?? {}
+  body.configuration = {
+    ...body.configuration,
+    agentCliModelSummary: null,
+    cli: { ...currentCli, equipmentId: agentCliEquipmentId, name: agentCliName },
+  }
+}
+
 export function registerHeroUpdateCommand(hero: Command, dependencies: AppDependencies): void {
   addJsonOption(
     hero
@@ -88,7 +139,7 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
       .option("--disable", "Disable the Hero.")
       .option("--sort-order <n>", "New sort order, a whole number.")
       .option("--cli <equipment-id>", "New AgentCLI equipment id. The executor type follows it.")
-      .option("--model <equipment-id>", "New model equipment id.")
+      .option("--model <equipment-id>", "New model equipment id. The runtime model value and the summary follow it; other model parameters stay.")
       .option(
         "--skill-kit <name-or-id>",
         "Bind the Hero to a custom Skill Kit (name or id), or pass default for the Global Skill Kit. Repeat it to bind up to 10 kits in order; the list replaces the current binding.",
@@ -144,12 +195,23 @@ export function registerHeroUpdateCommand(hero: Command, dependencies: AppDepend
     if (sortOrder !== undefined) {
       body.sortOrder = sortOrder
     }
-    if (options.cli !== undefined) {
-      body.cliEquipmentId = options.cli.trim()
-      body.executorType = await executorTypeForAgentCli(context.api, body.cliEquipmentId)
+    // Only a real change of equipment is retargeted: passing the current id again keeps the stored model value, which may be
+    // a custom one the default would overwrite.
+    const newCliId = options.cli?.trim()
+    const newModelId = options.model?.trim()
+    const cliChanges = newCliId !== undefined && newCliId !== current.cliEquipmentId
+    const modelChanges = newModelId !== undefined && newModelId !== current.modelEquipmentId
+    const equipment = await equipmentForUpdate(context.api, newCliId, modelChanges ? newModelId : undefined)
+    if (newCliId !== undefined) {
+      const executorType = equipment.executorType ?? ""
+      if (cliChanges) {
+        retargetHeroAgentCli(body, newCliId, executorType, equipment.agentCliName || newCliId)
+      } else {
+        body.executorType = executorType
+      }
     }
-    if (options.model !== undefined) {
-      body.modelEquipmentId = options.model.trim()
+    if (newModelId !== undefined && modelChanges) {
+      retargetHeroModel(body, newModelId, equipment.modelName || newModelId)
     }
     const newKitIds = options.clearSkillKit === true ? [] : resolvedKitIds
     if (newKitIds !== undefined) {

@@ -61,18 +61,33 @@ export async function equipmentForCreate(api: HagiApi, agentCliId: string, model
   }
 }
 
+/** What `hero update` needs from the equipment settings for the equipment it changes; a field is set only when that equipment is asked for. */
+export type HeroUpdateEquipment = { executorType?: string; agentCliName?: string; modelName?: string }
+
 /**
- * The executor type of the AgentCLI equipment with this id, read from the Hero system settings. A Hero takes its executor type
- * from its AgentCLI, so an id the settings do not list is refused here, before any create or update call.
+ * Looks up the AgentCLI and the model `hero update` switches to, in one read of the Hero system settings, and only when either is
+ * asked for. A Hero takes its executor type from its AgentCLI, so an AgentCLI id the settings do not list is refused here, before
+ * any update call. A model id is treated as in `equipmentForCreate`: an unlisted id is not refused and stands in as its own name.
  */
-export async function executorTypeForAgentCli(api: HagiApi, agentCliId: string): Promise<string> {
-  const catalog = await api.listHeroEquipment()
-  const agentCli = catalog.agentClis.find((cli) => cli.id === agentCliId)
-  if (!agentCli || !agentCli.providerType) {
-    throw new CliUsageError(`Unknown AgentCLI id "${agentCliId}". Run \`hagi hero equipment list\` to see the ids a Hero can use.`)
+export async function equipmentForUpdate(api: HagiApi, agentCliId: string | undefined, modelId: string | undefined): Promise<HeroUpdateEquipment> {
+  if (agentCliId === undefined && modelId === undefined) {
+    return {}
   }
 
-  return agentCli.providerType
+  const catalog = await api.listHeroEquipment()
+  const equipment: HeroUpdateEquipment = {}
+  if (agentCliId !== undefined) {
+    const agentCli = catalog.agentClis.find((cli) => cli.id === agentCliId)
+    if (!agentCli || !agentCli.providerType) {
+      throw new CliUsageError(`Unknown AgentCLI id "${agentCliId}". Run \`hagi hero equipment list\` to see the ids a Hero can use.`)
+    }
+    equipment.executorType = agentCli.providerType
+    equipment.agentCliName = agentCli.name
+  }
+  if (modelId !== undefined) {
+    equipment.modelName = catalog.models.find((entry) => entry.id === modelId)?.name || modelId
+  }
+  return equipment
 }
 
 /** The executor type of an Antigravity Hero. Only these Heroes take an effort setting. */
