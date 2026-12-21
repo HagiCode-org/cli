@@ -275,45 +275,6 @@ describe("skills local detail and skills base", () => {
   })
 })
 
-describe("plan problems and plan occurrence", () => {
-  it("lists problems and manages occurrences", async () => {
-    const made = createDependencies({
-      listPlanProblems: vi.fn().mockResolvedValue([{ filePath: ".hagicode/plans/bad.yaml", message: "Invalid cron" }]),
-      editPlanOccurrence: vi.fn().mockResolvedValue(createPlan("plan-1")),
-    })
-
-    expect(await runCli(cli("plan", "problems", "--project-id", "project-1"), made.dependencies)).toBe(0)
-    expect(made.stdout.join("")).toContain("Invalid cron")
-
-    expect(
-      await runCli(
-        cli("plan", "occurrence", "list", "--project-id", "project-1", "--range-start", "2026-12-13T00:00:00Z", "--collapse-daily", "--json"),
-        made.dependencies,
-      ),
-    ).toBe(0)
-    expect(made.api.listPlanOccurrences).toHaveBeenCalledExactlyOnceWith({
-      projectId: "project-1",
-      rangeStart: "2026-12-13T00:00:00Z",
-      collapseDaily: true,
-    })
-
-    expect(
-      await runCli(
-        cli("plan", "occurrence", "edit", "--id", "plan-1", "--occurrence-at", "2026-12-14T02:00:00Z", "--run-at", "2026-12-14T03:00:00Z", "--name", "Moved"),
-        made.dependencies,
-      ),
-    ).toBe(0)
-    expect(made.api.editPlanOccurrence).toHaveBeenCalledExactlyOnceWith("plan-1", {
-      occurrenceAt: "2026-12-14T02:00:00Z",
-      runAt: "2026-12-14T03:00:00Z",
-      name: "Moved",
-    })
-
-    expect(await runCli(cli("plan", "occurrence", "delete", "--id", "plan-1", "--occurrence-at", "2026-12-14T02:00:00Z"), made.dependencies)).toBe(0)
-    expect(made.api.deletePlanOccurrence).toHaveBeenCalledExactlyOnceWith("plan-1", "2026-12-14T02:00:00Z")
-  })
-})
-
 describe("hagitask catalog, check, delete and proposal validate, unlinked", () => {
   it("reads hagitask catalog, runs check (exiting 30 on failure), and deletes a hagitask session", async () => {
     const made = createDependencies({

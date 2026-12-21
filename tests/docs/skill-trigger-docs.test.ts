@@ -53,7 +53,7 @@ describe("hagi skill trigger keywords", () => {
       "HAGI_PROJECT_ID",
       "hagi project repositories",
       "hagi proposal list",
-      "hagi plan list",
+      "hagi cadence trigger list",
       "hagi skills local list",
       "hagi backlog brief",
       "hagi agent lock acquire",

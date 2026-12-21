@@ -338,12 +338,12 @@ export function registerBacklogItemWriteCommands(item: Command, dependencies: Ap
           .command(`${verb} <item-id>`)
           .description(
             verb === "link"
-              ? "Record that an item is related to a proposal, session, HagiTask session, Saga or scheduled plan. Links are optional and many."
-              : "Remove the record that an item is related to a proposal, session, HagiTask session, Saga or scheduled plan.",
+              ? "Record that an item is related to a proposal, session, HagiTask session or Saga. Links are optional and many."
+              : "Remove the record that an item is related to a proposal, session, HagiTask session or Saga.",
           ),
       ),
     )
-      .requiredOption("--kind <kind>", "proposal, session, hagitask-session, saga or scheduled-plan.")
+      .requiredOption("--kind <kind>", "proposal, session, hagitask-session or saga.")
       .requiredOption("--id <id>", "The ID of the linked object.")
       .action(async function backlogItemLinkAction(this: Command, itemId: string, options: ItemWriteBase & Record<string, any>) {
         const kind = requireTextOption(options.kind, "--kind")

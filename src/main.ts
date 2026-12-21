@@ -9,7 +9,6 @@ import { registerHagiTaskCommands } from "./commands/hagitask"
 import { registerMagpieCommands } from "./commands/magpie"
 import { registerMonoSpecsCommands } from "./commands/monospecs"
 import { registerCadenceCommands } from "./commands/cadence"
-import { registerPlanCommands } from "./commands/plan"
 import { registerPromptsCommands } from "./commands/prompts"
 import { registerProjectCommands } from "./commands/project"
 import { registerProjectFileCommands } from "./commands/projectFile"
@@ -34,7 +33,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
 
   program
     .name("hagi")
-    .description("HagiCode CLI for project, proposal, Saga, vault, chat, HagiTask, and scheduled plan management, plus agent-facing capabilities.")
+    .description("HagiCode CLI for project, proposal, Saga, vault, chat, and HagiTask management, plus agent-facing capabilities.")
     .showHelpAfterError()
     .exitOverride()
 
@@ -61,7 +60,6 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerChatCommands(program, dependencies)
   registerSessionCommands(program, dependencies)
   registerHagiTaskCommands(program, dependencies)
-  registerPlanCommands(program, dependencies)
   registerCadenceCommands(program, dependencies)
   registerSkillsCommands(program, dependencies)
   registerAgentCommands(program, dependencies)

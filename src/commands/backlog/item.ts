@@ -21,8 +21,8 @@ export function registerBacklogItemCommand(backlog: Command, dependencies: AppDe
     context.io.stdout(context.outputJson ? formatJson(detail) : formatBacklogItemDetailHuman(detail))
   })
 
-  addJsonOption(item.command("by-ref").description("List Backlog items linked to, or responsible through, a proposal, session, saga, or plan."))
-    .requiredOption("--kind <kind>", "Reference kind (e.g. proposal, session, hagitask-session, saga, scheduled-plan).")
+  addJsonOption(item.command("by-ref").description("List Backlog items linked to, or responsible through, a proposal, session, or saga."))
+    .requiredOption("--kind <kind>", "Reference kind (e.g. proposal, session, hagitask-session, saga).")
     .requiredOption("--id <id>", "Reference id.")
     .action(async function backlogItemByRefAction(this: Command, raw: { kind: string; id: string }) {
       const kind = requireOptionValue(raw.kind, "--kind")

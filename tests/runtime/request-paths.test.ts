@@ -9,7 +9,6 @@ import type { Interceptor } from "@connectrpc/connect"
 import { connectNodeAdapter } from "@connectrpc/connect-node"
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vite-plus/test"
 import { PresetTasksService } from "../../src/generated/grpc/hagicode/community/v1/preset_tasks_pb"
-import { ScheduledPlansService } from "../../src/generated/grpc/hagicode/community/v1/scheduled_plans_pb"
 import { SkillGalleryService } from "../../src/generated/grpc/hagicode/community/v1/skill_gallery_pb"
 import { StatisticsService } from "../../src/generated/grpc/hagicode/platform/v1/statistics_pb"
 import { ProjectService } from "../../src/generated/grpc/hagicode/project/v1/project_pb"
@@ -85,7 +84,6 @@ const SERVICES: DescService[] = [
   SessionProposalService,
   ProjectService,
   VaultService,
-  ScheduledPlansService,
   PresetTasksService,
   SkillGalleryService,
   StatisticsService,
@@ -425,56 +423,5 @@ describe("request paths for skills commands", () => {
     }
     expect(recorded.map(rpcName)).toEqual(["SkillGalleryService/GetLocalSkills", "SkillGalleryService/SetSelfEvolutionSkillAvailability"])
     expect(recorded[1].request).toMatchObject({ body: { slug: "evolved-skill", enabled: false } })
-  })
-})
-
-// Scheduled plan facade methods (1.2): the plan commands are not wired yet, so each method is called directly.
-describe("request paths for scheduled plan facade methods", () => {
-  const PLAN_SAVE_BODY = { type: "hagitask", name: "Nightly review", enabled: true }
-
-  beforeEach(() => {
-    configureApiRuntime({ baseUrl })
-  })
-
-  it("listPlans requests the plan collection", async () => {
-    await createGrpcHagiApi().listPlans()
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/ListScheduledPlans"])
-  })
-
-  it("getPlan requests the plan by id", async () => {
-    await createGrpcHagiApi().getPlan("plan-1")
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/GetScheduledPlan"])
-    expect(recorded[0].request).toMatchObject({ id: "plan-1" })
-  })
-
-  it("createPlan posts the save body to the plan collection", async () => {
-    await createGrpcHagiApi().createPlan(PLAN_SAVE_BODY)
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/CreateScheduledPlan"])
-    expect(recorded[0].request.body).toMatchObject(PLAN_SAVE_BODY)
-  })
-
-  it("updatePlan puts the save body to the plan by id", async () => {
-    await createGrpcHagiApi().updatePlan("plan-1", PLAN_SAVE_BODY)
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/UpdateScheduledPlan"])
-    expect(recorded[0].request).toMatchObject({ id: "plan-1" })
-    expect(recorded[0].request.body).toMatchObject(PLAN_SAVE_BODY)
-  })
-
-  it("deletePlan deletes the plan by id", async () => {
-    await createGrpcHagiApi().deletePlan("plan-1")
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/DeleteScheduledPlan"])
-    expect(recorded[0].request).toMatchObject({ id: "plan-1" })
-  })
-
-  it("runPlan posts to the run endpoint", async () => {
-    await createGrpcHagiApi().runPlan("plan-1")
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/RunScheduledPlan"])
-    expect(recorded[0].request).toMatchObject({ id: "plan-1" })
-  })
-
-  it("startPlan posts to the start endpoint", async () => {
-    await createGrpcHagiApi().startPlan("plan-1")
-    expect(recorded.map(rpcName)).toEqual(["ScheduledPlansService/StartScheduledPlan"])
-    expect(recorded[0].request).toMatchObject({ id: "plan-1" })
   })
 })

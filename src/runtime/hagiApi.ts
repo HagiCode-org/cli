@@ -57,24 +57,6 @@ import {
   VaultService,
 } from "../generated/grpc/hagicode/project/v1/vault_pb"
 import {
-  CancelScheduledPlanQuotaTriggerResponseSchema,
-  ConfirmScheduledPlanQuotaTriggerResponseSchema,
-  CreateScheduledPlanResponseSchema,
-  DeleteScheduledPlanOccurrenceResponseSchema,
-  DeleteScheduledPlanResponseSchema,
-  EditScheduledPlanOccurrenceResponseSchema,
-  GetScheduledPlanResponseSchema,
-  ListScheduledPlanOccurrencesResponseSchema,
-  ListScheduledPlanProblemsResponseSchema,
-  ListScheduledPlansResponseSchema,
-  RunScheduledPlanResponseSchema,
-  ScheduledPlanOccurrenceEditRequestSchema,
-  ScheduledPlanSaveRequestSchema,
-  ScheduledPlansService,
-  StartScheduledPlanResponseSchema,
-  UpdateScheduledPlanResponseSchema,
-} from "../generated/grpc/hagicode/community/v1/scheduled_plans_pb"
-import {
   CheckPresetTaskRequirementsResponseSchema,
   GetPresetTaskCatalogResponseSchema,
   GetPresetTaskSchemaResponseSchema,
@@ -626,9 +608,6 @@ import type { PCode_Web_Controllers_OptimizeProposalRequest } from "../generated
 import type { PCode_Web_Controllers_PostMessageRequest } from "../generated/api/models/PCode_Web_Controllers_PostMessageRequest"
 import type { PCode_Web_Controllers_PresetTaskCreationSchemaDto } from "../generated/api/models/PCode_Web_Controllers_PresetTaskCreationSchemaDto"
 import type { PCode_Web_Controllers_PresetTaskSchemaSummaryDto } from "../generated/api/models/PCode_Web_Controllers_PresetTaskSchemaSummaryDto"
-import type { PCode_Web_Controllers_ScheduledPlanResponse } from "../generated/api/models/PCode_Web_Controllers_ScheduledPlanResponse"
-import type { PCode_Web_Controllers_ScheduledPlanRunAcceptedDto } from "../generated/api/models/PCode_Web_Controllers_ScheduledPlanRunAcceptedDto"
-import type { PCode_Web_Controllers_ScheduledPlanSaveRequest } from "../generated/api/models/PCode_Web_Controllers_ScheduledPlanSaveRequest"
 import type { PCode_Web_Controllers_UpdateSessionRequest } from "../generated/api/models/PCode_Web_Controllers_UpdateSessionRequest"
 import type { PCode_Application_Contracts_Dto_LocalSkillInventoryResponseDto } from "../generated/api/models/PCode_Application_Contracts_Dto_LocalSkillInventoryResponseDto"
 import type { PCode_Application_Contracts_Dto_LocalSkillItemDto } from "../generated/api/models/PCode_Application_Contracts_Dto_LocalSkillItemDto"
@@ -1321,52 +1300,6 @@ export type SetUserSkillEnabledResultDto = {
   enabled: boolean
 }
 
-export type ScheduledPlanProblemDto = {
-  filePath: string
-  message: string
-}
-
-export type ListPlanOccurrencesInput = {
-  rangeStart?: string
-  rangeEnd?: string
-  displayTimeZone?: string
-  cursor?: string
-  projectId?: string
-  collapseDaily?: boolean
-  asOf?: string
-}
-
-export type ScheduledPlanOccurrenceDto = {
-  planId: string
-  projectId: string
-  occurrenceAt?: string
-  name: string
-  type: string
-  enabled: boolean
-  state: string
-  scheduleTimeZone?: string | null
-  nextRunAt?: string
-  originalAt?: string
-  isModified: boolean
-  dayOccurrenceCount: number
-}
-
-export type ScheduledPlanOccurrencePageDto = {
-  rangeStart?: string
-  rangeEnd?: string
-  displayTimeZone: string
-  entries?: ScheduledPlanOccurrenceDto[]
-  nextCursor?: string | null
-}
-
-export type EditPlanOccurrenceInput = {
-  occurrenceAt: string
-  runAt: string
-  name?: string
-  agentPool?: { strategy: string; agents: Array<{ heroId: string }> }
-  payload?: unknown
-}
-
 export type PresetTaskCatalogResponseDto = {
   items?: Array<{
     id: string
@@ -1647,27 +1580,6 @@ export interface HagiApi {
   runCadenceTask(projectId: string, id: string): Promise<CadenceTaskDefinitionRunResult>
   /** The call a decider session makes to fire a bound HagiTask definition of its own trigger. A refusal is a normal result. */
   cadenceDeciderFire(input: CadenceDeciderFireInput): Promise<CadenceDeciderFireResult>
-  listPlans(): Promise<PCode_Web_Controllers_ScheduledPlanResponse[]>
-  getPlan(id: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
-  createPlan(requestBody: PCode_Web_Controllers_ScheduledPlanSaveRequest): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
-  updatePlan(id: string, requestBody: PCode_Web_Controllers_ScheduledPlanSaveRequest): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
-  deletePlan(id: string): Promise<void>
-  /** Creates a session from the plan's stored inputs now and waits for it. */
-  runPlan(id: string): Promise<PCode_Models_SessionResponseDto>
-  /** Starts the same run in the background; resolves once the backend accepts it, before the session exists. */
-  startPlan(id: string): Promise<PCode_Web_Controllers_ScheduledPlanRunAcceptedDto>
-  /** Confirms the plan's pending quota-reset trigger. The backend answers 409 when no trigger is waiting. */
-  confirmPlanQuotaTrigger(id: string): Promise<PCode_Web_Controllers_ScheduledPlanRunAcceptedDto>
-  /** Cancels the plan's pending quota-reset trigger and returns the plan. Succeeds with no effect when nothing is pending. */
-  cancelPlanQuotaTrigger(id: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
-  /** Lists definition problems found in a project's scheduled plan files. */
-  listPlanProblems(projectId: string): Promise<ScheduledPlanProblemDto[]>
-  /** Lists scheduled plan occurrences across a time window. */
-  listPlanOccurrences(input?: ListPlanOccurrencesInput): Promise<ScheduledPlanOccurrencePageDto>
-  /** Edits a single occurrence of a recurring scheduled plan. */
-  editPlanOccurrence(id: string, input: EditPlanOccurrenceInput): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
-  /** Deletes/skips a single occurrence of a recurring scheduled plan. */
-  deletePlanOccurrence(id: string, occurrenceAt?: string): Promise<PCode_Web_Controllers_ScheduledPlanResponse>
   listVaults(): Promise<PCode_Application_Contracts_Dto_VaultListResponseDto>
   createVault(requestBody: PCode_Application_Contracts_Dto_CreateVaultRequestDto): Promise<PCode_Application_Contracts_Dto_VaultItemDto>
   updateVault(id: string, requestBody: PCode_Application_Contracts_Dto_UpdateVaultRequestDto): Promise<PCode_Application_Contracts_Dto_VaultItemDto>
@@ -1988,7 +1900,6 @@ const diagnostics = () => createClient(DiagnosticsService, getGrpcTransport())
 const serverTime = () => createClient(TimeService, getGrpcTransport())
 const sessionScope = () => createClient(SessionScopeService, getGrpcTransport())
 const vaults = () => createClient(VaultService, getGrpcTransport())
-const scheduledPlans = () => createClient(ScheduledPlansService, getGrpcTransport())
 const cadenceTriggers = () => createClient(TriggerService, getGrpcTransport())
 const cadenceFirings = () => createClient(FiringService, getGrpcTransport())
 const cadenceTasks = () => createClient(HagiTaskDefinitionService, getGrpcTransport())
@@ -2339,33 +2250,6 @@ export function createGrpcHagiApi(): HagiApi {
       result(RunHagiTaskDefinitionOnceResponseSchema, cadenceTasks().runHagiTaskDefinitionOnce({ projectId, id })),
     cadenceDeciderFire: async (input) =>
       result(FireResponseSchema, cadenceDecider().fire({ triggerId: input.triggerId, hagiTaskId: input.hagiTaskId, sessionId: input.sessionId })),
-    listPlans: async () => result(ListScheduledPlansResponseSchema, scheduledPlans().listScheduledPlans({})),
-    getPlan: async (id) => result(GetScheduledPlanResponseSchema, scheduledPlans().getScheduledPlan({ id })),
-    createPlan: async (requestBody) => result(CreateScheduledPlanResponseSchema, scheduledPlans().createScheduledPlan({ body: dtoToProto(ScheduledPlanSaveRequestSchema, requestBody) })),
-    updatePlan: async (id, requestBody) => result(UpdateScheduledPlanResponseSchema, scheduledPlans().updateScheduledPlan({ id, body: dtoToProto(ScheduledPlanSaveRequestSchema, requestBody) })),
-    deletePlan: async (id) => {
-      await scheduledPlans().deleteScheduledPlan({ id })
-    },
-    runPlan: async (id) => result(RunScheduledPlanResponseSchema, scheduledPlans().runScheduledPlan({ id })),
-    startPlan: async (id) => result(StartScheduledPlanResponseSchema, scheduledPlans().startScheduledPlan({ id })),
-    confirmPlanQuotaTrigger: async (id) => result(ConfirmScheduledPlanQuotaTriggerResponseSchema, scheduledPlans().confirmScheduledPlanQuotaTrigger({ id })),
-    cancelPlanQuotaTrigger: async (id) => result(CancelScheduledPlanQuotaTriggerResponseSchema, scheduledPlans().cancelScheduledPlanQuotaTrigger({ id })),
-    listPlanProblems: async (projectId) => result(ListScheduledPlanProblemsResponseSchema, scheduledPlans().listScheduledPlanProblems({ projectId })),
-    listPlanOccurrences: async (input = {}) =>
-      result(ListScheduledPlanOccurrencesResponseSchema, scheduledPlans().listScheduledPlanOccurrences(input)),
-    editPlanOccurrence: async (id, input) =>
-      result(
-        EditScheduledPlanOccurrenceResponseSchema,
-        scheduledPlans().editScheduledPlanOccurrence({
-          id,
-          body: dtoToProto(ScheduledPlanOccurrenceEditRequestSchema, input),
-        }),
-      ),
-    deletePlanOccurrence: async (id, occurrenceAt) =>
-      result(
-        DeleteScheduledPlanOccurrenceResponseSchema,
-        scheduledPlans().deleteScheduledPlanOccurrence(occurrenceAt !== undefined ? { id, occurrenceAt } : { id }),
-      ),
     listVaults: async () => result(ListVaultsResponseSchema, vaults().listVaults({})),
     createVault: async (requestBody) => result(CreateVaultResponseSchema, vaults().createVault({ body: dtoToProto(CreateVaultRequestDtoSchema, requestBody) })),
     updateVault: async (id, requestBody) => result(UpdateVaultResponseSchema, vaults().updateVault({ id, body: dtoToProto(UpdateVaultRequestDtoSchema, requestBody) })),

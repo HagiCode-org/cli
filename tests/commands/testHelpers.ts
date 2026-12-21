@@ -441,52 +441,6 @@ export function createVaultFilePreview(
   }
 }
 
-/** Recurring HagiTask plan in the backend response shape, enabled and scheduled unless overridden. */
-export function createPlan(
-  id: string,
-  overrides: Partial<{
-    type: string
-    name: string
-    enabled: boolean
-    state: string | null
-    nextRunAt: string | null
-    schedule: unknown
-    agentPool: unknown
-    payload: unknown
-    lastTriggeredResetAt: string | null
-    pendingQuotaTrigger: unknown
-  }> = {},
-) {
-  return {
-    id,
-    type: overrides.type ?? "hagitask",
-    name: overrides.name ?? "Nightly review",
-    enabled: overrides.enabled ?? true,
-    createdAt: "2026-04-01T00:00:00Z",
-    updatedAt: "2026-04-02T00:00:00Z",
-    schedule: overrides.schedule ?? {
-      mode: "recurring",
-      runAt: null,
-      timeZone: "Asia/Shanghai",
-      startDate: "2026-04-01",
-      endDate: null,
-      timeOfDay: "02:00",
-      repeat: { rule: "daily", weekdays: null },
-    },
-    agentPool: overrides.agentPool ?? { strategy: "random", agents: [{ heroId: "hero-1" }] },
-    payload: overrides.payload ?? {
-      title: "Nightly review",
-      message: "Review the day",
-      projectId: "project-1",
-    },
-    state: overrides.state === undefined ? "scheduled" : overrides.state,
-    nextRunAt: overrides.nextRunAt === undefined ? "2026-05-01T18:00:00Z" : overrides.nextRunAt,
-    // Quota-reset trigger state is sent only when a test sets it, so plans without it keep their shape.
-    ...(overrides.lastTriggeredResetAt !== undefined ? { lastTriggeredResetAt: overrides.lastTriggeredResetAt } : {}),
-    ...(overrides.pendingQuotaTrigger !== undefined ? { pendingQuotaTrigger: overrides.pendingQuotaTrigger } : {}),
-  }
-}
-
 /** HagiTask schema summary row in the backend response shape. */
 export function createHagiTaskSummary(id: string, overrides: Partial<{ title: string; description: string | null }> = {}) {
   return {
@@ -890,24 +844,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     deleteCadenceTask: vi.fn().mockResolvedValue(undefined),
     runCadenceTask: vi.fn().mockResolvedValue({ sessionId: "session-9", dispatched: true }),
     cadenceDeciderFire: vi.fn().mockResolvedValue({ accepted: true, sessionId: "session-9", dispatched: true }),
-    listPlans: vi.fn().mockResolvedValue([createPlan("plan-1")]),
-    getPlan: vi.fn().mockResolvedValue(createPlan("plan-1")),
-    createPlan: vi.fn().mockResolvedValue(createPlan("plan-2")),
-    updatePlan: vi.fn().mockResolvedValue({ ...createPlan("plan-1"), name: "Updated plan" }),
-    deletePlan: vi.fn().mockResolvedValue(undefined),
-    runPlan: vi.fn().mockResolvedValue(createSession("session-3", PCode_Models_SessionType.CHAT)),
-    startPlan: vi.fn().mockResolvedValue({ planId: "plan-1" }),
-    confirmPlanQuotaTrigger: vi.fn().mockResolvedValue({ planId: "plan-1" }),
-    cancelPlanQuotaTrigger: vi.fn().mockResolvedValue(createPlan("plan-1")),
-    listPlanProblems: vi.fn().mockResolvedValue([]),
-    listPlanOccurrences: vi.fn().mockResolvedValue({
-      rangeStart: "2026-12-13T00:00:00Z",
-      rangeEnd: "2026-12-20T00:00:00Z",
-      displayTimeZone: "Asia/Shanghai",
-      entries: [],
-    }),
-    editPlanOccurrence: vi.fn().mockResolvedValue(createPlan("plan-1")),
-    deletePlanOccurrence: vi.fn().mockResolvedValue(createPlan("plan-1")),
     listVaults: vi.fn().mockResolvedValue({
       generatedAtUtc: "2026-04-05T00:00:00Z",
       items: [createVault("vault-1")],
