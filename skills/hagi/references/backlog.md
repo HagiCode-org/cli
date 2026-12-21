@@ -103,8 +103,8 @@ Use `milestone list` to find a milestone's ID, then pass it to `--milestone`.
 | `hagi backlog item close <item-id> --outcome <outcome> [--note <sentence>] [--reason <text>]` | Close an item. `--outcome` is required; `--note` and `--reason` are optional (`--reason` is the reason the feed shows). Prints the holder note when another party holds the item. |
 | `hagi backlog item reopen <item-id>` | Reopen a closed item. Optional `--status` for the status it returns to; without it, the item returns to `todo`. An archived item is refused (exit `29`): unarchive it first. |
 | `hagi backlog item archive <item-id>` / `unarchive <item-id>` | Archive a closed item, or bring it back. |
-| `hagi backlog item link <item-id> --kind <kind> --id <id>` / `unlink` | Record, or remove the record of, a relation to a `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
-| `hagi backlog item by-ref --kind <kind> --id <id>` | Find Backlog items linked to or responsible through a referenced `proposal`, `session`, `hagitask-session`, `saga` or `scheduled-plan`. |
+| `hagi backlog item link <item-id> --kind <kind> --id <id>` / `unlink` | Record, or remove the record of, a relation to a `proposal`, `session`, `hagitask-session` or `saga`. |
+| `hagi backlog item by-ref --kind <kind> --id <id>` | Find Backlog items linked to or responsible through a referenced `proposal`, `session`, `hagitask-session` or `saga`. |
 | `hagi backlog item adopt <proposal-id>` | Make a proposal that Backlog does not know yet into a task item linked to it. Option: `--milestone`. |
 | `hagi backlog item hand-to-agent <item-id> --target proposal\|session --project <project-id>` | Create a proposal or a session for an agent to work on the item, and make that agent responsible. Optional convenience. |
 

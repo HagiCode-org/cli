@@ -1,6 +1,6 @@
 # Cadence (节律)
 
-Cadence keeps reusable HagiTask **definitions** in a project and fires them from **triggers**: on a schedule, on an event, by hand, or on a model's decision. `hagi cadence` is its command line. It is a separate feature from scheduled plans (`hagi plan`): a definition holds no schedule, and Cadence never reads or writes `.hagicode/plans/`.
+Cadence keeps reusable HagiTask **definitions** in a project and fires them from **triggers**: on a schedule, on an event, by hand, or on a model's decision. `hagi cadence` is its command line.
 
 | Term | Meaning |
 | --- | --- |

@@ -1,6 +1,6 @@
 ---
 name: hagi
-description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, scheduled plans, installed skills, creating your own skill or Skill Kit, local Saga initialization, creation, checks, writes, or read-only queries, the personal Backlog (items, Milestone, due dates), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、创建技能、技能套件、技能图标、HagiCode 环境。"
+description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, Cadence triggers and definitions, installed skills, creating your own skill or Skill Kit, local Saga initialization, creation, checks, writes, or read-only queries, the personal Backlog (items, Milestone, due dates), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、创建技能、技能套件、技能图标、HagiCode 环境。"
 ---
 
 # Hagi
@@ -12,17 +12,16 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 1. **Check where you are.** Look for `HAGI_SESSION_ID`, `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH` and `HAGI_API_BASE_URL` in the environment (`HAGI_CLI_PATH` and `HAGI_CLI_DIR` name the built-in `hagi`). If any is set, you are inside HagiCode. Report an absent variable as absent; do not guess a value.
 2. **Choose the runner.** The server bundles `hagi` in the same version as itself. Run `hagi` (its directory, `HAGI_CLI_DIR`, is first on `PATH`), or `"$HAGI_CLI_PATH"` when `hagi` is not found. Search for the built-in copy only through those two variables; do not install a CLI. Outside HagiCode, use a `hagi` on `PATH`.
 3. **Read before you change.** Start with the read-only command that matches the question, for example `hagi project repositories --id "$HAGI_PROJECT_ID" --json` or `hagi backlog brief`. Read [`references/session-data.md`](references/session-data.md) first for any question about the user's own data.
-4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions and plan `confirm` or `cancel-trigger` all need an explicit request.
+4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions and Cadence `confirm` or `cancel` actions all need an explicit request.
 
 ## Use it proactively
 
 | Situation, with or without the word hagi | Do |
 | --- | --- |
-| The user asks about their projects, repositories, proposals, chat sessions, vaults, scheduled plans or installed skills (我的项目、提案、会话、知识库、计划任务、技能) | Read it with `hagi`; see item 7 of [Choose the workflow](#choose-the-workflow) |
+| The user asks about their projects, repositories, proposals, chat sessions, vaults, Cadence triggers or installed skills (我的项目、提案、会话、知识库、计划任务、技能) | Read it with `hagi`; see item 7 of [Choose the workflow](#choose-the-workflow) |
 | Which repositories the project has, and their paths (项目有哪些仓库) | `hagi project repositories --id "$HAGI_PROJECT_ID" --json`; do not read `.hagicode/monospecs.yaml` or list `repos/` |
 | Which proposals are in progress, and their state (进行中的提案) | `hagi proposal list --project-id "$HAGI_PROJECT_ID" --active-only --json`; do not infer it from `openspec/changes/` or `git log` |
-| Which scheduled plans exist and when they fire (计划任务什么时候触发) | `hagi plan list --json`, then `hagi plan get --id <id> --json`; do not read `.hagicode/plans/*.yaml`, crontab or systemd timers |
-| Which Cadence triggers or saved HagiTask definitions exist, and what a trigger fired or skipped (节律、触发器、触发记录) | `hagi cadence trigger list --project-id "$HAGI_PROJECT_ID" --json`, `hagi cadence task list ...`, `hagi cadence firing list ...`; read [`references/cadence.md`](references/cadence.md); do not read `.hagicode/cadence/` |
+| Which Cadence triggers or saved HagiTask definitions exist, when scheduled work fires, and what a trigger fired or skipped (节律、触发器、触发记录、计划任务什么时候触发、什么时候触发) | `hagi cadence trigger list --project-id "$HAGI_PROJECT_ID" --json`, `hagi cadence task list ...`, `hagi cadence firing list ...`; read [`references/cadence.md`](references/cadence.md); do not read `.hagicode/cadence/`, crontab or systemd timers |
 | Which skills are installed, user versus built-in (装了哪些技能) | `hagi skills local list --json`; read `origin` and `builtIn.enabled`; do not scan skill folders |
 | Skill Kits, their base skills, or Self Evolution settings (技能套件) | `hagi skills kit list --json` and `hagi skills kit get --kit <name-or-id> --json`; `hagi skills kit evolution get --json` |
 | The user wants to create or restructure their own skill or Skill Kit, bind a kit, or give one a picture (创建技能、技能套件、技能图标) | Read [`references/skills-and-kits.md`](references/skills-and-kits.md) first, then run the `hagi skills` commands it names |
@@ -103,7 +102,7 @@ The current top-level command families are:
 - `chat`
 - `session`
 - `hagitask`
-- `plan`
+- `cadence`
 - `skills`
 - `agent`
 - `saga`
@@ -122,9 +121,7 @@ The current top-level command families are:
 
 `project repositories --id <project-id>` is read-only. It lists one project's repositories with each path relative to the project root (for example `repos/cli`). Those paths are the values a proposal's `Repository scope` names; see [`references/proposal-flow.md`](references/proposal-flow.md#repository-scope).
 
-Scheduled plans (`hagi plan`) save a proposal or HagiTask input with a schedule: `list`, `get`, `create`, `update`, `enable`, `disable`, `delete` and `run`. A manual run never changes a plan's state or next run time. A quota-reset plan can wait for manual confirmation (`plan confirm`, `plan cancel-trigger`); run those only when the user asks. See [`references/cli-usage.md`](references/cli-usage.md#plan-commands) for the preflight check, the trigger rules and a plan document example.
-
-Cadence (节律, `hagi cadence`) keeps saved, time-free HagiTask definitions in a project and fires them from triggers: `trigger` (`list`, `get`, `create`, `update`, `delete`, `enable`, `disable`, `bind`, `unbind`, `bindings`, `run`), `task` (`list`, `get`, `create`, `update`, `delete`, `run`), `firing list`, and `fire`, the call a decider session makes. Every command except `fire` needs `--project-id`. Unlike a scheduled plan, a definition holds no schedule. `task run` and `trigger run` create sessions and `fire` is for a decider session only; run them only when asked. See [`references/cadence.md`](references/cadence.md).
+Cadence (节律, `hagi cadence`) keeps saved, time-free HagiTask definitions in a project and fires them from triggers: `trigger` (`list`, `get`, `create`, `update`, `delete`, `enable`, `disable`, `bind`, `unbind`, `bindings`, `run`), `task` (`list`, `get`, `create`, `update`, `delete`, `run`), `firing list`, and `fire`, the call a decider session makes. Every command except `fire` needs `--project-id`. `task run` and `trigger run` create sessions and `fire` is for a decider session only; run them only when asked. See [`references/cadence.md`](references/cadence.md).
 
 HagiTask sessions (`hagi hagitask`) run a preset task with a structured input. Read the schema first (`hagitask schema --task-id <id>`), write the input from it, then `create`. The backend rejects any input key the schema does not list; repositories, vaults and projects are scope flags, not input keys. `send` posts a follow-up message, and `--steer` inserts it into a running turn. See [`references/cli-usage.md`](references/cli-usage.md#hagitask-commands) and [`references/cli-usage.md`](references/cli-usage.md#steer-for-send-commands).
 

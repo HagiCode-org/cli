@@ -1,6 +1,6 @@
 # Session Data
 
-Use this reference when an agent runs inside a HagiCode session and the user asks about their own projects, proposals, chat sessions, vaults, scheduled plans or installed skills.
+Use this reference when an agent runs inside a HagiCode session and the user asks about their own projects, proposals, chat sessions, vaults, Cadence triggers or installed skills.
 Read-only inspection comes first. Change state only when the user asked for that change in the conversation.
 
 ## Runtime variables
@@ -124,13 +124,6 @@ hagi hagitask messages --session-id <session-id> --last 1 --json
 
 Read the schema before creating a HagiTask session. Its `parameters` give the input keys, and `inputSchema` is the JSON Schema the input must satisfy.
 
-### Scheduled plans
-
-```bash
-hagi plan list --json
-hagi plan get --id <plan-id> --json
-```
-
 ### Sagas
 
 ```bash
@@ -174,7 +167,7 @@ hagi skills local list --json
 
 Run these only when the user has asked for that action in this conversation.
 First name the action and its target (the id, the title or the name), then run it.
-A question such as "what is in my plan" is not a request to run, enable, disable or delete it.
+A question such as "what is in my trigger" is not a request to run, enable, disable or delete it.
 
 | Family | Commands that change state |
 | --- | --- |
@@ -183,7 +176,6 @@ A question such as "what is in my plan" is not a request to run, enable, disable
 | `vault` | `create`, `update`, `delete` (`delete --delete-local-files` also removes files) |
 | `chat` | `create`, `archive`, `delete`, `send` |
 | `hagitask` | `create`, `send`, `answer` |
-| `plan` | `create`, `update`, `enable`, `disable`, `delete`, `run` |
 | `saga` | `init`, `new`, `session create` |
 | `skills` | `local enable`, `local disable` |
 
