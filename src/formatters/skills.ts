@@ -5,8 +5,10 @@ import type {
   SelfEvolutionSkillAvailabilityResultDto,
   SkillKitBaseSkillDto,
   SkillKitDto,
-  SkillKitEvolutionSettingsStateDto,
+  SkillKitEvolutionSettingsDto,
   SkillKitFileDto,
+  SkillKitSkillRowDto,
+  SkillKitSkillSectionDto,
   SkillKitSkippedRuleMemberDto,
 } from "../runtime/hagiApi"
 import { renderKeyValueTable, renderTable, type TableColumn } from "./table"
@@ -185,13 +187,34 @@ export function formatSkillKitDeletedHuman(kit: { id: string; name: string }): s
   return `Deleted Skill Kit ${kit.name} (${kit.id}).\n`
 }
 
-export function formatSkillKitEvolutionSettingsHuman(state: SkillKitEvolutionSettingsStateDto, kit?: { id: string; name?: string }): string {
-  const kitLabel = kit ? (kit.name ? `${kit.name} (${kit.id})` : kit.id) : "default"
+/** The Self Evolution settings are one set for every kit, so the kit label is always the Global Skill Kit. */
+export function formatSkillKitEvolutionSettingsHuman(settings: SkillKitEvolutionSettingsDto): string {
   return renderKeyValueTable([
-    ["kit", kitLabel],
-    ["mode", state.mode],
-    ["windowDays", String(state.effective.windowDays)],
-    ["maxSessions", String(state.effective.maxSessions)],
-    ["dryRun", yesNo(state.effective.dryRun)],
+    ["windowDays", String(settings.windowDays)],
+    ["maxSessions", String(settings.maxSessions)],
+    ["dryRun", yesNo(settings.dryRun)],
   ])
+}
+
+/** One table per kit with the skills the kit loads. `kitNames` maps a kit id to its display name. */
+export function formatSkillKitSkillsHuman(sections: SkillKitSkillSectionDto[], kitNames: Map<string, string> = new Map()): string {
+  if (sections.length === 0) {
+    return "No Skill Kits returned.\n"
+  }
+
+  const columns: TableColumn<SkillKitSkillRowDto>[] = [
+    { header: "Slug", value: (row) => row.slug },
+    { header: "Name", value: (row) => row.name },
+    { header: "Source", value: (row) => (row.sourceLabel ? `${row.source} (${row.sourceLabel})` : row.source) },
+    { header: "Enabled", value: (row) => yesNo(row.globalEnabled) },
+    { header: "Member key", value: (row) => row.memberKey },
+  ]
+
+  const blocks = sections.map((section) => {
+    const name = kitNames.get(section.kitId)
+    const title = `${name ? `${name} (${section.kitId})` : section.kitId}: ${section.rows.length} skill${section.rows.length === 1 ? "" : "s"}`
+    return section.rows.length === 0 ? title : `${title}\n${renderTable(columns, section.rows)}`
+  })
+
+  return `${blocks.join("\n\n")}\n`
 }

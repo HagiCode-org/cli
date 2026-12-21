@@ -99,7 +99,7 @@ hagi
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
-|   |-- kit   list | get | create | rename | delete | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
+|   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
@@ -379,7 +379,7 @@ hagi skills local disable --skill-name evolved-skill --skill-kit "Backend Team"
 
 - `enable` and `disable` take `--skill-name` and change one built-in or Self Evolution skill. Without `--skill-kit`, a built-in skill with the same name is changed first, and the output then says the Self Evolution skill is in conflict. With `--skill-kit <name-or-id>`, `list`, `enable` and `disable` target that custom Skill Kit's Self Evolution skills. A name that is neither exits with `30`. They apply to agent runs that start afterwards, and they never delete or edit the skill's files.
 
-`skills kit` manages Skill Kits (`default` is the Global Skill Kit, followed by custom kits), their manual base skills, and their Self Evolution review settings:
+`skills kit` manages Skill Kits (`default` is the Global Skill Kit, followed by custom kits), their manual base skills, the skills each kit loads (`skills kit skills`), and the single set of Self Evolution review settings (`evolution get|set`; per-kit overrides and `evolution reset` no longer exist):
 
 ```bash
 hagi skills kit list --json
@@ -390,9 +390,10 @@ hagi skills kit base-skills list --kit "Platform Team"
 hagi skills kit base-skills set --kit "Platform Team" --built-in hagi --exclusive-installed base-1/review
 hagi skills kit base-skills add --kit "Platform Team" --installed base-1/lint
 hagi skills kit base-skills remove --kit "Platform Team" --built-in hagi
-hagi skills kit evolution get --kit "Platform Team"
-hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
-hagi skills kit evolution reset --kit "Platform Team"
+hagi skills kit skills
+hagi skills kit skills --kit "Platform Team" --kit "Backend Team" --json
+hagi skills kit evolution get
+hagi skills kit evolution set --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit delete --kit "Platform Team" --yes
 hagi skills kit loads-for-every-hero --kit "Platform Team" --enable
 hagi skills kit files list --kit scan-base-1
@@ -409,7 +410,8 @@ hagi skills check --path ./my-skill
 - `skills kit base-skills set` also accepts `--input <path-or->` (a JSON array or `{ baseSkills: [...] }`) or `--clear`. `add` and `remove` preserve existing manual base skills without re-sending rule-only members.
 - `skills kit files` reads and writes the three kit files of a scan Kit: `kit.json` (limit 16 KiB), `icon.avif` (30 KiB, a valid AVIF, draw it 256x256) and `README.md` (64 KiB). `set` takes `--file <path>`, or `--description <text>` for `kit.json` (writes `{ "schemaVersion": 1, "description": ... }`, description at most 500 characters), and checks name, size and format before any backend call. `get` prints a text file; `icon.avif` needs `--out`. `remove` needs `--yes`. A Kit that is not a scan Kit is refused with exit `2`.
 - `skills check [--path <folder>]` checks one skill folder on disk and needs no backend: front matter `name` and `description`, `name` is kebab-case and equals the folder name, and an `icon.*` of at most 128 KiB whose bytes match its extension. It exits `30` on an error; run it before `skills base rescan`.
-- `skills kit evolution get` and `set` default to the Global Skill Kit when `--kit` is omitted (`--window-days` 1-90, `--max-sessions` 1-1000, `--dry-run` / `--no-dry-run`). `reset` clears a custom kit's override back to inheritance.
+- `skills kit evolution get` and `set` read and change the one set of settings every kit shares (`--window-days` 1-90, `--max-sessions` 1-1000, `--dry-run` / `--no-dry-run`). `--kit` is accepted only for `default`; any other kit exits with `2` because per-kit overrides were retired.
+- `skills kit skills [--kit <name-or-id>]...` lists the loadable skills of each kit in request order (slug, name, source, global enabled state, member key); no `--kit` means the Global Skill Kit. `--json` returns `{ kits: [{ kitId, rows }] }`.
 
 ## Agent lock commands
 

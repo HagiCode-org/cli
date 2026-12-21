@@ -14,7 +14,7 @@ import {
   createSelfEvolutionAvailabilityResult,
   createSelfEvolutionInventoryItem,
   createSkillKit,
-  createSkillKitEvolutionSettingsState,
+  createEvolutionSettings,
 } from "./testHelpers"
 
 let tempDir: string
@@ -334,61 +334,80 @@ describe("hagi skills kit base-skills", () => {
   })
 })
 
+describe("hagi skills kit skills", () => {
+  it("lists the Global Skill Kit skills when no --kit is given", async () => {
+    const run = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "skills"], run.dependencies)).toBe(0)
+    expect(run.api.listSkillKitSkills).toHaveBeenCalledWith([])
+    const output = run.stdout.join("")
+    expect(output).toContain("Global Skill Kit (default): 2 skills")
+    expect(output).toContain("builtIn:hagi")
+    expect(output).toContain("installed (Team Skills)")
+  })
+
+  it("resolves names, keeps request order, drops repeats and emits JSON", async () => {
+    const run = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "skills", "--kit", "Backend Team", "--kit", "default", "--kit", "kit-1", "--json"], run.dependencies)).toBe(0)
+    expect(run.api.listSkillKitSkills).toHaveBeenCalledWith(["kit-1", "default"])
+    const payload = JSON.parse(run.stdout.join(""))
+    expect(payload.kits.map((section: { kitId: string }) => section.kitId)).toEqual(["kit-1", "default"])
+    expect(payload.kits[0].rows[0].memberKey).toBe("builtIn:hagi")
+  })
+
+  it("refuses a blank --kit and an unknown kit before listing", async () => {
+    const run = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "skills", "--kit", "  "], run.dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(await runCli(["node", "hagi", "skills", "kit", "skills", "--kit", "No Such Kit"], run.dependencies)).not.toBe(0)
+    expect(run.api.listSkillKitSkills).not.toHaveBeenCalled()
+  })
+})
+
 describe("hagi skills kit evolution", () => {
-  it("reads global evolution settings by default and kit settings when --kit is passed", async () => {
-    const globalRead = createDependencies()
-    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "get", "--json"], globalRead.dependencies)).toBe(0)
-    expect(globalRead.api.getSkillKitEvolutionSettings).toHaveBeenCalledWith(undefined)
-    expect(JSON.parse(globalRead.stdout.join(""))).toEqual({
+  it("reads the single set of evolution settings", async () => {
+    const read = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "get", "--json"], read.dependencies)).toBe(0)
+    expect(read.api.getEvolutionSettings).toHaveBeenCalledTimes(1)
+    expect(JSON.parse(read.stdout.join(""))).toEqual({
       kit: { id: "default", name: "Global Skill Kit" },
       mode: "Global",
       effective: { windowDays: 7, maxSessions: 50, dryRun: false },
     })
 
-    const kitRead = createDependencies({
-      getSkillKitEvolutionSettings: vi.fn().mockResolvedValue(createSkillKitEvolutionSettingsState({ mode: "Customized", effective: { windowDays: 14, maxSessions: 100, dryRun: true } })),
-    })
-    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "get", "--kit", "Backend Team"], kitRead.dependencies)).toBe(0)
-    expect(kitRead.api.getSkillKitEvolutionSettings).toHaveBeenCalledWith("kit-1")
-    expect(kitRead.stdout.join("")).toContain("Backend Team (kit-1)")
-    expect(kitRead.stdout.join("")).toContain("dryRun")
+    const human = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "get", "--kit", "default"], human.dependencies)).toBe(0)
+    expect(human.stdout.join("")).toContain("windowDays")
+  })
+
+  it("refuses a custom kit because per-kit overrides were retired", async () => {
+    const run = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "get", "--kit", "Backend Team"], run.dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--kit", "kit-1", "--window-days", "30"], run.dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(run.api.getEvolutionSettings).not.toHaveBeenCalled()
+    expect(run.api.setEvolutionSettings).not.toHaveBeenCalled()
   })
 
   it("merges changed evolution settings and validates ranges locally", async () => {
     const created = createDependencies()
-    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--kit", "kit-1", "--window-days", "30", "--dry-run", "--json"], created.dependencies)).toBe(0)
-    expect(created.api.setSkillKitEvolutionSettings).toHaveBeenCalledWith("kit-1", {
-      windowDays: 30,
-      maxSessions: 50,
-      dryRun: true,
-    })
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--window-days", "30", "--dry-run", "--json"], created.dependencies)).toBe(0)
+    expect(created.api.setEvolutionSettings).toHaveBeenCalledWith({ windowDays: 30, maxSessions: 50, dryRun: true })
+    expect(JSON.parse(created.stdout.join("")).effective).toEqual({ windowDays: 30, maxSessions: 50, dryRun: true })
 
     const noDryRun = createDependencies({
-      getSkillKitEvolutionSettings: vi.fn().mockResolvedValue(createSkillKitEvolutionSettingsState({ mode: "Global", effective: { windowDays: 7, maxSessions: 50, dryRun: true } })),
+      getEvolutionSettings: vi.fn().mockResolvedValue(createEvolutionSettings({ dryRun: true })),
     })
     expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--no-dry-run"], noDryRun.dependencies)).toBe(0)
-    expect(noDryRun.api.setSkillKitEvolutionSettings).toHaveBeenCalledWith(undefined, {
-      windowDays: 7,
-      maxSessions: 50,
-      dryRun: false,
-    })
+    expect(noDryRun.api.setEvolutionSettings).toHaveBeenCalledWith({ windowDays: 7, maxSessions: 50, dryRun: false })
 
     const invalid = createDependencies()
     expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set"], invalid.dependencies)).toBe(EXIT_CODES.USAGE)
     expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--window-days", "91"], invalid.dependencies)).toBe(EXIT_CODES.USAGE)
     expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "set", "--max-sessions", "0"], invalid.dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(invalid.api.setSkillKitEvolutionSettings).not.toHaveBeenCalled()
+    expect(invalid.api.setEvolutionSettings).not.toHaveBeenCalled()
   })
 
-  it("resets a custom kit evolution override and refuses resetting default", async () => {
-    const created = createDependencies()
-    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "reset", "--kit", "Backend Team", "--json"], created.dependencies)).toBe(0)
-    expect(created.api.resetSkillKitEvolutionSettings).toHaveBeenCalledWith("kit-1")
-    expect(JSON.parse(created.stdout.join("")).mode).toBe("Inherited")
-
-    const defaultReset = createDependencies()
-    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "reset", "--kit", "default"], defaultReset.dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(defaultReset.api.resetSkillKitEvolutionSettings).not.toHaveBeenCalled()
+  it("no longer has a reset command", async () => {
+    const run = createDependencies()
+    expect(await runCli(["node", "hagi", "skills", "kit", "evolution", "reset", "--kit", "Backend Team"], run.dependencies)).not.toBe(0)
   })
 })
 

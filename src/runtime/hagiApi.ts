@@ -74,21 +74,21 @@ import {
   PutSkillKitFileResponseSchema,
   GetBuiltInSkillDetailResponseSchema,
   GetLocalSkillsResponseSchema,
-  GetSkillKitEvolutionSettingsResponseSchema,
+  GetEvolutionSettingsResponseSchema,
+  ListSkillKitSkillsResponseSchema,
   ListSkillKitsResponseSchema,
   ListUserSkillBasesResponseSchema,
   RemoveUserSkillBaseResponseSchema,
   RenameSkillKitRequestDtoSchema,
   RenameSkillKitResponseSchema,
   RescanUserSkillBaseResponseSchema,
-  ResetSkillKitEvolutionSettingsResponseSchema,
-  SetBuiltInSkillAvailabilityRequestDtoSchema,
+    SetBuiltInSkillAvailabilityRequestDtoSchema,
   SetBuiltInSkillAvailabilityResponseSchema,
   SetSelfEvolutionSkillAvailabilityRequestDtoSchema,
   SetSelfEvolutionSkillAvailabilityResponseSchema,
   SetSkillKitBaseSkillsRequestDtoSchema,
   SetSkillKitBaseSkillsResponseSchema,
-  SetSkillKitEvolutionSettingsResponseSchema,
+  SetEvolutionSettingsResponseSchema,
   SetUserSkillBaseExcludedFoldersRequestDtoSchema,
   SetUserSkillBaseExcludedFoldersResponseSchema,
   SetUserSkillBaseRoutingRulesRequestDtoSchema,
@@ -98,7 +98,7 @@ import {
   SetSkillKitLoadsForEveryHeroRequestDtoSchema,
   SetSkillKitLoadsForEveryHeroResponseSchema,
   SkillGalleryService,
-  SkillKitEvolutionSettingsDtoSchema,
+  EvolutionSettingsDtoSchema,
 } from "../generated/grpc/hagicode/community/v1/skill_gallery_pb"
 import {
   DeletePromptResponseSchema,
@@ -994,16 +994,33 @@ export type SkillKitBaseSkillInputDto = {
   exclusive?: boolean
 }
 
+/** The single set of Self Evolution review settings. Per-kit overrides were retired, so there is one set for every kit. */
 export type SkillKitEvolutionSettingsDto = {
   windowDays: number
   maxSessions: number
   dryRun: boolean
 }
 
-/** Effective Self Evolution settings for a kit and where they come from ("Global" | "Inherited" | "Customized"). */
-export type SkillKitEvolutionSettingsStateDto = {
-  mode: string
-  effective: SkillKitEvolutionSettingsDto
+/** One loadable skill of a Skill Kit. */
+export type SkillKitSkillRowDto = {
+  slug: string
+  name: string
+  /** The global enabled state, which a Hero without an override follows. */
+  globalEnabled: boolean
+  /** "builtIn" or "installed". */
+  source: string
+  /** The skill base label of an installed skill. Absent for a built-in skill. */
+  sourceLabel?: string | null
+  /** "builtIn:<slug>" or "installed:<baseId>/<slug>". */
+  memberKey: string
+  /** The skill picture as a data URI. Absent for a skill with no picture. */
+  icon?: string | null
+}
+
+/** The loadable skills of one Skill Kit. */
+export type SkillKitSkillSectionDto = {
+  kitId: string
+  rows: SkillKitSkillRowDto[]
 }
 
 /** One limit window of a provider as the backend reports it. Percentages are 0-100; times are RFC 3339 UTC strings. */
@@ -1626,12 +1643,12 @@ export interface HagiApi {
   setSkillKitBaseSkills(kitId: string, baseSkills: SkillKitBaseSkillInputDto[]): Promise<SkillKitDto>
   /** Turns on or off loading a Skill Kit for every Hero, through `SetSkillKitLoadsForEveryHero`. */
   setSkillKitLoadsForEveryHero(kitId: string, loadsForEveryHero: boolean): Promise<SkillKitDto>
-  /** Reads the effective Self Evolution settings of a kit (or the Global Skill Kit when `kitId` is omitted). */
-  getSkillKitEvolutionSettings(kitId?: string): Promise<SkillKitEvolutionSettingsStateDto>
-  /** Saves Self Evolution settings for a kit (or the Global Skill Kit when `kitId` is omitted). */
-  setSkillKitEvolutionSettings(kitId: string | undefined, settings: SkillKitEvolutionSettingsDto): Promise<SkillKitEvolutionSettingsStateDto>
-  /** Resets a custom kit's Self Evolution override back to inheritance from the Global Skill Kit. */
-  resetSkillKitEvolutionSettings(kitId?: string): Promise<SkillKitEvolutionSettingsStateDto>
+  /** Lists the loadable skills of the given Skill Kits, one section per kit in request order. No ids means the Global Skill Kit. */
+  listSkillKitSkills(kitIds?: string[]): Promise<SkillKitSkillSectionDto[]>
+  /** Reads the single set of Self Evolution review settings. */
+  getEvolutionSettings(): Promise<SkillKitEvolutionSettingsDto>
+  /** Saves the single set of Self Evolution review settings and returns the saved values. */
+  setEvolutionSettings(settings: SkillKitEvolutionSettingsDto): Promise<SkillKitEvolutionSettingsDto>
   /** Takes a free lock or joins the queue. A repeated acquire by the holder changes nothing. */
   /** Read only. The commit identity and trailer block for a repository; `repositoryPath` is the absolute path whose co-author setting applies. */
   resolveCommitIdentity(repositoryPath?: string): Promise<CommitIdentityDto>
@@ -2352,18 +2369,10 @@ export function createGrpcHagiApi(): HagiApi {
           }),
         ),
       ),
-    getSkillKitEvolutionSettings: async (kitId) => skillKitCall(() => result(GetSkillKitEvolutionSettingsResponseSchema, skills().getSkillKitEvolutionSettings(kitId ? { kitId } : {}))),
-    setSkillKitEvolutionSettings: async (kitId, settings) =>
-      skillKitCall(() =>
-        result(
-          SetSkillKitEvolutionSettingsResponseSchema,
-          skills().setSkillKitEvolutionSettings({
-            ...(kitId ? { kitId } : {}),
-            body: dtoToProto(SkillKitEvolutionSettingsDtoSchema, settings),
-          }),
-        ),
-      ),
-    resetSkillKitEvolutionSettings: async (kitId) => skillKitCall(() => result(ResetSkillKitEvolutionSettingsResponseSchema, skills().resetSkillKitEvolutionSettings(kitId ? { kitId } : {}))),
+    listSkillKitSkills: async (kitIds) => skillKitCall(() => result(ListSkillKitSkillsResponseSchema, skills().listSkillKitSkills({ kitIds: kitIds ?? [] }))),
+    getEvolutionSettings: async () => skillKitCall(() => result(GetEvolutionSettingsResponseSchema, skills().getEvolutionSettings({}))),
+    setEvolutionSettings: async (settings) =>
+      skillKitCall(() => result(SetEvolutionSettingsResponseSchema, skills().setEvolutionSettings({ body: dtoToProto(EvolutionSettingsDtoSchema, settings) }))),
     acquireLock: async (input) => {
       const response = await resourceLocks().acquireLock({
         lockId: input.lockId,

@@ -5,11 +5,12 @@ import {
   formatSkillKitDeletedHuman,
   formatSkillKitDetailHuman,
   formatSkillKitEvolutionSettingsHuman,
+  formatSkillKitSkillsHuman,
   formatSkillKitsHuman,
 } from "../../formatters/skills"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
-import type { SkillKitBaseSkillInputDto, SkillKitDto } from "../../runtime/hagiApi"
+import type { SkillKitBaseSkillInputDto, SkillKitDto, SkillKitEvolutionSettingsDto } from "../../runtime/hagiApi"
 import { loadStructuredJson } from "../../runtime/inputLoader"
 import { buildKitJson, KIT_FILE_NAMES, requireKitFileName, validateKitFile } from "../../runtime/skillKitFiles"
 import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
@@ -152,18 +153,19 @@ function ensureCustomKitForBaseSkills(kit: SkillKitDto): void {
   }
 }
 
-async function resolveEvolutionTarget(
-  api: AppDependencies["api"],
-  kitFlag: string | undefined,
-): Promise<{ kitId?: string; kitLabel: { id: string; name?: string } }> {
+/**
+ * Self Evolution settings are one set for every kit; the backend retired per-kit overrides. `--kit` stays accepted for the
+ * Global Skill Kit so older scripts keep working, and any other kit is refused before a call.
+ */
+async function requireGlobalEvolutionTarget(api: AppDependencies["api"], kitFlag: string | undefined): Promise<void> {
   if (kitFlag === undefined) {
-    return { kitId: undefined, kitLabel: { id: GLOBAL_SKILL_KIT_ID, name: "Global Skill Kit" } }
+    return
   }
 
   const kit = await resolveSkillKit(api, kitFlag)
-  return kit.id === GLOBAL_SKILL_KIT_ID
-    ? { kitId: undefined, kitLabel: { id: kit.id, name: kit.name } }
-    : { kitId: kit.id, kitLabel: { id: kit.id, name: kit.name } }
+  if (kit.id !== GLOBAL_SKILL_KIT_ID) {
+    throw new CliUsageError(`Self Evolution settings are one set for every Skill Kit; per-kit overrides were retired. Omit --kit or pass the Global Skill Kit (${GLOBAL_SKILL_KIT_ID}).`)
+  }
 }
 
 function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDependencies): void {
@@ -428,35 +430,37 @@ function registerFilesCommands(kitCommand: Command, dependencies: AppDependencie
   })
 }
 
+const GLOBAL_KIT_LABEL = { id: GLOBAL_SKILL_KIT_ID, name: "Global Skill Kit" }
+
+function evolutionOutput(settings: SkillKitEvolutionSettingsDto, json: boolean): string {
+  return json ? formatJson({ kit: GLOBAL_KIT_LABEL, mode: "Global", effective: settings }) : formatSkillKitEvolutionSettingsHuman(settings)
+}
+
 function registerEvolutionCommands(kitCommand: Command, dependencies: AppDependencies): void {
-  const evolution = kitCommand.command("evolution").description("Read, set, or reset Self Evolution review settings for the Global Skill Kit or a custom Skill Kit.")
+  const evolution = kitCommand.command("evolution").description("Read or set the Self Evolution review settings, one set shared by every Skill Kit.")
 
   addJsonOption(
     evolution
       .command("get")
-      .description("Read the effective Self Evolution settings for a kit (defaults to the Global Skill Kit). Read-only.")
-      .option("--kit <name-or-id>", "Skill Kit name or id. Omit for the Global Skill Kit."),
+      .description("Read the Self Evolution review settings. Read-only.")
+      .option("--kit <name-or-id>", "Only the Global Skill Kit (default) is accepted; per-kit overrides were retired."),
   ).action(async function evolutionGetAction(this: Command, options: { kit?: string }) {
     if (options.kit !== undefined) {
       requireSkillKitReference(options.kit)
     }
 
     const context = createCommandContext(this, dependencies)
-    const target = await resolveEvolutionTarget(context.api, options.kit)
-    const state = await context.api.getSkillKitEvolutionSettings(target.kitId)
+    await requireGlobalEvolutionTarget(context.api, options.kit)
+    const settings = await context.api.getEvolutionSettings()
 
-    context.io.stdout(
-      context.outputJson
-        ? formatJson({ kit: target.kitLabel, mode: state.mode, effective: state.effective })
-        : formatSkillKitEvolutionSettingsHuman(state, target.kitLabel),
-    )
+    context.io.stdout(evolutionOutput(settings, context.outputJson))
   })
 
   addJsonOption(
     evolution
       .command("set")
-      .description("Update Self Evolution review settings for the Global Skill Kit or a custom Skill Kit.")
-      .option("--kit <name-or-id>", "Skill Kit name or id. Omit for the Global Skill Kit.")
+      .description("Update the Self Evolution review settings.")
+      .option("--kit <name-or-id>", "Only the Global Skill Kit (default) is accepted; per-kit overrides were retired.")
       .option("--window-days <n>", "Review window in days (1 to 90).")
       .option("--max-sessions <n>", "Maximum sessions read per review (1 to 1000).")
       .addOption(new Option("--dry-run", "Enable dry-run mode (preview only)."))
@@ -476,43 +480,40 @@ function registerEvolutionCommands(kitCommand: Command, dependencies: AppDepende
     }
 
     const context = createCommandContext(this, dependencies)
-    const target = await resolveEvolutionTarget(context.api, options.kit)
-    const current = await context.api.getSkillKitEvolutionSettings(target.kitId)
-    const next = {
-      windowDays: windowDays ?? current.effective.windowDays,
-      maxSessions: maxSessions ?? current.effective.maxSessions,
-      dryRun: options.dryRun ?? current.effective.dryRun,
-    }
+    await requireGlobalEvolutionTarget(context.api, options.kit)
+    const current = await context.api.getEvolutionSettings()
+    const saved = await context.api.setEvolutionSettings({
+      windowDays: windowDays ?? current.windowDays,
+      maxSessions: maxSessions ?? current.maxSessions,
+      dryRun: options.dryRun ?? current.dryRun,
+    })
 
-    const state = await context.api.setSkillKitEvolutionSettings(target.kitId, next)
-    context.io.stdout(
-      context.outputJson
-        ? formatJson({ kit: target.kitLabel, mode: state.mode, effective: state.effective })
-        : formatSkillKitEvolutionSettingsHuman(state, target.kitLabel),
-    )
+    context.io.stdout(evolutionOutput(saved, context.outputJson))
   })
+}
 
+function registerSkillsListCommand(kitCommand: Command, dependencies: AppDependencies): void {
   addJsonOption(
-    evolution
-      .command("reset")
-      .description("Clear a custom Skill Kit's Self Evolution override so it inherits from the Global Skill Kit.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id."),
-  ).action(async function evolutionResetAction(this: Command, options: { kit: string }) {
-    requireSkillKitReference(options.kit)
-
+    kitCommand
+      .command("skills")
+      .description("List the skills each Skill Kit loads (built-in and installed, with the global enabled state). Read-only.")
+      .option("--kit <name-or-id>", "Skill Kit name or id. Repeat for several kits. Omit for the Global Skill Kit.", collectValues, [] as string[]),
+  ).action(async function kitSkillsAction(this: Command, options: { kit: string[] }) {
+    const references = normalizeFlagValues(options.kit, "--kit")
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
-    if (kit.id === GLOBAL_SKILL_KIT_ID) {
-      throw new CliUsageError("The Global Skill Kit has no override to reset.")
+
+    const kitNames = new Map<string, string>([[GLOBAL_SKILL_KIT_ID, "Global Skill Kit"]])
+    const kitIds: string[] = []
+    for (const reference of references) {
+      const kit = await resolveSkillKit(context.api, reference)
+      kitNames.set(kit.id, kit.name)
+      if (!kitIds.includes(kit.id)) {
+        kitIds.push(kit.id)
+      }
     }
 
-    const state = await context.api.resetSkillKitEvolutionSettings(kit.id)
-    const kitLabel = { id: kit.id, name: kit.name }
-    context.io.stdout(
-      context.outputJson
-        ? formatJson({ kit: kitLabel, mode: state.mode, effective: state.effective })
-        : formatSkillKitEvolutionSettingsHuman(state, kitLabel),
-    )
+    const sections = await context.api.listSkillKitSkills(kitIds)
+    context.io.stdout(context.outputJson ? formatJson({ kits: sections }) : formatSkillKitSkillsHuman(sections, kitNames))
   })
 }
 
@@ -614,6 +615,7 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
     context.io.stdout(context.outputJson ? formatJson({ deleted: summary }) : formatSkillKitDeletedHuman(summary))
   })
 
+  registerSkillsListCommand(kitCommand, dependencies)
   registerBaseSkillsCommands(kitCommand, dependencies)
   registerFilesCommands(kitCommand, dependencies)
   registerEvolutionCommands(kitCommand, dependencies)

@@ -168,7 +168,7 @@ hagi
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
-|   |-- kit   list | get | create | rename | delete | loads-for-every-hero | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set | reset
+|   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |-- commit    plan | apply | auto
@@ -717,7 +717,7 @@ hagi skills local list --skill-kit "Backend Team" --json
 hagi skills local disable --skill-name evolved-skill --skill-kit "Backend Team"
 ```
 
-Manage custom Skill Kits, their manual base skills (`builtIn` slugs or `installed` `<baseId>/<slug>` references, optionally `--exclusive-installed`), and Self Evolution review settings (`get`, `set`, `reset`; omit `--kit` for the Global Skill Kit):
+Manage custom Skill Kits, their manual base skills (`builtIn` slugs or `installed` `<baseId>/<slug>` references, optionally `--exclusive-installed`), and the Self Evolution review settings (`get`, `set`). The settings are one set for every Skill Kit, because the backend retired per-kit overrides: `--kit` is accepted only for the Global Skill Kit and `evolution reset` was removed. `skills kit skills` lists the loadable skills of each `--kit` (the Global Skill Kit when omitted):
 
 ```bash
 hagi skills kit list --json
@@ -727,9 +727,10 @@ hagi skills kit rename --kit "Backend Team" --name "Platform Team"
 hagi skills kit base-skills set --kit "Platform Team" --built-in hagi --exclusive-installed base-1/review
 hagi skills kit base-skills add --kit "Platform Team" --installed base-1/lint
 hagi skills kit base-skills remove --kit "Platform Team" --built-in hagi
-hagi skills kit evolution get --kit "Platform Team"
-hagi skills kit evolution set --kit "Platform Team" --window-days 14 --max-sessions 100 --dry-run
-hagi skills kit evolution reset --kit "Platform Team"
+hagi skills kit skills
+hagi skills kit skills --kit "Platform Team" --kit "Backend Team" --json
+hagi skills kit evolution get
+hagi skills kit evolution set --window-days 14 --max-sessions 100 --dry-run
 hagi skills kit delete --kit "Platform Team" --yes
 hagi skills kit loads-for-every-hero --kit "Platform Team" --enable
 hagi skills kit files list --kit scan-base-1

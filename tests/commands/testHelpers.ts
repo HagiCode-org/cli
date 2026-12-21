@@ -13,7 +13,8 @@ import type {
   HeroRecordDto,
   LockStatusDto,
   SkillKitDto,
-  SkillKitEvolutionSettingsStateDto,
+  SkillKitEvolutionSettingsDto,
+  SkillKitSkillSectionDto,
   TokenMonitorUsageSnapshot,
 } from "../../src/runtime/hagiApi"
 
@@ -652,16 +653,17 @@ export function createSkillKit(overrides: Partial<SkillKitDto> = {}): SkillKitDt
   }
 }
 
-export function createSkillKitEvolutionSettingsState(
-  overrides: Partial<SkillKitEvolutionSettingsStateDto> = {},
-): SkillKitEvolutionSettingsStateDto {
+export function createEvolutionSettings(overrides: Partial<SkillKitEvolutionSettingsDto> = {}): SkillKitEvolutionSettingsDto {
+  return { windowDays: 7, maxSessions: 50, dryRun: false, ...overrides }
+}
+
+export function createSkillKitSkillSection(overrides: Partial<SkillKitSkillSectionDto> = {}): SkillKitSkillSectionDto {
   return {
-    mode: "Global",
-    effective: {
-      windowDays: 7,
-      maxSessions: 50,
-      dryRun: false,
-    },
+    kitId: "default",
+    rows: [
+      { slug: "hagi", name: "Hagi", globalEnabled: true, source: "builtIn", sourceLabel: null, memberKey: "builtIn:hagi", icon: null },
+      { slug: "lint", name: "Lint", globalEnabled: false, source: "installed", sourceLabel: "Team Skills", memberKey: "installed:base-1/lint", icon: null },
+    ],
     ...overrides,
   }
 }
@@ -916,12 +918,11 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
         })),
       }),
     ),
-    getSkillKitEvolutionSettings: vi.fn().mockResolvedValue(createSkillKitEvolutionSettingsState()),
-    setSkillKitEvolutionSettings: vi.fn().mockImplementation(async (kitId, settings) => ({
-      mode: kitId ? "Customized" : "Global",
-      effective: settings,
-    })),
-    resetSkillKitEvolutionSettings: vi.fn().mockResolvedValue(createSkillKitEvolutionSettingsState({ mode: "Inherited" })),
+    listSkillKitSkills: vi.fn().mockImplementation(async (kitIds: string[] = []) =>
+      (kitIds.length === 0 ? ["default"] : kitIds).map((kitId) => createSkillKitSkillSection({ kitId })),
+    ),
+    getEvolutionSettings: vi.fn().mockResolvedValue(createEvolutionSettings()),
+    setEvolutionSettings: vi.fn().mockImplementation(async (settings) => settings),
     getMonoSpecsManagement: vi.fn().mockResolvedValue(createMonoSpecsDocument()),
     saveMonoSpecsManagement: vi.fn().mockResolvedValue(createMonoSpecsDocument()),
     initializeMonoSpecsManagement: vi.fn().mockResolvedValue(createMonoSpecsDocument({ repositories: [] })),
