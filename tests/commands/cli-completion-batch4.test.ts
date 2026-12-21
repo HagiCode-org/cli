@@ -94,7 +94,6 @@ describe("CLI Batch 4 parity completion commands", () => {
 
     expect(await runCli(["node", "hagi", "config", "voice-reminders"], dependencies)).toBe(0)
     expect(await runCli(["node", "hagi", "config", "chat-profile"], dependencies)).toBe(0)
-    expect(await runCli(["node", "hagi", "config", "doubao", "status"], dependencies)).toBe(0)
     expect(await runCli(["node", "hagi", "config", "doubao", "test", "--from", '{"appId":"a1","accessToken":"tok"}'], dependencies)).toBe(0)
     expect(api.testDoubaoConnection).toHaveBeenCalledWith({ appId: "a1", accessToken: "tok" })
 

@@ -195,14 +195,7 @@ export function registerConfigCommands(program: Command, dependencies: AppDepend
     emitRecord(context, await context.api.getChatProfile())
   })
 
-  const doubao = config.command("doubao").description("Check Doubao voice input status or test Doubao credentials.")
-
-  addJsonOption(doubao.command("status").description("Read Doubao voice input service status.")).action(async function doubaoStatusAction(
-    this: Command,
-  ) {
-    const context = createCommandContext(this, dependencies)
-    emitRecord(context, await context.api.getDoubaoInputStatus())
-  })
+  const doubao = config.command("doubao").description("Test Doubao credentials.")
 
   addJsonOption(doubao.command("test").description("Test Doubao voice connection from structured JSON ClientConfigDto."))
     .requiredOption("--from <json-or-file>", "JSON ClientConfigDto payload.")

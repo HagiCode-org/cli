@@ -174,7 +174,7 @@ hagi
 |-- commit    plan | apply | auto
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
-|-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | doubao status|test | images list|get|delete | hagi-input
+|-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | doubao test | images list|get|delete | hagi-input
 |-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
 |-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
 |   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply

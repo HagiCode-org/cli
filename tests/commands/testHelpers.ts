@@ -1188,7 +1188,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     getSystemPromotes: vi.fn().mockResolvedValue({ items: [] }),
     getVoiceReminderCatalog: vi.fn().mockResolvedValue({ catalogVersion: "1", plugins: [], voices: [] }),
     getChatProfile: vi.fn().mockResolvedValue({ nickname: "Dev", hasCustomNickname: false, hasCustomAvatar: false }),
-    getDoubaoInputStatus: vi.fn().mockResolvedValue({ available: false }),
     testDoubaoConnection: vi.fn().mockResolvedValue({ success: true, message: "OK" }),
     getSessionImages: vi.fn().mockResolvedValue([]),
     getImageInfo: vi.fn().mockResolvedValue({ imageId: "img-1", sessionId: "sess-1", fileName: "shot.png" }),

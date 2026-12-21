@@ -220,7 +220,6 @@ import {
   StreamInstallSkillResponseSchema,
 } from "../generated/grpc/hagicode/community/v1/skill_install_stream_pb"
 import { ChatProfileService, GetChatProfileResponseSchema } from "../generated/grpc/hagicode/config/v1/chat_profile_pb"
-import { DoubaoInputServiceStatusService, GetStatusResponseSchema } from "../generated/grpc/hagicode/config/v1/doubao_input_service_pb"
 import {
   ClientConfigDtoSchema,
   DoubaoVoiceService,
@@ -2035,7 +2034,6 @@ export interface HagiApi {
   getSystemPromotes(): Promise<Record<string, unknown>>
   getVoiceReminderCatalog(): Promise<Record<string, unknown>>
   getChatProfile(): Promise<Record<string, unknown>>
-  getDoubaoInputStatus(): Promise<Record<string, unknown>>
   testDoubaoConnection(body: Record<string, unknown>): Promise<Record<string, unknown>>
   getSessionImages(sessionId: string): Promise<unknown[]>
   getImageInfo(sessionId: string, imageId: string): Promise<Record<string, unknown>>
@@ -2070,7 +2068,6 @@ const standardPhrases = () => createClient(StandardPhraseService, getGrpcTranspo
 const quickActions = () => createClient(QuickActionsService, getGrpcTransport())
 const appManagement = () => createClient(AppManagementService, getGrpcTransport())
 const chatProfile = () => createClient(ChatProfileService, getGrpcTransport())
-const doubaoStatus = () => createClient(DoubaoInputServiceStatusService, getGrpcTransport())
 const doubaoVoice = () => createClient(DoubaoVoiceService, getGrpcTransport())
 const sessionImages = () => createClient(ImagesService, getGrpcTransport())
 const notifications = () => createClient(NotificationService, getGrpcTransport())
@@ -3319,7 +3316,6 @@ export function createGrpcHagiApi(): HagiApi {
     getSystemPromotes: async () => result(GetPromotesResponseSchema, system().getPromotes({})),
     getVoiceReminderCatalog: async () => result(GetVoiceReminderCatalogResponseSchema, notifications().getVoiceReminderCatalog({})),
     getChatProfile: async () => result(GetChatProfileResponseSchema, chatProfile().getChatProfile({})),
-    getDoubaoInputStatus: async () => result(GetStatusResponseSchema, doubaoStatus().getStatus({})),
     testDoubaoConnection: async (body) =>
       result(TestDoubaoConnectionResponseSchema, doubaoVoice().testDoubaoConnection({ body: dtoToProto(ClientConfigDtoSchema, body) })),
     getSessionImages: async (sessionId) => result(GetSessionImagesResponseSchema, sessionImages().getSessionImages({ sessionId })),
