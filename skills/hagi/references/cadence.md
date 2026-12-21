@@ -63,6 +63,10 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 - `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
 - To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 
+## Reading the schedule: `cadence schedule`
+
+`cadence schedule --project-id <id> [--from <rfc3339>] [--to <rfc3339>] [--max-per-trigger <n>]` is read-only. It lists when each clock trigger fires in the range (default now to seven days, at most 62 days) with a gate forecast: `open`, `blocked` (a `timeWindow` gate is closed at that instant) or `runtime` (a gate such as `quota` can only be judged at firing time; the output names it). Interval triggers denser than once an hour appear as one band, and a trigger cut at `--max-per-trigger` is named, so ask for a narrower range. Event triggers have no clock time; list them with `trigger list`. It never fires anything.
+
 ## Running things by hand
 
 Run these only when the user asks; they create sessions.

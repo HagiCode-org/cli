@@ -87,7 +87,7 @@ settings do not affect that local operation. The one exception is `saga session 
 
 ```text
 hagi
-|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
+|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | repository get | manifest set | git-watch | openspec | openspec-history overview|changes|change-files|specs|doc | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
 |-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append | remote list|summary|file
@@ -96,14 +96,14 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
-|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire | schedule
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
-|-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
+|-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | doubao | images | hagi-input
 |-- system    info | container | deployment | version | tips | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics | app
@@ -149,6 +149,18 @@ For offline use, the built-in `hagi` needs no download; the local `--path` opera
 ```bash
 hagi project repositories --id <project-id> --json
 ```
+
+`project repository get --id <project-id> [--repository <name-or-path>]` reads one repository and its `.hagicode/project.yaml` manifest (name, icon, Skill Kits with their settings); no `--repository` means the project's own repository. `project repository manifest set` changes the manifest: `--name`, `--icon`, `--remove-name`, `--remove-icon`, `--skill-kit <id[:key=value,...]>` (repeatable, replaces the whole list) or `--no-skill-kits`. Values you do not mention stay as they are. Run it only when the user asks to change a manifest.
+
+`project openspec-history` is read-only and separate from `project openspec` (the current changes by id or path): `overview` lists the sources, then `changes` (`--status all|active|archived`, `--query`, `--page-size`, `--page-token`), `change-files --change <name>`, `specs` and `doc --scope active-change|archived-change|main-spec --name <name> --path <file>` read one source. `--source <id-or-name>` is needed only when the project has more than one source. A missing document exits `24`.
+
+```bash
+hagi project repository get --id <project-id> --repository repos/web --json
+hagi project openspec-history overview --id <project-id> --json
+hagi project openspec-history doc --id <project-id> --scope main-spec --name cli
+```
+
+`git changed-files --project-id <id> [--repository-path <path>]` lists the changed files with the staged and unstaged reason of each. It exits `30` with the backend message when the repository cannot be read.
 
 An unknown project id exits with code `24` and prints no list.
 

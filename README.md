@@ -156,7 +156,7 @@ hagi
 |-- monospecs  show | validate | init | add | remove | set | config | reorder | activity   (local file, no backend)
 |-- project-file  show | validate | set   (local file, no backend)
 |-- prompts   index [--check]   (local file, no backend)
-|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | git-watch | openspec | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
+|-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | repository get | manifest set | git-watch | openspec | openspec-history overview|changes|change-files|specs|doc | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
 |-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | remote list|summary|file
@@ -165,14 +165,14 @@ hagi
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
-|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |-- commit    plan | apply | auto
-|-- git       config get|set | status | branch | remotes | stage | unstage | commit | push | pull | rebase
+|-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | doubao status|test | images list|get|delete | hagi-input
 |-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | github-auth | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
@@ -214,6 +214,25 @@ List the repositories of one project. The read-only command prints each reposito
 ```bash
 hagi project repositories --id "$PROJECT_ID"
 hagi project repositories --id "$PROJECT_ID" --json
+```
+
+Read one repository with its `.hagicode/project.yaml` manifest, and change that manifest. An empty `--repository` selects the project's own repository. `manifest set` keeps the name, icon and Skill Kits you do not mention; `--skill-kit <id[:key=value,...]>` (repeatable) replaces the whole Skill Kit list, and `--no-skill-kits`, `--remove-name` and `--remove-icon` remove entries:
+
+```bash
+hagi project repository get --id "$PROJECT_ID" --repository repos/web
+hagi project repository manifest set --id "$PROJECT_ID" --repository repos/web --name "Web app"
+hagi project repository manifest set --id "$PROJECT_ID" --repository repos/web --skill-kit hagicode-extend:workflow=local-hub-source
+```
+
+Read the OpenSpec history of a project: its sources (the project root and any checked-out child repository with its own `openspec` folder), active and archived changes, main specs and their Markdown documents. This is separate from `project openspec`, which lists the current changes of a project by id or path. `--source` takes a source id or its display name and is needed only when the project has several sources. `doc` prints the stored text; `--scope` is `active-change`, `archived-change` or `main-spec`, `--path` names the file inside a change folder, and a missing file exits with `24`:
+
+```bash
+hagi project openspec-history overview --id "$PROJECT_ID"
+hagi project openspec-history changes --id "$PROJECT_ID" --status archived --query kit --page-size 20
+hagi project openspec-history change-files --id "$PROJECT_ID" --change add-thing
+hagi project openspec-history specs --id "$PROJECT_ID" --source web
+hagi project openspec-history doc --id "$PROJECT_ID" --scope active-change --name add-thing --path design.md
+hagi project openspec-history doc --id "$PROJECT_ID" --scope main-spec --name cli
 ```
 
 Create a project. The backend creates the directory if it does not exist. The new id is read from `project.id`:
@@ -695,9 +714,26 @@ hagi cadence trigger run --project-id "$PROJECT_ID" --id trg-code-sweep
 
 `task run` creates one HagiTask session from a definition and prints whether the first message was sent. `trigger run` fires a trigger now, even when it is disabled; gates are not evaluated and `overlap: skip` still applies. It prints the firing id and the records it wrote.
 
+### Schedule projection
+
+`cadence schedule --project-id <id>` shows when each clock trigger (`once`, `daily`, `weekly`, `interval`) will fire in a range, `--from` to `--to` (RFC 3339; default now to seven days later; at most 62 days). Each occurrence carries a gate forecast: `open`, `blocked` by a clock gate (`timeWindow`), or `runtime` when a gate (`quota`, `sinceLastFiring`, `relation`, `manualConfirmation`) can only be judged at firing time. Interval triggers that fire more than once an hour appear as one band. `--max-per-trigger` (1 to 1000, default 200) cuts the list per trigger, and the cut triggers are named. The command is read-only: it never fires a trigger and does not read the firing log. Event triggers have no clock time and are not in it; use `trigger list`.
+
+```bash
+hagi cadence schedule --project-id "$PROJECT_ID"
+hagi cadence schedule --project-id "$PROJECT_ID" --from 2026-12-21T00:00:00Z --to 2026-12-28T00:00:00Z --json
+```
+
 ### Decider call
 
 Inside the decider session of a trigger with `decider.mode: session`, `hagi cadence fire --trigger-id <id> --task-id <definition-id>` fires one bound definition. The caller is `--session`, else `HAGI_SESSION_ID`; the project comes from that session. A refusal (`not-decider`, `firing-closed`, `not-bound`, `already-fired`, `max-per-firing`, ...) is printed and the command exits 30. See the [Cadence reference](skills/hagi/references/cadence.md) for the document shapes and the reasons.
+
+### Changed files
+
+`git changed-files --project-id <id> [--repository-path <path>]` lists the changed files of a repository with the staged and unstaged reason of each (`modified`, `added`, `deleted`, `renamed`), and notes when the list is cut at the backend limit. It is read-only. When the backend cannot read the repository (invalid repository, timeout, failure) the command prints what it has and exits `30` with the backend message.
+
+```bash
+hagi git changed-files --project-id "$PROJECT_ID" --repository-path repos/web --json
+```
 
 ## Skills Commands
 
@@ -958,10 +994,11 @@ gRPC status codes keep the exit codes below: `InvalidArgument` is `20`, `Unauthe
 
 ### Backend RPCs the CLI does not call
 
-Every other backend RPC has a facade method. These two are left out on purpose:
+Every other backend RPC has a facade method and a command. These are left out on purpose (8 of the 342 RPCs):
 
 - `SoulMarketplaceService` (all four RPCs): the in-app SOUL marketplace is retired. The backend answers every call with a 410 failure (`Unimplemented`) that points to `https://soul.hagicode.com`, and its request and response messages carry no fields. To give a Hero a Soul preset, use `hero create --soul-catalog-id <id>`.
 - `SessionsService.StartLegacyHagiTaskSession`: an alias of `StartHagiTaskSession`, which `hagitask create` already calls.
+- `SkillGalleryService.GetSkillKitEvolutionSettings`, `SetSkillKitEvolutionSettings` and `ResetSkillKitEvolutionSettings`: deprecated. The backend retired per-kit overrides, so `skills kit evolution get|set` call `GetEvolutionSettings` and `SetEvolutionSettings`, and nothing can reset.
 
 Revisit this list when `generate:grpc` brings in a new service.
 

@@ -23,6 +23,7 @@ import {
   CreateProjectDtoSchema,
   CreateProjectResponseSchema,
   GetMonoSpecsManagementResponseSchema,
+  GetProjectRepositoryResponseSchema,
   GetProjectGitWatchStatusResponseSchema,
   GetProjectStandardWordsManagementResponseSchema,
   GetProjectStandardWordsResponseSchema,
@@ -39,6 +40,8 @@ import {
   UpdateMonoSpecsManagementRequestDtoSchema,
   UpdateMonoSpecsManagementResponseSchema,
   UpdateProjectDtoSchema,
+  UpdateProjectRepositoryManifestDtoSchema,
+  UpdateProjectRepositoryManifestResponseSchema,
   UpdateProjectResponseSchema,
   ValidateMonoSpecsConfigResponseSchema,
   ValidateMonoSpecsRequestDtoSchema,
@@ -359,6 +362,7 @@ import {
 import {
   CommitGitResponseSchema,
   GetGitBranchResponseSchema,
+  GetGitChangedFilesResponseSchema,
   GetGitStatusResponseSchema,
   GetRecentChangedRemotesResponseSchema,
   GitBatchOperationRequestDtoSchema,
@@ -375,6 +379,17 @@ import {
   UnstageGitFileResponseSchema,
 } from "../generated/grpc/hagicode/project/v1/git_pb"
 import { ListOpenSpecChangesResponseSchema, OpenSpecService } from "../generated/grpc/hagicode/project/v1/openspec_pb"
+import {
+  GetOpenSpecChangeFilesResponseSchema,
+  GetOpenSpecDocumentResponseSchema,
+  GetOpenSpecOverviewResponseSchema,
+  ListOpenSpecChangeHistoryResponseSchema,
+  ListOpenSpecSpecsResponseSchema,
+  OpenSpecChangeStatusFilter,
+  OpenSpecDocumentScope,
+  OpenSpecHistoryService,
+} from "../generated/grpc/hagicode/project/v1/openspec_history_pb"
+import { ListScheduleResponseSchema, ScheduleService } from "../generated/grpc/hagicode/cadence/v1/schedule_pb"
 import {
   GetMagpieCatalogResponseSchema,
   GetMagpieConfigurationResponseSchema,
@@ -1023,6 +1038,136 @@ export type SkillKitSkillSectionDto = {
   rows: SkillKitSkillRowDto[]
 }
 
+/** One OpenSpec source of a project: the project root or a checked-out child repository that has its own openspec folder. */
+export type OpenSpecSourceDto = {
+  sourceId: string
+  displayName: string
+  /** `OPEN_SPEC_SOURCE_KIND_PROJECT_ROOT` or `OPEN_SPEC_SOURCE_KIND_CHILD_REPOSITORY`. */
+  kind: string
+  activeChangeCount: number
+  archivedChangeCount: number
+  specCount: number
+}
+
+export type OpenSpecChangeStatus = "all" | "active" | "archived"
+
+export type OpenSpecChangeEntryDto = {
+  name: string
+  folderName: string
+  isArchived: boolean
+  archiveDate?: string | null
+  title: string
+  summary: string
+  hasProposal: boolean
+  hasDesign: boolean
+  hasTasks: boolean
+  hasDeltaSpecs: boolean
+  completedTaskCount: number
+  totalTaskCount: number
+}
+
+export type OpenSpecChangeHistoryDto = {
+  entries: OpenSpecChangeEntryDto[]
+  nextPageToken?: string | null
+  totalCount: number
+}
+
+export type OpenSpecFileEntryDto = {
+  relativePath: string
+  sizeBytes: number | string
+}
+
+export type OpenSpecSpecEntryDto = {
+  name: string
+  purpose: string
+  requirementCount: number
+}
+
+export type OpenSpecDocumentScopeName = "active-change" | "archived-change" | "main-spec"
+
+export type OpenSpecDocumentDto = {
+  relativePath: string
+  /** False when the file does not exist; the call still succeeds with empty text. */
+  exists: boolean
+  sizeBytes: number | string
+  text: string
+}
+
+/** One changed file of a Git repository. A reason is a `GIT_CHANGE_REASON_*` name. */
+export type GitChangedFileEntryDto = {
+  path: string
+  originalPath?: string | null
+  stagedReason: string
+  unstagedReason: string
+}
+
+export type GitChangedFilesResultDto = {
+  /** `GIT_CHANGED_FILES_OUTCOME_OK`, `..._INVALID_REPOSITORY`, `..._TIMEOUT` or `..._FAILED`. */
+  outcome: string
+  entries: GitChangedFileEntryDto[]
+  totalCount: number
+  truncated: boolean
+  limit: number
+  errorMessage?: string | null
+}
+
+export type ProjectRepositoryManifestSkillKitDto = {
+  id: string
+  settings: Record<string, string>
+}
+
+export type ProjectRepositoryManifestDto = {
+  present: boolean
+  rawYaml: string
+  name?: string | null
+  icon?: string | null
+  skillKits: ProjectRepositoryManifestSkillKitDto[]
+}
+
+export type ProjectRepositoryDetailDto = {
+  projectId: string
+  projectName: string
+  isMonoSpecs: boolean
+  isMainRepository: boolean
+  relativePath: string
+  hasAgents: boolean
+  repository?: Record<string, unknown> | null
+  manifest?: ProjectRepositoryManifestDto | null
+}
+
+/** The values saved into a repository's `.hagicode/project.yaml`. An absent name or icon removes that key; `skillKits` replaces the whole list. */
+export type ProjectRepositoryManifestUpdate = {
+  name?: string
+  icon?: string
+  skillKits: ProjectRepositoryManifestSkillKitDto[]
+}
+
+export type ScheduleOccurrenceDto = {
+  triggerId: string
+  at: string
+  enabled: boolean
+  /** `open`, `blocked` or `runtime`. */
+  forecast: string
+  blockedBy?: string | null
+  runtimeGates: string[]
+}
+
+export type ScheduleBandDto = {
+  triggerId: string
+  enabled: boolean
+  from: string
+  to: string
+  everyMinutes: number
+  count: number
+}
+
+export type ScheduleResultDto = {
+  occurrences: ScheduleOccurrenceDto[]
+  bands: ScheduleBandDto[]
+  truncatedTriggerIds: string[]
+  asOf: string
+}
+
 /** One limit window of a provider as the backend reports it. Percentages are 0-100; times are RFC 3339 UTC strings. */
 export type TokenMonitorLimitWindow = {
   kind: string
@@ -1553,6 +1698,22 @@ export interface HagiApi {
   deleteProject(id: string): Promise<unknown>
   /** Reads the MonoSpecs management document of a project, including local Git state per repository. */
   getMonoSpecsManagement(id: string): Promise<PCode_Application_Contracts_Dto_MonoSpecsManagementDto>
+  /** Reads one repository of a project with its `.hagicode/project.yaml` manifest. An empty `repository` selects the project's own repository. */
+  getProjectRepository(projectId: string, repository?: string): Promise<ProjectRepositoryDetailDto>
+  /** Saves the name, icon and Skill Kits of a repository's `.hagicode/project.yaml` and returns the repository. */
+  updateProjectRepositoryManifest(projectId: string, repository: string | undefined, manifest: ProjectRepositoryManifestUpdate): Promise<ProjectRepositoryDetailDto>
+  /** Lists the OpenSpec sources of a project (its root and any child repository with an openspec folder). Read-only. */
+  getOpenSpecOverview(projectId: string): Promise<OpenSpecSourceDto[]>
+  /** Lists the changes of one OpenSpec source, newest page first as the backend orders them. Read-only. */
+  listOpenSpecChangeHistory(input: { projectId: string; sourceId: string; status?: OpenSpecChangeStatus; query?: string; pageSize?: number; pageToken?: string }): Promise<OpenSpecChangeHistoryDto>
+  /** Lists the files of one change folder. Read-only. */
+  getOpenSpecChangeFiles(input: { projectId: string; sourceId: string; changeName: string; isArchived: boolean; folderName?: string }): Promise<OpenSpecFileEntryDto[]>
+  /** Lists the main specs of one OpenSpec source. Read-only. */
+  listOpenSpecSpecs(projectId: string, sourceId: string): Promise<OpenSpecSpecEntryDto[]>
+  /** Reads one OpenSpec Markdown document. A missing file returns `exists` false with empty text. */
+  getOpenSpecDocument(input: { projectId: string; sourceId: string; scope: OpenSpecDocumentScopeName; name: string; relativePath?: string; folderName?: string }): Promise<OpenSpecDocumentDto>
+  /** Projects the planned firings of a project's clock triggers inside a time range. Never writes or fires. */
+  listCadenceSchedule(input: { projectId: string; from: string; to: string; maxPerTrigger?: number }): Promise<ScheduleResultDto>
   /** Saves the complete MonoSpecs management document. The backend validates it and returns the normalized document. */
   saveMonoSpecsManagement(id: string, requestBody: PCode_Application_Contracts_Dto_UpdateMonoSpecsManagementRequestDto): Promise<PCode_Application_Contracts_Dto_MonoSpecsManagementDto>
   initializeMonoSpecsManagement(id: string): Promise<PCode_Application_Contracts_Dto_MonoSpecsManagementDto>
@@ -1723,6 +1884,8 @@ export interface HagiApi {
   updateGitConfig(body: Record<string, unknown>): Promise<Record<string, unknown>>
   getGitStatus(input: { projectId?: string; repositoryPath?: string; forceRefresh?: boolean }): Promise<Record<string, unknown>>
   getGitBranch(projectId: string): Promise<Record<string, unknown>>
+  /** Lists the changed files of a project's repository, staged and unstaged, with the reason of each. */
+  getGitChangedFiles(input: { projectId: string; repositoryPath?: string }): Promise<GitChangedFilesResultDto>
   getRecentChangedRemotes(): Promise<unknown[]>
   stageGitFile(input: { projectId?: string; repositoryPath?: string; filePath: string }): Promise<Record<string, unknown>>
   unstageGitFile(input: { projectId?: string; repositoryPath?: string; filePath: string }): Promise<Record<string, unknown>>
@@ -1940,6 +2103,8 @@ const sessionProposal = () => createClient(SessionProposalService, getGrpcTransp
 const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport())
 const gitConfig = () => createClient(GitConfigService, getGrpcTransport())
 const git = () => createClient(GitService, getGrpcTransport())
+const openSpecHistory = () => createClient(OpenSpecHistoryService, getGrpcTransport())
+const cadenceSchedule = () => createClient(ScheduleService, getGrpcTransport())
 const openspec = () => createClient(OpenSpecService, getGrpcTransport())
 const magpie = () => createClient(MagpieService, getGrpcTransport())
 const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
@@ -2200,6 +2365,76 @@ export function createGrpcHagiApi(): HagiApi {
       await projects().deleteProject({ id })
     },
     getMonoSpecsManagement: async (id) => result(GetMonoSpecsManagementResponseSchema, projects().getMonoSpecsManagement({ projectId: id })),
+    getProjectRepository: async (projectId, repository) =>
+      result(GetProjectRepositoryResponseSchema, projects().getProjectRepository({ projectId, repository: repository ?? "" })),
+    updateProjectRepositoryManifest: async (projectId, repository, manifest) =>
+      result(
+        UpdateProjectRepositoryManifestResponseSchema,
+        projects().updateProjectRepositoryManifest({
+          projectId,
+          repository: repository ?? "",
+          body: dtoToProto(UpdateProjectRepositoryManifestDtoSchema, manifest),
+        }),
+      ),
+    getOpenSpecOverview: async (projectId) =>
+      protoToDto<{ sources?: OpenSpecSourceDto[] }>(GetOpenSpecOverviewResponseSchema, await openSpecHistory().getOpenSpecOverview({ projectId })).sources ?? [],
+    listOpenSpecChangeHistory: async (input) => {
+      const filters: Record<OpenSpecChangeStatus, OpenSpecChangeStatusFilter> = {
+        all: OpenSpecChangeStatusFilter.ALL,
+        active: OpenSpecChangeStatusFilter.ACTIVE,
+        archived: OpenSpecChangeStatusFilter.ARCHIVED,
+      }
+      const response = await openSpecHistory().listOpenSpecChangeHistory({
+        projectId: input.projectId,
+        sourceId: input.sourceId,
+        status: filters[input.status ?? "all"],
+        ...(input.query !== undefined ? { query: input.query } : {}),
+        ...(input.pageSize !== undefined ? { pageSize: input.pageSize } : {}),
+        ...(input.pageToken !== undefined ? { pageToken: input.pageToken } : {}),
+      })
+      return protoToDto<OpenSpecChangeHistoryDto>(ListOpenSpecChangeHistoryResponseSchema, response)
+    },
+    getOpenSpecChangeFiles: async (input) =>
+      (
+        protoToDto<{ files?: OpenSpecFileEntryDto[] }>(
+          GetOpenSpecChangeFilesResponseSchema,
+          await openSpecHistory().getOpenSpecChangeFiles({
+            projectId: input.projectId,
+            sourceId: input.sourceId,
+            changeName: input.changeName,
+            isArchived: input.isArchived,
+            ...(input.folderName !== undefined ? { folderName: input.folderName } : {}),
+          }),
+        )
+      ).files ?? [],
+    listOpenSpecSpecs: async (projectId, sourceId) =>
+      (protoToDto<{ specs?: OpenSpecSpecEntryDto[] }>(ListOpenSpecSpecsResponseSchema, await openSpecHistory().listOpenSpecSpecs({ projectId, sourceId }))).specs ?? [],
+    getOpenSpecDocument: async (input) => {
+      const scopes: Record<OpenSpecDocumentScopeName, OpenSpecDocumentScope> = {
+        "active-change": OpenSpecDocumentScope.ACTIVE_CHANGE,
+        "archived-change": OpenSpecDocumentScope.ARCHIVED_CHANGE,
+        "main-spec": OpenSpecDocumentScope.MAIN_SPEC,
+      }
+      const response = await openSpecHistory().getOpenSpecDocument({
+        projectId: input.projectId,
+        sourceId: input.sourceId,
+        scope: scopes[input.scope],
+        name: input.name,
+        relativePath: input.relativePath ?? "",
+        ...(input.folderName !== undefined ? { folderName: input.folderName } : {}),
+      })
+      return protoToDto<{ document: OpenSpecDocumentDto }>(GetOpenSpecDocumentResponseSchema, response).document
+    },
+    listCadenceSchedule: async (input) =>
+      result(
+        ListScheduleResponseSchema,
+        cadenceSchedule().listSchedule({
+          projectId: input.projectId,
+          from: timestampFromDate(new Date(input.from)),
+          to: timestampFromDate(new Date(input.to)),
+          ...(input.maxPerTrigger !== undefined ? { maxPerTrigger: input.maxPerTrigger } : {}),
+        }),
+      ),
     saveMonoSpecsManagement: async (id, requestBody) =>
       result(
         UpdateMonoSpecsManagementResponseSchema,
@@ -2754,6 +2989,8 @@ export function createGrpcHagiApi(): HagiApi {
         }),
       ),
     getGitBranch: async (projectId) => result(GetGitBranchResponseSchema, git().getGitBranch({ projectId })),
+    getGitChangedFiles: async (input) =>
+      result(GetGitChangedFilesResponseSchema, git().getGitChangedFiles({ projectId: input.projectId, repositoryPath: input.repositoryPath ?? "" })),
     getRecentChangedRemotes: async () => result(GetRecentChangedRemotesResponseSchema, git().getRecentChangedRemotes({})),
     stageGitFile: async (input) =>
       result(

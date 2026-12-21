@@ -1,5 +1,6 @@
 import type { Command } from "commander"
 import { formatJson } from "../formatters/json"
+import { formatGitChangedFilesHuman } from "../formatters/gitChangedFiles"
 import { renderKeyValueTable, renderTable } from "../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../runtime/commandContext"
 import { CliOperationFailedError, CliUsageError } from "../runtime/errors"
@@ -128,6 +129,20 @@ export function registerGitCommands(program: Command, dependencies: AppDependenc
       const context = createCommandContext(this, dependencies)
       const status = await context.api.getGitStatus({ ...target, forceRefresh: raw.forceRefresh === true })
       emitObjectResult(context, status)
+    })
+
+  addJsonOption(git.command("changed-files").description("List the changed files of a project's repository, staged and unstaged, with the reason of each. Read-only."))
+    .requiredOption("--project-id <id>", "Project id.")
+    .option("--repository-path <path>", "Repository path inside the project. Omit for the project's own repository.")
+    .action(async function gitChangedFilesAction(this: Command, raw: { projectId: string; repositoryPath?: string }) {
+      const projectId = requireOptionValue(raw.projectId, "--project-id")
+      const context = createCommandContext(this, dependencies)
+      const changed = await context.api.getGitChangedFiles({ projectId, repositoryPath: raw.repositoryPath?.trim() || undefined })
+      context.io.stdout(context.outputJson ? formatJson(changed) : formatGitChangedFilesHuman(changed))
+      if (changed.outcome !== "GIT_CHANGED_FILES_OUTCOME_OK") {
+        const reason = changed.outcome.replace("GIT_CHANGED_FILES_OUTCOME_", "").toLowerCase().replaceAll("_", " ")
+        throw new CliOperationFailedError(changed.errorMessage ?? `Reading the changed files failed (${reason}).`)
+      }
     })
 
   addJsonOption(git.command("branch").description("Read Git branch info for a project."))
