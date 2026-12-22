@@ -511,8 +511,8 @@ export function createHagiTaskSchema(id = "compose-commit") {
       registrations: [{ sceneKey: "default", title: "Default", summary: null, backgroundImageSlot: 0 }],
     },
     request: {
-      method: "POST",
-      path: "/api/Sessions/hagitask",
+      method: "gRPC",
+      path: "/hagicode.session.v1.SessionsService/StartHagiTaskSession",
       presetTaskIdField: "presetTaskId",
       localeField: "presetTaskLocale",
       requiredFields: ["title", "projectId"],

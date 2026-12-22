@@ -369,7 +369,7 @@ describe("hagitask commands", () => {
       expect(output).toContain("options: en")
       expect(output).toContain("- agent: claude")
       expect(output).toContain("- default: Default")
-      expect(output).toContain("POST /api/Sessions/hagitask")
+      expect(output).toContain("gRPC /hagicode.session.v1.SessionsService/StartHagiTaskSession")
       expect(output).toContain('hagi hagitask create --title "<title>" --project-id <project-id> --task-id compose-commit --input input.json')
     })
 
