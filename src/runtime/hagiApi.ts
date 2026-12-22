@@ -151,7 +151,6 @@ import {
   InstallCommunityGalleryTaskResponseSchema,
   UpgradeCommunityGalleryTaskResponseSchema,
 } from "../generated/grpc/hagicode/community/v1/hagitask_gallery_pb"
-import { GetGitHubAuthStatusResponseSchema, GetGitHubAuthTokenResponseSchema, GitHubAuthService } from "../generated/grpc/hagicode/community/v1/github_auth_pb"
 import {
   GetAgentTemplateDetailResponseSchema,
   GetAgentTemplateManifestResponseSchema,
@@ -1987,8 +1986,6 @@ export interface HagiApi {
   getCharacterTemplateDetail(templateFileName: string): Promise<Record<string, unknown>>
   getHistoricalTimeline(input: Record<string, unknown>): Promise<Record<string, unknown>>
   getHistoricalTimelineSamples(): Promise<Record<string, unknown>>
-  getGitHubAuthStatus(): Promise<Record<string, unknown>>
-  getGitHubAuthToken(): Promise<Record<string, unknown>>
   getServerTime(): Promise<Record<string, unknown>>
   getGlobalCounters(): Promise<Record<string, unknown>>
   getConcurrencyStatus(): Promise<Record<string, unknown>>
@@ -2067,7 +2064,6 @@ const hagiTaskGallery = () => createClient(HagiTaskCommunityGalleryService, getG
 const communityPresets = () => createClient(CommunityPresetsService, getGrpcTransport())
 const docsPresets = () => createClient(DocsPresetsService, getGrpcTransport())
 const skillInstallStream = () => createClient(SkillInstallStreamService, getGrpcTransport())
-const githubAuth = () => createClient(GitHubAuthService, getGrpcTransport())
 const templates = () => createClient(TemplatesService, getGrpcTransport())
 const favorites = () => createClient(FavoritesService, getGrpcTransport())
 const frontendConfig = () => createClient(FrontendConfigService, getGrpcTransport())
@@ -3232,8 +3228,6 @@ export function createGrpcHagiApi(): HagiApi {
     getHistoricalTimeline: async (input) =>
       result(GetHistoricalTimelineResponseSchema, statistics().getHistoricalTimeline(dtoToProto(GetHistoricalTimelineRequestSchema, input))),
     getHistoricalTimelineSamples: async () => result(GetHistoricalTimelineSamplesResponseSchema, statistics().getHistoricalTimelineSamples({})),
-    getGitHubAuthStatus: async () => result(GetGitHubAuthStatusResponseSchema, githubAuth().getGitHubAuthStatus({})),
-    getGitHubAuthToken: async () => result(GetGitHubAuthTokenResponseSchema, githubAuth().getGitHubAuthToken({})),
     getServerTime: async () => result(GetServerTimeResponseSchema, serverTime().getServerTime({})),
     getGlobalCounters: async () => result(GetGlobalCountersResponseSchema, diagnostics().getGlobalCounters({})),
     getConcurrencyStatus: async () => result(GetConcurrencyStatusResponseSchema, diagnostics().getConcurrencyStatus({})),

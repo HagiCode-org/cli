@@ -1140,8 +1140,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     getCharacterTemplateDetail: vi.fn().mockResolvedValue({ content: "# Character" }),
     getHistoricalTimeline: vi.fn().mockResolvedValue({ items: [], pagination: { hasMore: false } }),
     getHistoricalTimelineSamples: vi.fn().mockResolvedValue({ items: [] }),
-    getGitHubAuthStatus: vi.fn().mockResolvedValue({ authSource: "gh", ghAvailable: true, isAuthenticated: true, scopes: [] }),
-    getGitHubAuthToken: vi.fn().mockResolvedValue({ success: true, isAuthenticated: true, tokenType: "bearer", accessToken: "gho_test" }),
     getServerTime: vi.fn().mockResolvedValue({ serverNowUtc: "2026-12-13T00:00:00Z", timeZoneId: "UTC", localDate: "2026-12-13" }),
     getGlobalCounters: vi.fn().mockResolvedValue({ sessionCreatedCount: 10, tokenTotal: 5000 }),
     getConcurrencyStatus: vi.fn().mockResolvedValue({ activeCount: 1, limit: 4 }),

@@ -139,14 +139,6 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
     },
   )
 
-  addJsonOption(system.command("github-auth").description("Read GitHub CLI authentication status or access token from the server."))
-    .option("--include-token", "Call GetGitHubAuthToken instead of GetGitHubAuthStatus.")
-    .action(async function systemGitHubAuthAction(this: Command, raw: { includeToken?: boolean }) {
-      const context = createCommandContext(this, dependencies)
-      const result = raw.includeToken ? await context.api.getGitHubAuthToken() : await context.api.getGitHubAuthStatus()
-      emitRecord(context, result)
-    })
-
   const diagnostics = system.command("diagnostics").description("Inspect runtime counters, concurrency limits/overclock, and DLC debug state.")
 
   addJsonOption(diagnostics.command("counters").description("Read global runtime counters snapshot.")).action(async function diagCountersAction(

@@ -149,7 +149,7 @@ describe("CLI Batch 3 completion commands", () => {
     expect(await runCli(["node", "hagi", "hero", "template", "character", "--file", "hero.json"], dependencies)).toBe(0)
   })
 
-  it("supports config and system time, github-auth, diagnostics, and app management", async () => {
+  it("supports config and system time, diagnostics, and app management", async () => {
     const { dependencies, api } = createDependencies()
 
     expect(await runCli(["node", "hagi", "config", "frontend", "get"], dependencies)).toBe(0)
@@ -169,9 +169,6 @@ describe("CLI Batch 3 completion commands", () => {
     expect(await runCli(["node", "hagi", "config", "quick-action", "run", "--from", '{"command":"git status","projectId":"p1","correlationId":"c1"}'], dependencies)).toBe(0)
 
     expect(await runCli(["node", "hagi", "system", "time", "--json"], dependencies)).toBe(0)
-    expect(await runCli(["node", "hagi", "system", "github-auth"], dependencies)).toBe(0)
-    expect(await runCli(["node", "hagi", "system", "github-auth", "--include-token"], dependencies)).toBe(0)
-    expect(api.getGitHubAuthToken).toHaveBeenCalledTimes(1)
 
     expect(await runCli(["node", "hagi", "system", "diagnostics", "counters"], dependencies)).toBe(0)
     expect(await runCli(["node", "hagi", "system", "diagnostics", "concurrency"], dependencies)).toBe(0)
