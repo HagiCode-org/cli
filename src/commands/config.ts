@@ -195,16 +195,6 @@ export function registerConfigCommands(program: Command, dependencies: AppDepend
     emitRecord(context, await context.api.getChatProfile())
   })
 
-  const doubao = config.command("doubao").description("Test Doubao credentials.")
-
-  addJsonOption(doubao.command("test").description("Test Doubao voice connection from structured JSON ClientConfigDto."))
-    .requiredOption("--from <json-or-file>", "JSON ClientConfigDto payload.")
-    .action(async function doubaoTestAction(this: Command, raw: { from: string }) {
-      const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
-      const context = createCommandContext(this, dependencies)
-      emitRecord(context, await context.api.testDoubaoConnection(body), { checkSuccess: true })
-    })
-
   const images = config.command("images").description("Inspect or delete uploaded images scoped by session or owner id.")
 
   addJsonOption(images.command("list").description("List images belonging to a session or owner."))

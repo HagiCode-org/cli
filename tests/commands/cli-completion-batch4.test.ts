@@ -85,7 +85,7 @@ describe("CLI Batch 4 parity completion commands", () => {
     )
   })
 
-  it("supports config docs, voice-reminders, chat-profile, doubao, images, and hagi-input", async () => {
+  it("supports config docs, voice-reminders, chat-profile, images, and hagi-input", async () => {
     const { dependencies, api } = createDependencies()
 
     expect(await runCli(["node", "hagi", "config", "docs", "index"], dependencies)).toBe(0)
@@ -94,8 +94,6 @@ describe("CLI Batch 4 parity completion commands", () => {
 
     expect(await runCli(["node", "hagi", "config", "voice-reminders"], dependencies)).toBe(0)
     expect(await runCli(["node", "hagi", "config", "chat-profile"], dependencies)).toBe(0)
-    expect(await runCli(["node", "hagi", "config", "doubao", "test", "--from", '{"appId":"a1","accessToken":"tok"}'], dependencies)).toBe(0)
-    expect(api.testDoubaoConnection).toHaveBeenCalledWith({ appId: "a1", accessToken: "tok" })
 
     expect(await runCli(["node", "hagi", "config", "images", "list", "--session-id", "sess-1"], dependencies)).toBe(0)
     expect(await runCli(["node", "hagi", "config", "images", "get", "--session-id", "sess-1", "--image-id", "img-1"], dependencies)).toBe(0)
