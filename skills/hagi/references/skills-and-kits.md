@@ -78,6 +78,21 @@ Choose the kind by who owns the kit:
   ```
 
   The command checks the name, the size (`kit.json` 16 KiB, `icon.avif` 30 KiB, `README.md` 64 KiB), that the icon is an AVIF and that `kit.json` has `schemaVersion` 1, before it calls the server. A Kit that is not a scan Kit is refused.
+
+  A scan kit's id depends on where the base is registered, so it differs between machines. To give it a **fixed name** that a project can depend on, put a `.hagicode/kit.yaml` in the repository (scope folder) the kit covers and run `hagi skills base rescan` (or wait for the next scan):
+
+  ```yaml
+  name: newbe:pas-global   # <namespace>:<name>
+  ```
+
+  One `:`; the namespace starts with a letter, the name with a letter or digit; both may hold letters, digits, `-`, `_` and `.`, at most 63 characters each; case does not matter. `hagi skills base list` shows the name next to the kit id, or why it was not taken (`invalid`, or `conflict` when two scan kits ask for the same name, and then neither gets it). Every `--kit` and `--skill-kit` flag accepts the name (`hagi skills kit get --kit newbe:pas-global`), and a repository declares the kit by it in its own `.hagicode/project.yaml`:
+
+  ```yaml
+  skillKits:
+    - newbe:pas-global
+  ```
+
+  A scan kit loads dynamically only when a selected repository declares it like this (by name or id), never from file types or prompt words.
 - **Routing rules**: when a skill base should load kits by folder, add rules with `hagi skills base rules` (a JSON array of `{ folder?, kitIds, exclusive? }`; see `--help`).
 
 Then bind the kit so it loads:

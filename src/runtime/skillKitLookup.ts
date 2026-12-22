@@ -15,7 +15,8 @@ export function requireSkillKitReference(value: string, flag = "--kit"): string 
 
 /**
  * Resolves a Skill Kit reference (`name` or `id`, including `"default"` for the Global Skill Kit) against `listSkillKits()`.
- * Matches `"default"` / exact id first, then case-insensitive name. Refuses ambiguous names with every matching id.
+ * Matches `"default"` / exact id first, then a scan kit's case-insensitive qualified name (`<namespace>:<name>` from its
+ * repository's `.hagicode/kit.yaml`), then case-insensitive name. Refuses ambiguous names with every matching id.
  */
 export async function resolveSkillKit(api: HagiApi, value: string, flag = "--kit"): Promise<SkillKitDto> {
   const reference = requireSkillKitReference(value, flag)
@@ -34,6 +35,11 @@ export async function resolveSkillKit(api: HagiApi, value: string, flag = "--kit
   }
 
   const wanted = reference.toLowerCase()
+  const byQualifiedName = kits.find((kit) => kit.qualifiedName?.toLowerCase() === wanted)
+  if (byQualifiedName) {
+    return byQualifiedName
+  }
+
   const byName = kits.filter((kit) => kit.name.trim().toLowerCase() === wanted)
   if (byName.length === 0) {
     throw new CliNotFoundError(`No Skill Kit matches "${reference}". Run \`hagi skills kit list\` to see the Skill Kits.`)

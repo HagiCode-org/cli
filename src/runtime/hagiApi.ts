@@ -993,6 +993,8 @@ export type SkillKitDto = {
   loadsForEveryHero?: boolean
   /** Descriptive tags of the kit. Empty when none are declared or on older servers. */
   tags?: string[]
+  /** The `<namespace>:<name>` a scan kit reports in its repository's `.hagicode/kit.yaml`. Absent for other kinds and on older servers. */
+  qualifiedName?: string | null
 }
 
 export type SkillKitFileDto = {
@@ -1432,7 +1434,18 @@ export type UserSkillBaseDto = {
   /** Base-folder scan Kit id; absent when every skill sits in a nested Git repository. */
   scanKitId?: string | null
   /** One scan Kit per Git scope (nearest `.git` above a skill, bounded by the base folder). */
-  scanKits?: Array<{ id: string; label: string; scopePath: string; readySkills: number }>
+  scanKits?: Array<{
+    id: string
+    label: string
+    scopePath: string
+    readySkills: number
+    /** The `<namespace>:<name>` the scope's `.hagicode/kit.yaml` gives the Kit; absent when it names nothing or the name was not taken. */
+    qualifiedName?: string | null
+    /** The name the definition file asks for, as written, even when it was not taken. */
+    requestedQualifiedName?: string | null
+    /** `invalid` or `conflict` when the requested name was not taken. */
+    qualifiedNameIssue?: string | null
+  }>
 }
 
 export type UserSkillBaseListResultDto = {

@@ -74,6 +74,22 @@ describe("hagi skills kit", () => {
     expect(output).toContain("base-1/hagi")
   })
 
+  it("finds a scan Kit by the qualified name its repository reports, and shows the name", async () => {
+    const scan = createSkillKit({ id: "scan-b1.aaaaaaaa", name: "pas-global", kind: "scan", readOnly: true, qualifiedName: "newbe:pas-global" })
+    const listed = createDependencies({
+      listSkillKits: vi.fn().mockResolvedValue([createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }), scan]),
+    })
+
+    expect(await runCli(["node", "hagi", "skills", "kit", "get", "--kit", "NEWBE:Pas-Global"], listed.dependencies)).toBe(0)
+    const output = listed.stdout.join("")
+    expect(output).toContain("scan-b1.aaaaaaaa")
+    expect(output).toContain("qualifiedName")
+    expect(output).toContain("newbe:pas-global")
+
+    expect(await runCli(["node", "hagi", "skills", "kit", "list"], listed.dependencies)).toBe(0)
+    expect(listed.stdout.join("")).toContain("Qualified name")
+  })
+
   it("returns exit 24 for an unknown Skill Kit name and exit 2 for a blank reference", async () => {
     const missing = createDependencies()
     expect(await runCli(["node", "hagi", "skills", "kit", "get", "--kit", "missing"], missing.dependencies)).toBe(EXIT_CODES.HTTP_NOT_FOUND)

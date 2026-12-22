@@ -10,6 +10,17 @@ function collectValues(value: string, previous: string[] = []): string[] {
   return [...previous, value]
 }
 
+/** A scan Kit id with the qualified name its `.hagicode/kit.yaml` gives it, or why the requested name was not taken. */
+function formatScanKitOfBase(kit: NonNullable<UserSkillBaseDto["scanKits"]>[number]): string {
+  if (kit.qualifiedName) {
+    return `${kit.id} (${kit.qualifiedName})`
+  }
+  if (kit.qualifiedNameIssue) {
+    return `${kit.id} (name ${kit.requestedQualifiedName ?? ""} not taken: ${kit.qualifiedNameIssue})`
+  }
+  return kit.id
+}
+
 function formatBaseSummary(base: UserSkillBaseDto): string {
   const header = renderKeyValueTable([
     ["id", base.id],
@@ -20,7 +31,7 @@ function formatBaseSummary(base: UserSkillBaseDto): string {
     ["readySkills", String(base.readySkills)],
     ["failedSkills", String(base.failedSkills)],
     ["excludedFolders", base.excludedFolders && base.excludedFolders.length > 0 ? base.excludedFolders.join(", ") : undefined],
-    ["scanKits", base.scanKits && base.scanKits.length > 0 ? base.scanKits.map((kit) => kit.id).join(", ") : undefined],
+    ["scanKits", base.scanKits && base.scanKits.length > 0 ? base.scanKits.map(formatScanKitOfBase).join(", ") : undefined],
   ])
   const skills = base.skills ?? []
   const skillsTable =
