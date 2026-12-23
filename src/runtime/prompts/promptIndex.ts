@@ -1,6 +1,5 @@
-import { execFileSync } from "node:child_process"
 import { createHash } from "node:crypto"
-import { existsSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs"
+import { existsSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs"
 import path from "node:path"
 import { parseDocument } from "yaml"
 import { CliOperationFailedError } from "../errors"
@@ -13,16 +12,17 @@ export type PromptIndexFields = {
   version?: string
   size: number
   sha256: string
-  modifiedAt: string
 }
 
-export type PromptIndexFieldName = "version" | "size" | "sha256" | "modifiedAt"
+/** `modifiedAt` is only ever removed: the index holds nothing that depends on when it was built. */
+export type PromptIndexFieldName = keyof PromptIndexFields | "modifiedAt"
 
 export type PromptIndexChange = {
   prompt: string
   field: PromptIndexFieldName
   from: string | undefined
-  to: string
+  /** Absent when the line was removed. */
+  to?: string
 }
 
 export type PromptIndexDrift = {
@@ -39,12 +39,13 @@ export type PromptIndexRebuild = {
   entries: number
   /** The rewritten index text. Equal to the input when nothing changed. */
   text: string
+  /** Whether `text` differs from the file. */
+  changed: boolean
   changes: PromptIndexChange[]
   missing: string[]
-  updatedAt: string
 }
 
-const FIELD_KEYS: readonly PromptIndexFieldName[] = ["version", "size", "sha256", "modifiedAt"]
+const FIELD_KEYS: readonly (keyof PromptIndexFields)[] = ["version", "size", "sha256"]
 
 /** Walks up from `start` to the nearest directory that holds the prompt index. Falls back to `start` itself. */
 export function findPromptIndexRoot(start: string): string {
@@ -74,35 +75,6 @@ export function readFrontmatterVersion(text: string): string | undefined {
   return line[1]!.replace(/^["']|["']$/g, "")
 }
 
-/**
- * The time a prompt was last changed, in the index's `modifiedAt` form. A clean file uses its last commit time, so the
- * value does not move when nobody edits the file. A file with uncommitted changes, or one outside Git, uses its mtime.
- */
-export function modifiedAtFor(promptsDir: string, name: string): string {
-  try {
-    const status = execFileSync("git", ["status", "--porcelain", "--", name], { cwd: promptsDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()
-    if (status === "") {
-      const committed = execFileSync("git", ["log", "-1", "--format=%cI", "--", name], { cwd: promptsDir, encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim()
-      if (committed !== "") {
-        return withMilliseconds(committed)
-      }
-    }
-  } catch {
-    // Not a Git checkout, or Git is not installed: fall through to the mtime.
-  }
-  return new Date(statSync(path.join(promptsDir, name)).mtimeMs).toISOString().replace("Z", "+00:00")
-}
-
-/** `2026-12-16T12:14:21-08:00` becomes `2026-12-16T12:14:21.000-08:00`, the form the index already uses. */
-function withMilliseconds(iso: string): string {
-  const match = /^(.*?)([+-]\d{2}:\d{2}|Z)$/.exec(iso)
-  if (!match) {
-    return iso
-  }
-  const [, head, offset] = match
-  return head!.includes(".") ? iso : `${head}.000${offset}`
-}
-
 /** The `prompts:` entries of the index, with their names, read from the parsed document. */
 export function promptNames(indexText: string): string[] {
   const document = parseDocument(indexText)
@@ -121,7 +93,6 @@ export function fieldsFor(promptsDir: string, name: string): PromptIndexFields {
     version,
     size: bytes.byteLength,
     sha256: sha256Hex(bytes),
-    modifiedAt: modifiedAtFor(promptsDir, name),
   }
 }
 
@@ -129,26 +100,20 @@ function sha256Hex(bytes: Buffer): string {
   return createHash("sha256").update(bytes).digest("hex")
 }
 
-function formatValue(field: PromptIndexFieldName, value: string | number): string {
-  if (field === "modifiedAt") {
-    return `'${value}'`
-  }
-  return String(value)
-}
-
 type EntryLine = { name: string; start: number }
 
 /**
  * Rewrites the `prompts:` entries of the index text, changing only the values that differ.
  * Comments, key order, quoting and every other line are kept as they are. A missing key is appended to its entry.
+ * The timestamp lines (`updatedAt`, each entry's `modifiedAt`) are removed; Git history holds those times.
  */
-export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string, Partial<Record<PromptIndexFieldName, string | number>>>, updatedAt: string): { text: string; changes: PromptIndexChange[] } {
+export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string, Partial<PromptIndexFields>>): { text: string; changes: PromptIndexChange[] } {
   const lines = indexText.split("\n")
   const changes: PromptIndexChange[] = []
   const out: string[] = []
   let inPrompts = false
   let current: EntryLine | undefined
-  let seen = new Set<PromptIndexFieldName>()
+  let seen = new Set<keyof PromptIndexFields>()
   let entryIndent = "    "
 
   const flush = (): void => {
@@ -159,7 +124,7 @@ export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string,
     for (const field of FIELD_KEYS) {
       const value = wanted[field]
       if (value !== undefined && !seen.has(field) && field !== "version") {
-        out.push(`${entryIndent}${field}: ${formatValue(field, value)}`)
+        out.push(`${entryIndent}${field}: ${value}`)
         changes.push({ prompt: current.name, field, from: undefined, to: String(value) })
       }
     }
@@ -187,20 +152,25 @@ export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string,
         continue
       }
       if (current) {
-        const field = /^( {4})(version|size|sha256|modifiedAt):(.*)$/.exec(line)
+        const stamp = /^ {4}modifiedAt:(.*)$/.exec(line)
+        if (stamp) {
+          changes.push({ prompt: current.name, field: "modifiedAt", from: stamp[1]!.trim().replace(/^['"]|['"]$/g, "") })
+          continue
+        }
+        const field = /^( {4})(version|size|sha256):(.*)$/.exec(line)
         if (field) {
           entryIndent = field[1]!
-          const key = field[2] as PromptIndexFieldName
+          const key = field[2] as keyof PromptIndexFields
           seen.add(key)
           const wanted = updates.get(current.name)?.[key]
           if (wanted === undefined) {
             out.push(line)
             continue
           }
-          const to = formatValue(key, wanted)
+          const to = String(wanted)
           const from = field[3]!.trim()
           if (from !== to) {
-            changes.push({ prompt: current.name, field: key, from: from.replace(/^['"]|['"]$/g, ""), to: String(wanted) })
+            changes.push({ prompt: current.name, field: key, from: from.replace(/^['"]|['"]$/g, ""), to })
           }
           out.push(`${field[1]}${key}: ${to}`)
           continue
@@ -208,7 +178,6 @@ export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string,
       }
     }
     if (/^updatedAt:/.test(line)) {
-      out.push(`updatedAt: '${updatedAt}'`)
       continue
     }
     out.push(line)
@@ -218,14 +187,14 @@ export function rewriteIndexText(indexText: string, updates: ReadonlyMap<string,
 }
 
 /** Computes the rebuilt index for the prompts directory. Nothing is written here. */
-export function rebuildPromptIndex(root: string, now: Date = new Date()): PromptIndexRebuild {
+export function rebuildPromptIndex(root: string): PromptIndexRebuild {
   const file = path.join(root, PROMPT_INDEX_RELATIVE_PATH)
   const promptsDir = path.dirname(file)
   if (!existsSync(file)) {
     throw new CliOperationFailedError(`No prompt index at ${file}.`)
   }
   const indexText = readFileSync(file, "utf8")
-  const updates = new Map<string, Partial<Record<PromptIndexFieldName, string | number>>>()
+  const updates = new Map<string, PromptIndexFields>()
   const missing: string[] = []
   const names = promptNames(indexText)
   for (const name of names) {
@@ -233,16 +202,10 @@ export function rebuildPromptIndex(root: string, now: Date = new Date()): Prompt
       missing.push(name)
       continue
     }
-    const fields = fieldsFor(promptsDir, name)
-    const entry: Partial<Record<PromptIndexFieldName, string | number>> = { size: fields.size, sha256: fields.sha256, modifiedAt: fields.modifiedAt }
-    if (fields.version !== undefined) {
-      entry.version = fields.version
-    }
-    updates.set(name, entry)
+    updates.set(name, fieldsFor(promptsDir, name))
   }
-  const updatedAt = now.toISOString().replace("Z", "+00:00")
-  const { text, changes } = rewriteIndexText(indexText, updates, updatedAt)
-  return { file, promptsDir, entries: names.length, text, changes, missing, updatedAt }
+  const { text, changes } = rewriteIndexText(indexText, updates)
+  return { file, promptsDir, entries: names.length, text, changed: text !== indexText, changes, missing }
 }
 
 /** Writes the rebuilt text through a temporary file, so a failed write never leaves a half-written index. */
@@ -264,7 +227,7 @@ function sameNumber(a: string, b: string): boolean {
 }
 
 /**
- * Checks the index against the files without writing. `modifiedAt` is not compared: it changes with Git state, not with content.
+ * Checks the index against the files without writing.
  * Returns one drift per entry whose checksum, size or version no longer matches its prompt file.
  */
 export function checkPromptIndex(root: string): PromptIndexDrift[] {

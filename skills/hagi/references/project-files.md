@@ -7,7 +7,7 @@ These files describe a HagiCode project on disk. Edit them with `hagi`, not by h
 | `.hagicode/monospecs.yaml` (project root) | The repository inventory: paths, clone URLs, display names, tags, `metadata.workflow`, `ui.collapseToMore`, order. | `hagi monospecs ...` |
 | `.hagicode/monospecs.local.yaml` | Per-machine clone URL overrides (a LAN mirror). Git-ignored. Read by `hagi monospecs show`; never written. | edit by hand |
 | `<repository>/.hagicode/project.yaml` (one per repository) | `name`, `icon` and `skillKits`, the Skill Kits that sessions working in that repository load. An entry is a Kit id, or `kit-id: { key: value }` to give the Kit settings. Each file speaks only for its own directory (the project root may have one too); nothing is inherited. `hagicode-extend` takes the repository's Git workflow form as `workflow`. | `hagi project-file ...` |
-| `.hagicode/prompts/index.yaml` (project root) | The index of the prompt files in `.hagicode/prompts/`: each entry's `size`, `sha256`, `version` and `modifiedAt`, derived from the file. Rebuilt, not written by hand. | `hagi prompts index ...` |
+| `.hagicode/prompts/index.yaml` (project root) | The index of the prompt files in `.hagicode/prompts/`: each entry's `size`, `sha256` and `version`, derived from the file. Rebuilt, not written by hand. | `hagi prompts index ...` |
 
 Choose the command by the question:
 
@@ -33,8 +33,8 @@ Choose the command by the question:
 
 ## prompts index
 
-- `hagi prompts index` rebuilds `.hagicode/prompts/index.yaml` from the prompt files: `size` and `sha256` from the bytes, `version` from the file's frontmatter (kept as written), `modifiedAt` from the last commit, or from the file's mtime while it has uncommitted edits. It rewrites only the values that changed, so run it after editing a prompt, and it changes nothing when the index is already current.
-- `hagi prompts index --check` writes nothing and exits `30` when an entry no longer matches its file (missing file, checksum, size or version). `modifiedAt` is not compared, because it follows Git state rather than content. Use `--dry-run` to see the changes first.
+- `hagi prompts index` rebuilds `.hagicode/prompts/index.yaml` from the prompt files: `size` and `sha256` from the bytes, `version` from the file's frontmatter (kept as written). The index holds no timestamps, so the command also removes any `updatedAt` and `modifiedAt` lines; use Git history for those times. It rewrites only the values that changed, so run it after editing a prompt, and it changes nothing when the index is already current.
+- `hagi prompts index --check` writes nothing and exits `30` when an entry no longer matches its file (missing file, checksum, size or version). Use `--dry-run` to see the changes first.
 - The index lists only the top-level prompts. A prompt that is not listed is not checked.
 
 ## Rules

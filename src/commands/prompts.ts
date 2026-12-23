@@ -50,9 +50,9 @@ export function registerPromptsCommands(program: Command, dependencies: AppDepen
       prompts
         .command("index")
         .description(
-          "Rebuild each prompt's sha256, size, version (from its frontmatter) and modifiedAt (last commit, or mtime when the file has uncommitted changes). Only changed values are rewritten. With --check, change nothing and exit 30 when an entry no longer matches its file.",
+          "Rebuild each prompt's sha256, size and version (from its frontmatter), and remove the updatedAt and modifiedAt timestamp lines. Only changed values are rewritten. With --check, change nothing and exit 30 when an entry no longer matches its file.",
         )
-        .option("--check", "Verify only: write nothing and exit 30 when an entry does not match its prompt file. modifiedAt is not compared."),
+        .option("--check", "Verify only: write nothing and exit 30 when an entry does not match its prompt file."),
     ),
     ROOT_HELP,
   ).action(function promptsIndex(this: Command, options: { root?: string; check?: boolean }) {
@@ -78,18 +78,18 @@ export function registerPromptsCommands(program: Command, dependencies: AppDepen
       })
     }
 
-    // Write only when a value really changed. Otherwise the file (and its updatedAt) is left alone.
-    const written = result.changes.length > 0 && !context.dryRun
+    // Write only when the text really changed.
+    const written = result.changed && !context.dryRun
     if (written) {
       writeIndexText(result.file, result.text)
     }
     const groups = groupChanges(result.changes)
-    const payload = { file, entries: result.entries, written, dryRun: context.dryRun, updatedAt: result.updatedAt, changes: result.changes }
+    const payload = { file, entries: result.entries, written, dryRun: context.dryRun, changes: result.changes }
     if (context.outputJson) {
       context.io.stdout(formatJson(payload))
       return
     }
-    const header = result.changes.length === 0
+    const header = !result.changed
       ? `Prompt index is already up to date (${result.entries} entries): ${file}`
       : `${context.dryRun ? "Dry run, nothing written. " : written ? "Prompt index rebuilt. " : ""}${result.entries} entries, ${result.changes.length} field change${result.changes.length > 1 ? "s" : ""} in ${groups.length} prompt${groups.length > 1 ? "s" : ""}: ${file}`
     const lines = groups.map((group) => `  ${group.prompt}: ${group.fields.join(", ")}`)

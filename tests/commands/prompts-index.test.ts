@@ -53,7 +53,7 @@ describe("prompts index", () => {
     rmSync(root, { recursive: true, force: true })
   })
 
-  it("rebuilds size, sha256, version and modifiedAt from each file and keeps every other line", async () => {
+  it("rebuilds size, sha256 and version from each file, drops the timestamps and keeps every other line", async () => {
     const { dependencies, stdout } = createDependencies()
     const exitCode = await runCli([...CLI, "--root", root], dependencies)
 
@@ -68,9 +68,7 @@ describe("prompts index", () => {
     // beta.md has no version, so no version key is invented for it.
     const betaEntry = text.slice(text.indexOf("  beta.md:"), text.indexOf("collections:"))
     expect(betaEntry).not.toContain("version:")
-    // beta.md had no modifiedAt, so one is appended to its entry.
-    expect(betaEntry).toMatch(/    modifiedAt: '\d{4}-\d{2}-\d{2}T[\d:.]+[+-]\d{2}:\d{2}'\n/)
-    expect(text).not.toContain("updatedAt: '2026-01-01T00:00:00.000+00:00'")
+    expect(text).not.toMatch(/updatedAt|modifiedAt/)
     expect(stdout.join("")).toContain("2 entries")
   })
 
@@ -127,7 +125,7 @@ describe("prompts index", () => {
     expect(stdout.join("")).toContain("Dry run, nothing written.")
   })
 
-  it("leaves the file and its updatedAt alone when nothing changed", async () => {
+  it("leaves the file alone when nothing changed", async () => {
     expect(await runCli([...CLI, "--root", root], createDependencies().dependencies)).toBe(0)
     const afterFirst = readFileSync(indexFile, "utf8")
 
@@ -135,6 +133,15 @@ describe("prompts index", () => {
     expect(await runCli([...CLI, "--root", root], dependencies)).toBe(0)
     expect(readFileSync(indexFile, "utf8")).toBe(afterFirst)
     expect(stdout.join("")).toContain("already up to date")
+  })
+
+  it("writes a file whose only difference is the old updatedAt line", async () => {
+    expect(await runCli([...CLI, "--root", root], createDependencies().dependencies)).toBe(0)
+    const clean = readFileSync(indexFile, "utf8")
+    writeFileSync(indexFile, clean.replace("version: 1\n", "version: 1\nupdatedAt: '2026-01-01T00:00:00.000+00:00'\n"), "utf8")
+
+    expect(await runCli([...CLI, "--root", root], createDependencies().dependencies)).toBe(0)
+    expect(readFileSync(indexFile, "utf8")).toBe(clean)
   })
 
   it("prints the changes as JSON with --json", async () => {
