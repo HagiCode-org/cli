@@ -48,4 +48,5 @@ export type PCode_Web_Controllers_CreateSessionRequest = {
   proposalName?: string | null
   executorType?: PCode_Models_AIProviderType
   gitHubIssue?: PCode_Web_Controllers_GitHubIssueMetadata
+  quotaProfileId?: string | null
 }

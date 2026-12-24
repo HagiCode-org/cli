@@ -36,6 +36,8 @@ type HagiTaskCreateOptions = {
   targetBranchMode?: string
   targetBranchName?: string
   scriptKey?: string
+  quotaProfileId?: string
+  quotaParentSessionId?: string
   metadata?: string[]
   metadataJson?: string[]
   json?: boolean
@@ -177,7 +179,9 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
       .option("--pull-rebase", "Run git pull --rebase before pushing, when push is requested.")
       .option("--target-branch-mode <mode>", "Target branch mode: current, new-custom or ai-generated-new. new-custom needs --target-branch-name.")
       .option("--target-branch-name <name>", "Custom target branch name. Requires --target-branch-mode new-custom.")
-      .option("--script-key <key>", "Optional stable scenario script key."),
+      .option("--script-key <key>", "Optional stable scenario script key.")
+      .option("--quota-profile-id <id>", "Quota profile of the session, from `quota profile list`.")
+      .option("--quota-parent-session-id <id>", "Parent session this one is a quota child of."),
     "hagitask create",
     '--title "<title>" --project-id <id> --prompt-id <id>',
   ).action(async function hagiTaskCreateAction(this: Command, options: HagiTaskCreateOptions) {
@@ -228,6 +232,8 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
       targetBranchMode: normalizeOptionalString(options.targetBranchMode),
       targetBranchName: normalizeOptionalString(options.targetBranchName),
       scriptKey: normalizeOptionalString(options.scriptKey),
+      quotaProfileId: normalizeOptionalString(options.quotaProfileId),
+      quotaParentSessionId: normalizeOptionalString(options.quotaParentSessionId),
     }
 
     // Only a session the backend returned is reported as created. A rejection propagates unchanged.

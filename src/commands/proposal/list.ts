@@ -10,6 +10,7 @@ type ProposalListOptions = {
   projectIds?: string[]
   activeOnly?: boolean
   includeArchived?: boolean
+  includeLoopSessions?: boolean
   json?: boolean
 }
 
@@ -21,6 +22,7 @@ export function registerProposalListCommand(parent: Command, dependencies: AppDe
     .option("--project-ids <ids...>", "Filter proposal sessions by multiple project ids.")
     .option("--active-only", "Only return non-archived proposal sessions.")
     .option("--include-archived", "Include archived proposal sessions in the result set.")
+    .option("--include-loop-sessions", "Also list the controller and worker sessions of Loops that are hidden from session lists.")
     .action(async function proposalListAction(this: Command, options: ProposalListOptions) {
       if (options.projectId && options.projectIds?.length) {
         throw new CliUsageError("Use either --project-id or --project-ids, not both.")
@@ -33,6 +35,7 @@ export function registerProposalListCommand(parent: Command, dependencies: AppDe
         projectIds: options.projectIds?.map(normalizeOptionalString).filter(Boolean) as string[] | undefined,
         activeOnly: options.activeOnly ? true : undefined,
         includeArchived: options.includeArchived ? true : undefined,
+        includeLoopSessions: options.includeLoopSessions ? true : undefined,
       })
 
       const payload = toProposalSessionListPayload(response)

@@ -66,7 +66,7 @@ export function registerCadenceTriggerCommands(cadence: Command, dependencies: A
       trigger
         .command("create")
         .description(
-          "Create a trigger from a JSON document: { id?, name, description?, enabled, wake, gates?, decider?, fire?, bindings? }. The server sets schemaVersion and projectId. An empty id is derived from the name. A manualConfirmation gate (timeoutMinutes 1 to 1440, default 60; skipDuringUnattendedHours, default false) must be the last gate, and at most one is allowed.",
+          "Create a trigger from a JSON document: { id?, name, description?, enabled, wake, gates?, decider?, fire?, bindings? }. The server sets schemaVersion and projectId. An empty id is derived from the name. A manualConfirmation gate (timeoutMinutes 1 to 1440, default 60; skipDuringUnattendedHours, default false) must be the last gate, and at most one is allowed. fire.dispatch paces the bindings into sessions: { maxParallel?, spacingSeconds?, jitterSeconds?, order? (binding or shuffle), minRemainingPercent?, maxWaitMinutes? }.",
         ),
     ),
   )

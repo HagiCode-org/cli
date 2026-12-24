@@ -1,6 +1,7 @@
 import type {
   CadenceBindingView,
   CadenceDeciderFireResult,
+  CadenceDispatchPolicy,
   CadenceFileProblem,
   CadenceFiringActionResult,
   CadenceFiringPage,
@@ -66,6 +67,21 @@ function describeGate(gate: CadenceGate): string {
   }
 }
 
+function describeDispatch(dispatch: CadenceDispatchPolicy): string {
+  return (
+    [
+      dispatch.maxParallel === undefined ? undefined : `${dispatch.maxParallel} parallel at most`,
+      dispatch.spacingSeconds === undefined ? undefined : `spacing ${dispatch.spacingSeconds}s`,
+      dispatch.jitterSeconds === undefined ? undefined : `jitter ${dispatch.jitterSeconds}s`,
+      dispatch.order === undefined ? undefined : `order ${dispatch.order}`,
+      dispatch.minRemainingPercent === undefined ? undefined : `quota >=${dispatch.minRemainingPercent}% left`,
+      dispatch.maxWaitMinutes === undefined ? undefined : `wait ${dispatch.maxWaitMinutes} min at most`,
+    ]
+      .filter(Boolean)
+      .join(", ") || "queued with defaults"
+  )
+}
+
 function describeDecider(trigger: CadenceTrigger): string {
   const mode = trigger.decider?.mode ?? "none"
   return mode === "session" ? `session (hero ${trigger.decider?.heroId ?? "?"}, ${trigger.decider?.timeoutMinutes ?? 120} min)` : mode
@@ -82,6 +98,7 @@ export function formatCadenceTriggerHuman(trigger: CadenceTrigger): string {
     ["Decider", describeDecider(trigger)],
     ["Overlap", trigger.fire?.overlap ?? "skip"],
     ["Max per firing", trigger.fire?.maxPerFiring === undefined ? undefined : String(trigger.fire.maxPerFiring)],
+    ["Dispatch", trigger.fire?.dispatch ? describeDispatch(trigger.fire.dispatch) : undefined],
     ["Bindings", trigger.bindings.length > 0 ? trigger.bindings.map((binding) => `${binding.hagiTaskId}${binding.enabled ? "" : " (off)"}`).join(", ") : "none"],
   ])
 }
@@ -140,6 +157,7 @@ export function formatCadenceTaskHuman(task: CadenceTaskDefinition): string {
     ["Prompt ID", task.promptId],
     ["Script key", task.scriptKey],
     ["Hero", task.agent?.heroId],
+    ["Quota profile", task.agent?.quotaProfileId],
     ["Preflight", task.preflight ? `${task.preflight.runtime} ${task.preflight.file} (${task.preflight.timeoutSeconds ?? 30}s)` : undefined],
   ])
 }
@@ -178,7 +196,10 @@ function recordTarget(record: CadenceFiringRecord): string {
 }
 
 function recordReason(record: CadenceFiringRecord): string {
-  const parts = [record.gate ? `${record.gate}${record.gateReason ? `:${record.gateReason}` : ""}` : record.reason, record.occurrences && record.occurrences > 1 ? `x${record.occurrences}` : undefined]
+  const parts = [record.gate ? `${record.gate}${record.gateReason ? `:${record.gateReason}` : ""}` : record.reason, record.occurrences && record.occurrences > 1 ? `x${record.occurrences}` : undefined,
+    record.notBefore ? `not before ${record.notBefore}` : undefined,
+    record.profileNotInEffect ? "quota profile not in effect" : undefined,
+  ]
   return parts.filter(Boolean).join(" ") || "-"
 }
 

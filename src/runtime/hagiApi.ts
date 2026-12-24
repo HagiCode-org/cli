@@ -14,6 +14,27 @@ import type {
   CadenceTriggerList,
   ListCadenceFiringsInput,
 } from "./cadenceTypes"
+import type {
+  CreateLoopBody,
+  LoopDetail,
+  LoopRoundPage,
+  LoopSummary,
+  UpdateLoopLedgerBody,
+  UpdateLoopSettingsBody,
+} from "./loopTypes"
+import type {
+  DefaultQuotaProfileBinding,
+  QuotaChildCheck,
+  QuotaChildInput,
+  QuotaEligibilityInput,
+  QuotaOverrideAction,
+  QuotaProfile,
+  QuotaProfileEligibility,
+  ReleaseNotes,
+  RepositorySelectionEntry,
+  SaveQuotaProfileInput,
+  SessionQuotaState,
+} from "./quotaTypes"
 import type { Message } from "@bufbuild/protobuf"
 import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
 import type { GenMessage } from "@bufbuild/protobuf/codegenv2"
@@ -337,6 +358,12 @@ import {
   ListExtremeModeSubSessionsResponseSchema,
   ListSessionsResponseSchema,
   OpenChatSessionResponseSchema,
+  ApplySessionQuotaOverrideResponseSchema,
+  CheckQuotaProfileEligibilityResponseSchema,
+  ListDefaultQuotaProfileBindingsResponseSchema,
+  ListQuotaProfilesResponseSchema,
+  SaveQuotaProfileResponseSchema,
+  ValidateQuotaChildRegistrationResponseSchema,
   OpenSessionResponseSchema,
   SaveSessionResponseSchema,
   SessionsService,
@@ -382,6 +409,34 @@ import {
   OpenSpecDocumentScope,
   OpenSpecHistoryService,
 } from "../generated/grpc/hagicode/project/v1/openspec_history_pb"
+import {
+  ConvertSessionToLoopResponseSchema,
+  CreateLoopRequestDtoSchema,
+  CreateLoopResponseSchema,
+  GetLoopResponseSchema,
+  ListLoopRoundsResponseSchema,
+  ListLoopsResponseSchema,
+  ArchiveLoopResponseSchema,
+  LoopService,
+  PauseAllLoopsResponseSchema,
+  ResolveLoopDecisionResponseSchema,
+  RunLoopNowResponseSchema,
+  SetLoopEnabledResponseSchema,
+  SetLoopNextRoundNoteResponseSchema,
+  StopLoopNowResponseSchema,
+  UpdateLoopLedgerRequestDtoSchema,
+  UpdateLoopLedgerResponseSchema,
+  UpdateLoopSettingsRequestDtoSchema,
+  UpdateLoopSettingsResponseSchema,
+} from "../generated/grpc/hagicode/loop/v1/loop_pb"
+import {
+  GetRepositorySelectionHistoryResponseSchema,
+  ImportRepositorySelectionsRequestSchema,
+  ImportRepositorySelectionsResponseSchema,
+  RecordRepositorySelectionsResponseSchema,
+  RepositorySelectionService,
+} from "../generated/grpc/hagicode/config/v1/repository_selection_pb"
+import { GetReleaseNotesResponseSchema, ReleaseNotesService } from "../generated/grpc/hagicode/releasenotes/v1/release_notes_pb"
 import { ListScheduleResponseSchema, ScheduleService } from "../generated/grpc/hagicode/cadence/v1/schedule_pb"
 import {
   GetMagpieCatalogResponseSchema,
@@ -713,6 +768,8 @@ export type ListSessionsInput = {
   includeArchived?: boolean
   projectId?: string
   projectIds?: string[]
+  /** Also return the sessions of Loops that are hidden from the list. */
+  includeLoopSessions?: boolean
 }
 
 /** One page of a session's messages. `order` `desc` (the backend default) returns the newest messages first. */
@@ -721,6 +778,10 @@ export type SessionMessagesInput = {
   pageSize?: number
   historyScope?: string
   order?: "asc" | "desc"
+  /** Only this message and later ones; applied before paging. An unknown id gives no messages. */
+  fromMessageId?: string
+  /** Only messages before this one; applied before paging. */
+  beforeMessageId?: string
 }
 
 /** The values of one question of a prompt, as sent to the backend. */
@@ -1597,6 +1658,37 @@ export type SessionTelemetryListInput = SessionTelemetryRangeInput & {
 }
 
 export interface HagiApi {
+  /** Lists Agent Loops through `ListLoops`. */
+  listLoops(input: { projectId?: string; includeArchived?: boolean }): Promise<LoopSummary[]>
+  getLoop(loopId: string): Promise<LoopDetail>
+  createLoop(body: CreateLoopBody): Promise<LoopDetail>
+  /** Turns an idle chat session into the controller of a new Loop. */
+  convertSessionToLoop(sessionId: string, body: CreateLoopBody): Promise<LoopDetail>
+  /** Refused with FailedPrecondition when `expectedRevision` is stale. */
+  updateLoopLedger(loopId: string, body: UpdateLoopLedgerBody): Promise<LoopDetail>
+  updateLoopSettings(loopId: string, body: UpdateLoopSettingsBody): Promise<LoopDetail>
+  setLoopEnabled(loopId: string, enabled: boolean): Promise<LoopSummary>
+  stopLoopNow(loopId: string): Promise<LoopSummary>
+  runLoopNow(loopId: string): Promise<LoopSummary>
+  pauseAllLoops(): Promise<LoopSummary[]>
+  archiveLoop(loopId: string): Promise<LoopSummary>
+  resolveLoopDecision(loopId: string, decisionId: string, resolution: { answer?: string; ignore: boolean }): Promise<LoopDetail>
+  /** An empty note removes the held one. */
+  setLoopNextRoundNote(loopId: string, note: string): Promise<LoopDetail>
+  listLoopRounds(loopId: string, page?: number, pageSize?: number): Promise<LoopRoundPage>
+  listQuotaProfiles(): Promise<QuotaProfile[]>
+  saveQuotaProfile(input: SaveQuotaProfileInput): Promise<QuotaProfile>
+  deleteQuotaProfile(id: string): Promise<void>
+  checkQuotaProfileEligibility(input: QuotaEligibilityInput): Promise<QuotaProfileEligibility>
+  listDefaultQuotaProfileBindings(): Promise<DefaultQuotaProfileBinding[]>
+  /** Asks whether a parent session may register one more child; it registers nothing. */
+  validateQuotaChildRegistration(input: QuotaChildInput): Promise<QuotaChildCheck>
+  applySessionQuotaOverride(sessionId: string, action: QuotaOverrideAction, profileId?: string): Promise<SessionQuotaState>
+  getRepositorySelectionHistory(): Promise<RepositorySelectionEntry[]>
+  /** Reads the release notes of the server package. A server started outside a package answers NotFound. */
+  getReleaseNotes(): Promise<ReleaseNotes>
+  recordRepositorySelections(input: { projectKey: string; taskType?: string; paths: string[] }): Promise<RepositorySelectionEntry[]>
+  importRepositorySelections(entries: RepositorySelectionEntry[]): Promise<RepositorySelectionEntry[]>
   listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
   getSession(sessionId: string): Promise<PCode_Models_SessionResponseDto>
   /** Reads one page of a session's messages through the `GetSessionMessages` RPC. */
@@ -2104,6 +2196,9 @@ const gitConfig = () => createClient(GitConfigService, getGrpcTransport())
 const git = () => createClient(GitService, getGrpcTransport())
 const openSpecHistory = () => createClient(OpenSpecHistoryService, getGrpcTransport())
 const cadenceSchedule = () => createClient(ScheduleService, getGrpcTransport())
+const loops = () => createClient(LoopService, getGrpcTransport())
+const releaseNotes = () => createClient(ReleaseNotesService, getGrpcTransport())
+const repositorySelections = () => createClient(RepositorySelectionService, getGrpcTransport())
 const openspec = () => createClient(OpenSpecService, getGrpcTransport())
 const magpie = () => createClient(MagpieService, getGrpcTransport())
 const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
@@ -2213,6 +2308,48 @@ export function skillKitCall<T>(call: () => Promise<T>): Promise<T> {
  */
 export function createGrpcHagiApi(): HagiApi {
   return {
+    listLoops: async (input) => result(ListLoopsResponseSchema, loops().listLoops({ projectId: input.projectId, includeArchived: input.includeArchived })),
+    getLoop: async (loopId) => result(GetLoopResponseSchema, loops().getLoop({ loopId })),
+    createLoop: async (body) => result(CreateLoopResponseSchema, loops().createLoop({ body: dtoToProto(CreateLoopRequestDtoSchema, body) })),
+    convertSessionToLoop: async (sessionId, body) =>
+      result(ConvertSessionToLoopResponseSchema, loops().convertSessionToLoop({ sessionId, body: dtoToProto(CreateLoopRequestDtoSchema, body) })),
+    updateLoopLedger: async (loopId, body) =>
+      result(UpdateLoopLedgerResponseSchema, loops().updateLoopLedger({ loopId, body: dtoToProto(UpdateLoopLedgerRequestDtoSchema, body) })),
+    updateLoopSettings: async (loopId, body) =>
+      result(UpdateLoopSettingsResponseSchema, loops().updateLoopSettings({ loopId, body: dtoToProto(UpdateLoopSettingsRequestDtoSchema, body) })),
+    setLoopEnabled: async (loopId, enabled) => result(SetLoopEnabledResponseSchema, loops().setLoopEnabled({ loopId, enabled })),
+    stopLoopNow: async (loopId) => result(StopLoopNowResponseSchema, loops().stopLoopNow({ loopId })),
+    runLoopNow: async (loopId) => result(RunLoopNowResponseSchema, loops().runLoopNow({ loopId })),
+    pauseAllLoops: async () => result(PauseAllLoopsResponseSchema, loops().pauseAllLoops({})),
+    archiveLoop: async (loopId) => result(ArchiveLoopResponseSchema, loops().archiveLoop({ loopId })),
+    resolveLoopDecision: async (loopId, decisionId, resolution) =>
+      result(ResolveLoopDecisionResponseSchema, loops().resolveLoopDecision({ loopId, decisionId, answer: resolution.answer, ignore: resolution.ignore })),
+    setLoopNextRoundNote: async (loopId, note) => result(SetLoopNextRoundNoteResponseSchema, loops().setLoopNextRoundNote({ loopId, note })),
+    listLoopRounds: async (loopId, page, pageSize) => result(ListLoopRoundsResponseSchema, loops().listLoopRounds({ loopId, page, pageSize })),
+    listQuotaProfiles: async () => protoToDto<{ profiles: QuotaProfile[] }>(ListQuotaProfilesResponseSchema, await sessions().listQuotaProfiles({})).profiles,
+    saveQuotaProfile: async (input) => protoToDto<{ profile: QuotaProfile }>(SaveQuotaProfileResponseSchema, await sessions().saveQuotaProfile(input)).profile,
+    deleteQuotaProfile: async (id) => {
+      await sessions().deleteQuotaProfile({ id })
+    },
+    checkQuotaProfileEligibility: async (input) => result(CheckQuotaProfileEligibilityResponseSchema, sessions().checkQuotaProfileEligibility(input)),
+    listDefaultQuotaProfileBindings: async () =>
+      protoToDto<{ bindings: DefaultQuotaProfileBinding[] }>(ListDefaultQuotaProfileBindingsResponseSchema, await sessions().listDefaultQuotaProfileBindings({})).bindings,
+    validateQuotaChildRegistration: async (input) =>
+      protoToDto<QuotaChildCheck>(
+        ValidateQuotaChildRegistrationResponseSchema,
+        await sessions().validateQuotaChildRegistration({
+          parentSessionId: input.parentSessionId,
+          remainingPercent: input.remainingPercent,
+          timeToResetSeconds: input.timeToResetSeconds === undefined ? undefined : BigInt(input.timeToResetSeconds),
+        }),
+      ),
+    applySessionQuotaOverride: async (sessionId, action, profileId) =>
+      protoToDto<{ quotaState: SessionQuotaState }>(ApplySessionQuotaOverrideResponseSchema, await sessions().applySessionQuotaOverride({ sessionId, action, profileId })).quotaState,
+    getReleaseNotes: async () => protoToDto<ReleaseNotes>(GetReleaseNotesResponseSchema, await releaseNotes().getReleaseNotes({})),
+    getRepositorySelectionHistory: async () => result(GetRepositorySelectionHistoryResponseSchema, repositorySelections().getRepositorySelectionHistory({})),
+    recordRepositorySelections: async (input) => result(RecordRepositorySelectionsResponseSchema, repositorySelections().recordRepositorySelections(input)),
+    importRepositorySelections: async (entries) =>
+      result(ImportRepositorySelectionsResponseSchema, repositorySelections().importRepositorySelections(dtoToProto(ImportRepositorySelectionsRequestSchema, { entries }))),
     listSessions: async (input) =>
       result(
         ListSessionsResponseSchema,
@@ -2222,6 +2359,7 @@ export function createGrpcHagiApi(): HagiApi {
           includeArchived: input.includeArchived,
           projectId: input.projectId,
           projectIds: input.projectIds ?? [],
+          includeLoopSessions: input.includeLoopSessions,
         }),
       ),
     getSession: async (sessionId) => result(GetSessionResponseSchema, sessions().getSession({ sessionId })),
@@ -2234,6 +2372,8 @@ export function createGrpcHagiApi(): HagiApi {
           pageSize: options.pageSize,
           historyScope: options.historyScope,
           order: options.order,
+          fromMessageId: options.fromMessageId,
+          beforeMessageId: options.beforeMessageId,
         }),
       ),
     getSessionContinuation: async (sessionId, input) =>

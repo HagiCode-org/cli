@@ -10,6 +10,7 @@ type ChatListOptions = {
   projectIds?: string[]
   activeOnly?: boolean
   includeArchived?: boolean
+  includeLoopSessions?: boolean
   json?: boolean
 }
 
@@ -27,6 +28,7 @@ export function registerChatListCommand(parent: Command, dependencies: AppDepend
         projectIds: normalizeOptionalStringArray(options.projectIds),
         activeOnly: options.activeOnly ? true : undefined,
         includeArchived: options.includeArchived ? true : undefined,
+        includeLoopSessions: options.includeLoopSessions ? true : undefined,
       })
       const payload = toSessionListPayload(response)
 
@@ -41,4 +43,5 @@ export function registerChatListCommand(parent: Command, dependencies: AppDepend
     .option("--project-ids <ids...>", "Filter chat sessions by multiple project ids.")
     .option("--active-only", "Only return non-archived chat sessions.")
     .option("--include-archived", "Include archived chat sessions.")
+    .option("--include-loop-sessions", "Also list the controller and worker sessions of Loops that are hidden from session lists.")
 }

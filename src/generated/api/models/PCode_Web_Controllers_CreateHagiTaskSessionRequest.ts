@@ -129,4 +129,6 @@ export type PCode_Web_Controllers_CreateHagiTaskSessionRequest = {
    * An explicit HeroId always takes precedence over this mode.
    */
   heroSelectionMode?: string | null
+  quotaProfileId?: string | null
+  quotaParentSessionId?: string | null
 }

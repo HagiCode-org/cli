@@ -18,6 +18,9 @@ import type {
   TokenMonitorUsageSnapshot,
 } from "../../src/runtime/hagiApi"
 
+import type { LoopDetail, LoopSummary } from "../../src/runtime/loopTypes"
+import type { QuotaProfile } from "../../src/runtime/quotaTypes"
+
 /** Base URL injected through HAGI_API_BASE_URL so command tests never depend on a real config file. */
 export const TEST_BASE_URL = "https://backend.test"
 
@@ -695,6 +698,52 @@ export function createProposalOptimizationBundle(
   }
 }
 
+export function createLoopSummary(): LoopSummary {
+  return {
+    loopId: "loop-1",
+    projectId: "project-1",
+    controllerSessionId: "session-1",
+    name: "Translate docs",
+    enabled: true,
+    archived: false,
+    status: "waiting",
+    attention: "waiting",
+    roundNumber: 2,
+    activeWorkerCount: 0,
+    pendingDecisionCount: 1,
+    waitReason: "interval",
+    intervalMinutes: 5,
+    roundTimeoutMinutes: 120,
+    maxParallelWorkers: 2,
+    quotaFloorPercent: 10,
+    quotaSupported: true,
+    showInSessionList: false,
+    allowPush: false,
+    roundsToday: 2,
+    costSupported: false,
+    hasNextRoundNote: false,
+    writableRepositories: ["repos/web"],
+  }
+}
+
+export function createLoopDetail(): LoopDetail {
+  return {
+    loop: createLoopSummary(),
+    ledger: {
+      revision: 7,
+      goal: "Translate the docs",
+      acceptanceCriteria: "Every page has a Chinese version",
+      nextStep: "Translate the configuration page",
+      done: [{ id: "done-1", text: "Installation page", round: 1 }],
+      decisions: [{ id: "decision-1", question: "Keep the screenshots?", round: 2, status: "open" }],
+    },
+  }
+}
+
+export function createQuotaProfile(): QuotaProfile {
+  return { id: "yield", name: "Yield", isBuiltIn: true, pausePercent: 20, releaseOrder: 1, enablesSurplusParallel: false }
+}
+
 export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
   const stdout: string[] = []
   const stderr: string[] = []
@@ -708,6 +757,38 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
   }
 
   const api: HagiApi = {
+    listLoops: vi.fn().mockResolvedValue([createLoopSummary()]),
+    getLoop: vi.fn().mockResolvedValue(createLoopDetail()),
+    createLoop: vi.fn().mockResolvedValue(createLoopDetail()),
+    convertSessionToLoop: vi.fn().mockResolvedValue(createLoopDetail()),
+    updateLoopLedger: vi.fn().mockResolvedValue(createLoopDetail()),
+    updateLoopSettings: vi.fn().mockResolvedValue(createLoopDetail()),
+    setLoopEnabled: vi.fn().mockResolvedValue(createLoopSummary()),
+    stopLoopNow: vi.fn().mockResolvedValue(createLoopSummary()),
+    runLoopNow: vi.fn().mockResolvedValue(createLoopSummary()),
+    pauseAllLoops: vi.fn().mockResolvedValue([createLoopSummary()]),
+    archiveLoop: vi.fn().mockResolvedValue(createLoopSummary()),
+    resolveLoopDecision: vi.fn().mockResolvedValue(createLoopDetail()),
+    setLoopNextRoundNote: vi.fn().mockResolvedValue(createLoopDetail()),
+    listLoopRounds: vi.fn().mockResolvedValue({ rounds: [], totalCount: 0, page: 1, pageSize: 20 }),
+    listQuotaProfiles: vi.fn().mockResolvedValue([createQuotaProfile()]),
+    saveQuotaProfile: vi.fn().mockResolvedValue(createQuotaProfile()),
+    deleteQuotaProfile: vi.fn().mockResolvedValue(undefined),
+    checkQuotaProfileEligibility: vi.fn().mockResolvedValue({ eligible: true, isFresh: true, providerId: "claude" }),
+    listDefaultQuotaProfileBindings: vi.fn().mockResolvedValue([]),
+    validateQuotaChildRegistration: vi.fn().mockResolvedValue({ allowed: true, cap: 2, activeCount: 0 }),
+    applySessionQuotaOverride: vi.fn().mockResolvedValue({ state: "Active", queueGateClosed: false, profileEffective: true, releaseOrder: 0, enablesSurplusParallel: false }),
+    getReleaseNotes: vi.fn().mockResolvedValue({
+      schemaVersion: 1,
+      version: "0.2.15",
+      drafterVersion: "1.0.0",
+      repositories: [
+        { name: "HagiCode-org/cli", baseTag: "", endTag: "", commitCount: 1, truncated: false, features: [{ scope: "loop", description: "add Loop commands", sha: "abc1234", url: "" }], fixes: [] },
+      ],
+    }),
+    getRepositorySelectionHistory: vi.fn().mockResolvedValue([]),
+    recordRepositorySelections: vi.fn().mockResolvedValue([{ projectKey: "p", path: "repos/web", count: 1 }]),
+    importRepositorySelections: vi.fn().mockResolvedValue([]),
     listSessions: vi.fn().mockResolvedValue({ sessions: [createSession("session-1")] }),
     getSession: vi.fn().mockResolvedValue(createSession("session-1")),
     getSessionMessages: vi.fn().mockResolvedValue(createMessageList()),

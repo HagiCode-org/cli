@@ -18,6 +18,7 @@ type ProposalCreateOptions = {
   defaultTitle?: boolean
   skipOptimization?: boolean
   proposalName?: string
+  quotaProfileId?: string
   metadata?: string[]
   metadataJson?: string[]
   json?: boolean
@@ -71,7 +72,8 @@ export function registerProposalCreateCommand(parent: Command, dependencies: App
         "--skip-optimization",
         "Skip AI description optimization. Use only for text that is already optimized; a proposal name is then required (--proposal-name), and the session goes straight to Drafting.",
       )
-      .option("--proposal-name <name>", "Proposal name for the session. Required with --skip-optimization; rejected without it."),
+      .option("--proposal-name <name>", "Proposal name for the session. Required with --skip-optimization; rejected without it.")
+      .option("--quota-profile-id <id>", "Quota profile of the session, from `quota profile list`."),
     "proposal create",
     '--project-id <id> --chief-complaint "<text>" --default-title',
   ).action(async function proposalCreateAction(this: Command, options: ProposalCreateOptions) {
@@ -80,6 +82,8 @@ export function registerProposalCreateCommand(parent: Command, dependencies: App
     // Parsed before the call, so a usage error never reaches the backend.
     const proposalName = resolveProposalName(options)
     const metadata = resolveMetadataOptions({ entries: options.metadata, jsonSources: options.metadataJson })
+
+    const quotaProfileId = normalizeOptionalString(options.quotaProfileId)
 
     const session = await context.api.createProposalSession({
       title,
@@ -92,6 +96,7 @@ export function registerProposalCreateCommand(parent: Command, dependencies: App
       isDefaultTitle: options.defaultTitle ? true : false,
       // Sent only when the flag is set, so the default request stays unchanged.
       ...(options.skipOptimization && proposalName ? { skipOptimization: true, proposalName } : {}),
+      ...(quotaProfileId ? { quotaProfileId } : {}),
       ...(metadata ? { metadata } : {}),
     })
 

@@ -4,6 +4,7 @@ import { emitRecord } from "../formatters/object"
 import { renderTable } from "../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../runtime/commandContext"
 import { loadStructuredJson } from "../runtime/inputLoader"
+import { registerRepositorySelectionCommands } from "./config/repositorySelection"
 
 export function registerConfigCommands(program: Command, dependencies: AppDependencies): void {
   const config = program.command("config").description("Manage HagiCode frontend settings, standard phrases, favorites, and quick actions.")
@@ -44,6 +45,8 @@ export function registerConfigCommands(program: Command, dependencies: AppDepend
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.updateStandardPhrases(body))
     })
+
+  registerRepositorySelectionCommands(config, dependencies)
 
   const favorite = config.command("favorite").description("List, inspect, create, update, or delete saved favorites in a catalog.")
 

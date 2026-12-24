@@ -2,6 +2,7 @@
 /* istanbul ignore file */
 /* tslint:disable */
 /* eslint-disable */
+import type { SessionQuotaState } from "../../../runtime/quotaTypes"
 import type { PCode_Models_AIProviderType } from "./PCode_Models_AIProviderType"
 import type { PCode_Models_ChatHeroSummaryDto } from "./PCode_Models_ChatHeroSummaryDto"
 import type { PCode_Models_OpenSpecFilesInfo } from "./PCode_Models_OpenSpecFilesInfo"
@@ -39,6 +40,7 @@ export type PCode_Models_SessionResponseDto = {
   metadata: string | null
   chatExecutorType?: PCode_Models_AIProviderType
   chatHero?: PCode_Models_ChatHeroSummaryDto
+  quotaState?: SessionQuotaState
   stageExecutorMap?: Record<string, PCode_Models_StageExecutorInfoDto> | null
   stageHeroSelectionMap?: Record<string, PCode_Models_StageHeroSelectionDto> | null
 }

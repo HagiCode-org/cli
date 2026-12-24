@@ -371,6 +371,7 @@ describe("proposal commands over the wire", () => {
       "--base-branch <branch>",
       "--skip-optimization",
       "--proposal-name <name>",
+      "--quota-profile-id <id>",
       "--metadata <key=value>",
       "--metadata-json <file|->",
       "-h, --help",

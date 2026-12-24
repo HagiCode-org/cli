@@ -1,3 +1,4 @@
+import type { SessionQuotaState } from "../runtime/quotaTypes"
 import type { PCode_Application_Contracts_Dto_PostMessageResponseDto } from "../generated/api/models/PCode_Application_Contracts_Dto_PostMessageResponseDto"
 import type { PCode_Application_Contracts_Dto_MessageListResponseDto } from "../generated/api/models/PCode_Application_Contracts_Dto_MessageListResponseDto"
 import type { PCode_Application_Contracts_Dto_SessionListResponseDto } from "../generated/api/models/PCode_Application_Contracts_Dto_SessionListResponseDto"
@@ -30,6 +31,7 @@ export type SessionView = {
   chatExecutorType?: string
   /** The Hero the session is bound to. Set only when the response carries one, so output without it is unchanged. */
   chatHero?: { heroId: string; name: string }
+  quotaState?: SessionQuotaState
 }
 
 /** A session response, plus the `user_metadata` map the OpenAPI session model does not carry. */
@@ -87,6 +89,7 @@ export function toSessionView(session: SessionResponseWithUserMetadata): Session
     ...(userMetadata ? { userMetadata } : {}),
     chatExecutorType: session.chatExecutorType ?? undefined,
     ...(chatHero ? { chatHero } : {}),
+    ...(session.quotaState ? { quotaState: session.quotaState } : {}),
   }
 }
 
@@ -125,6 +128,7 @@ export function formatSessionSummaryHuman(session: SessionView, extras: Array<[s
     ["baseBranch", session.baseBranch],
     ["chatExecutorType", session.chatExecutorType],
     ["chatHero", session.chatHero ? `${session.chatHero.name} (${session.chatHero.heroId})` : undefined],
+    ["quota", session.quotaState ? formatQuotaState(session.quotaState) : undefined],
     ["metadata", session.metadata],
     ["userMetadata", session.userMetadata ? formatUserMetadata(session.userMetadata) : undefined],
     ...extras,
@@ -322,4 +326,9 @@ export function formatWaitQuestionPointer(options: { command: "proposal" | "hagi
 /** The line `--wait` prints at WaitingForReply when the pending question could not be read. */
 export function formatWaitNoQuestionLine(command: "proposal" | "hagitask" | "chat", sessionId: string): string {
   return `No pending question was found. Read the messages with: hagi ${command} messages --session-id ${sessionId}\n`
+}
+
+/** One line for a session's quota profile: its state, the profile, and why it is held. */
+function formatQuotaState(quota: SessionQuotaState): string {
+  return [quota.state, quota.profileName ?? quota.profileId, quota.reason, quota.resetAtUtc ? `resets ${quota.resetAtUtc}` : undefined].filter(Boolean).join(", ")
 }

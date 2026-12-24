@@ -1,7 +1,7 @@
 import { Command } from "commander"
 import { formatJson } from "../../formatters/json"
 import { formatPendingQuestionHuman, formatSessionMessagesHuman } from "../../formatters/session"
-import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
+import { addJsonOption, createCommandContext, normalizeOptionalString, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
 import { findPendingQuestion } from "../../runtime/questionAnswers"
 
@@ -12,6 +12,8 @@ export type SessionMessagesOptions = {
   page?: string
   pageSize?: string
   order?: string
+  fromMessageId?: string
+  beforeMessageId?: string
   json?: boolean
   pendingQuestion?: boolean
 }
@@ -60,6 +62,8 @@ export function registerSessionMessagesCommand(parent: Command, dependencies: Ap
     .option("--page <n>", "Read this page (positive safe integer, default 1). Cannot combine with --last.")
     .option("--page-size <n>", "Messages per page (positive safe integer, backend default 50, maximum 200). Cannot combine with --last.")
     .option("--order <asc|desc>", "Message order (default desc). Cannot combine with --last.")
+    .option("--from-message-id <id>", "Only this message and later ones, for example the header message of a Loop round. Applied before paging.")
+    .option("--before-message-id <id>", "Only messages before this one. Applied before paging.")
     .option("--pending-question", "Print only the question that is still pending, from the same read. Exit code 24 when none is pending.")
     .action(async function sessionMessagesAction(this: Command, rawOptions: SessionMessagesOptions) {
       if (rawOptions.last !== undefined && [rawOptions.page, rawOptions.pageSize, rawOptions.order].some((value) => value !== undefined)) {
@@ -75,9 +79,12 @@ export function registerSessionMessagesCommand(parent: Command, dependencies: Ap
       }
 
       const sessionId = requireOptionValue(rawOptions.sessionId, "--session-id")
+      const fromMessageId = normalizeOptionalString(rawOptions.fromMessageId)
+      const beforeMessageId = normalizeOptionalString(rawOptions.beforeMessageId)
+      const range = { ...(fromMessageId ? { fromMessageId } : {}), ...(beforeMessageId ? { beforeMessageId } : {}) }
       const context = createCommandContext(this, dependencies)
 
-      const response = await context.api.getSessionMessages(sessionId, pageSize === undefined ? { page, order } : { page, pageSize, order })
+      const response = await context.api.getSessionMessages(sessionId, pageSize === undefined ? { page, order, ...range } : { page, pageSize, order, ...range })
 
       if (rawOptions.pendingQuestion) {
         const pending = findPendingQuestion(response.messages)

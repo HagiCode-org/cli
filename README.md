@@ -166,6 +166,8 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
+|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
+|-- quota     profile list|save|delete | eligibility | defaults | child-check | override
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
@@ -174,8 +176,8 @@ hagi
 |-- commit    plan | apply | auto
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
-|-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | images list|get|delete | hagi-input
-|-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
+|-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | images list|get|delete | hagi-input | repository-selection list|record|import
+|-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
 |-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
 |   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply
 |-- backlog     brief | list | milestone list | create | update | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | settings show | update | feed | check
@@ -735,6 +737,44 @@ Inside the decider session of a trigger with `decider.mode: session`, `hagi cade
 hagi git changed-files --project-id "$PROJECT_ID" --repository-path repos/web --json
 ```
 
+## Loop Commands
+
+An Agent Loop keeps one goal running in rounds: a controller session is woken again and again, dispatches workers and records
+progress in a ledger the server keeps. A server older than the Loop service answers `Service is unimplemented` (exit code `50`).
+
+```bash
+hagi loop list --project-id "$PROJECT_ID"
+hagi loop create --project-id "$PROJECT_ID" --hero-id <hero-id> --goal "Translate the docs" --acceptance "Every page has a Chinese version" --repository repos/docs
+hagi loop get --id <loop-id> --json
+hagi loop ledger set --id <loop-id> --revision <ledger.revision> --next-step "Translate the configuration page"
+hagi loop settings --id <loop-id> --interval-minutes 30 --max-rounds-per-day 10
+hagi loop rounds --id <loop-id>
+```
+
+- `create` and `run` start model work. `convert` turns an idle chat into a controller and keeps its repository scope.
+- `ledger set` needs the revision `get` printed; a stale one is refused (exit code `29`). `--done <file|->` replaces the finished items.
+- `disable` lets the running round finish; `stop` cancels it; `archive` ends the Loop for good.
+- `resolve-decision --id <loop-id> --decision-id <id> --answer <text>|--ignore` and `note --id <loop-id> --text <text>|--clear` feed the next round.
+- Sessions of a hidden Loop are listed by `chat list` and `proposal list` only with `--include-loop-sessions`. Read one round with
+  `chat messages --session-id <controller> --from-message-id <header message of the round> --before-message-id <header of the next>`.
+- A worker is a HagiTask session with repository scope and the `loop.id` and `loop.role=worker` metadata; the round message gives
+  the controller the exact `hagitask create` command.
+
+## Quota Profile Commands
+
+A quota profile says at which remaining provider quota a session is warned or suspended.
+
+```bash
+hagi quota profile list
+hagi quota profile save --name "Careful" --warning-percent 40 --pause-percent 30
+hagi quota override --session-id <session-id> --action continue-this-window
+hagi hagitask create --title "Sweep" --project-id "$PROJECT_ID" --prompt-id <prompt-id> --quota-profile-id background-yield
+```
+
+`hagitask create` also takes `--quota-parent-session-id`, and `proposal create` takes `--quota-profile-id`. `profile save --id`
+replaces the whole profile, so give every threshold it should keep. `override` also takes `--action switch-profile --profile-id <id>`
+and `--action remove-profile`.
+
 ## Skills Commands
 
 List installed local skills. The table shows each skill's origin (`user`, `built-in` or `self-evolution`), whether a built-in or Self Evolution skill is enabled, its version, scope, agents and path. A user skill shows `-` in the Enabled column, because availability does not apply to it. A Self Evolution skill also shows its status (`ready`, `invalid`, `conflict` or `flagged`) in a Status column, which appears only when at least one Self Evolution skill is installed:
@@ -996,7 +1036,7 @@ gRPC status codes keep the exit codes below: `InvalidArgument` is `20`, `Unauthe
 
 ### Backend RPCs the CLI does not call
 
-Every other backend RPC has a facade method and a command. These are left out on purpose (8 of the 342 RPCs):
+Every other backend RPC has a facade method and a command. These are left out on purpose (8 of the 363 RPCs):
 
 - `SoulMarketplaceService` (all four RPCs): the in-app SOUL marketplace is retired. The backend answers every call with a 410 failure (`Unimplemented`) that points to `https://soul.hagicode.com`, and its request and response messages carry no fields. To give a Hero a Soul preset, use `hero create --soul-catalog-id <id>`.
 - `SessionsService.StartLegacyHagiTaskSession`: an alias of `StartHagiTaskSession`, which `hagitask create` already calls.

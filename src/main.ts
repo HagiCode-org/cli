@@ -9,6 +9,8 @@ import { registerHagiTaskCommands } from "./commands/hagitask"
 import { registerMagpieCommands } from "./commands/magpie"
 import { registerMonoSpecsCommands } from "./commands/monospecs"
 import { registerCadenceCommands } from "./commands/cadence"
+import { registerLoopCommands } from "./commands/loop"
+import { registerQuotaCommands } from "./commands/quota"
 import { registerPromptsCommands } from "./commands/prompts"
 import { registerProjectCommands } from "./commands/project"
 import { registerProjectFileCommands } from "./commands/projectFile"
@@ -61,11 +63,13 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerSessionCommands(program, dependencies)
   registerHagiTaskCommands(program, dependencies)
   registerCadenceCommands(program, dependencies)
+  registerLoopCommands(program, dependencies)
   registerSkillsCommands(program, dependencies)
   registerAgentCommands(program, dependencies)
   registerSagaCommands(program, dependencies)
   registerHeroCommands(program, dependencies)
   registerUsageCommands(program, dependencies)
+  registerQuotaCommands(program, dependencies)
   registerBacklogCommands(program, dependencies)
   registerCommitCommands(program, dependencies)
   registerGitCommands(program, dependencies)

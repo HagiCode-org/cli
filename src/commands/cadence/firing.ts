@@ -61,7 +61,7 @@ export function registerCadenceFiringCommands(cadence: Command, dependencies: Ap
   addProjectIdOption(addJsonOption(firing.command("list").description("List firing records of a project, newest first, one page at a time.")))
     .option("--trigger-id <id>", "Only records of this trigger.")
     .option("--task-id <id>", "Only records of this HagiTask definition.")
-    .option("--outcome <outcome>", "Only records with this outcome: pending, created, failed, skipped or waiting.")
+    .option("--outcome <outcome>", "Only records with this outcome: queued, pending, created, failed, skipped or waiting.")
     .option(
       "--state <state>",
       "Only confirmation records in this state: waiting_for_confirmation, confirmed, canceled or timed_out. Confirmation records are the firings that wait for a person.",

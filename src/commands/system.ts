@@ -1,4 +1,5 @@
 import type { Command } from "commander"
+import type { ReleaseNotes } from "../runtime/quotaTypes"
 import { formatJson } from "../formatters/json"
 import { emitRecord } from "../formatters/object"
 import { renderKeyValueTable, renderTable } from "../formatters/table"
@@ -13,6 +14,22 @@ function emitObject(context: ReturnType<typeof createCommandContext>, payload: R
   }
   const rows = Object.entries(payload).map(([key, value]) => [key, typeof value === "object" && value !== null ? JSON.stringify(value) : String(value ?? "-")] as [string, string])
   context.io.stdout(`${renderKeyValueTable(rows)}\n`)
+}
+
+function formatReleaseNotesHuman(notes: ReleaseNotes): string {
+  const lines = [`Release notes ${notes.version}`]
+  if (notes.repositories.length === 0) {
+    lines.push("No features or fixes in this version.")
+  }
+  for (const repository of notes.repositories) {
+    lines.push("", `${repository.name} (${repository.commitCount} commits${repository.truncated ? ", list truncated" : ""})`)
+    for (const [heading, entries] of [["Features", repository.features], ["Fixes", repository.fixes]] as const) {
+      if (entries.length > 0) {
+        lines.push(`  ${heading}`, ...entries.map((entry) => `    - ${entry.scope ? `${entry.scope}: ` : ""}${entry.description} (${entry.sha})`))
+      }
+    }
+  }
+  return `${lines.join("\n")}\n`
 }
 
 export function registerSystemCommands(program: Command, dependencies: AppDependencies): void {
@@ -38,6 +55,14 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
     const context = createCommandContext(this, dependencies)
     emitObject(context, await context.api.getDeploymentInfo())
   })
+
+  addJsonOption(system.command("release-notes").description("Read the release notes packaged with the server. A server run from source has none.")).action(
+    async function systemReleaseNotesAction(this: Command) {
+      const context = createCommandContext(this, dependencies)
+      const notes = await context.api.getReleaseNotes()
+      context.io.stdout(context.outputJson ? formatJson(notes) : formatReleaseNotesHuman(notes))
+    },
+  )
 
   addJsonOption(system.command("version").description("Read server version info, index, available channels, or channel validation."))
     .option("--latest", "Query the latest available version from release metadata.")

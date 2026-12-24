@@ -47,6 +47,17 @@ export type CadenceTriggerBinding = {
   enabled: boolean
 }
 
+/** How planned bindings are paced into sessions. Absent fires every binding at once. */
+export type CadenceDispatchPolicy = {
+  maxParallel?: number
+  spacingSeconds?: number
+  jitterSeconds?: number
+  /** binding or shuffle. */
+  order?: string
+  minRemainingPercent?: number
+  maxWaitMinutes?: number
+}
+
 export type CadenceTrigger = {
   id: string
   schemaVersion: string
@@ -57,7 +68,7 @@ export type CadenceTrigger = {
   wake?: CadenceWake
   gates: CadenceGate[]
   decider?: { mode?: string; heroId?: string; timeoutMinutes?: number }
-  fire?: { maxPerFiring?: number; overlap?: string; confirmation?: unknown }
+  fire?: { maxPerFiring?: number; overlap?: string; confirmation?: unknown; dispatch?: CadenceDispatchPolicy }
   bindings: CadenceTriggerBinding[]
 }
 
@@ -88,7 +99,7 @@ export type CadenceFiringRecord = {
   /** scheduled or manual. */
   triggerKind: string
   scheduledFor?: string
-  /** pending, created, failed, skipped, decided, none-chosen or rejected. */
+  /** queued, pending, created, failed, skipped, decided, none-chosen, rejected, waiting or confirmed. */
   outcome: string
   reason?: string
   message?: string
@@ -110,6 +121,10 @@ export type CadenceFiringRecord = {
   reasonCode?: string
   /** Confirmation records only: the instant after which the firing times out. */
   expiresAt?: string
+  /** Queued dispatch records only: the earliest instant the binding may be promoted to pending. */
+  notBefore?: string
+  /** True when the session ran normally because the Hero does not support the definition's quota profile. */
+  profileNotInEffect?: boolean
 }
 
 export type CadenceTriggerFireResult = {
@@ -155,7 +170,7 @@ export type CadenceTaskDefinition = {
   scriptKey?: string
   presetTaskInput?: Record<string, unknown>
   scope?: unknown
-  agent?: { heroId: string }
+  agent?: { heroId: string; quotaProfileId?: string }
   preflight?: { runtime: string; file: string; timeoutSeconds?: number }
 }
 
