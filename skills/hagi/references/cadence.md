@@ -28,7 +28,7 @@ hagi cadence task list --project-id "$PROJECT_ID" --json
 hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep --outcome skipped --page-size 20
 ```
 
-`list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`pending`, `created`, `failed`, `skipped`, `waiting`), `--state` (`waiting_for_confirmation`, `confirmed`, `canceled`, `timed_out`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500). The confirmation columns (state, expiry, reason code) appear only when a printed record carries them.
+`list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`queued`, `pending`, `created`, `failed`, `skipped`, `waiting`), `--state` (`waiting_for_confirmation`, `confirmed`, `canceled`, `timed_out`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500). The confirmation columns (state, expiry, reason code) appear only when a printed record carries them.
 
 ## Writing a definition or a trigger
 
@@ -63,6 +63,14 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 - `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
 - To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 
+## Pacing and quota profiles
+
+A trigger's `fire.dispatch` releases the bindings of a firing into sessions at a pace: `maxParallel` (1 to 50), `spacingSeconds` and
+`jitterSeconds` (0 to 86400), `order` (`binding` or `shuffle`), `minRemainingPercent` (Claude five-hour quota), `maxWaitMinutes` (1 to
+1440, default 240; then the binding is skipped as `dispatch-timeout`). Without it every binding fires at once. A paced binding is first
+recorded as `queued`, with `notBefore`. A definition's `agent.quotaProfileId` gives its sessions a quota profile (see
+[`loop.md`](loop.md)); `profileNotInEffect` on a record means the Hero does not support it and the session ran normally.
+
 ## Reading the schedule: `cadence schedule`
 
 `cadence schedule --project-id <id> [--from <rfc3339>] [--to <rfc3339>] [--max-per-trigger <n>]` is read-only. It lists when each clock trigger fires in the range (default now to seven days, at most 62 days) with a gate forecast: `open`, `blocked` (a `timeWindow` gate is closed at that instant) or `runtime` (a gate such as `quota` can only be judged at firing time; the output names it). Interval triggers denser than once an hour appear as one band, and a trigger cut at `--max-per-trigger` is named, so ask for a narrower range. Event triggers have no clock time; list them with `trigger list`. It never fires anything.
@@ -85,7 +93,7 @@ A refusal is a normal backend answer, not a transport error. The command prints 
 
 | Field | Meaning |
 | --- | --- |
-| `outcome` | `pending`, `created`, `failed`, `skipped`, `decided`, `none-chosen`, `rejected`, `waiting` or `confirmed`. |
+| `outcome` | `queued`, `pending`, `created`, `failed`, `skipped`, `decided`, `none-chosen`, `rejected`, `waiting` or `confirmed`. |
 | `reason`, `gate`, `gateReason` | Why a record was skipped, failed or rejected; a gate skip names the gate and its reason code. `occurrences` is how many wakes a gate skip stands for. |
 | `triggerKind` | `scheduled` or `manual`. |
 | `role` | `decider` for the decider's own record, `fire` for an accepted call, `rejected` for a refused one. Absent on plain firings. |

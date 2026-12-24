@@ -96,7 +96,9 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
-|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list | fire | schedule
+|-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
+|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
+|-- quota     profile list|save|delete | eligibility | defaults | child-check | override
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
@@ -105,8 +107,8 @@ hagi
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
-|-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input
-|-- system    info | container | deployment | version | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
+|-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input | repository-selection list|record|import
+|-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
 
@@ -376,6 +378,10 @@ hagi cadence trigger list --project-id "$PROJECT_ID"
 hagi cadence trigger run --project-id "$PROJECT_ID" --id trg-code-sweep
 hagi cadence firing list --project-id "$PROJECT_ID" --outcome skipped --page-size 20
 ```
+
+## Loop and quota commands
+
+Agent Loops (`hagi loop`) and session quota profiles (`hagi quota`) are described in [`loop.md`](loop.md).
 
 ## Skills commands
 

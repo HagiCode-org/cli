@@ -12,7 +12,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 1. **Check where you are.** Look for `HAGI_SESSION_ID`, `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH` and `HAGI_API_BASE_URL` in the environment (`HAGI_CLI_PATH` and `HAGI_CLI_DIR` name the built-in `hagi`). If any is set, you are inside HagiCode. Report an absent variable as absent; do not guess a value.
 2. **Choose the runner.** The server bundles `hagi` in the same version as itself. Run `hagi` (its directory, `HAGI_CLI_DIR`, is first on `PATH`), or `"$HAGI_CLI_PATH"` when `hagi` is not found. Search for the built-in copy only through those two variables; do not install a CLI. Outside HagiCode, use a `hagi` on `PATH`.
 3. **Read before you change.** Start with the read-only command that matches the question, for example `hagi project repositories --id "$HAGI_PROJECT_ID" --json` or `hagi backlog brief`. Read [`references/session-data.md`](references/session-data.md) first for any question about the user's own data.
-4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions and Cadence `confirm` or `cancel` actions all need an explicit request.
+4. **Change state only when asked** (or when the reference for that command family says an agent may). Super Commit, Saga Worker sessions, proposal lifecycle actions, Cadence `confirm` or `cancel` actions and every Agent Loop or quota profile write all need an explicit request.
 
 ## Use it proactively
 
@@ -57,6 +57,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 10. Reading or editing a project's `.hagicode/monospecs.yaml` (initialize it, add repositories from URLs, set `metadata.workflow`, reorder with `ui.collapseToMore`) or a repository's `.hagicode/project.yaml` (`name`, `icon`, `skillKits`, and the settings a Kit entry carries such as `hagicode-extend: { workflow: ... }`) -> read [`references/project-files.md`](references/project-files.md) and use `hagi monospecs ...` and `hagi project-file ...`. They edit the files directly on disk and validate before they write; no backend is needed. Cloning and checkout removal stay on `hagi project monospecs` (see [`references/cli-usage.md`](references/cli-usage.md#monospecs-commands))
 11. The personal Backlog: the brief before starting work, the item list, milestones, due dates, the event feed, or any `hagi backlog` command -> read [`references/backlog.md`](references/backlog.md) before the first write
 12. Creating, restructuring or publishing the user's own skill or Skill Kit (a `SKILL.md`, a skill base, a custom or scan kit, binding a kit to a Hero or repository, skill and kit pictures, why a skill is `invalid` or in `conflict`) -> read [`references/skills-and-kits.md`](references/skills-and-kits.md)
+13. Agent Loops (`hagi loop`: a goal kept running in rounds, its ledger, decisions and rounds) or session quota profiles (`hagi quota`) -> read [`references/loop.md`](references/loop.md)
 
 When `hagi` is loaded as a built-in skill inside a HagiCode session, read item 7 first for any question about the user's own data or skills, before the other references.
 
@@ -103,11 +104,13 @@ The current top-level command families are:
 - `session`
 - `hagitask`
 - `cadence`
+- `loop`
 - `skills`
 - `agent`
 - `saga`
 - `hero`
 - `usage`
+- `quota`
 - `backlog`
 - `commit`
 - `git`
@@ -158,6 +161,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
 - [`references/backlog.md`](references/backlog.md) - the personal Backlog: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi backlog` command
 - [`references/skills-and-kits.md`](references/skills-and-kits.md) - building skills and Skill Kits: skill, custom kit, scan kit and built-in kinds, skill bases and their status, binding kits, picture places and limits
+- [`references/loop.md`](references/loop.md) - Agent Loops (`hagi loop`) and session quota profiles (`hagi quota`)
 - [`references/saga.md`](references/saga.md) - local initialization, creation, ownership, checks, Saga writes, Saga Worker sessions (`session create`), and read-only queries
 - [`references/local-development.md`](references/local-development.md) - maintainer-only development, build, and repository internals
 - [`references/validation.md`](references/validation.md) - targeted verification after documentation or code changes
