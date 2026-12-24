@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/cadence/v1/trigger.proto.
  */
 export const file_hagicode_cadence_v1_trigger: GenFile = /*@__PURE__*/
-  fileDesc("CiFoYWdpY29kZS9jYWRlbmNlL3YxL3RyaWdnZXIucHJvdG8SE2hhZ2ljb2RlLmNhZGVuY2UudjEizQMKB1RyaWdnZXISCgoCaWQYASABKAkSFgoOc2NoZW1hX3ZlcnNpb24YAiABKAkSDAoEbmFtZRgDIAEoCRIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBEhIKCnByb2plY3RfaWQYBSABKAkSDwoHZW5hYmxlZBgGIAEoCBIuCgR3YWtlGAcgASgLMiAuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyV2FrZRIoCgVnYXRlcxgIIAMoCzIZLmhhZ2ljb2RlLmNhZGVuY2UudjEuR2F0ZRI0CgdkZWNpZGVyGAkgASgLMiMuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyRGVjaWRlchI0CgRmaXJlGAogASgLMiYuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyRmlyZVBvbGljeRI1CghiaW5kaW5ncxgLIAMoCzIjLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlckJpbmRpbmcSNAoLbmV4dF9ydW5fYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAGIAQFCDgoMX2Rlc2NyaXB0aW9uQg4KDF9uZXh0X3J1bl9hdCKbAwoLVHJpZ2dlcldha2USDAoEdHlwZRgBIAEoCRIRCgRkYXRlGAIgASgJSACIAQESEQoEdGltZRgDIAEoCUgBiAEBEhYKCXRpbWVfem9uZRgEIAEoCUgCiAEBEhQKDGRheXNfb2Zfd2VlaxgFIAMoCRIaCg1ldmVyeV9taW51dGVzGAYgASgFSAOIAQESGQoMcG9sbF9taW51dGVzGAcgASgFSASIAQESNgoGc291cmNlGAggASgLMiYuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyV2FrZVNvdXJjZRIWCglhbmNob3JfYXQYCSABKAlIBYgBARIZCgx3aW5kb3dfc3RhcnQYCiABKAlIBogBARIXCgp3aW5kb3dfZW5kGAsgASgJSAeIAQFCBwoFX2RhdGVCBwoFX3RpbWVCDAoKX3RpbWVfem9uZUIQCg5fZXZlcnlfbWludXRlc0IPCg1fcG9sbF9taW51dGVzQgwKCl9hbmNob3JfYXRCDwoNX3dpbmRvd19zdGFydEINCgtfd2luZG93X2VuZCInChFUcmlnZ2VyV2FrZVNvdXJjZRISCgp0cmlnZ2VyX2lkGAEgASgJIrEECgRHYXRlEgwKBHR5cGUYASABKAkSEwoGd2luZG93GAIgASgJSACIAQESIgoVbWluX3JlbWFpbmluZ19wZXJjZW50GAMgASgFSAGIAQESJQoYbWF4X21pbnV0ZXNfYmVmb3JlX3Jlc2V0GAQgASgFSAKIAQESFgoJdGltZV96b25lGAUgASgJSAOIAQESNQoGcmFuZ2VzGAYgAygLMiUuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyVGltZVJhbmdlEhgKC21pbl9taW51dGVzGAcgASgFSASIAQESGQoMaGFnaV90YXNrX2lkGAggASgJSAWIAQESFAoHb3V0Y29tZRgJIAEoCUgGiAEBEhcKCnRyaWdnZXJfaWQYCiABKAlIB4gBARIcCg90aW1lb3V0X21pbnV0ZXMYCyABKAVICIgBARIpChxza2lwX2R1cmluZ191bmF0dGVuZGVkX2hvdXJzGAwgASgISAmIAQFCCQoHX3dpbmRvd0IYChZfbWluX3JlbWFpbmluZ19wZXJjZW50QhsKGV9tYXhfbWludXRlc19iZWZvcmVfcmVzZXRCDAoKX3RpbWVfem9uZUIOCgxfbWluX21pbnV0ZXNCDwoNX2hhZ2lfdGFza19pZEIKCghfb3V0Y29tZUINCgtfdHJpZ2dlcl9pZEISChBfdGltZW91dF9taW51dGVzQh8KHV9za2lwX2R1cmluZ191bmF0dGVuZGVkX2hvdXJzIkIKEFRyaWdnZXJUaW1lUmFuZ2USDAoEZnJvbRgBIAEoCRIKCgJ0bxgCIAEoCRIUCgxkYXlzX29mX3dlZWsYAyADKAkigAEKDlRyaWdnZXJEZWNpZGVyEhEKBG1vZGUYASABKAlIAIgBARIUCgdoZXJvX2lkGAIgASgJSAGIAQESHAoPdGltZW91dF9taW51dGVzGAMgASgFSAKIAQFCBwoFX21vZGVCCgoIX2hlcm9faWRCEgoQX3RpbWVvdXRfbWludXRlcyKpAQoRVHJpZ2dlckZpcmVQb2xpY3kSGwoObWF4X3Blcl9maXJpbmcYASABKAVIAIgBARIUCgdvdmVybGFwGAIgASgJSAGIAQESMQoMY29uZmlybWF0aW9uGAMgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlSAKIAQFCEQoPX21heF9wZXJfZmlyaW5nQgoKCF9vdmVybGFwQg8KDV9jb25maXJtYXRpb24iNwoOVHJpZ2dlckJpbmRpbmcSFAoMaGFnaV90YXNrX2lkGAEgASgJEg8KB2VuYWJsZWQYAiABKAgiTAoSVHJpZ2dlckJpbmRpbmdWaWV3EhQKDGhhZ2lfdGFza19pZBgBIAEoCRIPCgdlbmFibGVkGAIgASgIEg8KB21pc3NpbmcYAyABKAgiNAoOVHJpZ2dlclByb2JsZW0SEQoJZmlsZV9wYXRoGAEgASgJEg8KB21lc3NhZ2UYAiABKAkiegoRVHJpZ2dlckxpc3RSZXN1bHQSLgoIdHJpZ2dlcnMYASADKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXISNQoIcHJvYmxlbXMYAiADKAsyIy5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXJQcm9ibGVtIloKEVRyaWdnZXJGaXJlUmVzdWx0EhEKCWZpcmluZ19pZBgBIAEoCRIyCgdyZWNvcmRzGAIgAygLMiEuaGFnaWNvZGUuY2FkZW5jZS52MS5GaXJpbmdSZWNvcmQiKQoTTGlzdFRyaWdnZXJzUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJIk4KFExpc3RUcmlnZ2Vyc1Jlc3BvbnNlEjYKBnJlc3VsdBgBIAEoCzImLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlckxpc3RSZXN1bHQiMwoRR2V0VHJpZ2dlclJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSJCChJHZXRUcmlnZ2VyUmVzcG9uc2USLAoGcmVzdWx0GAEgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIlYKFENyZWF0ZVRyaWdnZXJSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSKgoEYm9keRgCIAEoCzIcLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlciJFChVDcmVhdGVUcmlnZ2VyUmVzcG9uc2USLAoGcmVzdWx0GAEgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyImIKFFVwZGF0ZVRyaWdnZXJSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkSKgoEYm9keRgDIAEoCzIcLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlciJFChVVcGRhdGVUcmlnZ2VyUmVzcG9uc2USLAoGcmVzdWx0GAEgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIjYKFERlbGV0ZVRyaWdnZXJSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkiFwoVRGVsZXRlVHJpZ2dlclJlc3BvbnNlIksKGFNldFRyaWdnZXJFbmFibGVkUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJEg8KB2VuYWJsZWQYAyABKAgiSQoZU2V0VHJpZ2dlckVuYWJsZWRSZXNwb25zZRIsCgZyZXN1bHQYASABKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXIibQoTQmluZEhhZ2lUYXNrUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJEhQKDGhhZ2lfdGFza19pZBgDIAEoCRIUCgdlbmFibGVkGAQgASgISACIAQFCCgoIX2VuYWJsZWQiRAoUQmluZEhhZ2lUYXNrUmVzcG9uc2USLAoGcmVzdWx0GAEgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIk0KFVVuYmluZEhhZ2lUYXNrUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJEhQKDGhhZ2lfdGFza19pZBgDIAEoCSJGChZVbmJpbmRIYWdpVGFza1Jlc3BvbnNlEiwKBnJlc3VsdBgBIAEoCzIcLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlciI1ChNMaXN0QmluZGluZ3NSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkiTwoUTGlzdEJpbmRpbmdzUmVzcG9uc2USNwoGcmVzdWx0GAEgAygLMicuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyQmluZGluZ1ZpZXciNAoSRmlyZVRyaWdnZXJSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkiTQoTRmlyZVRyaWdnZXJSZXNwb25zZRI2CgZyZXN1bHQYASABKAsyJi5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXJGaXJlUmVzdWx0MpcICg5UcmlnZ2VyU2VydmljZRJjCgxMaXN0VHJpZ2dlcnMSKC5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RUcmlnZ2Vyc1JlcXVlc3QaKS5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RUcmlnZ2Vyc1Jlc3BvbnNlEl0KCkdldFRyaWdnZXISJi5oYWdpY29kZS5jYWRlbmNlLnYxLkdldFRyaWdnZXJSZXF1ZXN0GicuaGFnaWNvZGUuY2FkZW5jZS52MS5HZXRUcmlnZ2VyUmVzcG9uc2USZgoNQ3JlYXRlVHJpZ2dlchIpLmhhZ2ljb2RlLmNhZGVuY2UudjEuQ3JlYXRlVHJpZ2dlclJlcXVlc3QaKi5oYWdpY29kZS5jYWRlbmNlLnYxLkNyZWF0ZVRyaWdnZXJSZXNwb25zZRJmCg1VcGRhdGVUcmlnZ2VyEikuaGFnaWNvZGUuY2FkZW5jZS52MS5VcGRhdGVUcmlnZ2VyUmVxdWVzdBoqLmhhZ2ljb2RlLmNhZGVuY2UudjEuVXBkYXRlVHJpZ2dlclJlc3BvbnNlEmYKDURlbGV0ZVRyaWdnZXISKS5oYWdpY29kZS5jYWRlbmNlLnYxLkRlbGV0ZVRyaWdnZXJSZXF1ZXN0GiouaGFnaWNvZGUuY2FkZW5jZS52MS5EZWxldGVUcmlnZ2VyUmVzcG9uc2UScgoRU2V0VHJpZ2dlckVuYWJsZWQSLS5oYWdpY29kZS5jYWRlbmNlLnYxLlNldFRyaWdnZXJFbmFibGVkUmVxdWVzdBouLmhhZ2ljb2RlLmNhZGVuY2UudjEuU2V0VHJpZ2dlckVuYWJsZWRSZXNwb25zZRJjCgxCaW5kSGFnaVRhc2sSKC5oYWdpY29kZS5jYWRlbmNlLnYxLkJpbmRIYWdpVGFza1JlcXVlc3QaKS5oYWdpY29kZS5jYWRlbmNlLnYxLkJpbmRIYWdpVGFza1Jlc3BvbnNlEmkKDlVuYmluZEhhZ2lUYXNrEiouaGFnaWNvZGUuY2FkZW5jZS52MS5VbmJpbmRIYWdpVGFza1JlcXVlc3QaKy5oYWdpY29kZS5jYWRlbmNlLnYxLlVuYmluZEhhZ2lUYXNrUmVzcG9uc2USYwoMTGlzdEJpbmRpbmdzEiguaGFnaWNvZGUuY2FkZW5jZS52MS5MaXN0QmluZGluZ3NSZXF1ZXN0GikuaGFnaWNvZGUuY2FkZW5jZS52MS5MaXN0QmluZGluZ3NSZXNwb25zZRJgCgtGaXJlVHJpZ2dlchInLmhhZ2ljb2RlLmNhZGVuY2UudjEuRmlyZVRyaWdnZXJSZXF1ZXN0GiguaGFnaWNvZGUuY2FkZW5jZS52MS5GaXJlVHJpZ2dlclJlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ2FkZW5jZS5WMWIGcHJvdG8z", [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_cadence_v1_firing]);
+  fileDesc("CiFoYWdpY29kZS9jYWRlbmNlL3YxL3RyaWdnZXIucHJvdG8SE2hhZ2ljb2RlLmNhZGVuY2UudjEizQMKB1RyaWdnZXISCgoCaWQYASABKAkSFgoOc2NoZW1hX3ZlcnNpb24YAiABKAkSDAoEbmFtZRgDIAEoCRIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBEhIKCnByb2plY3RfaWQYBSABKAkSDwoHZW5hYmxlZBgGIAEoCBIuCgR3YWtlGAcgASgLMiAuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyV2FrZRIoCgVnYXRlcxgIIAMoCzIZLmhhZ2ljb2RlLmNhZGVuY2UudjEuR2F0ZRI0CgdkZWNpZGVyGAkgASgLMiMuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyRGVjaWRlchI0CgRmaXJlGAogASgLMiYuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyRmlyZVBvbGljeRI1CghiaW5kaW5ncxgLIAMoCzIjLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlckJpbmRpbmcSNAoLbmV4dF9ydW5fYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wSAGIAQFCDgoMX2Rlc2NyaXB0aW9uQg4KDF9uZXh0X3J1bl9hdCKbAwoLVHJpZ2dlcldha2USDAoEdHlwZRgBIAEoCRIRCgRkYXRlGAIgASgJSACIAQESEQoEdGltZRgDIAEoCUgBiAEBEhYKCXRpbWVfem9uZRgEIAEoCUgCiAEBEhQKDGRheXNfb2Zfd2VlaxgFIAMoCRIaCg1ldmVyeV9taW51dGVzGAYgASgFSAOIAQESGQoMcG9sbF9taW51dGVzGAcgASgFSASIAQESNgoGc291cmNlGAggASgLMiYuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyV2FrZVNvdXJjZRIWCglhbmNob3JfYXQYCSABKAlIBYgBARIZCgx3aW5kb3dfc3RhcnQYCiABKAlIBogBARIXCgp3aW5kb3dfZW5kGAsgASgJSAeIAQFCBwoFX2RhdGVCBwoFX3RpbWVCDAoKX3RpbWVfem9uZUIQCg5fZXZlcnlfbWludXRlc0IPCg1fcG9sbF9taW51dGVzQgwKCl9hbmNob3JfYXRCDwoNX3dpbmRvd19zdGFydEINCgtfd2luZG93X2VuZCInChFUcmlnZ2VyV2FrZVNvdXJjZRISCgp0cmlnZ2VyX2lkGAEgASgJIrEECgRHYXRlEgwKBHR5cGUYASABKAkSEwoGd2luZG93GAIgASgJSACIAQESIgoVbWluX3JlbWFpbmluZ19wZXJjZW50GAMgASgFSAGIAQESJQoYbWF4X21pbnV0ZXNfYmVmb3JlX3Jlc2V0GAQgASgFSAKIAQESFgoJdGltZV96b25lGAUgASgJSAOIAQESNQoGcmFuZ2VzGAYgAygLMiUuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyVGltZVJhbmdlEhgKC21pbl9taW51dGVzGAcgASgFSASIAQESGQoMaGFnaV90YXNrX2lkGAggASgJSAWIAQESFAoHb3V0Y29tZRgJIAEoCUgGiAEBEhcKCnRyaWdnZXJfaWQYCiABKAlIB4gBARIcCg90aW1lb3V0X21pbnV0ZXMYCyABKAVICIgBARIpChxza2lwX2R1cmluZ191bmF0dGVuZGVkX2hvdXJzGAwgASgISAmIAQFCCQoHX3dpbmRvd0IYChZfbWluX3JlbWFpbmluZ19wZXJjZW50QhsKGV9tYXhfbWludXRlc19iZWZvcmVfcmVzZXRCDAoKX3RpbWVfem9uZUIOCgxfbWluX21pbnV0ZXNCDwoNX2hhZ2lfdGFza19pZEIKCghfb3V0Y29tZUINCgtfdHJpZ2dlcl9pZEISChBfdGltZW91dF9taW51dGVzQh8KHV9za2lwX2R1cmluZ191bmF0dGVuZGVkX2hvdXJzIkIKEFRyaWdnZXJUaW1lUmFuZ2USDAoEZnJvbRgBIAEoCRIKCgJ0bxgCIAEoCRIUCgxkYXlzX29mX3dlZWsYAyADKAkigAEKDlRyaWdnZXJEZWNpZGVyEhEKBG1vZGUYASABKAlIAIgBARIUCgdoZXJvX2lkGAIgASgJSAGIAQESHAoPdGltZW91dF9taW51dGVzGAMgASgFSAKIAQFCBwoFX21vZGVCCgoIX2hlcm9faWRCEgoQX3RpbWVvdXRfbWludXRlcyLnAQoRVHJpZ2dlckZpcmVQb2xpY3kSGwoObWF4X3Blcl9maXJpbmcYASABKAVIAIgBARIUCgdvdmVybGFwGAIgASgJSAGIAQESMQoMY29uZmlybWF0aW9uGAMgASgLMhYuZ29vZ2xlLnByb3RvYnVmLlZhbHVlSAKIAQESPAoIZGlzcGF0Y2gYBCABKAsyKi5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXJEaXNwYXRjaFBvbGljeUIRCg9fbWF4X3Blcl9maXJpbmdCCgoIX292ZXJsYXBCDwoNX2NvbmZpcm1hdGlvbiK1AgoVVHJpZ2dlckRpc3BhdGNoUG9saWN5EhkKDG1heF9wYXJhbGxlbBgBIAEoBUgAiAEBEhwKD3NwYWNpbmdfc2Vjb25kcxgCIAEoBUgBiAEBEhsKDmppdHRlcl9zZWNvbmRzGAMgASgFSAKIAQESEgoFb3JkZXIYBCABKAlIA4gBARIiChVtaW5fcmVtYWluaW5nX3BlcmNlbnQYBSABKAVIBIgBARIdChBtYXhfd2FpdF9taW51dGVzGAYgASgFSAWIAQFCDwoNX21heF9wYXJhbGxlbEISChBfc3BhY2luZ19zZWNvbmRzQhEKD19qaXR0ZXJfc2Vjb25kc0IICgZfb3JkZXJCGAoWX21pbl9yZW1haW5pbmdfcGVyY2VudEITChFfbWF4X3dhaXRfbWludXRlcyI3Cg5UcmlnZ2VyQmluZGluZxIUCgxoYWdpX3Rhc2tfaWQYASABKAkSDwoHZW5hYmxlZBgCIAEoCCJMChJUcmlnZ2VyQmluZGluZ1ZpZXcSFAoMaGFnaV90YXNrX2lkGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSDwoHbWlzc2luZxgDIAEoCCI0Cg5UcmlnZ2VyUHJvYmxlbRIRCglmaWxlX3BhdGgYASABKAkSDwoHbWVzc2FnZRgCIAEoCSJ6ChFUcmlnZ2VyTGlzdFJlc3VsdBIuCgh0cmlnZ2VycxgBIAMoCzIcLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlchI1Cghwcm9ibGVtcxgCIAMoCzIjLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlclByb2JsZW0iWgoRVHJpZ2dlckZpcmVSZXN1bHQSEQoJZmlyaW5nX2lkGAEgASgJEjIKB3JlY29yZHMYAiADKAsyIS5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmluZ1JlY29yZCIpChNMaXN0VHJpZ2dlcnNSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkiTgoUTGlzdFRyaWdnZXJzUmVzcG9uc2USNgoGcmVzdWx0GAEgASgLMiYuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyTGlzdFJlc3VsdCIzChFHZXRUcmlnZ2VyUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJIkIKEkdldFRyaWdnZXJSZXNwb25zZRIsCgZyZXN1bHQYASABKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXIiVgoUQ3JlYXRlVHJpZ2dlclJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIqCgRib2R5GAIgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIkUKFUNyZWF0ZVRyaWdnZXJSZXNwb25zZRIsCgZyZXN1bHQYASABKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXIiYgoUVXBkYXRlVHJpZ2dlclJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCRIqCgRib2R5GAMgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIkUKFVVwZGF0ZVRyaWdnZXJSZXNwb25zZRIsCgZyZXN1bHQYASABKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXIiNgoURGVsZXRlVHJpZ2dlclJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSIXChVEZWxldGVUcmlnZ2VyUmVzcG9uc2UiSwoYU2V0VHJpZ2dlckVuYWJsZWRSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkSDwoHZW5hYmxlZBgDIAEoCCJJChlTZXRUcmlnZ2VyRW5hYmxlZFJlc3BvbnNlEiwKBnJlc3VsdBgBIAEoCzIcLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlciJtChNCaW5kSGFnaVRhc2tSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkSFAoMaGFnaV90YXNrX2lkGAMgASgJEhQKB2VuYWJsZWQYBCABKAhIAIgBAUIKCghfZW5hYmxlZCJEChRCaW5kSGFnaVRhc2tSZXNwb25zZRIsCgZyZXN1bHQYASABKAsyHC5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXIiTQoVVW5iaW5kSGFnaVRhc2tSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkSFAoMaGFnaV90YXNrX2lkGAMgASgJIkYKFlVuYmluZEhhZ2lUYXNrUmVzcG9uc2USLAoGcmVzdWx0GAEgASgLMhwuaGFnaWNvZGUuY2FkZW5jZS52MS5UcmlnZ2VyIjUKE0xpc3RCaW5kaW5nc1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSJPChRMaXN0QmluZGluZ3NSZXNwb25zZRI3CgZyZXN1bHQYASADKAsyJy5oYWdpY29kZS5jYWRlbmNlLnYxLlRyaWdnZXJCaW5kaW5nVmlldyI0ChJGaXJlVHJpZ2dlclJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSJNChNGaXJlVHJpZ2dlclJlc3BvbnNlEjYKBnJlc3VsdBgBIAEoCzImLmhhZ2ljb2RlLmNhZGVuY2UudjEuVHJpZ2dlckZpcmVSZXN1bHQylwgKDlRyaWdnZXJTZXJ2aWNlEmMKDExpc3RUcmlnZ2VycxIoLmhhZ2ljb2RlLmNhZGVuY2UudjEuTGlzdFRyaWdnZXJzUmVxdWVzdBopLmhhZ2ljb2RlLmNhZGVuY2UudjEuTGlzdFRyaWdnZXJzUmVzcG9uc2USXQoKR2V0VHJpZ2dlchImLmhhZ2ljb2RlLmNhZGVuY2UudjEuR2V0VHJpZ2dlclJlcXVlc3QaJy5oYWdpY29kZS5jYWRlbmNlLnYxLkdldFRyaWdnZXJSZXNwb25zZRJmCg1DcmVhdGVUcmlnZ2VyEikuaGFnaWNvZGUuY2FkZW5jZS52MS5DcmVhdGVUcmlnZ2VyUmVxdWVzdBoqLmhhZ2ljb2RlLmNhZGVuY2UudjEuQ3JlYXRlVHJpZ2dlclJlc3BvbnNlEmYKDVVwZGF0ZVRyaWdnZXISKS5oYWdpY29kZS5jYWRlbmNlLnYxLlVwZGF0ZVRyaWdnZXJSZXF1ZXN0GiouaGFnaWNvZGUuY2FkZW5jZS52MS5VcGRhdGVUcmlnZ2VyUmVzcG9uc2USZgoNRGVsZXRlVHJpZ2dlchIpLmhhZ2ljb2RlLmNhZGVuY2UudjEuRGVsZXRlVHJpZ2dlclJlcXVlc3QaKi5oYWdpY29kZS5jYWRlbmNlLnYxLkRlbGV0ZVRyaWdnZXJSZXNwb25zZRJyChFTZXRUcmlnZ2VyRW5hYmxlZBItLmhhZ2ljb2RlLmNhZGVuY2UudjEuU2V0VHJpZ2dlckVuYWJsZWRSZXF1ZXN0Gi4uaGFnaWNvZGUuY2FkZW5jZS52MS5TZXRUcmlnZ2VyRW5hYmxlZFJlc3BvbnNlEmMKDEJpbmRIYWdpVGFzaxIoLmhhZ2ljb2RlLmNhZGVuY2UudjEuQmluZEhhZ2lUYXNrUmVxdWVzdBopLmhhZ2ljb2RlLmNhZGVuY2UudjEuQmluZEhhZ2lUYXNrUmVzcG9uc2USaQoOVW5iaW5kSGFnaVRhc2sSKi5oYWdpY29kZS5jYWRlbmNlLnYxLlVuYmluZEhhZ2lUYXNrUmVxdWVzdBorLmhhZ2ljb2RlLmNhZGVuY2UudjEuVW5iaW5kSGFnaVRhc2tSZXNwb25zZRJjCgxMaXN0QmluZGluZ3MSKC5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RCaW5kaW5nc1JlcXVlc3QaKS5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RCaW5kaW5nc1Jlc3BvbnNlEmAKC0ZpcmVUcmlnZ2VyEicuaGFnaWNvZGUuY2FkZW5jZS52MS5GaXJlVHJpZ2dlclJlcXVlc3QaKC5oYWdpY29kZS5jYWRlbmNlLnYxLkZpcmVUcmlnZ2VyUmVzcG9uc2VCKaoCJlBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5DYWRlbmNlLlYxYgZwcm90bzM", [file_google_protobuf_struct, file_google_protobuf_timestamp, file_hagicode_cadence_v1_firing]);
 
 /**
  * A saved trigger, as the file holds it.
@@ -392,6 +392,13 @@ export type TriggerFirePolicy = Message<"hagicode.cadence.v1.TriggerFirePolicy">
    * @generated from field: optional google.protobuf.Value confirmation = 3;
    */
   confirmation?: Value | undefined;
+
+  /**
+   * How planned bindings are paced into sessions. Absent fires every binding immediately.
+   *
+   * @generated from field: hagicode.cadence.v1.TriggerDispatchPolicy dispatch = 4;
+   */
+  dispatch?: TriggerDispatchPolicy | undefined;
 };
 
 /**
@@ -400,6 +407,62 @@ export type TriggerFirePolicy = Message<"hagicode.cadence.v1.TriggerFirePolicy">
  */
 export const TriggerFirePolicySchema: GenMessage<TriggerFirePolicy> = /*@__PURE__*/
   messageDesc(file_hagicode_cadence_v1_trigger, 6);
+
+/**
+ * Controls how planned bindings of one firing are released from the queue into sessions.
+ *
+ * @generated from message hagicode.cadence.v1.TriggerDispatchPolicy
+ */
+export type TriggerDispatchPolicy = Message<"hagicode.cadence.v1.TriggerDispatchPolicy"> & {
+  /**
+   * Maximum bindings running their first turn concurrently for this trigger, from 1 to 50. Absent means unlimited.
+   *
+   * @generated from field: optional int32 max_parallel = 1;
+   */
+  maxParallel?: number | undefined;
+
+  /**
+   * Minimum gap between consecutive session launches of this trigger, in seconds, from 0 to 86400. Absent means 0.
+   *
+   * @generated from field: optional int32 spacing_seconds = 2;
+   */
+  spacingSeconds?: number | undefined;
+
+  /**
+   * Upper bound of the random extra delay added once per planned binding, in seconds, from 0 to 86400. Absent means 0.
+   *
+   * @generated from field: optional int32 jitter_seconds = 3;
+   */
+  jitterSeconds?: number | undefined;
+
+  /**
+   * binding or shuffle. Absent means binding.
+   *
+   * @generated from field: optional string order = 4;
+   */
+  order?: string | undefined;
+
+  /**
+   * Minimum Claude five-hour remaining percentage required to launch a queued binding, from 0 to 100. Absent disables the check.
+   *
+   * @generated from field: optional int32 min_remaining_percent = 5;
+   */
+  minRemainingPercent?: number | undefined;
+
+  /**
+   * Maximum wait in queue before a binding is skipped as dispatch-timeout, in minutes, from 1 to 1440. Absent means 240.
+   *
+   * @generated from field: optional int32 max_wait_minutes = 6;
+   */
+  maxWaitMinutes?: number | undefined;
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.TriggerDispatchPolicy.
+ * Use `create(TriggerDispatchPolicySchema)` to create a new message.
+ */
+export const TriggerDispatchPolicySchema: GenMessage<TriggerDispatchPolicy> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_trigger, 7);
 
 /**
  * @generated from message hagicode.cadence.v1.TriggerBinding
@@ -421,7 +484,7 @@ export type TriggerBinding = Message<"hagicode.cadence.v1.TriggerBinding"> & {
  * Use `create(TriggerBindingSchema)` to create a new message.
  */
 export const TriggerBindingSchema: GenMessage<TriggerBinding> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 7);
+  messageDesc(file_hagicode_cadence_v1_trigger, 8);
 
 /**
  * A binding as ListBindings reports it. Missing is true when the bound definition no longer exists in the project.
@@ -450,7 +513,7 @@ export type TriggerBindingView = Message<"hagicode.cadence.v1.TriggerBindingView
  * Use `create(TriggerBindingViewSchema)` to create a new message.
  */
 export const TriggerBindingViewSchema: GenMessage<TriggerBindingView> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 8);
+  messageDesc(file_hagicode_cadence_v1_trigger, 9);
 
 /**
  * A trigger file that could not be used, with its absolute path and the reason.
@@ -474,7 +537,7 @@ export type TriggerProblem = Message<"hagicode.cadence.v1.TriggerProblem"> & {
  * Use `create(TriggerProblemSchema)` to create a new message.
  */
 export const TriggerProblemSchema: GenMessage<TriggerProblem> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 9);
+  messageDesc(file_hagicode_cadence_v1_trigger, 10);
 
 /**
  * @generated from message hagicode.cadence.v1.TriggerListResult
@@ -496,7 +559,7 @@ export type TriggerListResult = Message<"hagicode.cadence.v1.TriggerListResult">
  * Use `create(TriggerListResultSchema)` to create a new message.
  */
 export const TriggerListResultSchema: GenMessage<TriggerListResult> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 10);
+  messageDesc(file_hagicode_cadence_v1_trigger, 11);
 
 /**
  * @generated from message hagicode.cadence.v1.TriggerFireResult
@@ -520,7 +583,7 @@ export type TriggerFireResult = Message<"hagicode.cadence.v1.TriggerFireResult">
  * Use `create(TriggerFireResultSchema)` to create a new message.
  */
 export const TriggerFireResultSchema: GenMessage<TriggerFireResult> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 11);
+  messageDesc(file_hagicode_cadence_v1_trigger, 12);
 
 /**
  * @generated from message hagicode.cadence.v1.ListTriggersRequest
@@ -537,7 +600,7 @@ export type ListTriggersRequest = Message<"hagicode.cadence.v1.ListTriggersReque
  * Use `create(ListTriggersRequestSchema)` to create a new message.
  */
 export const ListTriggersRequestSchema: GenMessage<ListTriggersRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 12);
+  messageDesc(file_hagicode_cadence_v1_trigger, 13);
 
 /**
  * @generated from message hagicode.cadence.v1.ListTriggersResponse
@@ -554,7 +617,7 @@ export type ListTriggersResponse = Message<"hagicode.cadence.v1.ListTriggersResp
  * Use `create(ListTriggersResponseSchema)` to create a new message.
  */
 export const ListTriggersResponseSchema: GenMessage<ListTriggersResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 13);
+  messageDesc(file_hagicode_cadence_v1_trigger, 14);
 
 /**
  * @generated from message hagicode.cadence.v1.GetTriggerRequest
@@ -576,7 +639,7 @@ export type GetTriggerRequest = Message<"hagicode.cadence.v1.GetTriggerRequest">
  * Use `create(GetTriggerRequestSchema)` to create a new message.
  */
 export const GetTriggerRequestSchema: GenMessage<GetTriggerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 14);
+  messageDesc(file_hagicode_cadence_v1_trigger, 15);
 
 /**
  * @generated from message hagicode.cadence.v1.GetTriggerResponse
@@ -593,7 +656,7 @@ export type GetTriggerResponse = Message<"hagicode.cadence.v1.GetTriggerResponse
  * Use `create(GetTriggerResponseSchema)` to create a new message.
  */
 export const GetTriggerResponseSchema: GenMessage<GetTriggerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 15);
+  messageDesc(file_hagicode_cadence_v1_trigger, 16);
 
 /**
  * @generated from message hagicode.cadence.v1.CreateTriggerRequest
@@ -615,7 +678,7 @@ export type CreateTriggerRequest = Message<"hagicode.cadence.v1.CreateTriggerReq
  * Use `create(CreateTriggerRequestSchema)` to create a new message.
  */
 export const CreateTriggerRequestSchema: GenMessage<CreateTriggerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 16);
+  messageDesc(file_hagicode_cadence_v1_trigger, 17);
 
 /**
  * @generated from message hagicode.cadence.v1.CreateTriggerResponse
@@ -632,7 +695,7 @@ export type CreateTriggerResponse = Message<"hagicode.cadence.v1.CreateTriggerRe
  * Use `create(CreateTriggerResponseSchema)` to create a new message.
  */
 export const CreateTriggerResponseSchema: GenMessage<CreateTriggerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 17);
+  messageDesc(file_hagicode_cadence_v1_trigger, 18);
 
 /**
  * @generated from message hagicode.cadence.v1.UpdateTriggerRequest
@@ -659,7 +722,7 @@ export type UpdateTriggerRequest = Message<"hagicode.cadence.v1.UpdateTriggerReq
  * Use `create(UpdateTriggerRequestSchema)` to create a new message.
  */
 export const UpdateTriggerRequestSchema: GenMessage<UpdateTriggerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 18);
+  messageDesc(file_hagicode_cadence_v1_trigger, 19);
 
 /**
  * @generated from message hagicode.cadence.v1.UpdateTriggerResponse
@@ -676,7 +739,7 @@ export type UpdateTriggerResponse = Message<"hagicode.cadence.v1.UpdateTriggerRe
  * Use `create(UpdateTriggerResponseSchema)` to create a new message.
  */
 export const UpdateTriggerResponseSchema: GenMessage<UpdateTriggerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 19);
+  messageDesc(file_hagicode_cadence_v1_trigger, 20);
 
 /**
  * @generated from message hagicode.cadence.v1.DeleteTriggerRequest
@@ -698,7 +761,7 @@ export type DeleteTriggerRequest = Message<"hagicode.cadence.v1.DeleteTriggerReq
  * Use `create(DeleteTriggerRequestSchema)` to create a new message.
  */
 export const DeleteTriggerRequestSchema: GenMessage<DeleteTriggerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 20);
+  messageDesc(file_hagicode_cadence_v1_trigger, 21);
 
 /**
  * @generated from message hagicode.cadence.v1.DeleteTriggerResponse
@@ -711,7 +774,7 @@ export type DeleteTriggerResponse = Message<"hagicode.cadence.v1.DeleteTriggerRe
  * Use `create(DeleteTriggerResponseSchema)` to create a new message.
  */
 export const DeleteTriggerResponseSchema: GenMessage<DeleteTriggerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 21);
+  messageDesc(file_hagicode_cadence_v1_trigger, 22);
 
 /**
  * @generated from message hagicode.cadence.v1.SetTriggerEnabledRequest
@@ -738,7 +801,7 @@ export type SetTriggerEnabledRequest = Message<"hagicode.cadence.v1.SetTriggerEn
  * Use `create(SetTriggerEnabledRequestSchema)` to create a new message.
  */
 export const SetTriggerEnabledRequestSchema: GenMessage<SetTriggerEnabledRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 22);
+  messageDesc(file_hagicode_cadence_v1_trigger, 23);
 
 /**
  * @generated from message hagicode.cadence.v1.SetTriggerEnabledResponse
@@ -755,7 +818,7 @@ export type SetTriggerEnabledResponse = Message<"hagicode.cadence.v1.SetTriggerE
  * Use `create(SetTriggerEnabledResponseSchema)` to create a new message.
  */
 export const SetTriggerEnabledResponseSchema: GenMessage<SetTriggerEnabledResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 23);
+  messageDesc(file_hagicode_cadence_v1_trigger, 24);
 
 /**
  * @generated from message hagicode.cadence.v1.BindHagiTaskRequest
@@ -789,7 +852,7 @@ export type BindHagiTaskRequest = Message<"hagicode.cadence.v1.BindHagiTaskReque
  * Use `create(BindHagiTaskRequestSchema)` to create a new message.
  */
 export const BindHagiTaskRequestSchema: GenMessage<BindHagiTaskRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 24);
+  messageDesc(file_hagicode_cadence_v1_trigger, 25);
 
 /**
  * @generated from message hagicode.cadence.v1.BindHagiTaskResponse
@@ -806,7 +869,7 @@ export type BindHagiTaskResponse = Message<"hagicode.cadence.v1.BindHagiTaskResp
  * Use `create(BindHagiTaskResponseSchema)` to create a new message.
  */
 export const BindHagiTaskResponseSchema: GenMessage<BindHagiTaskResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 25);
+  messageDesc(file_hagicode_cadence_v1_trigger, 26);
 
 /**
  * @generated from message hagicode.cadence.v1.UnbindHagiTaskRequest
@@ -833,7 +896,7 @@ export type UnbindHagiTaskRequest = Message<"hagicode.cadence.v1.UnbindHagiTaskR
  * Use `create(UnbindHagiTaskRequestSchema)` to create a new message.
  */
 export const UnbindHagiTaskRequestSchema: GenMessage<UnbindHagiTaskRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 26);
+  messageDesc(file_hagicode_cadence_v1_trigger, 27);
 
 /**
  * @generated from message hagicode.cadence.v1.UnbindHagiTaskResponse
@@ -850,7 +913,7 @@ export type UnbindHagiTaskResponse = Message<"hagicode.cadence.v1.UnbindHagiTask
  * Use `create(UnbindHagiTaskResponseSchema)` to create a new message.
  */
 export const UnbindHagiTaskResponseSchema: GenMessage<UnbindHagiTaskResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 27);
+  messageDesc(file_hagicode_cadence_v1_trigger, 28);
 
 /**
  * @generated from message hagicode.cadence.v1.ListBindingsRequest
@@ -872,7 +935,7 @@ export type ListBindingsRequest = Message<"hagicode.cadence.v1.ListBindingsReque
  * Use `create(ListBindingsRequestSchema)` to create a new message.
  */
 export const ListBindingsRequestSchema: GenMessage<ListBindingsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 28);
+  messageDesc(file_hagicode_cadence_v1_trigger, 29);
 
 /**
  * @generated from message hagicode.cadence.v1.ListBindingsResponse
@@ -889,7 +952,7 @@ export type ListBindingsResponse = Message<"hagicode.cadence.v1.ListBindingsResp
  * Use `create(ListBindingsResponseSchema)` to create a new message.
  */
 export const ListBindingsResponseSchema: GenMessage<ListBindingsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 29);
+  messageDesc(file_hagicode_cadence_v1_trigger, 30);
 
 /**
  * @generated from message hagicode.cadence.v1.FireTriggerRequest
@@ -911,7 +974,7 @@ export type FireTriggerRequest = Message<"hagicode.cadence.v1.FireTriggerRequest
  * Use `create(FireTriggerRequestSchema)` to create a new message.
  */
 export const FireTriggerRequestSchema: GenMessage<FireTriggerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 30);
+  messageDesc(file_hagicode_cadence_v1_trigger, 31);
 
 /**
  * @generated from message hagicode.cadence.v1.FireTriggerResponse
@@ -928,7 +991,7 @@ export type FireTriggerResponse = Message<"hagicode.cadence.v1.FireTriggerRespon
  * Use `create(FireTriggerResponseSchema)` to create a new message.
  */
 export const FireTriggerResponseSchema: GenMessage<FireTriggerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_trigger, 31);
+  messageDesc(file_hagicode_cadence_v1_trigger, 32);
 
 /**
  * Triggers of a project: when they wake, which HagiTask definitions they fire, and a manual fire. A trigger holds no task content;
