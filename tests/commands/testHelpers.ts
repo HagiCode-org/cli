@@ -901,7 +901,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     listUnlinkedOpenSpecChanges: vi.fn().mockResolvedValue({ changes: [] }),
     getUnlinkedOpenSpecChangeFile: vi.fn().mockResolvedValue({ filePath: "proposal.md", content: "# Change\n" }),
     importOpenSpecChanges: vi.fn().mockResolvedValue({ results: [] }),
-    submitAnnotations: vi.fn().mockResolvedValue({ message: "Annotations submitted", annotationCount: 1, fileCount: 1 }),
+    submitAnnotations: vi.fn().mockResolvedValue({ message: "Annotations submitted", annotationCount: 1 }),
     listProjects: vi.fn().mockResolvedValue({ projects: [createProject("project-1")] }),
     getTokenMonitorUsage: vi.fn().mockResolvedValue(createTokenMonitorSnapshot()),
     createProject: vi.fn().mockResolvedValue(createProject("project-2")),

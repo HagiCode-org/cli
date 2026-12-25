@@ -446,7 +446,7 @@ describe("proposal commands", () => {
     const { dependencies, api, stdout } = createDependencies()
     const dir = await mkdtemp(join(tmpdir(), "hagi-cli-proposal-"))
     const inputPath = join(dir, "annotations.json")
-    await writeFile(inputPath, JSON.stringify({ files: [{ fileName: "proposal.md", filePath: "proposal.md" }] }))
+    await writeFile(inputPath, JSON.stringify({ globalPrompt: "Tighten the acceptance criteria." }))
 
     const exitCode = await runCli(["node", "hagi", "proposal", "annotate", "--session-id", "session-1", "--input", inputPath, "--json"], dependencies)
 
@@ -455,8 +455,7 @@ describe("proposal commands", () => {
       "session-1",
       expect.objectContaining({
         sessionId: "session-1",
-        totalAnnotations: 1,
-        files: [{ fileName: "proposal.md", filePath: "proposal.md" }],
+        globalPrompt: "Tighten the acceptance criteria.",
       }),
     )
     expect(stdout.join("")).toContain('"annotationCount": 1')

@@ -11,30 +11,35 @@ type ProposalAnnotateOptions = {
   json?: boolean
 }
 
+/**
+ * Builds the proposal-wide submission. The input is a JSON object whose `globalPrompt` is required and non-blank.
+ * `files` may be omitted or empty; any file-level annotation is rejected with a usage error.
+ */
 function buildAnnotationRequest(sessionId: string, raw: unknown): PCode_Application_Contracts_Dto_AnnotationSubmissionDto {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
     throw new CliUsageError("Annotation input must be a JSON object.")
   }
 
   const record = raw as Record<string, unknown>
-  if (!Array.isArray(record.files)) {
-    throw new CliUsageError("Annotation input must include a files array.")
+  if (record.files !== undefined && !(Array.isArray(record.files) && record.files.length === 0)) {
+    throw new CliUsageError("Annotation input accepts only globalPrompt; remove the files field or leave it as an empty array.")
   }
 
-  const totalAnnotations = typeof record.totalAnnotations === "number" ? record.totalAnnotations : record.files.length
+  if (typeof record.globalPrompt !== "string" || !record.globalPrompt.trim()) {
+    throw new CliUsageError("Annotation input must include a non-blank globalPrompt string.")
+  }
+
   const submittedAt = typeof record.submittedAt === "string" && record.submittedAt.trim() ? record.submittedAt : new Date().toISOString()
 
   return {
-    ...(record as Omit<PCode_Application_Contracts_Dto_AnnotationSubmissionDto, "sessionId" | "totalAnnotations" | "submittedAt">),
     sessionId,
-    totalAnnotations,
     submittedAt,
-    files: record.files as PCode_Application_Contracts_Dto_AnnotationSubmissionDto["files"],
+    globalPrompt: record.globalPrompt,
   }
 }
 
 export function registerProposalAnnotateCommand(parent: Command, dependencies: AppDependencies): void {
-  addJsonOption(parent.command("annotate").description("Submit proposal annotations from structured JSON input."))
+  addJsonOption(parent.command("annotate").description("Submit a proposal-wide revision request from structured JSON input (globalPrompt)."))
     .requiredOption("--session-id <id>", "Proposal session id.")
     .requiredOption("--input <file>", "JSON file path, or - to read from stdin.")
     .action(async function proposalAnnotateAction(this: Command, options: ProposalAnnotateOptions) {
@@ -43,21 +48,19 @@ export function registerProposalAnnotateCommand(parent: Command, dependencies: A
       const loaded = await loadStructuredJson<unknown>(options.input)
       const request = buildAnnotationRequest(sessionId, loaded)
       const response = await context.api.submitAnnotations(sessionId, request)
+      const annotationCount = response.annotationCount ?? 1
 
       if (context.outputJson) {
         context.io.stdout(
           formatJson({
             sessionId,
             message: response.message,
-            annotationCount: response.annotationCount ?? request.totalAnnotations,
-            fileCount: response.fileCount ?? request.files.length,
+            annotationCount,
           }),
         )
         return
       }
 
-      context.io.stdout(
-        `Proposal annotations submitted\nsessionId        ${sessionId}\nmessage          ${response.message}\nannotationCount  ${response.annotationCount ?? request.totalAnnotations}\nfileCount        ${response.fileCount ?? request.files.length}\n`,
-      )
+      context.io.stdout(`Proposal annotations submitted\nsessionId        ${sessionId}\nmessage          ${response.message}\nannotationCount  ${annotationCount}\n`)
     })
 }

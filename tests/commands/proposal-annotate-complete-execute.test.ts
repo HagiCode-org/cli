@@ -51,41 +51,49 @@ describe("registration functions", () => {
 })
 
 describe("hagi proposal annotate (registerProposalAnnotateCommand)", () => {
-  const file = (n: number) => ({
-    path: `src/f${n}.ts`,
-    annotations: [{ line: n, text: `note ${n}` }],
-  })
-
-  it("submits the document with the session id, counting files when totalAnnotations is absent", async () => {
+  it("submits the global prompt with the session id, trimming the flag value", async () => {
     const { dependencies, api } = createDependencies()
     const input = writeInput("a.json", {
-      files: [file(1), file(2)],
+      globalPrompt: "Split the task into smaller steps.",
       submittedAt: "2026-11-12T00:00:00Z",
     })
 
     expect(await runCli(proposal("annotate", "--session-id", " session-1 ", "--input", input), dependencies)).toBe(0)
     expect(api.submitAnnotations).toHaveBeenCalledExactlyOnceWith("session-1", {
-      files: [file(1), file(2)],
       sessionId: "session-1",
-      totalAnnotations: 2,
       submittedAt: "2026-11-12T00:00:00Z",
+      globalPrompt: "Split the task into smaller steps.",
     })
   })
 
-  it("keeps the totalAnnotations of the document", async () => {
-    const { dependencies, api } = createDependencies()
-    const input = writeInput("a.json", { files: [file(1)], totalAnnotations: 9 })
+  it("accepts a files field that is absent or an empty array", async () => {
+    for (const body of [{ globalPrompt: "revise" }, { globalPrompt: "revise", files: [] }]) {
+      const { dependencies, api } = createDependencies()
 
-    expect(await runCli(proposal("annotate", "--session-id", "s", "--input", input), dependencies)).toBe(0)
-    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1].totalAnnotations).toBe(9)
+      expect(await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("a.json", body)), dependencies)).toBe(0)
+      expect(api.submitAnnotations).toHaveBeenCalledOnce()
+    }
   })
 
-  it("overrides a session id in the document with the one from the flag", async () => {
-    const { dependencies, api } = createDependencies()
-    const input = writeInput("a.json", { files: [], sessionId: "from-document" })
+  it("rejects a non-empty files array with a usage error and no request", async () => {
+    const { dependencies, api, stderr } = createDependencies()
+    const input = writeInput("a.json", { globalPrompt: "revise", files: [{ path: "src/a.ts", annotations: [] }] })
 
-    expect(await runCli(proposal("annotate", "--session-id", "from-flag", "--input", input), dependencies)).toBe(0)
-    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1].sessionId).toBe("from-flag")
+    expect(await runCli(proposal("annotate", "--session-id", "s", "--input", input), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(stderr.join("")).toContain("Annotation input accepts only globalPrompt")
+    expect(api.submitAnnotations).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    ["missing", {}],
+    ["blank", { globalPrompt: "   " }],
+    ["not a string", { globalPrompt: 3 }],
+  ])("rejects a %s globalPrompt with a usage error before any network call", async (_label, body) => {
+    const { dependencies, api, stderr } = createDependencies()
+
+    expect(await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("a.json", body)), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(stderr.join("")).toContain("Annotation input must include a non-blank globalPrompt string.")
+    expect(api.submitAnnotations).not.toHaveBeenCalled()
   })
 
   it("stamps the current time when submittedAt is missing or blank", async () => {
@@ -94,53 +102,55 @@ describe("hagi proposal annotate (registerProposalAnnotateCommand)", () => {
     const missing = createDependencies()
     const blank = createDependencies()
 
-    await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("m.json", { files: [] })), missing.dependencies)
-    await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("b.json", { files: [], submittedAt: "   " })), blank.dependencies)
+    await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("m.json", { globalPrompt: "x" })), missing.dependencies)
+    await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("b.json", { globalPrompt: "x", submittedAt: "   " })), blank.dependencies)
 
     expect(vi.mocked(missing.api.submitAnnotations).mock.calls[0][1].submittedAt).toBe("2026-11-12T08:30:00.000Z")
     expect(vi.mocked(blank.api.submitAnnotations).mock.calls[0][1].submittedAt).toBe("2026-11-12T08:30:00.000Z")
   })
 
-  it("keeps other fields of the document", async () => {
+  it("sends only the session id, submittedAt and globalPrompt, dropping other fields of the document", async () => {
     const { dependencies, api } = createDependencies()
-    const input = writeInput("a.json", { files: [], note: "extra" })
+    const input = writeInput("a.json", { globalPrompt: "revise", note: "extra", totalAnnotations: 9, submittedAt: "2026-11-12T00:00:00Z" })
 
-    await runCli(proposal("annotate", "--session-id", "s", "--input", input), dependencies)
-
-    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1]).toMatchObject({ note: "extra" })
+    expect(await runCli(proposal("annotate", "--session-id", "s", "--input", input), dependencies)).toBe(0)
+    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1]).toStrictEqual({
+      sessionId: "s",
+      submittedAt: "2026-11-12T00:00:00Z",
+      globalPrompt: "revise",
+    })
   })
 
   it("reads the document from stdin with --input -", async () => {
     const { dependencies, api } = createDependencies()
 
-    const exitCode = await withStdin(JSON.stringify({ files: [file(1)] }), () => runCli(proposal("annotate", "--session-id", "s", "--input", "-"), dependencies))
+    const exitCode = await withStdin(JSON.stringify({ globalPrompt: "from stdin" }), () => runCli(proposal("annotate", "--session-id", "s", "--input", "-"), dependencies))
 
     expect(exitCode).toBe(0)
-    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1].files).toEqual([file(1)])
+    expect(vi.mocked(api.submitAnnotations).mock.calls[0][1].globalPrompt).toBe("from stdin")
   })
 
-  it("prints a human summary with the counts the backend returned", async () => {
+  it("prints a human summary with the annotation count and no file count", async () => {
     const { dependencies, stdout } = createDependencies({
-      submitAnnotations: vi.fn().mockResolvedValue({ message: "Accepted", annotationCount: 5, fileCount: 2 }),
+      submitAnnotations: vi.fn().mockResolvedValue({ message: "Accepted", annotationCount: 1 }),
     })
-    const input = writeInput("a.json", { files: [file(1)] })
+    const input = writeInput("a.json", { globalPrompt: "revise" })
 
     expect(await runCli(proposal("annotate", "--session-id", "s-1", "--input", input), dependencies)).toBe(0)
-    expect(stdout.join("")).toBe("Proposal annotations submitted\nsessionId        s-1\nmessage          Accepted\nannotationCount  5\nfileCount        2\n")
+    expect(stdout.join("")).toBe("Proposal annotations submitted\nsessionId        s-1\nmessage          Accepted\nannotationCount  1\n")
   })
 
-  it("falls back to the submitted counts when the backend returns none", async () => {
+  it("falls back to one annotation when the backend returns no count, and omits fileCount in JSON", async () => {
     const { dependencies, stdout } = createDependencies({
       submitAnnotations: vi.fn().mockResolvedValue({ message: "Accepted" }),
     })
-    const input = writeInput("a.json", { files: [file(1), file(2), file(3)], totalAnnotations: 7 })
+    const input = writeInput("a.json", { globalPrompt: "revise" })
 
     expect(await runCli(proposal("annotate", "--session-id", "s", "--input", input, "--json"), dependencies)).toBe(0)
-    expect(JSON.parse(stdout.join(""))).toEqual({
+    expect(JSON.parse(stdout.join(""))).toStrictEqual({
       sessionId: "s",
       message: "Accepted",
-      annotationCount: 7,
-      fileCount: 3,
+      annotationCount: 1,
     })
   })
 
@@ -154,14 +164,6 @@ describe("hagi proposal annotate (registerProposalAnnotateCommand)", () => {
 
     expect(await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("x.json", content)), dependencies)).toBe(EXIT_CODES.USAGE)
     expect(stderr.join("")).toContain("Annotation input must be a JSON object.")
-    expect(api.submitAnnotations).not.toHaveBeenCalled()
-  })
-
-  it("rejects an object without a files array", async () => {
-    const { dependencies, api, stderr } = createDependencies()
-
-    expect(await runCli(proposal("annotate", "--session-id", "s", "--input", writeInput("x.json", { files: "nope" })), dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(stderr.join("")).toContain("Annotation input must include a files array.")
     expect(api.submitAnnotations).not.toHaveBeenCalled()
   })
 
@@ -194,7 +196,7 @@ describe("hagi proposal annotate (registerProposalAnnotateCommand)", () => {
     const { dependencies, stdout } = createDependencies({
       submitAnnotations: vi.fn().mockRejectedValue(createApiError(404, { error: "Session not found." })),
     })
-    const input = writeInput("a.json", { files: [] })
+    const input = writeInput("a.json", { globalPrompt: "revise" })
 
     expect(await runCli(proposal("annotate", "--session-id", "s", "--input", input), dependencies)).toBe(EXIT_CODES.HTTP_NOT_FOUND)
     expect(stdout.join("")).toBe("")

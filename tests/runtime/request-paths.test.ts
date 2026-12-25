@@ -207,7 +207,7 @@ describe("request paths for chat, proposal, hagitask, and vault commands", () =>
 
   it("proposal annotate issues exactly one annotations request", async () => {
     const inputPath = join(tempDir, "annotations.json")
-    writeFileSync(inputPath, JSON.stringify({ files: [{ fileName: "proposal.md", filePath: "proposal.md" }] }))
+    writeFileSync(inputPath, JSON.stringify({ globalPrompt: "Tighten the acceptance criteria." }))
 
     await run(["proposal", "annotate", "--session-id", "s-1", "--input", inputPath])
     expect(recorded.map(rpcName)).toEqual(["SessionMessagingService/SubmitSessionAnnotations"])
