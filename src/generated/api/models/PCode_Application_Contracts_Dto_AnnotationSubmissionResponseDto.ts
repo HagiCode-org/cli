@@ -14,8 +14,4 @@ export type PCode_Application_Contracts_Dto_AnnotationSubmissionResponseDto = {
    * Number of annotations submitted
    */
   annotationCount?: number
-  /**
-   * Number of files included
-   */
-  fileCount?: number
 }
