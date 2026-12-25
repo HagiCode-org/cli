@@ -156,12 +156,22 @@ hagi proposal generate \
   --json
 ```
 
-Submit annotations from a file or stdin:
+Submit a revision request from a file or stdin:
 
 ```bash
 hagi proposal annotate --session-id <session-id> --input annotations.json
 cat annotations.json | hagi proposal annotate --session-id <session-id> --input - --json
 ```
+
+The input is a JSON object with one proposal-wide instruction:
+
+```json
+{"globalPrompt": "Split the task into smaller steps before planning again."}
+```
+
+- `globalPrompt` is required and must not be blank.
+- `files` may be omitted or an empty array. A non-empty `files` is a usage error: the command accepts only `globalPrompt`, so file or line annotations are not sent.
+- `submittedAt` is optional; the command stamps the current time when it is missing or blank.
 
 Execute, archive, complete, or continue the session:
 

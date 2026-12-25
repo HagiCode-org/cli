@@ -380,7 +380,7 @@ hagi proposal optimize-description --session-id "$PROPOSAL_ID" --description "Ad
 hagi proposal generate --session-id "$PROPOSAL_ID" --proposal-content-language en-US --enable-explore-mode
 
 cat > annotations.json <<'EOF'
-{"files":[{"fileName":"proposal.md","filePath":"proposal.md"}]}
+{"globalPrompt":"Split the task into smaller steps before planning again."}
 EOF
 hagi proposal annotate --session-id "$PROPOSAL_ID" --input annotations.json
 cat annotations.json | hagi proposal annotate --session-id "$PROPOSAL_ID" --input - --json
@@ -409,7 +409,7 @@ The CLI keeps proposal lifecycle actions explicit and non-interactive. Each comm
 2. `hagi proposal create`
 3. `hagi proposal optimize-description --session-id <session-id> --description <text>` (sets the title, description, and proposal name)
 4. `hagi proposal generate --session-id <session-id> --proposal-content-language <language>` (optionally `--enable-explore-mode`)
-5. `hagi proposal annotate --session-id <session-id> --input <file>` (optional review loop)
+5. `hagi proposal annotate --session-id <session-id> --input <file>` (optional review loop; the input is one proposal-wide `globalPrompt`, see below)
 6. `hagi proposal execute --session-id <session-id>`
 7. `hagi proposal complete --session-id <session-id>`
 8. `hagi proposal archive --session-id <session-id>`
