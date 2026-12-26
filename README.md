@@ -158,7 +158,7 @@ hagi
 |-- prompts   index [--check]   (local file, no backend)
 |-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | repository get | manifest set | git-watch | openspec | openspec-history overview|changes|change-files|specs|doc | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
-|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
+|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
@@ -978,6 +978,16 @@ hagi agent lock list --prefix eu-1/
 
 Agent loop: `acquire`, read the windows, start `heartbeat` under a watcher before any work (or, when queued, a continuous `acquire --wait` watcher), stop the heartbeat when done and then `release`, and stop using the resource as soon as a command exits `32`. After losing track, repeat `acquire` with the same owner; it is safe.
 
+## Agent Resources
+
+`hagi agent resource` lets agents take turns on shared resources on one machine: a Domain Test in one working tree, a memory-heavy build, or a rate-limited API.
+
+- `run <name> -- <command>` queues for the resource (and for any `--with` resources, granted together), runs the command in its own systemd scope with memory and CPU limits copied from the caller, renews the lease at the interval the server suggests (a third of the lease length), records the run and releases. Options: `--memory 8GiB`, `--cpu 4`, `--scope`, `--variant`, `--timeout`. Only the amounts you type are sent; the server then uses history, and the definition last.
+- `acquire <name>` waits, prints the lease ID on stderr and holds the resource until `release <leaseId>`. A signal stops it without releasing the lease.
+- `report <leaseId> key=value ...` fills in the fields a resource declares. `list`, `show <name>` and `history <name>` read definitions and past runs.
+- `register <name>` adds a project resource to `.hagicode/resources.yaml` (comments are kept; a name already defined is refused). `register --system` adds a host or global resource that stays pending until someone confirms it on the web page. The CLI has no confirm command.
+
+Each run records queue time, run time, peak memory, CPU seconds, GPU memory when `nvidia-smi` can measure it, OOM kill and exit code, and sends the result files its definition names. `domain-test` is the built-in directory resource: one run at a time per working tree. The command's exit code is passed through by `run`; the CLI's own messages go to stderr. Exit `31` means `--timeout` ran out while queued and nothing ran; `32` means the queue entry was dropped or the held lease was lost; `60` means the backend could not be reached and the resource may not run offline; `130` means `acquire` was stopped by a signal. A nested `resource run` inside a run reuses its lease for a resource that run holds and exits `30` for any other. The agent-facing guide is in [`skills/hagi/references/resources.md`](skills/hagi/references/resources.md).
 ## Steer (send option)
 
 `hagi chat send`, `hagi proposal send`, and `hagi hagitask send` deliver a message in one of two ways:
