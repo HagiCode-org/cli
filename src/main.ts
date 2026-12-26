@@ -24,7 +24,7 @@ import { registerUsageCommands } from "./commands/usage"
 import { registerVaultCommands } from "./commands/vault"
 import { createDefaultDependencies, addGlobalApiOptions, type AppDependencies } from "./runtime/commandContext"
 import { getActiveBaseUrl } from "./runtime/apiRuntime"
-import { CliCommitIncompleteError, CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
+import { CliCommandExitError, CliCommitIncompleteError, CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
 
 function inferJsonMode(argv: readonly string[]): boolean {
   return argv.includes("--json")
@@ -114,7 +114,9 @@ export async function runCli(argv: readonly string[] = process.argv, dependencie
 
     const cliError = normalizeCliError(error, { baseUrl: getActiveBaseUrl() })
     // A lock command that already printed its own reason line (the heartbeat watcher) is not reported a second time.
-    const alreadyReported = (error instanceof CliLockLostError || error instanceof CliSagaRefusalError || error instanceof CliCommitIncompleteError) && error.reported
+    const alreadyReported =
+      (error instanceof CliLockLostError || error instanceof CliSagaRefusalError || error instanceof CliCommitIncompleteError || error instanceof CliCommandExitError) &&
+      error.reported
     if (!alreadyReported) {
       dependencies.io.stderr(renderCliError(cliError, { json: jsonMode }))
     }
