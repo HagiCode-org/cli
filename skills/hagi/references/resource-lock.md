@@ -4,6 +4,39 @@
 
 Every command is `hagi agent lock <verb>`. There is no top-level `hagi lock`. Use the built-in `hagi` (`HAGI_CLI_PATH`; its directory is first on `PATH` in a HagiCode session).
 
+## Domain Test queue
+
+Superseded for Domain Test by `hagi agent resource run domain-test -- <command>` (see [`resources.md`](resources.md)). Locks and resources are separate namespaces, so a lock taken here does not exclude a `resource run`. Keep this section for a lock-based queue only.
+
+Domain Test runs that share a working directory queue on one lock named after that directory, so two sessions on the same tree never run the test at the same time. Use this lock before every Domain Test run, with the same protocol as any other lock below.
+
+Build the lock ID from three parts: the project ID (`HAGI_PROJECT_ID`, or `local` when it is unset), the directory hash, and the fixed name `domain-test`:
+
+```
+${HAGI_PROJECT_ID:-local}/<directory hash>/domain-test
+```
+
+The directory hash is the first 12 hex characters of the SHA-256 of the working tree's top-level path. Run it from the working directory:
+
+```bash
+printf '%s' "$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)" | sha256sum | cut -c1-12
+```
+
+Outside a git repository the path is `pwd -P`. The hash has no trailing newline in its input, so use the command exactly as written.
+
+The owner is `<sessionId>:<suffix>`:
+
+- `<sessionId>` is `HAGI_SESSION_ID`. A parent agent and its sub-agents share it, so it alone cannot tell them apart.
+- `<suffix>` is 8 random hex characters that you pick once, when you first need the lock (for example `od -An -N4 -tx1 /dev/urandom | tr -d ' \n'`). Reuse the same suffix for every command about this lock, including the heartbeat, release and any repeated `acquire`. Each agent that competes picks its own suffix, so two agents in one session queue against each other instead of both being granted the lock.
+
+Shell variables do not carry over between tool calls, so write the literal lock ID and owner into each command. For example, with project `846f9076-3f3f-4757-88c7-1ca802a51ada`, hash `3fa1c2d4e5f6` and suffix `9b0e41d2`:
+
+```bash
+hagi agent lock acquire --lock-id 846f9076-3f3f-4757-88c7-1ca802a51ada/3fa1c2d4e5f6/domain-test --owner b03a0046-fe22-4916-8b84-3d4e47c3868e:9b0e41d2 --label "domain test"
+```
+
+Then follow the watcher protocol: `Holding` starts the heartbeat watcher before the test, `Queued` starts `acquire --wait` and waits for the turn. Never start the test while the status is `Queued`. When the test has finished, stop the heartbeat watcher and run `release` with the same lock ID, owner and epoch.
+
 ## Numbers
 
 | Number | Value | Meaning |

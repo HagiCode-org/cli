@@ -89,7 +89,7 @@ settings do not affect that local operation. The one exception is `saga session 
 hagi
 |-- project   list | repositories | create | update | delete | create-demo | validate-path | validate-branch | scan-repos | vaults | repository get | manifest set | git-watch | openspec | openspec-history overview|changes|change-files|specs|doc | paths | standard-words get|manage|save | prompt files|library|save|delete|collections|sync|global|refresh-images
 |   `-- monospecs show | init | set | validate | reload | clone | remove-checkout
-|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | scope-suggest | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
+|-- proposal  list | create | optimize-description | validate | generate | annotate | execute | archive | status | complete | send | get | messages | answer | rename | unlinked list|file|import|count | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open|openspec | switch-agent
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
@@ -453,6 +453,9 @@ hagi agent lock list --prefix eu-1/
 - Timing: 10-minute feedback timeout, 24-hour maximum hold, 2-minute heartbeat interval, 30-second claim window, 60-second waiter TTL.
 - Never run `requisition` unless the user explicitly ordered a forced take.
 
+## Agent resource commands
+
+`hagi agent resource` takes turns on shared resources. `run <name> [--with <name>] [--memory <amount>] [--cpu <count>] [--scope <scope>] [--variant <name>] [--timeout <seconds>] -- <command>` queues, runs the command in its own scope with a heartbeat, records the run and releases. `acquire <name>` holds a resource until `release <leaseId>`; `report <leaseId> key=value ...` fills in the report fields; `list`, `show <name>` and `history <name>` read definitions and past runs; `register <name>` adds a project resource to `.hagicode/resources.yaml` or, with `--system`, a host or global resource that stays pending until it is confirmed on the web page. `--json` works on the read and register commands. The command's exit code is passed through by `run`; the CLI's messages go to stderr. The protocol, the exit codes and the rules for agents are in [`resources.md`](resources.md).
 ## Hero commands
 
 Every `hero` command takes its Hero as `--hero <name-or-id>`. A GUID (any letter case) is read as a Hero id; any other nonblank value is a name, matched without regard to case against every Hero, built-in ones included. A blank value is exit `2`, sent nothing. A name that matches no Hero is exit `24`. A name that matches two or more Heroes is exit `2`, changes nothing, and prints the id of each match: rerun with one of those ids.

@@ -44,6 +44,8 @@ describe("resource lock docs match the CLI help", () => {
 
     const allHelp = [...verbHelp.values()].join("\n")
     const optionsIn = (text: string) => [...text.matchAll(/(?<![\w-])--[a-z][a-z-]*/g)].map((match) => match[0])
+    // Options of other tools that the lock docs quote: `git rev-parse --show-toplevel` in the Domain Test hash command.
+    const externalOptions = new Set(["--show-toplevel"])
 
     for (const [file, text] of lockDocs) {
       expect(text, file).not.toMatch(/^\s*hagi lock\b/m)
@@ -58,6 +60,9 @@ describe("resource lock docs match the CLI help", () => {
 
       // Every option mentioned anywhere in a lock section is an option of some lock verb.
       for (const option of new Set(optionsIn(text))) {
+        if (externalOptions.has(option)) {
+          continue
+        }
         expect(allHelp, `${file}: ${option}`).toContain(option)
       }
 
@@ -141,5 +146,31 @@ describe("resource lock reference content", () => {
     expect(errors).toMatch(/LOCK_LOST: 32/)
     expect(errors).toMatch(/USAGE: 2/)
     expect(errors).toMatch(/TRANSPORT: 60/)
+  })
+})
+
+describe("Domain Test queue section", () => {
+  const domainTest = section(reference, "## Domain Test queue")
+
+  it("gives the lock ID template, the directory hash command and the owner format", () => {
+    expect(domainTest).toContain("${HAGI_PROJECT_ID:-local}/<directory hash>/domain-test")
+    expect(domainTest).toContain(`printf '%s' "$(git rev-parse --show-toplevel 2>/dev/null || pwd -P)" | sha256sum | cut -c1-12`)
+    expect(domainTest).toMatch(/first 12 hex characters of the SHA-256/)
+    expect(domainTest).toMatch(/`<sessionId>:<suffix>`/)
+    expect(domainTest).toMatch(/HAGI_SESSION_ID/)
+    expect(domainTest).toMatch(/Reuse the same suffix/)
+  })
+
+  it("requires the same suffix for every command and keeps the Queued rule", () => {
+    expect(domainTest).toMatch(/Each agent that competes picks its own suffix/)
+    expect(domainTest).toMatch(/Never start the test while the status is `Queued`/)
+    expect(domainTest).toMatch(/`release` with the same lock ID, owner and epoch/)
+  })
+
+  it("is linked from the skill's lock section and its when-to-use table", () => {
+    const lockSection = section(skill, "## Resource lock")
+    expect(lockSection).toMatch(/domain-test/)
+    expect(lockSection).toMatch(/Domain Test queue/)
+    expect(skill).toMatch(/\| About to run Domain Test in a working directory \|[^\n]*domain-test/)
   })
 })

@@ -28,6 +28,9 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
 | You are about to start work that may span sessions (待办、迭代) | `hagi backlog brief` first; claim and link an item only when the work is worth tracking |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
+| About to run Domain Test in a working directory | `hagi agent resource run domain-test -- <command>`: it queues, runs, records and releases; see [`references/resources.md`](references/resources.md). Do not take a lock for it as well |
+| Running tests, builds or another job that competes with other agents for a machine resource | `hagi agent resource run <name> [--memory <amount>] [--cpu <count>] -- <command>`; see [`references/resources.md`](references/resources.md) |
+| A hold that outlives one command, or a definition or a report | `hagi agent resource acquire <name>` (watch it in the background), `hagi agent resource release <leaseId>`, `hagi agent resource report <leaseId> key=value`, `hagi agent resource list` or `show <name>`; see [`references/resources.md`](references/resources.md) |
 | The user asks to commit or publish uncommitted changes (提交代码) | `hagi commit plan`, then `hagi commit apply` with your grouping and messages (cheapest), or `hagi commit auto` to let the backend model write them; or Super Commit through `hagitask create --prompt-id auto-compose-commit.<locale>` |
 | The user asks to enable or disable a built-in skill | `hagi skills local enable` or `disable`; see Core rules |
 | You are asked to run, verify or change the CLI itself | Built-in `hagi`, or `repos/cli` for source work |
@@ -141,6 +144,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 `hagi agent lock` is a fair queue lock for a resource that several agents share. Read [`references/resource-lock.md`](references/resource-lock.md) before the first lock command. The protocol is watcher-based:
 
 - Pass your own session ID as the owner: `hagi agent lock acquire --lock-id eu-1/duckov --owner sess-7f2c`. Every example is `hagi agent lock ...`; there is no `hagi lock`.
+- Domain Test goes through `hagi agent resource run domain-test -- <command>` (see the shared resources reference). The `domain-test` lock described in the Domain Test queue section of the lock reference is the earlier form; locks and resources are separate namespaces, so do not use both for the same work.
 - After `acquire`, read the windows. `Holding`: start the heartbeat watcher (a Monitor running `hagi agent lock heartbeat ...`, or a background process or sub-agent where there is no Monitor) before any work. `Queued`: start a continuous `hagi agent lock acquire --wait ...` watcher; do not sleep and re-check.
 - When all tasks are done, stop the heartbeat watcher and then run `hagi agent lock release`. Stopping alone releases the lock after 10 minutes without a heartbeat; the lock is also taken back after 24 hours. The heartbeat interval is 2 minutes.
 - When a watcher reports loss (exit code `32`), stop using the resource at once. After losing track (for example after compaction), repeat `acquire` with the same owner; it is safe.
@@ -159,6 +163,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/openspec-workflow.md`](references/openspec-workflow.md) - the OpenSpec stage each proposal command starts, stage boundaries, who drives each step, and the monitoring rule
 - [`references/super-commit.md`](references/super-commit.md) - Super Commit: `hagi commit plan`, `apply` and `auto` without a session, starting a session by prompt id, its options, result reading and the explicit-request rule
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
+- [`references/resources.md`](references/resources.md) - `hagi agent resource`: `run`, `acquire`/`release`, `report`, `list`/`show`/`history`, `register`; definitions, amounts, report fields, result files, exit codes, nested runs, the offline rule and the rules for agents
 - [`references/backlog.md`](references/backlog.md) - the personal Backlog: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi backlog` command
 - [`references/skills-and-kits.md`](references/skills-and-kits.md) - building skills and Skill Kits: skill, custom kit, scan kit and built-in kinds, skill bases and their status, binding kits, picture places and limits
 - [`references/loop.md`](references/loop.md) - Agent Loops (`hagi loop`) and session quota profiles (`hagi quota`)
