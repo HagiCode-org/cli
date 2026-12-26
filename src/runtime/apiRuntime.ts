@@ -17,6 +17,8 @@ export type ResolvedApiRuntimeConfig = {
   baseUrl: string
   token?: string
   lang?: string
+  /** The session this command runs in (`HAGI_SESSION_ID`); the backend attributes the call to that agent. */
+  sessionId?: string
 }
 
 export function normalizeRuntimeValue(value?: string | null): string | undefined {
@@ -95,6 +97,7 @@ export function resolveApiRuntimeConfig(input: ApiRuntimeInput = {}, env: NodeJS
     baseUrl,
     token: normalizeRuntimeValue(input.token) ?? normalizeRuntimeValue(env.HAGI_API_TOKEN),
     lang: normalizeRuntimeValue(input.lang) ?? normalizeRuntimeValue(env.HAGI_API_LANG),
+    sessionId: normalizeRuntimeValue(env.HAGI_SESSION_ID),
   }
 }
 

@@ -12,12 +12,16 @@ export function resolveGrpcBaseUrl(baseUrl: string): string {
 }
 
 /**
- * Adds the headers every backend call carries: the client marker, the bearer token when the caller passed one and the
- * language. The settings are read per call, so a changed token or language applies without a new transport.
+ * Adds the headers every backend call carries: the client marker, the session the command runs in, the bearer token when
+ * the caller passed one and the language. The settings are read per call, so a changed value applies without a new
+ * transport.
  */
 export const headerInterceptor: Interceptor = (next) => async (request) => {
-  const { token, lang } = getActiveRuntime()
+  const { token, lang, sessionId } = getActiveRuntime()
   request.header.set("X-Hagi-Client", CLI_CLIENT_MARKER)
+  if (sessionId) {
+    request.header.set("X-Hagi-Session", sessionId)
+  }
   if (token) {
     request.header.set("Authorization", `Bearer ${token}`)
   }

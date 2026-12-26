@@ -144,4 +144,16 @@ describe("apiRuntime", () => {
     expect(authenticated.get("Authorization")).toBe("Bearer runtime-token")
     expect(authenticated.get("X-Hagi-Client")).toBe(CLI_CLIENT_MARKER)
   })
+
+  it("sends X-Hagi-Session only when HAGI_SESSION_ID is not blank", async () => {
+    const sessionId = "0b4f6d0e-9a1c-4a7e-8f53-2d1c9b6a4e10"
+    configureApiRuntime({ baseUrl: "https://runtime.example" }, { HAGI_SESSION_ID: ` ${sessionId} ` })
+    expect((await interceptedHeaders()).get("X-Hagi-Session")).toBe(sessionId)
+
+    configureApiRuntime({ baseUrl: "https://runtime.example" }, { HAGI_SESSION_ID: "  " })
+    expect((await interceptedHeaders()).has("X-Hagi-Session")).toBe(false)
+
+    configureApiRuntime({ baseUrl: "https://runtime.example" }, {})
+    expect((await interceptedHeaders()).has("X-Hagi-Session")).toBe(false)
+  })
 })
