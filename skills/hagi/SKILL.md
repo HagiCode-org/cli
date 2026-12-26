@@ -26,6 +26,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | Skill Kits, their base skills, or Self Evolution settings (技能套件) | `hagi skills kit list --json` and `hagi skills kit get --kit <name-or-id> --json`; `hagi skills kit evolution get --json` |
 | The user wants to create or restructure their own skill or Skill Kit, bind a kit, or give one a picture (创建技能、技能套件、技能图标) | Read [`references/skills-and-kits.md`](references/skills-and-kits.md) first, then run the `hagi skills` commands it names |
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
+| What the user or their agents did recently (最近做了什么、操作记录) | `hagi activity list --json`; it has two lists, `user` and `agent`; see [`references/activity.md`](references/activity.md) |
 | You are about to start work that may span sessions (待办、迭代) | `hagi backlog brief` first; claim and link an item only when the work is worth tracking |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
 | About to run Domain Test in a working directory | `hagi agent resource run domain-test -- <command>`: it queues, runs, records and releases; see [`references/resources.md`](references/resources.md). Do not take a lock for it as well |
@@ -61,6 +62,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 11. The personal Backlog: the brief before starting work, the item list, milestones, due dates, the event feed, or any `hagi backlog` command -> read [`references/backlog.md`](references/backlog.md) before the first write
 12. Creating, restructuring or publishing the user's own skill or Skill Kit (a `SKILL.md`, a skill base, a custom or scan kit, binding a kit to a Hero or repository, skill and kit pictures, why a skill is `invalid` or in `conflict`) -> read [`references/skills-and-kits.md`](references/skills-and-kits.md)
 13. Agent Loops (`hagi loop`: a goal kept running in rounds, its ledger, decisions and rounds) or session quota profiles (`hagi quota`) -> read [`references/loop.md`](references/loop.md)
+14. What the user or agents did recently, or any `hagi activity` command -> read [`references/activity.md`](references/activity.md)
 
 When `hagi` is loaded as a built-in skill inside a HagiCode session, read item 7 first for any question about the user's own data or skills, before the other references.
 
@@ -115,6 +117,7 @@ The current top-level command families are:
 - `usage`
 - `quota`
 - `backlog`
+- `activity`
 - `commit`
 - `git`
 - `magpie`
@@ -167,6 +170,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/backlog.md`](references/backlog.md) - the personal Backlog: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi backlog` command
 - [`references/skills-and-kits.md`](references/skills-and-kits.md) - building skills and Skill Kits: skill, custom kit, scan kit and built-in kinds, skill bases and their status, binding kits, picture places and limits
 - [`references/loop.md`](references/loop.md) - Agent Loops (`hagi loop`) and session quota profiles (`hagi quota`)
+- [`references/activity.md`](references/activity.md) - the activity ledger (`hagi activity list`): the `user` and `agent` lists, their fields and limits
 - [`references/saga.md`](references/saga.md) - local initialization, creation, ownership, checks, Saga writes, Saga Worker sessions (`session create`), and read-only queries
 - [`references/local-development.md`](references/local-development.md) - maintainer-only development, build, and repository internals
 - [`references/validation.md`](references/validation.md) - targeted verification after documentation or code changes
