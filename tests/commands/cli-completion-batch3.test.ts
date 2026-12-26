@@ -62,7 +62,7 @@ describe("CLI Batch 3 completion commands", () => {
     expect(api.refreshPromptImages).toHaveBeenCalledWith({})
   })
 
-  it("supports saga remote commands, proposal rename/scope-suggest, and usage timeline", async () => {
+  it("supports saga remote commands, proposal rename, and usage timeline", async () => {
     const { dependencies, api } = createDependencies({
       listRemoteSagas: vi.fn().mockResolvedValue({ sagas: [{ projectId: "p1", sagaId: "s1", state: "running", revision: 2 }] }),
     })
@@ -78,14 +78,6 @@ describe("CLI Batch 3 completion commands", () => {
 
     expect(await runCli(["node", "hagi", "proposal", "rename", "--session-id", "sess-1", "--name", "new-change"], dependencies)).toBe(0)
     expect(api.correctProposalName).toHaveBeenCalledWith("sess-1", "new-change", "cli")
-
-    expect(
-      await runCli(
-        ["node", "hagi", "proposal", "scope-suggest", "--from", '{"requestText":"fix ui","projectId":"p1","candidates":[]}'],
-        dependencies,
-      ),
-    ).toBe(0)
-    expect(api.suggestScopeSelection).toHaveBeenCalledWith({ requestText: "fix ui", projectId: "p1", candidates: [] })
 
     expect(await runCli(["node", "hagi", "usage", "timeline", "--project-id", "p1", "--page-size", "20"], dependencies)).toBe(0)
     expect(api.getHistoricalTimeline).toHaveBeenCalledWith({ projectId: "p1", pageSize: 20 })

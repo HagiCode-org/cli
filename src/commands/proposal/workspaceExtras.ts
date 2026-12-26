@@ -15,12 +15,4 @@ export function registerProposalWorkspaceExtraCommands(proposal: Command, depend
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.correctProposalName(sessionId, name, method))
     })
-
-  addJsonOption(proposal.command("scope-suggest").description("Ask Smart Scope to suggest editable and reference candidates for a request."))
-    .requiredOption("--from <json-or-file>", "JSON SuggestScopeSelectionRequest payload.")
-    .action(async function scopeSuggestAction(this: Command, raw: { from: string }) {
-      const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
-      const context = createCommandContext(this, dependencies)
-      emitRecord(context, await context.api.suggestScopeSelection(body))
-    })
 }

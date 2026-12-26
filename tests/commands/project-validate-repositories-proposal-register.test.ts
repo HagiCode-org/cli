@@ -235,7 +235,6 @@ describe("registerProposalCommands (src/commands/proposal.ts)", () => {
       "workspace",
       "switch-agent",
       "rename",
-      "scope-suggest",
     ])
   })
 

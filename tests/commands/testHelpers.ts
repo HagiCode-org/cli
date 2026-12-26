@@ -1209,7 +1209,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     refreshCommunityPresets: vi.fn().mockResolvedValue({ refreshed: true }),
     correctProposalName: vi.fn().mockResolvedValue({ sessionId: "session-1", newProposalName: "renamed-prop" }),
     updateSessionCessionId: vi.fn().mockResolvedValue({ cessionId: "cession-1" }),
-    suggestScopeSelection: vi.fn().mockResolvedValue({ editable: [], reference: [], summary: "OK", matched: false }),
     getDailyAchievements: vi.fn().mockResolvedValue({ items: [] }),
     ingestAchievementEvent: vi.fn().mockResolvedValue({ unlocked: [] }),
     getGlobalAchievements: vi.fn().mockResolvedValue({ items: [] }),
