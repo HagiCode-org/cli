@@ -198,6 +198,7 @@ export async function runResource(options: ResourceRunOptions, environment: Reso
       sessionId: env.HAGI_SESSION_ID?.trim() || undefined,
       label: `resource run ${names.join("+")}`,
       queueAliveSeconds: RUN_QUEUE_ALIVE_SECONDS,
+      queueTimeoutSeconds: options.timeoutSeconds,
       fingerprint: acquireFingerprint,
       variant,
       amounts: options.amounts,
@@ -284,7 +285,7 @@ async function runLeased(
     let runStartedAt: number
     let fingerprint: string
     try {
-      await waitForResidualUnits(environment, options.names.join("+"), key)
+      await waitForInterruptible(environment, (signal) => waitForResidualUnits(environment, options.names.join("+"), key, signal))
       // The record names the code state the run started with (design D8), read just before the command starts.
       fingerprint = environment.fingerprint(context.topLevel)
       runStartedAt = clock.now()
@@ -498,9 +499,10 @@ function startVramSampler(environment: ResourceRunEnvironment): VramSampler {
 }
 
 /** Waits until no scope of this resource key is still running (design D4). Called while the heartbeat renews the lease. */
-async function waitForResidualUnits(environment: ResourceRunEnvironment, name: string, key: string): Promise<void> {
+async function waitForResidualUnits(environment: ResourceRunEnvironment, name: string, key: string, signal: AbortSignal): Promise<void> {
   let announced = false
   while (true) {
+    if (signal.aborted) throw new CliOperationFailedError(`Interrupted while waiting for ${name} to finish; nothing ran.`)
     const units = residualUnitsForKey(environment.listScopeUnits(), key)
     if (units.length === 0) return
     if (!announced) {
@@ -508,7 +510,21 @@ async function waitForResidualUnits(environment: ResourceRunEnvironment, name: s
       announced = true
     }
 
-    await environment.clock.sleep(2_000)
+    await sleepUnlessAborted(environment.clock, 2_000, signal)
+  }
+}
+
+/** Runs a wait that Ctrl-C or SIGTERM aborts; the caller's cleanup then releases the lease. */
+async function waitForInterruptible<T>(environment: ResourceRunEnvironment, wait: (signal: AbortSignal) => Promise<T>): Promise<T> {
+  const interrupt = new AbortController()
+  const onInterrupt = () => interrupt.abort()
+  process.once("SIGINT", onInterrupt)
+  process.once("SIGTERM", onInterrupt)
+  try {
+    return await wait(interrupt.signal)
+  } finally {
+    process.off("SIGINT", onInterrupt)
+    process.off("SIGTERM", onInterrupt)
   }
 }
 
@@ -548,7 +564,7 @@ async function executeCommand(
  */
 async function runUnleased(environment: ResourceRunEnvironment, options: ResourceRunOptions, key: string, mode: { waitForResidual: boolean }): Promise<number> {
   if (mode.waitForResidual) {
-    await waitForResidualUnits(environment, options.name, key)
+    await waitForInterruptible(environment, (signal) => waitForResidualUnits(environment, options.name, key, signal))
   }
 
   const outcome = await executeCommand(environment, options, { key })

@@ -1,3 +1,4 @@
+import { spawnSync } from "node:child_process"
 import { mkdtempSync, rmSync } from "node:fs"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
@@ -77,6 +78,33 @@ describe("launcher arguments and parsing", () => {
     expect(WRAPPER_SCRIPT).toContain(`> "$${MEASURE_FILE_ENV}"`)
     expect(WRAPPER_SCRIPT).toContain("exit $rc")
     expect(WRAPPER_SCRIPT).toContain("memory.peak")
+  })
+})
+
+describe.skipIf(process.platform === "win32")("unscoped stop reaches grandchildren", () => {
+  it("aborting stops the shell's background child too, not only the shell", async () => {
+    const root = tempRoot()
+    const controller = new AbortController()
+    const marker = `6077.${Date.now() % 100000}`
+    const started = Date.now()
+    setTimeout(() => controller.abort(), 300)
+    const outcome = await runScopedCommand({
+      command: "sh",
+      args: ["-c", `sleep ${marker} & wait`],
+      cwd: root,
+      env: { ...process.env },
+      unit: "hagi-res-test-unit",
+      description: "test",
+      limits: {},
+      scoped: false,
+      measureDirectory: root,
+      signal: controller.signal,
+      graceMs: 500,
+    } as ScopeExecution)
+    expect(Date.now() - started).toBeLessThan(15_000)
+    expect(outcome.exitCode).not.toBe(0)
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    expect(spawnSync("pgrep", ["-f", `sleep ${marker}`]).status).toBe(1)
   })
 })
 

@@ -161,6 +161,15 @@ describe("resource run (P1 flow)", () => {
     expect(lines.join("")).toContain("peak=64MiB oom=no")
   })
 
+  it("sends --timeout to the backend as the queue timeout so a long queue wait is not dropped at the default", async () => {
+    const api = fakeApi(clock)
+    const { environment } = buildEnvironment(api, clock)
+
+    await runResource({ name: "domain-test", command: ["npm", "test"], timeoutSeconds: 3600 }, environment)
+
+    expect(api.acquireResourceLease).toHaveBeenCalledWith(expect.objectContaining({ queueTimeoutSeconds: 3600 }))
+  })
+
   it("prints the earlier run of the same code state before the command starts, and not again after it", async () => {
     const earlier = { leaseId: `res-${"0".repeat(32)}`, exitCode: 0, runMs: 42_000, completedAt: "2026-12-25T08:00:00.000Z" }
     const api = fakeApi(clock, {

@@ -217,7 +217,8 @@ export function runScopedCommand(execution: ScopeExecution): Promise<ScopeOutcom
   return new Promise<ScopeOutcome>((resolve) => {
     let child
     try {
-      child = spawn(spawnTarget, spawnArgs, { cwd: execution.cwd, env, stdio: "inherit" })
+      // Without a scope the command gets its own process group on POSIX, so a stop reaches the grandchildren it started too.
+      child = spawn(spawnTarget, spawnArgs, { cwd: execution.cwd, env, stdio: "inherit", detached: !execution.scoped && process.platform !== "win32" })
     } catch (error) {
       resolve({ exitCode: 127, signal: null, measurement: null, spawnError: error instanceof Error ? error.message : String(error) })
       return
@@ -225,11 +226,24 @@ export function runScopedCommand(execution: ScopeExecution): Promise<ScopeOutcom
 
     execution.onStart?.(execution.unit)
     let stopTimer: NodeJS.Timeout | undefined
-    const forward = (signal: NodeJS.Signals) => {
+    const signalTree = (signal: NodeJS.Signals) => {
+      if (!execution.scoped && process.platform !== "win32" && child.pid !== undefined) {
+        try {
+          process.kill(-child.pid, signal)
+          return
+        } catch {
+          // The group is already gone; fall through to the direct child.
+        }
+      }
       child.kill(signal)
+    }
+    const forward = (signal: NodeJS.Signals) => {
+      signalTree(signal)
       stopTimer ??= setTimeout(() => {
         if (execution.scoped) {
           spawnSync("systemctl", ["--user", "stop", execution.unit], { stdio: "ignore", timeout: 10_000 })
+        } else {
+          signalTree("SIGKILL")
         }
       }, execution.graceMs ?? 5_000)
     }
