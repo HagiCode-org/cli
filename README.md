@@ -180,6 +180,7 @@ hagi
 |-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
 |-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
 |   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply
+|-- activity    list [--limit] [--actor user|agent] [--action] [--session-id] [--since]
 |-- backlog     brief | list | milestone list | create | update | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | settings show | update | feed | check
 `-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | extreme list|stop | timeline | timeline-samples
 ```
@@ -852,6 +853,20 @@ hagi hero update --hero "Scout" --effort high
 hagi hero delete --hero "Reviewer" --yes
 ```
 
+## Activity Commands
+
+`hagi activity list` reads the backend's activity ledger: what the user did and what agents did, as two separate lists. A `hagi` call made inside a session (`HAGI_SESSION_ID` is set) counts as that agent's; the CLI sends the session ID in an `X-Hagi-Session` header. The command is read-only.
+
+```bash
+hagi activity list
+hagi activity list --actor agent --since 2h --json
+hagi activity list --action "session.*" --session-id <session-id> --limit 100
+```
+
+Each list is newest first. `--limit` is per list (default 50, at most 500), and `--since` takes a duration such as `30m`, `2h` or `7d`. Without `--actor` both lists are printed under separate headings; `--json` returns an object with `user` and `agent` arrays.
+
+The backend keeps the newest 500 entries of each list. Entries hold summaries only: texts are cut to 200 characters, settings changes record names without values, and secret answers are redacted. See the [activity reference](skills/hagi/references/activity.md) for the fields and actions.
+
 ## Backlog Commands
 
 `hagi backlog` is the personal backlog: items grouped by milestones, with a due date on an item and a target date on a milestone and with an event feed that records who made each change, a human or an agent. Every command goes through the backend. Read the brief before starting work; it only reads. There is no delete command: close, archive or take an item out of its milestone instead. The agent-facing guide, with when to use Backlog and the item, proposal and Saga split, is in [`skills/hagi/references/backlog.md`](skills/hagi/references/backlog.md).
@@ -1040,7 +1055,7 @@ The CLI resolves runtime settings centrally before every command. Explicit flags
 
 ## Backend Transport
 
-The CLI talks to the backend over gRPC-Web only. It appends `/grpc` to the base URL (for example `http://127.0.0.1:35167/grpc`) and calls the `hagicode.*.v1` services; no REST route is used. gRPC-Web runs over HTTP/1.1, so it works against the plain-HTTP local backend and through reverse proxies. The bearer token, `Accept-Language` and the `X-Hagi-Client` marker travel as request headers. The backend therefore has to expose its `/grpc` endpoints.
+The CLI talks to the backend over gRPC-Web only. It appends `/grpc` to the base URL (for example `http://127.0.0.1:35167/grpc`) and calls the `hagicode.*.v1` services; no REST route is used. gRPC-Web runs over HTTP/1.1, so it works against the plain-HTTP local backend and through reverse proxies. The bearer token, `Accept-Language`, the `X-Hagi-Client` marker and, inside a session, `X-Hagi-Session` travel as request headers. The backend therefore has to expose its `/grpc` endpoints.
 
 gRPC status codes keep the exit codes below: `InvalidArgument` is `20`, `Unauthenticated` `21`, `PermissionDenied` `23`, `NotFound` `24`, `FailedPrecondition`, `AlreadyExists` and `Aborted` `29`, other client-side statuses `40`, and `Internal`, `Unavailable`, `DeadlineExceeded` and the rest `50`. The status line in error output (`status=404`) shows the HTTP-equivalent number.
 
