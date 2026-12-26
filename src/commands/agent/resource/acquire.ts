@@ -1,7 +1,7 @@
 import type { Command } from "commander"
 import { createCommandContext, onProcessInterrupt, type AppDependencies } from "../../../runtime/commandContext"
-import { CliCommandExitError } from "../../../runtime/errors"
-import { acquireResource } from "../../../runtime/resource/acquire"
+import { CliCommandExitError, CliUsageError } from "../../../runtime/errors"
+import { acquireResource, ACQUIRE_MAX_TIMEOUT_SECONDS } from "../../../runtime/resource/acquire"
 import { lockClock, parseWholeSeconds } from "../lock/options"
 import { claimFromOptions, collectRepeatable } from "./shared"
 import { workingTreeTopLevel } from "../../../runtime/resource/fingerprint"
@@ -17,7 +17,7 @@ export function registerResourceAcquireCommand(parent: Command, dependencies: Ap
         "and keeps renewing the lease. Run it in the background and watch it. A signal stops it without releasing the lease.",
     )
     .argument("<name>", "Resource name, for example domain-test.")
-    .option("--timeout <seconds>", "Give up waiting in the queue after this many seconds, 900 by default (exit 31; the queue entry is released).")
+    .option("--timeout <seconds>", "Give up waiting in the queue after this many seconds, 900 by default and at most 86400 (exit 31; the queue entry is released).")
     .option("--with <name>", "Also take this resource, granted together with the first one. Repeatable.", collectRepeatable, [])
     .option("--memory <amount>", "Memory asked for, for example 8GiB.")
     .option("--cpu <count>", "CPU count asked for.")
@@ -26,6 +26,9 @@ export function registerResourceAcquireCommand(parent: Command, dependencies: Ap
     .option("--json", "On grant, print the lease and its guidance as JSON on stdout. The lines on stderr are unchanged.")
     .action(async function resourceAcquireAction(this: Command, name: string, options: ResourceAcquireOptions) {
       const timeoutSeconds = parseWholeSeconds(options.timeout, "--timeout", 1)
+      if (timeoutSeconds !== undefined && timeoutSeconds > ACQUIRE_MAX_TIMEOUT_SECONDS) {
+        throw new CliUsageError(`--timeout must be ${ACQUIRE_MAX_TIMEOUT_SECONDS} seconds or less.`)
+      }
       const claim = claimFromOptions(options)
       const context = createCommandContext(this, dependencies)
       const result = await acquireResource(

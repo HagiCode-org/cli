@@ -151,7 +151,7 @@ hagi agent resource release res-0123456789abcdef0123456789abcdef
 
 - `acquire` waits in the queue (printing the position), then prints the lease ID on stderr and keeps renewing the lease until the
   lease ends. Run it in the background and watch its output; do not start it in the foreground.
-- The queue wait ends after `--timeout` seconds (900 by default) with exit `31`; nothing is held then.
+- The queue wait ends after `--timeout` seconds (900 by default, at most 86400) with exit `31`; nothing is held then.
 - `--json` prints the lease and its guidance as JSON on stdout at grant. The stderr lines are unchanged.
 - `release <leaseId>` gives the lease back. The holder sees the release at its next renewal and exits `0`. A lease that is already gone
   is not an error: `release` says so and exits `0`.

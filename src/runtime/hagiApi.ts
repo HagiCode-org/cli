@@ -964,6 +964,8 @@ export type AcquireResourceInput = {
   label?: string
   leaseSeconds?: number
   queueAliveSeconds?: number
+  /** How long a manual request may wait in the queue before the server ends its entry (1 to 86400; absent means 900). */
+  queueTimeoutSeconds?: number
   fingerprint?: string
   variant?: string
   /** Amounts named on the command line, by pool: memory in bytes, cpu as a count. Only what the user typed. */
@@ -3184,6 +3186,7 @@ export function createGrpcHagiApi(): HagiApi {
         label: input.label,
         leaseSeconds: input.leaseSeconds,
         queueAliveSeconds: input.queueAliveSeconds,
+        queueTimeoutSeconds: input.queueTimeoutSeconds,
         fingerprint: input.fingerprint,
         variant: input.variant,
         amounts: toWireAmounts(input.amounts),

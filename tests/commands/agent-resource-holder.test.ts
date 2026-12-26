@@ -180,6 +180,20 @@ describe("hagi agent resource acquire (task 5.2)", () => {
     expect(api.releaseResourceLease).toHaveBeenCalledWith({ leaseId: LEASE, resourceKeys: [KEY] })
   })
 
+  it("sends the queue wait to the backend, and refuses more than a day", async () => {
+    const { dependencies, api } = setup({
+      acquireResourceLease: vi.fn().mockResolvedValue({ ...lease(), priorRun: null }),
+      renewResourceLease: vi.fn().mockResolvedValue(lease({ state: "Released" })),
+    })
+
+    expect(await runCli(acquire("--timeout", "3600"), dependencies)).toBe(0)
+    expect(api.acquireResourceLease).toHaveBeenLastCalledWith(expect.objectContaining({ queueTimeoutSeconds: 3600 }))
+    expect(await runCli(acquire(), dependencies)).toBe(0)
+    expect(api.acquireResourceLease).toHaveBeenLastCalledWith(expect.objectContaining({ queueTimeoutSeconds: 900 }))
+    expect(await runCli(acquire("--timeout", "86401"), dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(api.acquireResourceLease).toHaveBeenCalledTimes(2)
+  })
+
   it("gives up after 900 seconds without --timeout, also when the backend already dropped the entry", async () => {
     const queued = lease({ state: "Queued", position: 1, grantedAt: null, leaseExpiresAt: null })
     const { dependencies, clock, stderr } = setup({

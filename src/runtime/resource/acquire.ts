@@ -11,8 +11,10 @@ export const ACQUIRE_LOST_EXIT = 32
 export const ACQUIRE_INTERRUPTED_EXIT = 130
 /** The exit code of an acquire whose queue wait ran out (the queue entry is released first). */
 export const ACQUIRE_TIMEOUT_EXIT = 31
-/** How long acquire waits in the queue without `--timeout` (design D6). The backend ends a queued manual entry after the same time. */
+/** How long acquire waits in the queue without `--timeout` (design D6). The wait is sent to the backend, which ends the entry then too. */
 export const ACQUIRE_DEFAULT_TIMEOUT_SECONDS = 900
+/** The longest wait the backend accepts: a day, the longest a lease may be held. */
+export const ACQUIRE_MAX_TIMEOUT_SECONDS = 24 * 60 * 60
 
 export type AcquireOptions = {
   name: string
@@ -68,6 +70,7 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
     sessionId: env.HAGI_SESSION_ID?.trim() || undefined,
     label: `resource acquire ${names.join("+")}`,
     queueAliveSeconds: RUN_QUEUE_ALIVE_SECONDS,
+    queueTimeoutSeconds: timeoutSeconds,
     variant: options.variant ?? DEFAULT_RUN_VARIANT,
     amounts: options.amounts,
   })
