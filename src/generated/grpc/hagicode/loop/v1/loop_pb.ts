@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/loop/v1/loop.proto.
  */
 export const file_hagicode_loop_v1_loop: GenFile = /*@__PURE__*/
-  fileDesc("ChtoYWdpY29kZS9sb29wL3YxL2xvb3AucHJvdG8SEGhhZ2ljb2RlLmxvb3AudjEi8QkKDkxvb3BTdW1tYXJ5RHRvEg8KB2xvb3BfaWQYASABKAkSEgoKcHJvamVjdF9pZBgCIAEoCRIdChVjb250cm9sbGVyX3Nlc3Npb25faWQYAyABKAkSDAoEbmFtZRgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhAKCGFyY2hpdmVkGAYgASgIEg4KBnN0YXR1cxgHIAEoCRIRCglhdHRlbnRpb24YCCABKAkSFAoMcm91bmRfbnVtYmVyGAkgASgFEhgKC3JvdW5kX3BoYXNlGAogASgJSACIAQESOAoUcm91bmRfc3RhcnRlZF9hdF91dGMYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhsKE2FjdGl2ZV93b3JrZXJfY291bnQYDCABKAUSHgoWcGVuZGluZ19kZWNpc2lvbl9jb3VudBgNIAEoBRI0ChBuZXh0X3dha2VfYXRfdXRjGA4gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYCgt3YWl0X3JlYXNvbhgPIAEoCUgBiAEBEjYKEnF1b3RhX3Jlc2V0X2F0X3V0YxgQIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoMcGF1c2VfcmVhc29uGBEgASgJSAKIAQESGgoNZXJyb3JfbWVzc2FnZRgSIAEoCUgDiAEBEhgKEGludGVydmFsX21pbnV0ZXMYEyABKAUSHQoVcm91bmRfdGltZW91dF9taW51dGVzGBQgASgFEhwKFG1heF9wYXJhbGxlbF93b3JrZXJzGBUgASgFEhsKE3F1b3RhX2Zsb29yX3BlcmNlbnQYFiABKAUSFwoPcXVvdGFfc3VwcG9ydGVkGBcgASgIEiUKGHF1b3RhX3Vuc3VwcG9ydGVkX3JlYXNvbhgYIAEoCUgEiAEBEjMKD3BhdXNlX3VudGlsX3V0YxgZIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUc2hvd19pbl9zZXNzaW9uX2xpc3QYGiABKAgSEgoKYWxsb3dfcHVzaBgbIAEoCBIfChJtYXhfcm91bmRzX3Blcl9kYXkYHCABKAVIBYgBARIhChRtYXhfY29zdF91c2RfcGVyX2RheRgdIAEoAUgGiAEBEhYKCXRpbWVfem9uZRgeIAEoCUgHiAEBEhQKDHJvdW5kc190b2RheRgfIAEoBRIbCg5jb3N0X3RvZGF5X3VzZBggIAEoAUgIiAEBEhYKDmNvc3Rfc3VwcG9ydGVkGCEgASgIEhsKE2hhc19uZXh0X3JvdW5kX25vdGUYIiABKAgSHQoVd3JpdGFibGVfcmVwb3NpdG9yaWVzGCMgAygJEjIKDnVwZGF0ZWRfYXRfdXRjGCQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIOCgxfcm91bmRfcGhhc2VCDgoMX3dhaXRfcmVhc29uQg8KDV9wYXVzZV9yZWFzb25CEAoOX2Vycm9yX21lc3NhZ2VCGwoZX3F1b3RhX3Vuc3VwcG9ydGVkX3JlYXNvbkIVChNfbWF4X3JvdW5kc19wZXJfZGF5QhcKFV9tYXhfY29zdF91c2RfcGVyX2RheUIMCgpfdGltZV96b25lQhEKD19jb3N0X3RvZGF5X3VzZCJjCgxMb29wRG9uZUl0ZW0SCgoCaWQYASABKAkSDAoEdGV4dBgCIAEoCRINCgVyb3VuZBgDIAEoBRIqCgZhdF91dGMYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIvoBCgxMb29wRGVjaXNpb24SCgoCaWQYASABKAkSEAoIcXVlc3Rpb24YAiABKAkSFAoHY29udGV4dBgDIAEoCUgAiAEBEg0KBXJvdW5kGAQgASgFEg4KBnN0YXR1cxgFIAEoCRITCgZhbnN3ZXIYBiABKAlIAYgBARIzCg9yZXNvbHZlZF9hdF91dGMYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEmRlbGl2ZXJlZF9pbl9yb3VuZBgIIAEoBUgCiAEBQgoKCF9jb250ZXh0QgkKB19hbnN3ZXJCFQoTX2RlbGl2ZXJlZF9pbl9yb3VuZCKbAgoKTG9vcExlZGdlchIQCghyZXZpc2lvbhgBIAEoAxIMCgRnb2FsGAIgASgJEhsKE2FjY2VwdGFuY2VfY3JpdGVyaWEYAyABKAkSEQoJbmV4dF9zdGVwGAQgASgJEiwKBGRvbmUYBSADKAsyHi5oYWdpY29kZS5sb29wLnYxLkxvb3BEb25lSXRlbRIxCglkZWNpc2lvbnMYBiADKAsyHi5oYWdpY29kZS5sb29wLnYxLkxvb3BEZWNpc2lvbhIaCg1nb2FsX2V2aWRlbmNlGAcgASgJSACIAQESGwoOZ29hbF9tZXRfcm91bmQYCCABKAVIAYgBAUIQCg5fZ29hbF9ldmlkZW5jZUIRCg9fZ29hbF9tZXRfcm91bmQiPwoNTG9vcFRpbWVSYW5nZRIMCgRmcm9tGAEgASgJEgoKAnRvGAIgASgJEhQKDGRheXNfb2Zfd2VlaxgDIAMoCSJUCg5Mb29wVGltZVdpbmRvdxIRCgl0aW1lX3pvbmUYASABKAkSLwoGcmFuZ2VzGAIgAygLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wVGltZVJhbmdlIlwKD0xvb3BSb3VuZFdvcmtlchISCgpzZXNzaW9uX2lkGAEgASgJEjUKEXJlZ2lzdGVyZWRfYXRfdXRjGAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCL1AwoJTG9vcFJvdW5kEg4KBm51bWJlchgBIAEoBRINCgVwaGFzZRgCIAEoCRIyCg5zdGFydGVkX2F0X3V0YxgDIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoMZW5kZWRfYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIeChFoZWFkZXJfbWVzc2FnZV9pZBgFIAEoCUgAiAEBEjIKB3dvcmtlcnMYBiADKAsyIS5oYWdpY29kZS5sb29wLnYxLkxvb3BSb3VuZFdvcmtlchISCgpkb25lX2l0ZW1zGAcgAygJEhIKBWVycm9yGAggASgJSAGIAQESFQoNcmVtaW5kZXJfc2VudBgJIAEoCBIOCgZtYW51YWwYCiABKAgSRgoOYmFzZWxpbmVfaGVhZHMYCyADKAsyLi5oYWdpY29kZS5sb29wLnYxLkxvb3BSb3VuZC5CYXNlbGluZUhlYWRzRW50cnkSFQoIY29zdF91c2QYDCABKAFIAogBARo0ChJCYXNlbGluZUhlYWRzRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIUChJfaGVhZGVyX21lc3NhZ2VfaWRCCAoGX2Vycm9yQgsKCV9jb3N0X3VzZCKKAgoNTG9vcERldGFpbER0bxIuCgRsb29wGAEgASgLMiAuaGFnaWNvZGUubG9vcC52MS5Mb29wU3VtbWFyeUR0bxIsCgZsZWRnZXIYAiABKAsyHC5oYWdpY29kZS5sb29wLnYxLkxvb3BMZWRnZXISHAoPbmV4dF9yb3VuZF9ub3RlGAMgASgJSACIAQESMgoNY3VycmVudF9yb3VuZBgEIAEoCzIbLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFJvdW5kEjUKC3RpbWVfd2luZG93GAUgASgLMiAuaGFnaWNvZGUubG9vcC52MS5Mb29wVGltZVdpbmRvd0ISChBfbmV4dF9yb3VuZF9ub3RlInUKEExvb3BSb3VuZExpc3REdG8SKwoGcm91bmRzGAEgAygLMhsuaGFnaWNvZGUubG9vcC52MS5Mb29wUm91bmQSEwoLdG90YWxfY291bnQYAiABKAUSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUi7QIKFENyZWF0ZUxvb3BSZXF1ZXN0RHRvEhIKCnByb2plY3RfaWQYASABKAkSDAoEZ29hbBgCIAEoCRIbChNhY2NlcHRhbmNlX2NyaXRlcmlhGAMgASgJEg8KB2hlcm9faWQYBCABKAkSEQoEbmFtZRgFIAEoCUgAiAEBEh0KFXdyaXRhYmxlX3JlcG9zaXRvcmllcxgGIAMoCRIcChRzaG93X2luX3Nlc3Npb25fbGlzdBgHIAEoCBISCgphbGxvd19wdXNoGAggASgIEh8KEm1heF9yb3VuZHNfcGVyX2RheRgJIAEoBUgBiAEBEiEKFG1heF9jb3N0X3VzZF9wZXJfZGF5GAogASgBSAKIAQESFgoJdGltZV96b25lGAsgASgJSAOIAQFCBwoFX25hbWVCFQoTX21heF9yb3VuZHNfcGVyX2RheUIXChVfbWF4X2Nvc3RfdXNkX3Blcl9kYXlCDAoKX3RpbWVfem9uZSL3AQoaVXBkYXRlTG9vcExlZGdlclJlcXVlc3REdG8SGQoRZXhwZWN0ZWRfcmV2aXNpb24YASABKAMSEQoEZ29hbBgCIAEoCUgAiAEBEiAKE2FjY2VwdGFuY2VfY3JpdGVyaWEYAyABKAlIAYgBARIWCgluZXh0X3N0ZXAYBCABKAlIAogBARIsCgRkb25lGAUgAygLMh4uaGFnaWNvZGUubG9vcC52MS5Mb29wRG9uZUl0ZW0SFAoMcmVwbGFjZV9kb25lGAYgASgIQgcKBV9nb2FsQhYKFF9hY2NlcHRhbmNlX2NyaXRlcmlhQgwKCl9uZXh0X3N0ZXAi0gYKHFVwZGF0ZUxvb3BTZXR0aW5nc1JlcXVlc3REdG8SEQoEbmFtZRgBIAEoCUgAiAEBEh0KEGludGVydmFsX21pbnV0ZXMYAiABKAVIAYgBARIiChVyb3VuZF90aW1lb3V0X21pbnV0ZXMYAyABKAVIAogBARIhChRtYXhfcGFyYWxsZWxfd29ya2VycxgEIAEoBUgDiAEBEiAKE3F1b3RhX2Zsb29yX3BlcmNlbnQYBSABKAVIBIgBARIzCg9wYXVzZV91bnRpbF91dGMYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhoKEnJlbW92ZV9wYXVzZV91bnRpbBgHIAEoCBI1Cgt0aW1lX3dpbmRvdxgIIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFRpbWVXaW5kb3cSGgoScmVtb3ZlX3RpbWVfd2luZG93GAkgASgIEiEKFHNob3dfaW5fc2Vzc2lvbl9saXN0GAogASgISAWIAQESFwoKYWxsb3dfcHVzaBgLIAEoCEgGiAEBEh0KFXdyaXRhYmxlX3JlcG9zaXRvcmllcxgMIAMoCRIlCh1yZXBsYWNlX3dyaXRhYmxlX3JlcG9zaXRvcmllcxgNIAEoCBIfChJtYXhfcm91bmRzX3Blcl9kYXkYDiABKAVIB4gBARIhChlyZW1vdmVfbWF4X3JvdW5kc19wZXJfZGF5GA8gASgIEiEKFG1heF9jb3N0X3VzZF9wZXJfZGF5GBAgASgBSAiIAQESIwobcmVtb3ZlX21heF9jb3N0X3VzZF9wZXJfZGF5GBEgASgIEhYKCXRpbWVfem9uZRgSIAEoCUgJiAEBQgcKBV9uYW1lQhMKEV9pbnRlcnZhbF9taW51dGVzQhgKFl9yb3VuZF90aW1lb3V0X21pbnV0ZXNCFwoVX21heF9wYXJhbGxlbF93b3JrZXJzQhYKFF9xdW90YV9mbG9vcl9wZXJjZW50QhcKFV9zaG93X2luX3Nlc3Npb25fbGlzdEINCgtfYWxsb3dfcHVzaEIVChNfbWF4X3JvdW5kc19wZXJfZGF5QhcKFV9tYXhfY29zdF91c2RfcGVyX2RheUIMCgpfdGltZV96b25lIm4KEExpc3RMb29wc1JlcXVlc3QSFwoKcHJvamVjdF9pZBgBIAEoCUgAiAEBEh0KEGluY2x1ZGVfYXJjaGl2ZWQYAiABKAhIAYgBAUINCgtfcHJvamVjdF9pZEITChFfaW5jbHVkZV9hcmNoaXZlZCJFChFMaXN0TG9vcHNSZXNwb25zZRIwCgZyZXN1bHQYASADKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvIiEKDkdldExvb3BSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkiQgoPR2V0TG9vcFJlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERldGFpbER0byJJChFDcmVhdGVMb29wUmVxdWVzdBI0CgRib2R5GAEgASgLMiYuaGFnaWNvZGUubG9vcC52MS5DcmVhdGVMb29wUmVxdWVzdER0byJFChJDcmVhdGVMb29wUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wRGV0YWlsRHRvImcKG0NvbnZlcnRTZXNzaW9uVG9Mb29wUmVxdWVzdBISCgpzZXNzaW9uX2lkGAEgASgJEjQKBGJvZHkYAiABKAsyJi5oYWdpY29kZS5sb29wLnYxLkNyZWF0ZUxvb3BSZXF1ZXN0RHRvIk8KHENvbnZlcnRTZXNzaW9uVG9Mb29wUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wRGV0YWlsRHRvImYKF1VwZGF0ZUxvb3BMZWRnZXJSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkSOgoEYm9keRgCIAEoCzIsLmhhZ2ljb2RlLmxvb3AudjEuVXBkYXRlTG9vcExlZGdlclJlcXVlc3REdG8iSwoYVXBkYXRlTG9vcExlZGdlclJlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERldGFpbER0byJqChlVcGRhdGVMb29wU2V0dGluZ3NSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkSPAoEYm9keRgCIAEoCzIuLmhhZ2ljb2RlLmxvb3AudjEuVXBkYXRlTG9vcFNldHRpbmdzUmVxdWVzdER0byJNChpVcGRhdGVMb29wU2V0dGluZ3NSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5sb29wLnYxLkxvb3BEZXRhaWxEdG8iOQoVU2V0TG9vcEVuYWJsZWRSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkSDwoHZW5hYmxlZBgCIAEoCCJKChZTZXRMb29wRW5hYmxlZFJlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8iJQoSU3RvcExvb3BOb3dSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkiRwoTU3RvcExvb3BOb3dSZXNwb25zZRIwCgZyZXN1bHQYASABKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvIiQKEVJ1bkxvb3BOb3dSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkiRgoSUnVuTG9vcE5vd1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8iFgoUUGF1c2VBbGxMb29wc1JlcXVlc3QiSQoVUGF1c2VBbGxMb29wc1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAMoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8iJQoSQXJjaGl2ZUxvb3BSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkiRwoTQXJjaGl2ZUxvb3BSZXNwb25zZRIwCgZyZXN1bHQYASABKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvInIKGlJlc29sdmVMb29wRGVjaXNpb25SZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkSEwoLZGVjaXNpb25faWQYAiABKAkSEwoGYW5zd2VyGAMgASgJSACIAQESDgoGaWdub3JlGAQgASgIQgkKB19hbnN3ZXIiTgobUmVzb2x2ZUxvb3BEZWNpc2lvblJlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERldGFpbER0byI8ChtTZXRMb29wTmV4dFJvdW5kTm90ZVJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRIMCgRub3RlGAIgASgJIk8KHFNldExvb3BOZXh0Um91bmROb3RlUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wRGV0YWlsRHRvImoKFUxpc3RMb29wUm91bmRzUmVxdWVzdBIPCgdsb29wX2lkGAEgASgJEhEKBHBhZ2UYAiABKAVIAIgBARIWCglwYWdlX3NpemUYAyABKAVIAYgBAUIHCgVfcGFnZUIMCgpfcGFnZV9zaXplIkwKFkxpc3RMb29wUm91bmRzUmVzcG9uc2USMgoGcmVzdWx0GAEgASgLMiIuaGFnaWNvZGUubG9vcC52MS5Mb29wUm91bmRMaXN0RHRvMocLCgtMb29wU2VydmljZRJUCglMaXN0TG9vcHMSIi5oYWdpY29kZS5sb29wLnYxLkxpc3RMb29wc1JlcXVlc3QaIy5oYWdpY29kZS5sb29wLnYxLkxpc3RMb29wc1Jlc3BvbnNlEk4KB0dldExvb3ASIC5oYWdpY29kZS5sb29wLnYxLkdldExvb3BSZXF1ZXN0GiEuaGFnaWNvZGUubG9vcC52MS5HZXRMb29wUmVzcG9uc2USVwoKQ3JlYXRlTG9vcBIjLmhhZ2ljb2RlLmxvb3AudjEuQ3JlYXRlTG9vcFJlcXVlc3QaJC5oYWdpY29kZS5sb29wLnYxLkNyZWF0ZUxvb3BSZXNwb25zZRJ1ChRDb252ZXJ0U2Vzc2lvblRvTG9vcBItLmhhZ2ljb2RlLmxvb3AudjEuQ29udmVydFNlc3Npb25Ub0xvb3BSZXF1ZXN0Gi4uaGFnaWNvZGUubG9vcC52MS5Db252ZXJ0U2Vzc2lvblRvTG9vcFJlc3BvbnNlEmkKEFVwZGF0ZUxvb3BMZWRnZXISKS5oYWdpY29kZS5sb29wLnYxLlVwZGF0ZUxvb3BMZWRnZXJSZXF1ZXN0GiouaGFnaWNvZGUubG9vcC52MS5VcGRhdGVMb29wTGVkZ2VyUmVzcG9uc2USbwoSVXBkYXRlTG9vcFNldHRpbmdzEisuaGFnaWNvZGUubG9vcC52MS5VcGRhdGVMb29wU2V0dGluZ3NSZXF1ZXN0GiwuaGFnaWNvZGUubG9vcC52MS5VcGRhdGVMb29wU2V0dGluZ3NSZXNwb25zZRJjCg5TZXRMb29wRW5hYmxlZBInLmhhZ2ljb2RlLmxvb3AudjEuU2V0TG9vcEVuYWJsZWRSZXF1ZXN0GiguaGFnaWNvZGUubG9vcC52MS5TZXRMb29wRW5hYmxlZFJlc3BvbnNlEloKC1N0b3BMb29wTm93EiQuaGFnaWNvZGUubG9vcC52MS5TdG9wTG9vcE5vd1JlcXVlc3QaJS5oYWdpY29kZS5sb29wLnYxLlN0b3BMb29wTm93UmVzcG9uc2USVwoKUnVuTG9vcE5vdxIjLmhhZ2ljb2RlLmxvb3AudjEuUnVuTG9vcE5vd1JlcXVlc3QaJC5oYWdpY29kZS5sb29wLnYxLlJ1bkxvb3BOb3dSZXNwb25zZRJgCg1QYXVzZUFsbExvb3BzEiYuaGFnaWNvZGUubG9vcC52MS5QYXVzZUFsbExvb3BzUmVxdWVzdBonLmhhZ2ljb2RlLmxvb3AudjEuUGF1c2VBbGxMb29wc1Jlc3BvbnNlEloKC0FyY2hpdmVMb29wEiQuaGFnaWNvZGUubG9vcC52MS5BcmNoaXZlTG9vcFJlcXVlc3QaJS5oYWdpY29kZS5sb29wLnYxLkFyY2hpdmVMb29wUmVzcG9uc2UScgoTUmVzb2x2ZUxvb3BEZWNpc2lvbhIsLmhhZ2ljb2RlLmxvb3AudjEuUmVzb2x2ZUxvb3BEZWNpc2lvblJlcXVlc3QaLS5oYWdpY29kZS5sb29wLnYxLlJlc29sdmVMb29wRGVjaXNpb25SZXNwb25zZRJ1ChRTZXRMb29wTmV4dFJvdW5kTm90ZRItLmhhZ2ljb2RlLmxvb3AudjEuU2V0TG9vcE5leHRSb3VuZE5vdGVSZXF1ZXN0Gi4uaGFnaWNvZGUubG9vcC52MS5TZXRMb29wTmV4dFJvdW5kTm90ZVJlc3BvbnNlEmMKDkxpc3RMb29wUm91bmRzEicuaGFnaWNvZGUubG9vcC52MS5MaXN0TG9vcFJvdW5kc1JlcXVlc3QaKC5oYWdpY29kZS5sb29wLnYxLkxpc3RMb29wUm91bmRzUmVzcG9uc2VCJqoCI1BDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Mb29wLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+  fileDesc("ChtoYWdpY29kZS9sb29wL3YxL2xvb3AucHJvdG8SEGhhZ2ljb2RlLmxvb3AudjEi3AsKDkxvb3BTdW1tYXJ5RHRvEg8KB2xvb3BfaWQYASABKAkSEgoKcHJvamVjdF9pZBgCIAEoCRIdChVjb250cm9sbGVyX3Nlc3Npb25faWQYAyABKAkSDAoEbmFtZRgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhAKCGFyY2hpdmVkGAYgASgIEg4KBnN0YXR1cxgHIAEoCRIRCglhdHRlbnRpb24YCCABKAkSFAoMcm91bmRfbnVtYmVyGAkgASgFEhgKC3JvdW5kX3BoYXNlGAogASgJSACIAQESOAoUcm91bmRfc3RhcnRlZF9hdF91dGMYCyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhsKE2FjdGl2ZV93b3JrZXJfY291bnQYDCABKAUSHgoWcGVuZGluZ19kZWNpc2lvbl9jb3VudBgNIAEoBRI0ChBuZXh0X3dha2VfYXRfdXRjGA4gASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIYCgt3YWl0X3JlYXNvbhgPIAEoCUgBiAEBEjYKEnF1b3RhX3Jlc2V0X2F0X3V0YxgQIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoMcGF1c2VfcmVhc29uGBEgASgJSAKIAQESGgoNZXJyb3JfbWVzc2FnZRgSIAEoCUgDiAEBEhgKEGludGVydmFsX21pbnV0ZXMYEyABKAUSHQoVcm91bmRfdGltZW91dF9taW51dGVzGBQgASgFEhwKFG1heF9wYXJhbGxlbF93b3JrZXJzGBUgASgFEhsKE3F1b3RhX2Zsb29yX3BlcmNlbnQYFiABKAUSFwoPcXVvdGFfc3VwcG9ydGVkGBcgASgIEiUKGHF1b3RhX3Vuc3VwcG9ydGVkX3JlYXNvbhgYIAEoCUgEiAEBEjMKD3BhdXNlX3VudGlsX3V0YxgZIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHAoUc2hvd19pbl9zZXNzaW9uX2xpc3QYGiABKAgSEgoKYWxsb3dfcHVzaBgbIAEoCBIfChJtYXhfcm91bmRzX3Blcl9kYXkYHCABKAVIBYgBARIhChRtYXhfY29zdF91c2RfcGVyX2RheRgdIAEoAUgGiAEBEhYKCXRpbWVfem9uZRgeIAEoCUgHiAEBEhQKDHJvdW5kc190b2RheRgfIAEoBRIbCg5jb3N0X3RvZGF5X3VzZBggIAEoAUgIiAEBEhYKDmNvc3Rfc3VwcG9ydGVkGCEgASgIEhsKE2hhc19uZXh0X3JvdW5kX25vdGUYIiABKAgSHQoVd3JpdGFibGVfcmVwb3NpdG9yaWVzGCMgAygJEjIKDnVwZGF0ZWRfYXRfdXRjGCQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdkb3JtYW50GCUgASgIEg8KB2VwaXNvZGUYJiABKAUSMAoMc2xlcHRfYXRfdXRjGCcgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI5ChVzY2hlZHVsZWRfd2FrZV9hdF91dGMYKCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhYKCXdha2VfdHlwZRgpIAEoCUgJiAEBEhcKD3NsZWVwX3JlcXVlc3RlZBgqIAEoCBIbChN3YWl0aW5nX3Nlc3Npb25faWRzGCsgAygJQg4KDF9yb3VuZF9waGFzZUIOCgxfd2FpdF9yZWFzb25CDwoNX3BhdXNlX3JlYXNvbkIQCg5fZXJyb3JfbWVzc2FnZUIbChlfcXVvdGFfdW5zdXBwb3J0ZWRfcmVhc29uQhUKE19tYXhfcm91bmRzX3Blcl9kYXlCFwoVX21heF9jb3N0X3VzZF9wZXJfZGF5QgwKCl90aW1lX3pvbmVCEQoPX2Nvc3RfdG9kYXlfdXNkQgwKCl93YWtlX3R5cGUidAoMTG9vcERvbmVJdGVtEgoKAmlkGAEgASgJEgwKBHRleHQYAiABKAkSDQoFcm91bmQYAyABKAUSKgoGYXRfdXRjGAQgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdlcGlzb2RlGAUgASgFIvoBCgxMb29wRGVjaXNpb24SCgoCaWQYASABKAkSEAoIcXVlc3Rpb24YAiABKAkSFAoHY29udGV4dBgDIAEoCUgAiAEBEg0KBXJvdW5kGAQgASgFEg4KBnN0YXR1cxgFIAEoCRITCgZhbnN3ZXIYBiABKAlIAYgBARIzCg9yZXNvbHZlZF9hdF91dGMYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEh8KEmRlbGl2ZXJlZF9pbl9yb3VuZBgIIAEoBUgCiAEBQgoKCF9jb250ZXh0QgkKB19hbnN3ZXJCFQoTX2RlbGl2ZXJlZF9pbl9yb3VuZCKbAgoKTG9vcExlZGdlchIQCghyZXZpc2lvbhgBIAEoAxIMCgRnb2FsGAIgASgJEhsKE2FjY2VwdGFuY2VfY3JpdGVyaWEYAyABKAkSEQoJbmV4dF9zdGVwGAQgASgJEiwKBGRvbmUYBSADKAsyHi5oYWdpY29kZS5sb29wLnYxLkxvb3BEb25lSXRlbRIxCglkZWNpc2lvbnMYBiADKAsyHi5oYWdpY29kZS5sb29wLnYxLkxvb3BEZWNpc2lvbhIaCg1nb2FsX2V2aWRlbmNlGAcgASgJSACIAQESGwoOZ29hbF9tZXRfcm91bmQYCCABKAVIAYgBAUIQCg5fZ29hbF9ldmlkZW5jZUIRCg9fZ29hbF9tZXRfcm91bmQiPwoNTG9vcFRpbWVSYW5nZRIMCgRmcm9tGAEgASgJEgoKAnRvGAIgASgJEhQKDGRheXNfb2Zfd2VlaxgDIAMoCSJUCg5Mb29wVGltZVdpbmRvdxIRCgl0aW1lX3pvbmUYASABKAkSLwoGcmFuZ2VzGAIgAygLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wVGltZVJhbmdlIrYCCgxMb29wV2FrZVJ1bGUSDAoEdHlwZRgBIAEoCRIRCgR0aW1lGAIgASgJSACIAQESFgoJdGltZV96b25lGAMgASgJSAGIAQESFAoMZGF5c19vZl93ZWVrGAQgAygJEhoKDWV2ZXJ5X21pbnV0ZXMYBSABKAVIAogBARIXCgp0cmlnZ2VyX2lkGAYgASgJSAOIAQESHgoRbWluX3NsZWVwX21pbnV0ZXMYByABKAVIBIgBARIeChFtYXhfc2xlZXBfbWludXRlcxgIIAEoBUgFiAEBQgcKBV90aW1lQgwKCl90aW1lX3pvbmVCEAoOX2V2ZXJ5X21pbnV0ZXNCDQoLX3RyaWdnZXJfaWRCFAoSX21pbl9zbGVlcF9taW51dGVzQhQKEl9tYXhfc2xlZXBfbWludXRlcyJcCg9Mb29wUm91bmRXb3JrZXISEgoKc2Vzc2lvbl9pZBgBIAEoCRI1ChFyZWdpc3RlcmVkX2F0X3V0YxgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAi9QMKCUxvb3BSb3VuZBIOCgZudW1iZXIYASABKAUSDQoFcGhhc2UYAiABKAkSMgoOc3RhcnRlZF9hdF91dGMYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKDGVuZGVkX2F0X3V0YxgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASHgoRaGVhZGVyX21lc3NhZ2VfaWQYBSABKAlIAIgBARIyCgd3b3JrZXJzGAYgAygLMiEuaGFnaWNvZGUubG9vcC52MS5Mb29wUm91bmRXb3JrZXISEgoKZG9uZV9pdGVtcxgHIAMoCRISCgVlcnJvchgIIAEoCUgBiAEBEhUKDXJlbWluZGVyX3NlbnQYCSABKAgSDgoGbWFudWFsGAogASgIEkYKDmJhc2VsaW5lX2hlYWRzGAsgAygLMi4uaGFnaWNvZGUubG9vcC52MS5Mb29wUm91bmQuQmFzZWxpbmVIZWFkc0VudHJ5EhUKCGNvc3RfdXNkGAwgASgBSAKIAQEaNAoSQmFzZWxpbmVIZWFkc0VudHJ5EgsKA2tleRgBIAEoCRINCgV2YWx1ZRgCIAEoCToCOAFCFAoSX2hlYWRlcl9tZXNzYWdlX2lkQggKBl9lcnJvckILCglfY29zdF91c2Qi5gIKDUxvb3BEZXRhaWxEdG8SLgoEbG9vcBgBIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8SLAoGbGVkZ2VyGAIgASgLMhwuaGFnaWNvZGUubG9vcC52MS5Mb29wTGVkZ2VyEhwKD25leHRfcm91bmRfbm90ZRgDIAEoCUgAiAEBEjIKDWN1cnJlbnRfcm91bmQYBCABKAsyGy5oYWdpY29kZS5sb29wLnYxLkxvb3BSb3VuZBI1Cgt0aW1lX3dpbmRvdxgFIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFRpbWVXaW5kb3cSLAoEd2FrZRgGIAEoCzIeLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFdha2VSdWxlEhoKDXNsZWVwX2hhbmRvZmYYByABKAlIAYgBAUISChBfbmV4dF9yb3VuZF9ub3RlQhAKDl9zbGVlcF9oYW5kb2ZmInUKEExvb3BSb3VuZExpc3REdG8SKwoGcm91bmRzGAEgAygLMhsuaGFnaWNvZGUubG9vcC52MS5Mb29wUm91bmQSEwoLdG90YWxfY291bnQYAiABKAUSDAoEcGFnZRgDIAEoBRIRCglwYWdlX3NpemUYBCABKAUimwMKFENyZWF0ZUxvb3BSZXF1ZXN0RHRvEhIKCnByb2plY3RfaWQYASABKAkSDAoEZ29hbBgCIAEoCRIbChNhY2NlcHRhbmNlX2NyaXRlcmlhGAMgASgJEg8KB2hlcm9faWQYBCABKAkSEQoEbmFtZRgFIAEoCUgAiAEBEh0KFXdyaXRhYmxlX3JlcG9zaXRvcmllcxgGIAMoCRIcChRzaG93X2luX3Nlc3Npb25fbGlzdBgHIAEoCBISCgphbGxvd19wdXNoGAggASgIEh8KEm1heF9yb3VuZHNfcGVyX2RheRgJIAEoBUgBiAEBEiEKFG1heF9jb3N0X3VzZF9wZXJfZGF5GAogASgBSAKIAQESFgoJdGltZV96b25lGAsgASgJSAOIAQESLAoEd2FrZRgMIAEoCzIeLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFdha2VSdWxlQgcKBV9uYW1lQhUKE19tYXhfcm91bmRzX3Blcl9kYXlCFwoVX21heF9jb3N0X3VzZF9wZXJfZGF5QgwKCl90aW1lX3pvbmUi9wEKGlVwZGF0ZUxvb3BMZWRnZXJSZXF1ZXN0RHRvEhkKEWV4cGVjdGVkX3JldmlzaW9uGAEgASgDEhEKBGdvYWwYAiABKAlIAIgBARIgChNhY2NlcHRhbmNlX2NyaXRlcmlhGAMgASgJSAGIAQESFgoJbmV4dF9zdGVwGAQgASgJSAKIAQESLAoEZG9uZRgFIAMoCzIeLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERvbmVJdGVtEhQKDHJlcGxhY2VfZG9uZRgGIAEoCEIHCgVfZ29hbEIWChRfYWNjZXB0YW5jZV9jcml0ZXJpYUIMCgpfbmV4dF9zdGVwIpUHChxVcGRhdGVMb29wU2V0dGluZ3NSZXF1ZXN0RHRvEhEKBG5hbWUYASABKAlIAIgBARIdChBpbnRlcnZhbF9taW51dGVzGAIgASgFSAGIAQESIgoVcm91bmRfdGltZW91dF9taW51dGVzGAMgASgFSAKIAQESIQoUbWF4X3BhcmFsbGVsX3dvcmtlcnMYBCABKAVIA4gBARIgChNxdW90YV9mbG9vcl9wZXJjZW50GAUgASgFSASIAQESMwoPcGF1c2VfdW50aWxfdXRjGAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIaChJyZW1vdmVfcGF1c2VfdW50aWwYByABKAgSNQoLdGltZV93aW5kb3cYCCABKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BUaW1lV2luZG93EhoKEnJlbW92ZV90aW1lX3dpbmRvdxgJIAEoCBIhChRzaG93X2luX3Nlc3Npb25fbGlzdBgKIAEoCEgFiAEBEhcKCmFsbG93X3B1c2gYCyABKAhIBogBARIdChV3cml0YWJsZV9yZXBvc2l0b3JpZXMYDCADKAkSJQodcmVwbGFjZV93cml0YWJsZV9yZXBvc2l0b3JpZXMYDSABKAgSHwoSbWF4X3JvdW5kc19wZXJfZGF5GA4gASgFSAeIAQESIQoZcmVtb3ZlX21heF9yb3VuZHNfcGVyX2RheRgPIAEoCBIhChRtYXhfY29zdF91c2RfcGVyX2RheRgQIAEoAUgIiAEBEiMKG3JlbW92ZV9tYXhfY29zdF91c2RfcGVyX2RheRgRIAEoCBIWCgl0aW1lX3pvbmUYEiABKAlICYgBARIsCgR3YWtlGBMgASgLMh4uaGFnaWNvZGUubG9vcC52MS5Mb29wV2FrZVJ1bGUSEwoLcmVtb3ZlX3dha2UYFCABKAhCBwoFX25hbWVCEwoRX2ludGVydmFsX21pbnV0ZXNCGAoWX3JvdW5kX3RpbWVvdXRfbWludXRlc0IXChVfbWF4X3BhcmFsbGVsX3dvcmtlcnNCFgoUX3F1b3RhX2Zsb29yX3BlcmNlbnRCFwoVX3Nob3dfaW5fc2Vzc2lvbl9saXN0Qg0KC19hbGxvd19wdXNoQhUKE19tYXhfcm91bmRzX3Blcl9kYXlCFwoVX21heF9jb3N0X3VzZF9wZXJfZGF5QgwKCl90aW1lX3pvbmUibgoQTGlzdExvb3BzUmVxdWVzdBIXCgpwcm9qZWN0X2lkGAEgASgJSACIAQESHQoQaW5jbHVkZV9hcmNoaXZlZBgCIAEoCEgBiAEBQg0KC19wcm9qZWN0X2lkQhMKEV9pbmNsdWRlX2FyY2hpdmVkIkUKEUxpc3RMb29wc1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAMoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8iIQoOR2V0TG9vcFJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCSJCCg9HZXRMb29wUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wRGV0YWlsRHRvIkkKEUNyZWF0ZUxvb3BSZXF1ZXN0EjQKBGJvZHkYASABKAsyJi5oYWdpY29kZS5sb29wLnYxLkNyZWF0ZUxvb3BSZXF1ZXN0RHRvIkUKEkNyZWF0ZUxvb3BSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5sb29wLnYxLkxvb3BEZXRhaWxEdG8iZwobQ29udmVydFNlc3Npb25Ub0xvb3BSZXF1ZXN0EhIKCnNlc3Npb25faWQYASABKAkSNAoEYm9keRgCIAEoCzImLmhhZ2ljb2RlLmxvb3AudjEuQ3JlYXRlTG9vcFJlcXVlc3REdG8iTwocQ29udmVydFNlc3Npb25Ub0xvb3BSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5sb29wLnYxLkxvb3BEZXRhaWxEdG8iZgoXVXBkYXRlTG9vcExlZGdlclJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRI6CgRib2R5GAIgASgLMiwuaGFnaWNvZGUubG9vcC52MS5VcGRhdGVMb29wTGVkZ2VyUmVxdWVzdER0byJLChhVcGRhdGVMb29wTGVkZ2VyUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUubG9vcC52MS5Mb29wRGV0YWlsRHRvImoKGVVwZGF0ZUxvb3BTZXR0aW5nc1JlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRI8CgRib2R5GAIgASgLMi4uaGFnaWNvZGUubG9vcC52MS5VcGRhdGVMb29wU2V0dGluZ3NSZXF1ZXN0RHRvIk0KGlVwZGF0ZUxvb3BTZXR0aW5nc1Jlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERldGFpbER0byI5ChVTZXRMb29wRW5hYmxlZFJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRIPCgdlbmFibGVkGAIgASgIIkoKFlNldExvb3BFbmFibGVkUmVzcG9uc2USMAoGcmVzdWx0GAEgASgLMiAuaGFnaWNvZGUubG9vcC52MS5Mb29wU3VtbWFyeUR0byIlChJTdG9wTG9vcE5vd1JlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCSJHChNTdG9wTG9vcE5vd1Jlc3BvbnNlEjAKBnJlc3VsdBgBIAEoCzIgLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFN1bW1hcnlEdG8iJAoRUnVuTG9vcE5vd1JlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCSJGChJSdW5Mb29wTm93UmVzcG9uc2USMAoGcmVzdWx0GAEgASgLMiAuaGFnaWNvZGUubG9vcC52MS5Mb29wU3VtbWFyeUR0byI+Cg9XYWtlTG9vcFJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRIRCgRub3RlGAIgASgJSACIAQFCBwoFX25vdGUiRAoQV2FrZUxvb3BSZXNwb25zZRIwCgZyZXN1bHQYASABKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvIiMKEFNsZWVwTG9vcFJlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCSJFChFTbGVlcExvb3BSZXNwb25zZRIwCgZyZXN1bHQYASABKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvIhYKFFBhdXNlQWxsTG9vcHNSZXF1ZXN0IkkKFVBhdXNlQWxsTG9vcHNSZXNwb25zZRIwCgZyZXN1bHQYASADKAsyIC5oYWdpY29kZS5sb29wLnYxLkxvb3BTdW1tYXJ5RHRvIiUKEkFyY2hpdmVMb29wUmVxdWVzdBIPCgdsb29wX2lkGAEgASgJIkcKE0FyY2hpdmVMb29wUmVzcG9uc2USMAoGcmVzdWx0GAEgASgLMiAuaGFnaWNvZGUubG9vcC52MS5Mb29wU3VtbWFyeUR0byJyChpSZXNvbHZlTG9vcERlY2lzaW9uUmVxdWVzdBIPCgdsb29wX2lkGAEgASgJEhMKC2RlY2lzaW9uX2lkGAIgASgJEhMKBmFuc3dlchgDIAEoCUgAiAEBEg4KBmlnbm9yZRgEIAEoCEIJCgdfYW5zd2VyIk4KG1Jlc29sdmVMb29wRGVjaXNpb25SZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5sb29wLnYxLkxvb3BEZXRhaWxEdG8iPAobU2V0TG9vcE5leHRSb3VuZE5vdGVSZXF1ZXN0Eg8KB2xvb3BfaWQYASABKAkSDAoEbm90ZRgCIAEoCSJPChxTZXRMb29wTmV4dFJvdW5kTm90ZVJlc3BvbnNlEi8KBnJlc3VsdBgBIAEoCzIfLmhhZ2ljb2RlLmxvb3AudjEuTG9vcERldGFpbER0byJqChVMaXN0TG9vcFJvdW5kc1JlcXVlc3QSDwoHbG9vcF9pZBgBIAEoCRIRCgRwYWdlGAIgASgFSACIAQESFgoJcGFnZV9zaXplGAMgASgFSAGIAQFCBwoFX3BhZ2VCDAoKX3BhZ2Vfc2l6ZSJMChZMaXN0TG9vcFJvdW5kc1Jlc3BvbnNlEjIKBnJlc3VsdBgBIAEoCzIiLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFJvdW5kTGlzdER0byIuChhMaXN0TG9vcFRlbXBsYXRlc1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCSJSChlMaXN0TG9vcFRlbXBsYXRlc1Jlc3BvbnNlEjUKBnJlc3VsdBgBIAEoCzIlLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFRlbXBsYXRlTGlzdER0byKHAQoTTG9vcFRlbXBsYXRlTGlzdER0bxI0Cgl0ZW1wbGF0ZXMYASADKAsyIS5oYWdpY29kZS5sb29wLnYxLkxvb3BUZW1wbGF0ZUR0bxI6Cghwcm9ibGVtcxgCIAMoCzIoLmhhZ2ljb2RlLmxvb3AudjEuTG9vcFRlbXBsYXRlUHJvYmxlbUR0byKAAQoPTG9vcFRlbXBsYXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIMCgRnb2FsGAQgASgJEhsKE2FjY2VwdGFuY2VfY3JpdGVyaWEYBSABKAlCDgoMX2Rlc2NyaXB0aW9uIjwKFkxvb3BUZW1wbGF0ZVByb2JsZW1EdG8SEQoJZmlsZV9wYXRoGAEgASgJEg8KB21lc3NhZ2UYAiABKAkyng0KC0xvb3BTZXJ2aWNlElQKCUxpc3RMb29wcxIiLmhhZ2ljb2RlLmxvb3AudjEuTGlzdExvb3BzUmVxdWVzdBojLmhhZ2ljb2RlLmxvb3AudjEuTGlzdExvb3BzUmVzcG9uc2USTgoHR2V0TG9vcBIgLmhhZ2ljb2RlLmxvb3AudjEuR2V0TG9vcFJlcXVlc3QaIS5oYWdpY29kZS5sb29wLnYxLkdldExvb3BSZXNwb25zZRJXCgpDcmVhdGVMb29wEiMuaGFnaWNvZGUubG9vcC52MS5DcmVhdGVMb29wUmVxdWVzdBokLmhhZ2ljb2RlLmxvb3AudjEuQ3JlYXRlTG9vcFJlc3BvbnNlEnUKFENvbnZlcnRTZXNzaW9uVG9Mb29wEi0uaGFnaWNvZGUubG9vcC52MS5Db252ZXJ0U2Vzc2lvblRvTG9vcFJlcXVlc3QaLi5oYWdpY29kZS5sb29wLnYxLkNvbnZlcnRTZXNzaW9uVG9Mb29wUmVzcG9uc2USaQoQVXBkYXRlTG9vcExlZGdlchIpLmhhZ2ljb2RlLmxvb3AudjEuVXBkYXRlTG9vcExlZGdlclJlcXVlc3QaKi5oYWdpY29kZS5sb29wLnYxLlVwZGF0ZUxvb3BMZWRnZXJSZXNwb25zZRJvChJVcGRhdGVMb29wU2V0dGluZ3MSKy5oYWdpY29kZS5sb29wLnYxLlVwZGF0ZUxvb3BTZXR0aW5nc1JlcXVlc3QaLC5oYWdpY29kZS5sb29wLnYxLlVwZGF0ZUxvb3BTZXR0aW5nc1Jlc3BvbnNlEmMKDlNldExvb3BFbmFibGVkEicuaGFnaWNvZGUubG9vcC52MS5TZXRMb29wRW5hYmxlZFJlcXVlc3QaKC5oYWdpY29kZS5sb29wLnYxLlNldExvb3BFbmFibGVkUmVzcG9uc2USWgoLU3RvcExvb3BOb3cSJC5oYWdpY29kZS5sb29wLnYxLlN0b3BMb29wTm93UmVxdWVzdBolLmhhZ2ljb2RlLmxvb3AudjEuU3RvcExvb3BOb3dSZXNwb25zZRJXCgpSdW5Mb29wTm93EiMuaGFnaWNvZGUubG9vcC52MS5SdW5Mb29wTm93UmVxdWVzdBokLmhhZ2ljb2RlLmxvb3AudjEuUnVuTG9vcE5vd1Jlc3BvbnNlElEKCFdha2VMb29wEiEuaGFnaWNvZGUubG9vcC52MS5XYWtlTG9vcFJlcXVlc3QaIi5oYWdpY29kZS5sb29wLnYxLldha2VMb29wUmVzcG9uc2USVAoJU2xlZXBMb29wEiIuaGFnaWNvZGUubG9vcC52MS5TbGVlcExvb3BSZXF1ZXN0GiMuaGFnaWNvZGUubG9vcC52MS5TbGVlcExvb3BSZXNwb25zZRJgCg1QYXVzZUFsbExvb3BzEiYuaGFnaWNvZGUubG9vcC52MS5QYXVzZUFsbExvb3BzUmVxdWVzdBonLmhhZ2ljb2RlLmxvb3AudjEuUGF1c2VBbGxMb29wc1Jlc3BvbnNlEloKC0FyY2hpdmVMb29wEiQuaGFnaWNvZGUubG9vcC52MS5BcmNoaXZlTG9vcFJlcXVlc3QaJS5oYWdpY29kZS5sb29wLnYxLkFyY2hpdmVMb29wUmVzcG9uc2UScgoTUmVzb2x2ZUxvb3BEZWNpc2lvbhIsLmhhZ2ljb2RlLmxvb3AudjEuUmVzb2x2ZUxvb3BEZWNpc2lvblJlcXVlc3QaLS5oYWdpY29kZS5sb29wLnYxLlJlc29sdmVMb29wRGVjaXNpb25SZXNwb25zZRJ1ChRTZXRMb29wTmV4dFJvdW5kTm90ZRItLmhhZ2ljb2RlLmxvb3AudjEuU2V0TG9vcE5leHRSb3VuZE5vdGVSZXF1ZXN0Gi4uaGFnaWNvZGUubG9vcC52MS5TZXRMb29wTmV4dFJvdW5kTm90ZVJlc3BvbnNlEmMKDkxpc3RMb29wUm91bmRzEicuaGFnaWNvZGUubG9vcC52MS5MaXN0TG9vcFJvdW5kc1JlcXVlc3QaKC5oYWdpY29kZS5sb29wLnYxLkxpc3RMb29wUm91bmRzUmVzcG9uc2USbAoRTGlzdExvb3BUZW1wbGF0ZXMSKi5oYWdpY29kZS5sb29wLnYxLkxpc3RMb29wVGVtcGxhdGVzUmVxdWVzdBorLmhhZ2ljb2RlLmxvb3AudjEuTGlzdExvb3BUZW1wbGF0ZXNSZXNwb25zZUImqgIjUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkxvb3AuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hagicode.loop.v1.LoopSummaryDto
@@ -49,14 +49,14 @@ export type LoopSummaryDto = Message<"hagicode.loop.v1.LoopSummaryDto"> & {
   archived: boolean;
 
   /**
-   * running, waiting, stopping or paused.
+   * running, waiting, stopping, paused or dormant.
    *
    * @generated from field: string status = 7;
    */
   status: string;
 
   /**
-   * pending, error, running, waiting or paused.
+   * pending, error, running, waiting, dormant or paused.
    *
    * @generated from field: string attention = 8;
    */
@@ -201,6 +201,49 @@ export type LoopSummaryDto = Message<"hagicode.loop.v1.LoopSummaryDto"> & {
    * @generated from field: google.protobuf.Timestamp updated_at_utc = 36;
    */
   updatedAtUtc?: Timestamp | undefined;
+
+  /**
+   * Asleep. A paused Loop can be asleep too; status then says paused.
+   *
+   * @generated from field: bool dormant = 37;
+   */
+  dormant: boolean;
+
+  /**
+   * How many times it was woken; 0 in its first stretch.
+   *
+   * @generated from field: int32 episode = 38;
+   */
+  episode: number;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp slept_at_utc = 39;
+   */
+  sleptAtUtc?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp scheduled_wake_at_utc = 40;
+   */
+  scheduledWakeAtUtc?: Timestamp | undefined;
+
+  /**
+   * manual, daily, weekly, interval, commit or trigger; absent when the Loop has no wake rule.
+   *
+   * @generated from field: optional string wake_type = 41;
+   */
+  wakeType?: string | undefined;
+
+  /**
+   * @generated from field: bool sleep_requested = 42;
+   */
+  sleepRequested: boolean;
+
+  /**
+   * The sessions of the round that wait for a reply, the controller first; empty between rounds.
+   *
+   * @generated from field: repeated string waiting_session_ids = 43;
+   */
+  waitingSessionIds: string[];
 };
 
 /**
@@ -233,6 +276,11 @@ export type LoopDoneItem = Message<"hagicode.loop.v1.LoopDoneItem"> & {
    * @generated from field: google.protobuf.Timestamp at_utc = 4;
    */
   atUtc?: Timestamp | undefined;
+
+  /**
+   * @generated from field: int32 episode = 5;
+   */
+  episode: number;
 };
 
 /**
@@ -400,6 +448,68 @@ export const LoopTimeWindowSchema: GenMessage<LoopTimeWindow> = /*@__PURE__*/
   messageDesc(file_hagicode_loop_v1_loop, 5);
 
 /**
+ * When a sleeping Loop wakes. Waking it by hand always works.
+ *
+ * @generated from message hagicode.loop.v1.LoopWakeRule
+ */
+export type LoopWakeRule = Message<"hagicode.loop.v1.LoopWakeRule"> & {
+  /**
+   * manual, daily, weekly, interval, commit or trigger.
+   *
+   * @generated from field: string type = 1;
+   */
+  type: string;
+
+  /**
+   * HH:mm, for daily and weekly.
+   *
+   * @generated from field: optional string time = 2;
+   */
+  time?: string | undefined;
+
+  /**
+   * @generated from field: optional string time_zone = 3;
+   */
+  timeZone?: string | undefined;
+
+  /**
+   * mon to sun, for weekly.
+   *
+   * @generated from field: repeated string days_of_week = 4;
+   */
+  daysOfWeek: string[];
+
+  /**
+   * @generated from field: optional int32 every_minutes = 5;
+   */
+  everyMinutes?: number | undefined;
+
+  /**
+   * @generated from field: optional string trigger_id = 6;
+   */
+  triggerId?: string | undefined;
+
+  /**
+   * Absent means 60.
+   *
+   * @generated from field: optional int32 min_sleep_minutes = 7;
+   */
+  minSleepMinutes?: number | undefined;
+
+  /**
+   * @generated from field: optional int32 max_sleep_minutes = 8;
+   */
+  maxSleepMinutes?: number | undefined;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.LoopWakeRule.
+ * Use `create(LoopWakeRuleSchema)` to create a new message.
+ */
+export const LoopWakeRuleSchema: GenMessage<LoopWakeRule> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 6);
+
+/**
  * @generated from message hagicode.loop.v1.LoopRoundWorker
  */
 export type LoopRoundWorker = Message<"hagicode.loop.v1.LoopRoundWorker"> & {
@@ -419,7 +529,7 @@ export type LoopRoundWorker = Message<"hagicode.loop.v1.LoopRoundWorker"> & {
  * Use `create(LoopRoundWorkerSchema)` to create a new message.
  */
 export const LoopRoundWorkerSchema: GenMessage<LoopRoundWorker> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 6);
+  messageDesc(file_hagicode_loop_v1_loop, 7);
 
 /**
  * @generated from message hagicode.loop.v1.LoopRound
@@ -493,7 +603,7 @@ export type LoopRound = Message<"hagicode.loop.v1.LoopRound"> & {
  * Use `create(LoopRoundSchema)` to create a new message.
  */
 export const LoopRoundSchema: GenMessage<LoopRound> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 7);
+  messageDesc(file_hagicode_loop_v1_loop, 8);
 
 /**
  * @generated from message hagicode.loop.v1.LoopDetailDto
@@ -523,6 +633,16 @@ export type LoopDetailDto = Message<"hagicode.loop.v1.LoopDetailDto"> & {
    * @generated from field: hagicode.loop.v1.LoopTimeWindow time_window = 5;
    */
   timeWindow?: LoopTimeWindow | undefined;
+
+  /**
+   * @generated from field: hagicode.loop.v1.LoopWakeRule wake = 6;
+   */
+  wake?: LoopWakeRule | undefined;
+
+  /**
+   * @generated from field: optional string sleep_handoff = 7;
+   */
+  sleepHandoff?: string | undefined;
 };
 
 /**
@@ -530,7 +650,7 @@ export type LoopDetailDto = Message<"hagicode.loop.v1.LoopDetailDto"> & {
  * Use `create(LoopDetailDtoSchema)` to create a new message.
  */
 export const LoopDetailDtoSchema: GenMessage<LoopDetailDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 8);
+  messageDesc(file_hagicode_loop_v1_loop, 9);
 
 /**
  * @generated from message hagicode.loop.v1.LoopRoundListDto
@@ -562,7 +682,7 @@ export type LoopRoundListDto = Message<"hagicode.loop.v1.LoopRoundListDto"> & {
  * Use `create(LoopRoundListDtoSchema)` to create a new message.
  */
 export const LoopRoundListDtoSchema: GenMessage<LoopRoundListDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 9);
+  messageDesc(file_hagicode_loop_v1_loop, 10);
 
 /**
  * @generated from message hagicode.loop.v1.CreateLoopRequestDto
@@ -622,6 +742,13 @@ export type CreateLoopRequestDto = Message<"hagicode.loop.v1.CreateLoopRequestDt
    * @generated from field: optional string time_zone = 11;
    */
   timeZone?: string | undefined;
+
+  /**
+   * Absent turns sleep off.
+   *
+   * @generated from field: hagicode.loop.v1.LoopWakeRule wake = 12;
+   */
+  wake?: LoopWakeRule | undefined;
 };
 
 /**
@@ -629,7 +756,7 @@ export type CreateLoopRequestDto = Message<"hagicode.loop.v1.CreateLoopRequestDt
  * Use `create(CreateLoopRequestDtoSchema)` to create a new message.
  */
 export const CreateLoopRequestDtoSchema: GenMessage<CreateLoopRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 10);
+  messageDesc(file_hagicode_loop_v1_loop, 11);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopLedgerRequestDto
@@ -671,7 +798,7 @@ export type UpdateLoopLedgerRequestDto = Message<"hagicode.loop.v1.UpdateLoopLed
  * Use `create(UpdateLoopLedgerRequestDtoSchema)` to create a new message.
  */
 export const UpdateLoopLedgerRequestDtoSchema: GenMessage<UpdateLoopLedgerRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 11);
+  messageDesc(file_hagicode_loop_v1_loop, 12);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopSettingsRequestDto
@@ -766,6 +893,16 @@ export type UpdateLoopSettingsRequestDto = Message<"hagicode.loop.v1.UpdateLoopS
    * @generated from field: optional string time_zone = 18;
    */
   timeZone?: string | undefined;
+
+  /**
+   * @generated from field: hagicode.loop.v1.LoopWakeRule wake = 19;
+   */
+  wake?: LoopWakeRule | undefined;
+
+  /**
+   * @generated from field: bool remove_wake = 20;
+   */
+  removeWake: boolean;
 };
 
 /**
@@ -773,7 +910,7 @@ export type UpdateLoopSettingsRequestDto = Message<"hagicode.loop.v1.UpdateLoopS
  * Use `create(UpdateLoopSettingsRequestDtoSchema)` to create a new message.
  */
 export const UpdateLoopSettingsRequestDtoSchema: GenMessage<UpdateLoopSettingsRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 12);
+  messageDesc(file_hagicode_loop_v1_loop, 13);
 
 /**
  * @generated from message hagicode.loop.v1.ListLoopsRequest
@@ -795,7 +932,7 @@ export type ListLoopsRequest = Message<"hagicode.loop.v1.ListLoopsRequest"> & {
  * Use `create(ListLoopsRequestSchema)` to create a new message.
  */
 export const ListLoopsRequestSchema: GenMessage<ListLoopsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 13);
+  messageDesc(file_hagicode_loop_v1_loop, 14);
 
 /**
  * @generated from message hagicode.loop.v1.ListLoopsResponse
@@ -812,7 +949,7 @@ export type ListLoopsResponse = Message<"hagicode.loop.v1.ListLoopsResponse"> & 
  * Use `create(ListLoopsResponseSchema)` to create a new message.
  */
 export const ListLoopsResponseSchema: GenMessage<ListLoopsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 14);
+  messageDesc(file_hagicode_loop_v1_loop, 15);
 
 /**
  * @generated from message hagicode.loop.v1.GetLoopRequest
@@ -829,7 +966,7 @@ export type GetLoopRequest = Message<"hagicode.loop.v1.GetLoopRequest"> & {
  * Use `create(GetLoopRequestSchema)` to create a new message.
  */
 export const GetLoopRequestSchema: GenMessage<GetLoopRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 15);
+  messageDesc(file_hagicode_loop_v1_loop, 16);
 
 /**
  * @generated from message hagicode.loop.v1.GetLoopResponse
@@ -846,7 +983,7 @@ export type GetLoopResponse = Message<"hagicode.loop.v1.GetLoopResponse"> & {
  * Use `create(GetLoopResponseSchema)` to create a new message.
  */
 export const GetLoopResponseSchema: GenMessage<GetLoopResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 16);
+  messageDesc(file_hagicode_loop_v1_loop, 17);
 
 /**
  * @generated from message hagicode.loop.v1.CreateLoopRequest
@@ -863,7 +1000,7 @@ export type CreateLoopRequest = Message<"hagicode.loop.v1.CreateLoopRequest"> & 
  * Use `create(CreateLoopRequestSchema)` to create a new message.
  */
 export const CreateLoopRequestSchema: GenMessage<CreateLoopRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 17);
+  messageDesc(file_hagicode_loop_v1_loop, 18);
 
 /**
  * @generated from message hagicode.loop.v1.CreateLoopResponse
@@ -880,7 +1017,7 @@ export type CreateLoopResponse = Message<"hagicode.loop.v1.CreateLoopResponse"> 
  * Use `create(CreateLoopResponseSchema)` to create a new message.
  */
 export const CreateLoopResponseSchema: GenMessage<CreateLoopResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 18);
+  messageDesc(file_hagicode_loop_v1_loop, 19);
 
 /**
  * @generated from message hagicode.loop.v1.ConvertSessionToLoopRequest
@@ -904,7 +1041,7 @@ export type ConvertSessionToLoopRequest = Message<"hagicode.loop.v1.ConvertSessi
  * Use `create(ConvertSessionToLoopRequestSchema)` to create a new message.
  */
 export const ConvertSessionToLoopRequestSchema: GenMessage<ConvertSessionToLoopRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 19);
+  messageDesc(file_hagicode_loop_v1_loop, 20);
 
 /**
  * @generated from message hagicode.loop.v1.ConvertSessionToLoopResponse
@@ -921,7 +1058,7 @@ export type ConvertSessionToLoopResponse = Message<"hagicode.loop.v1.ConvertSess
  * Use `create(ConvertSessionToLoopResponseSchema)` to create a new message.
  */
 export const ConvertSessionToLoopResponseSchema: GenMessage<ConvertSessionToLoopResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 20);
+  messageDesc(file_hagicode_loop_v1_loop, 21);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopLedgerRequest
@@ -943,7 +1080,7 @@ export type UpdateLoopLedgerRequest = Message<"hagicode.loop.v1.UpdateLoopLedger
  * Use `create(UpdateLoopLedgerRequestSchema)` to create a new message.
  */
 export const UpdateLoopLedgerRequestSchema: GenMessage<UpdateLoopLedgerRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 21);
+  messageDesc(file_hagicode_loop_v1_loop, 22);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopLedgerResponse
@@ -960,7 +1097,7 @@ export type UpdateLoopLedgerResponse = Message<"hagicode.loop.v1.UpdateLoopLedge
  * Use `create(UpdateLoopLedgerResponseSchema)` to create a new message.
  */
 export const UpdateLoopLedgerResponseSchema: GenMessage<UpdateLoopLedgerResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 22);
+  messageDesc(file_hagicode_loop_v1_loop, 23);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopSettingsRequest
@@ -982,7 +1119,7 @@ export type UpdateLoopSettingsRequest = Message<"hagicode.loop.v1.UpdateLoopSett
  * Use `create(UpdateLoopSettingsRequestSchema)` to create a new message.
  */
 export const UpdateLoopSettingsRequestSchema: GenMessage<UpdateLoopSettingsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 23);
+  messageDesc(file_hagicode_loop_v1_loop, 24);
 
 /**
  * @generated from message hagicode.loop.v1.UpdateLoopSettingsResponse
@@ -999,7 +1136,7 @@ export type UpdateLoopSettingsResponse = Message<"hagicode.loop.v1.UpdateLoopSet
  * Use `create(UpdateLoopSettingsResponseSchema)` to create a new message.
  */
 export const UpdateLoopSettingsResponseSchema: GenMessage<UpdateLoopSettingsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 24);
+  messageDesc(file_hagicode_loop_v1_loop, 25);
 
 /**
  * @generated from message hagicode.loop.v1.SetLoopEnabledRequest
@@ -1021,7 +1158,7 @@ export type SetLoopEnabledRequest = Message<"hagicode.loop.v1.SetLoopEnabledRequ
  * Use `create(SetLoopEnabledRequestSchema)` to create a new message.
  */
 export const SetLoopEnabledRequestSchema: GenMessage<SetLoopEnabledRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 25);
+  messageDesc(file_hagicode_loop_v1_loop, 26);
 
 /**
  * @generated from message hagicode.loop.v1.SetLoopEnabledResponse
@@ -1038,7 +1175,7 @@ export type SetLoopEnabledResponse = Message<"hagicode.loop.v1.SetLoopEnabledRes
  * Use `create(SetLoopEnabledResponseSchema)` to create a new message.
  */
 export const SetLoopEnabledResponseSchema: GenMessage<SetLoopEnabledResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 26);
+  messageDesc(file_hagicode_loop_v1_loop, 27);
 
 /**
  * @generated from message hagicode.loop.v1.StopLoopNowRequest
@@ -1055,7 +1192,7 @@ export type StopLoopNowRequest = Message<"hagicode.loop.v1.StopLoopNowRequest"> 
  * Use `create(StopLoopNowRequestSchema)` to create a new message.
  */
 export const StopLoopNowRequestSchema: GenMessage<StopLoopNowRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 27);
+  messageDesc(file_hagicode_loop_v1_loop, 28);
 
 /**
  * @generated from message hagicode.loop.v1.StopLoopNowResponse
@@ -1072,7 +1209,7 @@ export type StopLoopNowResponse = Message<"hagicode.loop.v1.StopLoopNowResponse"
  * Use `create(StopLoopNowResponseSchema)` to create a new message.
  */
 export const StopLoopNowResponseSchema: GenMessage<StopLoopNowResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 28);
+  messageDesc(file_hagicode_loop_v1_loop, 29);
 
 /**
  * @generated from message hagicode.loop.v1.RunLoopNowRequest
@@ -1089,7 +1226,7 @@ export type RunLoopNowRequest = Message<"hagicode.loop.v1.RunLoopNowRequest"> & 
  * Use `create(RunLoopNowRequestSchema)` to create a new message.
  */
 export const RunLoopNowRequestSchema: GenMessage<RunLoopNowRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 29);
+  messageDesc(file_hagicode_loop_v1_loop, 30);
 
 /**
  * @generated from message hagicode.loop.v1.RunLoopNowResponse
@@ -1106,7 +1243,80 @@ export type RunLoopNowResponse = Message<"hagicode.loop.v1.RunLoopNowResponse"> 
  * Use `create(RunLoopNowResponseSchema)` to create a new message.
  */
 export const RunLoopNowResponseSchema: GenMessage<RunLoopNowResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 30);
+  messageDesc(file_hagicode_loop_v1_loop, 31);
+
+/**
+ * @generated from message hagicode.loop.v1.WakeLoopRequest
+ */
+export type WakeLoopRequest = Message<"hagicode.loop.v1.WakeLoopRequest"> & {
+  /**
+   * @generated from field: string loop_id = 1;
+   */
+  loopId: string;
+
+  /**
+   * @generated from field: optional string note = 2;
+   */
+  note?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.WakeLoopRequest.
+ * Use `create(WakeLoopRequestSchema)` to create a new message.
+ */
+export const WakeLoopRequestSchema: GenMessage<WakeLoopRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 32);
+
+/**
+ * @generated from message hagicode.loop.v1.WakeLoopResponse
+ */
+export type WakeLoopResponse = Message<"hagicode.loop.v1.WakeLoopResponse"> & {
+  /**
+   * @generated from field: hagicode.loop.v1.LoopSummaryDto result = 1;
+   */
+  result?: LoopSummaryDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.WakeLoopResponse.
+ * Use `create(WakeLoopResponseSchema)` to create a new message.
+ */
+export const WakeLoopResponseSchema: GenMessage<WakeLoopResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 33);
+
+/**
+ * @generated from message hagicode.loop.v1.SleepLoopRequest
+ */
+export type SleepLoopRequest = Message<"hagicode.loop.v1.SleepLoopRequest"> & {
+  /**
+   * @generated from field: string loop_id = 1;
+   */
+  loopId: string;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.SleepLoopRequest.
+ * Use `create(SleepLoopRequestSchema)` to create a new message.
+ */
+export const SleepLoopRequestSchema: GenMessage<SleepLoopRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 34);
+
+/**
+ * @generated from message hagicode.loop.v1.SleepLoopResponse
+ */
+export type SleepLoopResponse = Message<"hagicode.loop.v1.SleepLoopResponse"> & {
+  /**
+   * @generated from field: hagicode.loop.v1.LoopSummaryDto result = 1;
+   */
+  result?: LoopSummaryDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.SleepLoopResponse.
+ * Use `create(SleepLoopResponseSchema)` to create a new message.
+ */
+export const SleepLoopResponseSchema: GenMessage<SleepLoopResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 35);
 
 /**
  * @generated from message hagicode.loop.v1.PauseAllLoopsRequest
@@ -1119,7 +1329,7 @@ export type PauseAllLoopsRequest = Message<"hagicode.loop.v1.PauseAllLoopsReques
  * Use `create(PauseAllLoopsRequestSchema)` to create a new message.
  */
 export const PauseAllLoopsRequestSchema: GenMessage<PauseAllLoopsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 31);
+  messageDesc(file_hagicode_loop_v1_loop, 36);
 
 /**
  * @generated from message hagicode.loop.v1.PauseAllLoopsResponse
@@ -1136,7 +1346,7 @@ export type PauseAllLoopsResponse = Message<"hagicode.loop.v1.PauseAllLoopsRespo
  * Use `create(PauseAllLoopsResponseSchema)` to create a new message.
  */
 export const PauseAllLoopsResponseSchema: GenMessage<PauseAllLoopsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 32);
+  messageDesc(file_hagicode_loop_v1_loop, 37);
 
 /**
  * @generated from message hagicode.loop.v1.ArchiveLoopRequest
@@ -1153,7 +1363,7 @@ export type ArchiveLoopRequest = Message<"hagicode.loop.v1.ArchiveLoopRequest"> 
  * Use `create(ArchiveLoopRequestSchema)` to create a new message.
  */
 export const ArchiveLoopRequestSchema: GenMessage<ArchiveLoopRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 33);
+  messageDesc(file_hagicode_loop_v1_loop, 38);
 
 /**
  * @generated from message hagicode.loop.v1.ArchiveLoopResponse
@@ -1170,7 +1380,7 @@ export type ArchiveLoopResponse = Message<"hagicode.loop.v1.ArchiveLoopResponse"
  * Use `create(ArchiveLoopResponseSchema)` to create a new message.
  */
 export const ArchiveLoopResponseSchema: GenMessage<ArchiveLoopResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 34);
+  messageDesc(file_hagicode_loop_v1_loop, 39);
 
 /**
  * @generated from message hagicode.loop.v1.ResolveLoopDecisionRequest
@@ -1204,7 +1414,7 @@ export type ResolveLoopDecisionRequest = Message<"hagicode.loop.v1.ResolveLoopDe
  * Use `create(ResolveLoopDecisionRequestSchema)` to create a new message.
  */
 export const ResolveLoopDecisionRequestSchema: GenMessage<ResolveLoopDecisionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 35);
+  messageDesc(file_hagicode_loop_v1_loop, 40);
 
 /**
  * @generated from message hagicode.loop.v1.ResolveLoopDecisionResponse
@@ -1221,7 +1431,7 @@ export type ResolveLoopDecisionResponse = Message<"hagicode.loop.v1.ResolveLoopD
  * Use `create(ResolveLoopDecisionResponseSchema)` to create a new message.
  */
 export const ResolveLoopDecisionResponseSchema: GenMessage<ResolveLoopDecisionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 36);
+  messageDesc(file_hagicode_loop_v1_loop, 41);
 
 /**
  * @generated from message hagicode.loop.v1.SetLoopNextRoundNoteRequest
@@ -1243,7 +1453,7 @@ export type SetLoopNextRoundNoteRequest = Message<"hagicode.loop.v1.SetLoopNextR
  * Use `create(SetLoopNextRoundNoteRequestSchema)` to create a new message.
  */
 export const SetLoopNextRoundNoteRequestSchema: GenMessage<SetLoopNextRoundNoteRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 37);
+  messageDesc(file_hagicode_loop_v1_loop, 42);
 
 /**
  * @generated from message hagicode.loop.v1.SetLoopNextRoundNoteResponse
@@ -1260,7 +1470,7 @@ export type SetLoopNextRoundNoteResponse = Message<"hagicode.loop.v1.SetLoopNext
  * Use `create(SetLoopNextRoundNoteResponseSchema)` to create a new message.
  */
 export const SetLoopNextRoundNoteResponseSchema: GenMessage<SetLoopNextRoundNoteResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 38);
+  messageDesc(file_hagicode_loop_v1_loop, 43);
 
 /**
  * @generated from message hagicode.loop.v1.ListLoopRoundsRequest
@@ -1287,7 +1497,7 @@ export type ListLoopRoundsRequest = Message<"hagicode.loop.v1.ListLoopRoundsRequ
  * Use `create(ListLoopRoundsRequestSchema)` to create a new message.
  */
 export const ListLoopRoundsRequestSchema: GenMessage<ListLoopRoundsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 39);
+  messageDesc(file_hagicode_loop_v1_loop, 44);
 
 /**
  * @generated from message hagicode.loop.v1.ListLoopRoundsResponse
@@ -1304,7 +1514,124 @@ export type ListLoopRoundsResponse = Message<"hagicode.loop.v1.ListLoopRoundsRes
  * Use `create(ListLoopRoundsResponseSchema)` to create a new message.
  */
 export const ListLoopRoundsResponseSchema: GenMessage<ListLoopRoundsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_loop_v1_loop, 40);
+  messageDesc(file_hagicode_loop_v1_loop, 45);
+
+/**
+ * @generated from message hagicode.loop.v1.ListLoopTemplatesRequest
+ */
+export type ListLoopTemplatesRequest = Message<"hagicode.loop.v1.ListLoopTemplatesRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.ListLoopTemplatesRequest.
+ * Use `create(ListLoopTemplatesRequestSchema)` to create a new message.
+ */
+export const ListLoopTemplatesRequestSchema: GenMessage<ListLoopTemplatesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 46);
+
+/**
+ * @generated from message hagicode.loop.v1.ListLoopTemplatesResponse
+ */
+export type ListLoopTemplatesResponse = Message<"hagicode.loop.v1.ListLoopTemplatesResponse"> & {
+  /**
+   * @generated from field: hagicode.loop.v1.LoopTemplateListDto result = 1;
+   */
+  result?: LoopTemplateListDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.ListLoopTemplatesResponse.
+ * Use `create(ListLoopTemplatesResponseSchema)` to create a new message.
+ */
+export const ListLoopTemplatesResponseSchema: GenMessage<ListLoopTemplatesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 47);
+
+/**
+ * @generated from message hagicode.loop.v1.LoopTemplateListDto
+ */
+export type LoopTemplateListDto = Message<"hagicode.loop.v1.LoopTemplateListDto"> & {
+  /**
+   * @generated from field: repeated hagicode.loop.v1.LoopTemplateDto templates = 1;
+   */
+  templates: LoopTemplateDto[];
+
+  /**
+   * @generated from field: repeated hagicode.loop.v1.LoopTemplateProblemDto problems = 2;
+   */
+  problems: LoopTemplateProblemDto[];
+};
+
+/**
+ * Describes the message hagicode.loop.v1.LoopTemplateListDto.
+ * Use `create(LoopTemplateListDtoSchema)` to create a new message.
+ */
+export const LoopTemplateListDtoSchema: GenMessage<LoopTemplateListDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 48);
+
+/**
+ * @generated from message hagicode.loop.v1.LoopTemplateDto
+ */
+export type LoopTemplateDto = Message<"hagicode.loop.v1.LoopTemplateDto"> & {
+  /**
+   * The file name without its extension.
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * @generated from field: optional string description = 3;
+   */
+  description?: string | undefined;
+
+  /**
+   * @generated from field: string goal = 4;
+   */
+  goal: string;
+
+  /**
+   * @generated from field: string acceptance_criteria = 5;
+   */
+  acceptanceCriteria: string;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.LoopTemplateDto.
+ * Use `create(LoopTemplateDtoSchema)` to create a new message.
+ */
+export const LoopTemplateDtoSchema: GenMessage<LoopTemplateDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 49);
+
+/**
+ * @generated from message hagicode.loop.v1.LoopTemplateProblemDto
+ */
+export type LoopTemplateProblemDto = Message<"hagicode.loop.v1.LoopTemplateProblemDto"> & {
+  /**
+   * @generated from field: string file_path = 1;
+   */
+  filePath: string;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+};
+
+/**
+ * Describes the message hagicode.loop.v1.LoopTemplateProblemDto.
+ * Use `create(LoopTemplateProblemDtoSchema)` to create a new message.
+ */
+export const LoopTemplateProblemDtoSchema: GenMessage<LoopTemplateProblemDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_loop_v1_loop, 50);
 
 /**
  * Agent Loop: a controller session that is woken again and again, dispatches workers and records progress in a ledger.
@@ -1386,7 +1713,7 @@ export const LoopService: GenService<{
     output: typeof StopLoopNowResponseSchema;
   },
   /**
-   * Starts a round now. Skips the interval, "pause until" and the time window; never the quota floor or the repository claim.
+   * Starts a round now. Skips the interval, "pause until" and the time window; never the quota floor.
    *
    * @generated from rpc hagicode.loop.v1.LoopService.RunLoopNow
    */
@@ -1394,6 +1721,26 @@ export const LoopService: GenService<{
     methodKind: "unary";
     input: typeof RunLoopNowRequestSchema;
     output: typeof RunLoopNowResponseSchema;
+  },
+  /**
+   * Wakes a dormant Loop and starts a round; the note of an awake Loop goes to its next round. Refused while paused.
+   *
+   * @generated from rpc hagicode.loop.v1.LoopService.WakeLoop
+   */
+  wakeLoop: {
+    methodKind: "unary";
+    input: typeof WakeLoopRequestSchema;
+    output: typeof WakeLoopResponseSchema;
+  },
+  /**
+   * Puts the Loop to sleep now, or after the round in progress. Turns a paused Loop on.
+   *
+   * @generated from rpc hagicode.loop.v1.LoopService.SleepLoop
+   */
+  sleepLoop: {
+    methodKind: "unary";
+    input: typeof SleepLoopRequestSchema;
+    output: typeof SleepLoopResponseSchema;
   },
   /**
    * @generated from rpc hagicode.loop.v1.LoopService.PauseAllLoops
@@ -1436,6 +1783,16 @@ export const LoopService: GenService<{
     methodKind: "unary";
     input: typeof ListLoopRoundsRequestSchema;
     output: typeof ListLoopRoundsResponseSchema;
+  },
+  /**
+   * The templates in <project>/.hagicode/loop/templates. The built-in templates live in the client.
+   *
+   * @generated from rpc hagicode.loop.v1.LoopService.ListLoopTemplates
+   */
+  listLoopTemplates: {
+    methodKind: "unary";
+    input: typeof ListLoopTemplatesRequestSchema;
+    output: typeof ListLoopTemplatesResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_loop_v1_loop, 0);
