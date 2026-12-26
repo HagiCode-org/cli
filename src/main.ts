@@ -11,7 +11,6 @@ import { registerMagpieCommands } from "./commands/magpie"
 import { registerMonoSpecsCommands } from "./commands/monospecs"
 import { registerCadenceCommands } from "./commands/cadence"
 import { registerLoopCommands } from "./commands/loop"
-import { registerQuotaCommands } from "./commands/quota"
 import { registerPromptsCommands } from "./commands/prompts"
 import { registerProjectCommands } from "./commands/project"
 import { registerProjectFileCommands } from "./commands/projectFile"
@@ -70,7 +69,6 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerSagaCommands(program, dependencies)
   registerHeroCommands(program, dependencies)
   registerUsageCommands(program, dependencies)
-  registerQuotaCommands(program, dependencies)
   registerBacklogCommands(program, dependencies)
   registerActivityCommands(program, dependencies)
   registerCommitCommands(program, dependencies)

@@ -157,7 +157,6 @@ export function formatCadenceTaskHuman(task: CadenceTaskDefinition): string {
     ["Prompt ID", task.promptId],
     ["Script key", task.scriptKey],
     ["Hero", task.agent?.heroId],
-    ["Quota profile", task.agent?.quotaProfileId],
     ["Preflight", task.preflight ? `${task.preflight.runtime} ${task.preflight.file} (${task.preflight.timeoutSeconds ?? 30}s)` : undefined],
   ])
 }
@@ -198,7 +197,6 @@ function recordTarget(record: CadenceFiringRecord): string {
 function recordReason(record: CadenceFiringRecord): string {
   const parts = [record.gate ? `${record.gate}${record.gateReason ? `:${record.gateReason}` : ""}` : record.reason, record.occurrences && record.occurrences > 1 ? `x${record.occurrences}` : undefined,
     record.notBefore ? `not before ${record.notBefore}` : undefined,
-    record.profileNotInEffect ? "quota profile not in effect" : undefined,
   ]
   return parts.filter(Boolean).join(" ") || "-"
 }

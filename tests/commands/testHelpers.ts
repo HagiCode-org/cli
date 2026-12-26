@@ -19,7 +19,6 @@ import type {
 } from "../../src/runtime/hagiApi"
 
 import type { LoopDetail, LoopSummary } from "../../src/runtime/loopTypes"
-import type { QuotaProfile } from "../../src/runtime/quotaTypes"
 
 /** Base URL injected through HAGI_API_BASE_URL so command tests never depend on a real config file. */
 export const TEST_BASE_URL = "https://backend.test"
@@ -742,10 +741,6 @@ export function createLoopDetail(): LoopDetail {
   }
 }
 
-export function createQuotaProfile(): QuotaProfile {
-  return { id: "yield", name: "Yield", isBuiltIn: true, pausePercent: 20, releaseOrder: 1, enablesSurplusParallel: false }
-}
-
 export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
   const stdout: string[] = []
   const stderr: string[] = []
@@ -773,13 +768,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     resolveLoopDecision: vi.fn().mockResolvedValue(createLoopDetail()),
     setLoopNextRoundNote: vi.fn().mockResolvedValue(createLoopDetail()),
     listLoopRounds: vi.fn().mockResolvedValue({ rounds: [], totalCount: 0, page: 1, pageSize: 20 }),
-    listQuotaProfiles: vi.fn().mockResolvedValue([createQuotaProfile()]),
-    saveQuotaProfile: vi.fn().mockResolvedValue(createQuotaProfile()),
-    deleteQuotaProfile: vi.fn().mockResolvedValue(undefined),
-    checkQuotaProfileEligibility: vi.fn().mockResolvedValue({ eligible: true, isFresh: true, providerId: "claude" }),
-    listDefaultQuotaProfileBindings: vi.fn().mockResolvedValue([]),
-    validateQuotaChildRegistration: vi.fn().mockResolvedValue({ allowed: true, cap: 2, activeCount: 0 }),
-    applySessionQuotaOverride: vi.fn().mockResolvedValue({ state: "Active", queueGateClosed: false, profileEffective: true, releaseOrder: 0, enablesSurplusParallel: false }),
     getReleaseNotes: vi.fn().mockResolvedValue({
       schemaVersion: 1,
       version: "0.2.15",

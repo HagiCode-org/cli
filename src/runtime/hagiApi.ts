@@ -22,19 +22,7 @@ import type {
   UpdateLoopLedgerBody,
   UpdateLoopSettingsBody,
 } from "./loopTypes"
-import type {
-  DefaultQuotaProfileBinding,
-  QuotaChildCheck,
-  QuotaChildInput,
-  QuotaEligibilityInput,
-  QuotaOverrideAction,
-  QuotaProfile,
-  QuotaProfileEligibility,
-  ReleaseNotes,
-  RepositorySelectionEntry,
-  SaveQuotaProfileInput,
-  SessionQuotaState,
-} from "./quotaTypes"
+import type { ReleaseNotes, RepositorySelectionEntry } from "./systemTypes"
 import type { Message } from "@bufbuild/protobuf"
 import { ActivityLedgerService, ListActivitiesResponseSchema } from "../generated/grpc/hagicode/platform/v1/activity_pb"
 import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
@@ -358,12 +346,6 @@ import {
   ListExtremeModeSubSessionsResponseSchema,
   ListSessionsResponseSchema,
   OpenChatSessionResponseSchema,
-  ApplySessionQuotaOverrideResponseSchema,
-  CheckQuotaProfileEligibilityResponseSchema,
-  ListDefaultQuotaProfileBindingsResponseSchema,
-  ListQuotaProfilesResponseSchema,
-  SaveQuotaProfileResponseSchema,
-  ValidateQuotaChildRegistrationResponseSchema,
   OpenSessionResponseSchema,
   SaveSessionResponseSchema,
   SessionsService,
@@ -2067,14 +2049,6 @@ export interface HagiApi {
   /** An empty note removes the held one. */
   setLoopNextRoundNote(loopId: string, note: string): Promise<LoopDetail>
   listLoopRounds(loopId: string, page?: number, pageSize?: number): Promise<LoopRoundPage>
-  listQuotaProfiles(): Promise<QuotaProfile[]>
-  saveQuotaProfile(input: SaveQuotaProfileInput): Promise<QuotaProfile>
-  deleteQuotaProfile(id: string): Promise<void>
-  checkQuotaProfileEligibility(input: QuotaEligibilityInput): Promise<QuotaProfileEligibility>
-  listDefaultQuotaProfileBindings(): Promise<DefaultQuotaProfileBinding[]>
-  /** Asks whether a parent session may register one more child; it registers nothing. */
-  validateQuotaChildRegistration(input: QuotaChildInput): Promise<QuotaChildCheck>
-  applySessionQuotaOverride(sessionId: string, action: QuotaOverrideAction, profileId?: string): Promise<SessionQuotaState>
   getRepositorySelectionHistory(): Promise<RepositorySelectionEntry[]>
   /** Reads the release notes of the server package. A server started outside a package answers NotFound. */
   getReleaseNotes(): Promise<ReleaseNotes>
@@ -2744,25 +2718,6 @@ export function createGrpcHagiApi(): HagiApi {
       result(ResolveLoopDecisionResponseSchema, loops().resolveLoopDecision({ loopId, decisionId, answer: resolution.answer, ignore: resolution.ignore })),
     setLoopNextRoundNote: async (loopId, note) => result(SetLoopNextRoundNoteResponseSchema, loops().setLoopNextRoundNote({ loopId, note })),
     listLoopRounds: async (loopId, page, pageSize) => result(ListLoopRoundsResponseSchema, loops().listLoopRounds({ loopId, page, pageSize })),
-    listQuotaProfiles: async () => protoToDto<{ profiles: QuotaProfile[] }>(ListQuotaProfilesResponseSchema, await sessions().listQuotaProfiles({})).profiles,
-    saveQuotaProfile: async (input) => protoToDto<{ profile: QuotaProfile }>(SaveQuotaProfileResponseSchema, await sessions().saveQuotaProfile(input)).profile,
-    deleteQuotaProfile: async (id) => {
-      await sessions().deleteQuotaProfile({ id })
-    },
-    checkQuotaProfileEligibility: async (input) => result(CheckQuotaProfileEligibilityResponseSchema, sessions().checkQuotaProfileEligibility(input)),
-    listDefaultQuotaProfileBindings: async () =>
-      protoToDto<{ bindings: DefaultQuotaProfileBinding[] }>(ListDefaultQuotaProfileBindingsResponseSchema, await sessions().listDefaultQuotaProfileBindings({})).bindings,
-    validateQuotaChildRegistration: async (input) =>
-      protoToDto<QuotaChildCheck>(
-        ValidateQuotaChildRegistrationResponseSchema,
-        await sessions().validateQuotaChildRegistration({
-          parentSessionId: input.parentSessionId,
-          remainingPercent: input.remainingPercent,
-          timeToResetSeconds: input.timeToResetSeconds === undefined ? undefined : BigInt(input.timeToResetSeconds),
-        }),
-      ),
-    applySessionQuotaOverride: async (sessionId, action, profileId) =>
-      protoToDto<{ quotaState: SessionQuotaState }>(ApplySessionQuotaOverrideResponseSchema, await sessions().applySessionQuotaOverride({ sessionId, action, profileId })).quotaState,
     getReleaseNotes: async () => protoToDto<ReleaseNotes>(GetReleaseNotesResponseSchema, await releaseNotes().getReleaseNotes({})),
     getRepositorySelectionHistory: async () => result(GetRepositorySelectionHistoryResponseSchema, repositorySelections().getRepositorySelectionHistory({})),
     recordRepositorySelections: async (input) => result(RecordRepositorySelectionsResponseSchema, repositorySelections().recordRepositorySelections(input)),

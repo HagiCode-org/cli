@@ -80,26 +80,6 @@ describe("hagi loop", () => {
   })
 })
 
-describe("hagi quota", () => {
-  it("lists, saves and deletes profiles", async () => {
-    expect((await run("quota", "profile", "list")).out).toContain("Yield")
-    const save = await run("quota", "profile", "save", "--name", "Mine", "--pause-percent", "30")
-    expect(save.api.saveQuotaProfile).toHaveBeenCalledWith(expect.objectContaining({ name: "Mine", pausePercent: 30, enablesSurplusParallel: false }))
-    expect((await run("quota", "profile", "delete", "--id", "x")).api.deleteQuotaProfile).toHaveBeenCalledWith("x")
-  })
-
-  it("maps override actions and requires a profile only when switching", async () => {
-    const override = await run("quota", "override", "--session-id", "s", "--action", "continue-this-window")
-    expect(override.api.applySessionQuotaOverride).toHaveBeenCalledWith("s", "ContinueThisWindow", undefined)
-    expect((await run("quota", "override", "--session-id", "s", "--action", "switch-profile")).code).toBe(EXIT_CODES.USAGE)
-  })
-
-  it("sends the profile with a HagiTask session", async () => {
-    const created = await run("hagitask", "create", "--title", "t", "--project-id", "p", "--prompt-id", "x", "--quota-profile-id", "yield", "--quota-parent-session-id", "parent")
-    expect(created.api.createHagiTaskSession).toHaveBeenCalledWith(expect.objectContaining({ quotaProfileId: "yield", quotaParentSessionId: "parent" }))
-  })
-})
-
 describe("hagi system release-notes", () => {
   it("lists the entries of each repository", async () => {
     const notes = await run("system", "release-notes")

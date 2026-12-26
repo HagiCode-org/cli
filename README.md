@@ -167,7 +167,6 @@ hagi
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
 |-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
-|-- quota     profile list|save|delete | eligibility | defaults | child-check | override
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
@@ -760,21 +759,6 @@ hagi loop rounds --id <loop-id>
   `chat messages --session-id <controller> --from-message-id <header message of the round> --before-message-id <header of the next>`.
 - A worker is a HagiTask session with repository scope and the `loop.id` and `loop.role=worker` metadata; the round message gives
   the controller the exact `hagitask create` command.
-
-## Quota Profile Commands
-
-A quota profile says at which remaining provider quota a session is warned or suspended.
-
-```bash
-hagi quota profile list
-hagi quota profile save --name "Careful" --warning-percent 40 --pause-percent 30
-hagi quota override --session-id <session-id> --action continue-this-window
-hagi hagitask create --title "Sweep" --project-id "$PROJECT_ID" --prompt-id <prompt-id> --quota-profile-id background-yield
-```
-
-`hagitask create` also takes `--quota-parent-session-id`, and `proposal create` takes `--quota-profile-id`. `profile save --id`
-replaces the whole profile, so give every threshold it should keep. `override` also takes `--action switch-profile --profile-id <id>`
-and `--action remove-profile`.
 
 ## Skills Commands
 

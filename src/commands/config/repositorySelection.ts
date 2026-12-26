@@ -5,7 +5,7 @@ import { renderTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, normalizeOptionalString, requireOptionValue, type AppDependencies, type CommandContext } from "../../runtime/commandContext"
 import { CliUsageError } from "../../runtime/errors"
 import { loadStructuredJson } from "../../runtime/inputLoader"
-import type { RepositorySelectionEntry } from "../../runtime/quotaTypes"
+import type { RepositorySelectionEntry } from "../../runtime/systemTypes"
 
 /** Every call answers with the whole history. */
 function print(context: CommandContext, entries: RepositorySelectionEntry[]): void {

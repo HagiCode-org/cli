@@ -98,7 +98,6 @@ hagi
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
 |-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
-|-- quota     profile list|save|delete | eligibility | defaults | child-check | override
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
@@ -379,9 +378,9 @@ hagi cadence trigger run --project-id "$PROJECT_ID" --id trg-code-sweep
 hagi cadence firing list --project-id "$PROJECT_ID" --outcome skipped --page-size 20
 ```
 
-## Loop and quota commands
+## Loop commands
 
-Agent Loops (`hagi loop`) and session quota profiles (`hagi quota`) are described in [`loop.md`](loop.md).
+Agent Loops (`hagi loop`) are described in [`loop.md`](loop.md).
 
 ## Skills commands
 

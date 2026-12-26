@@ -63,13 +63,12 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 - `task create` and `task update` print the backend's warnings, for example a scope with no writable repository.
 - To add or remove one binding use `trigger bind` and `trigger unbind`. They change only the binding list under the project gate, so two writers do not overwrite each other. `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 
-## Pacing and quota profiles
+## Pacing
 
 A trigger's `fire.dispatch` releases the bindings of a firing into sessions at a pace: `maxParallel` (1 to 50), `spacingSeconds` and
 `jitterSeconds` (0 to 86400), `order` (`binding` or `shuffle`), `minRemainingPercent` (Claude five-hour quota), `maxWaitMinutes` (1 to
 1440, default 240; then the binding is skipped as `dispatch-timeout`). Without it every binding fires at once. A paced binding is first
-recorded as `queued`, with `notBefore`. A definition's `agent.quotaProfileId` gives its sessions a quota profile (see
-[`loop.md`](loop.md)); `profileNotInEffect` on a record means the Hero does not support it and the session ran normally.
+recorded as `queued`, with `notBefore`.
 
 ## Reading the schedule: `cadence schedule`
 

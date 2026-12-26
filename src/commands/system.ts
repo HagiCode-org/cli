@@ -1,5 +1,5 @@
 import type { Command } from "commander"
-import type { ReleaseNotes } from "../runtime/quotaTypes"
+import type { ReleaseNotes } from "../runtime/systemTypes"
 import { formatJson } from "../formatters/json"
 import { emitRecord } from "../formatters/object"
 import { renderKeyValueTable, renderTable } from "../formatters/table"

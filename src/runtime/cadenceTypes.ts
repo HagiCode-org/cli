@@ -123,8 +123,6 @@ export type CadenceFiringRecord = {
   expiresAt?: string
   /** Queued dispatch records only: the earliest instant the binding may be promoted to pending. */
   notBefore?: string
-  /** True when the session ran normally because the Hero does not support the definition's quota profile. */
-  profileNotInEffect?: boolean
 }
 
 export type CadenceTriggerFireResult = {
@@ -170,7 +168,7 @@ export type CadenceTaskDefinition = {
   scriptKey?: string
   presetTaskInput?: Record<string, unknown>
   scope?: unknown
-  agent?: { heroId: string; quotaProfileId?: string }
+  agent?: { heroId: string }
   preflight?: { runtime: string; file: string; timeoutSeconds?: number }
 }
 
