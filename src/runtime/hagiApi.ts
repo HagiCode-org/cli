@@ -271,7 +271,6 @@ import {
   UpdateDlcDebugStateResponseSchema,
 } from "../generated/grpc/hagicode/platform/v1/diagnostics_pb"
 import { GetServerTimeResponseSchema, TimeService } from "../generated/grpc/hagicode/platform/v1/time_pb"
-import { SuggestScopeSelectionRequestSchema, SuggestScopeSelectionResponseSchema, SessionScopeService } from "../generated/grpc/hagicode/session/v1/session_scope_pb"
 import {
   GetAggregatedDataResponseSchema,
   GetHeroBattleReportResponseSchema,
@@ -457,6 +456,19 @@ import {
 } from "../generated/grpc/hagicode/config/v1/planning_direction_defaults_pb"
 import { AgentCliMetadataService, GetAgentCliMetadataResponseSchema } from "../generated/grpc/hagicode/agentcli/v1/agent_cli_metadata_pb"
 import { ResourceLockService, type ListLocksResponse, type LockStatus, type LockSummary } from "../generated/grpc/hagicode/coordination/v1/resource_lock_pb"
+import {
+  ResourceService,
+  type LeaseGuidance,
+  type LeaseStatus,
+  type ListResourcesResponse,
+  type ListRunsResponse,
+  type PriorRun,
+  type ReportField,
+  type ResourceDefinitionView,
+  type ResultParser,
+  type RunRecord,
+  type SchedulerSnapshot,
+} from "../generated/grpc/hagicode/coordination/v1/resource_pb"
 import {
   ApplyHeroAvatarRotationDtoSchema,
   ApplyHeroAvatarRotationResponseSchema,
@@ -908,6 +920,172 @@ export type RenewLockInput = LockOwnerInput & { leaseSeconds?: number; epoch?: n
 export type ReleaseLockInput = LockOwnerInput & { epoch?: number }
 export type RequisitionLockInput = LockOwnerInput & { reason: string; label?: string; sessionId?: string }
 
+/** A resource scope as the server names it. */
+export type ResourceScope = "directory" | "project" | "host" | "global"
+/** One resource of an acquire request. `scope` is sent only when the user named one; empty means the definition's scope. `workingDirectory` goes on every claim. */
+export type ResourceClaimInput = { name: string; scope?: ResourceScope; workingDirectory?: string }
+/** The lease kind on the wire: `manual` (released by hand) or `run` (taken by `resource run`). */
+export type ResourceLeaseKind = "manual" | "run"
+/** A lease as the CLI sees it. `state` is one of Queued, Held, Released, Expired, Revoked, Cancelled; times are ISO strings. */
+export type ResourceLeaseDto = {
+  leaseId: string
+  state: string
+  kind: ResourceLeaseKind | null
+  resourceKeys: string[]
+  position: number
+  grantedAt: string | null
+  leaseExpiresAt: string | null
+  blockedByKey: string | null
+  blockedByLabel: string | null
+  serverTime: string | null
+  suggestedHeartbeatIntervalSeconds: number
+  /** Length of the lease in seconds; 0 when the answer does not know it. */
+  leaseSeconds: number
+}
+export type ResourceReportFieldDto = { name: string; description: string; required: boolean }
+export type ResourceParserDto = { kind: string; path: string }
+/** What the holder needs: report fields, result parsers, estimates from history, the resolved amounts and the memory cap factor. */
+export type ResourceGuidanceDto = {
+  reportFields: ResourceReportFieldDto[]
+  parsers: ResourceParserDto[]
+  estimatedRunP50Ms: number | null
+  estimatedRunP90Ms: number | null
+  amounts: Record<string, number>
+  memoryCapFactor: number | null
+}
+/** A lease answer with its guidance, when the server sent one (acquire, get and the queued state). */
+export type ResourceLeaseViewDto = ResourceLeaseDto & { guidance: ResourceGuidanceDto | null }
+/** The acquire input. `fingerprint` and `variant` ask the server for the earlier successful run of the same code state (design D8). */
+export type AcquireResourceInput = {
+  projectId?: string
+  claims: ResourceClaimInput[]
+  kind: ResourceLeaseKind
+  sessionId?: string
+  label?: string
+  leaseSeconds?: number
+  queueAliveSeconds?: number
+  fingerprint?: string
+  variant?: string
+  /** Amounts named on the command line, by pool: memory in bytes, cpu as a count. Only what the user typed. */
+  amounts?: Record<string, number>
+}
+export type ResourceLeaseInput = { leaseId: string; resourceKeys: string[] }
+export type GetResourceLeaseInput = ResourceLeaseInput & { waitSeconds?: number }
+export type RenewResourceLeaseInput = ResourceLeaseInput & { memoryCurrentBytes?: number }
+/** One result file of a run: the parser kind and the file's name and bytes. */
+export type ResultFileInput = { kind: string; name: string; content: Uint8Array }
+/** One finished `resource run`. Absent measurements are left out, never sent as zero. */
+export type CompleteResourceRunInput = {
+  leaseId: string
+  projectId?: string
+  resourceName: string
+  variant?: string
+  fingerprint: string
+  queueMs: number
+  runMs: number
+  memoryPeakBytes?: number
+  cpuSeconds?: number
+  vramPeakBytes?: number
+  exitCode: number
+  oomKilled?: boolean
+  leaseLost?: boolean
+  resultFiles?: ResultFileInput[]
+}
+export type PriorResourceRunDto = { leaseId: string; exitCode: number; runMs: number; completedAt: string | null }
+/** An acquire answer: the lease, its guidance, and the prior run when a fingerprint was sent and one exists. */
+export type AcquiredResourceLeaseDto = ResourceLeaseViewDto & { priorRun: PriorResourceRunDto | null }
+export type CompleteResourceRunDto = { priorRun: PriorResourceRunDto | null; missingRequiredFields: string[] }
+/** One resource definition as it applies to a request. `suggestedMemoryBytes` is null with fewer than 5 valid samples. */
+export type ResourceDefinitionDto = {
+  name: string
+  type: string
+  scope: string
+  request: Record<string, number>
+  pin: boolean
+  concurrency: number
+  perHour: number
+  reportFields: ResourceReportFieldDto[]
+  parsers: ResourceParserDto[]
+  sourceFile: string
+  origin: string
+  status: string
+  suggestedMemoryBytes: number | null
+  sampleCount: number
+  estimatedRunP50Ms: number | null
+  estimatedRunP90Ms: number | null
+}
+export type ListResourcesInput = { projectId?: string; workingDirectory?: string }
+export type ListResourcesDto = { resources: ResourceDefinitionDto[]; invalidFiles: string[]; pools: Record<string, number>; node: string }
+export type GetResourceInput = { name: string; projectId?: string; workingDirectory?: string; variant?: string }
+/** A system-level registration. Project resources are written to the repository by the CLI, never through this call. */
+export type RegisterResourceInput = {
+  name: string
+  type: "exclusive" | "rate"
+  scope: "host" | "global"
+  request?: Record<string, number>
+  pin?: boolean
+  concurrency?: number
+  perHour?: number
+  reportFields?: ResourceReportFieldDto[]
+  parsers?: ResourceParserDto[]
+}
+export type ResourceSchedulerLeaseDto = {
+  leaseId: string
+  kind: string
+  resourceNames: string[]
+  resourceKeys: string[]
+  sessionId: string | null
+  label: string | null
+  projectId: string | null
+  amounts: Record<string, number>
+  grantedAt: string | null
+  leaseExpiresAt: string | null
+  enqueuedAt: string | null
+  position: number
+  memoryCurrentBytes: number | null
+  blockedByKey: string | null
+  blockedByLabel: string | null
+}
+export type ResourcePoolUsageDto = { name: string; total: number; reserved: number; actualUsed: number | null }
+export type ResourceSchedulerSnapshotDto = {
+  node: string
+  revision: number
+  pools: ResourcePoolUsageDto[]
+  leases: ResourceSchedulerLeaseDto[]
+  queue: ResourceSchedulerLeaseDto[]
+  serverTime: string | null
+}
+export type ReportRunInput = { leaseId: string; fields: Record<string, string> }
+export type ReportRunDto = { reportFields: ResourceReportFieldDto[]; missingRequiredFields: string[] }
+export type ListRunsInput = { resourceName: string; projectId?: string; variant?: string; limit?: number }
+/** One finished run of a resource. `agentReport` holds the fields the applicant reported; `parsedResultsJson` is the parsed result files, when there were any. */
+export type ResourceRunRecordDto = {
+  leaseId: string
+  resourceName: string
+  variant: string
+  node: string
+  kind: string
+  queueMs: number
+  runMs: number
+  memoryPeakBytes: number | null
+  cpuSeconds: number | null
+  vramPeakBytes: number | null
+  exitCode: number
+  oomKilled: boolean
+  leaseLost: boolean
+  forcedRelease: boolean
+  completedAt: string | null
+  agentReport: Record<string, string>
+  parsedResultsJson: string | null
+}
+export type ListRunsDto = {
+  runs: ResourceRunRecordDto[]
+  suggestedMemoryBytes: number | null
+  sampleCount: number
+  estimatedRunP50Ms: number | null
+  estimatedRunP90Ms: number | null
+}
+
 function lockTime(value?: Timestamp): string | null {
   return value ? timestampDate(value).toISOString() : null
 }
@@ -964,6 +1142,159 @@ export function mapLockSummary(message: LockSummary): LockSummaryDto {
 
 export function mapLockList(message: ListLocksResponse): LockSummaryDto[] {
   return message.locks.map(mapLockSummary)
+}
+
+/** The CLI view of a resource `LeaseStatus`: ISO times, the kind as a plain word, and the blocking holder only while queued. */
+function mapPriorRun(prior: PriorRun | undefined): PriorResourceRunDto | null {
+  return prior ? { leaseId: prior.leaseId, exitCode: prior.exitCode, runMs: Number(prior.runMs), completedAt: lockTime(prior.completedAt) } : null
+}
+
+/** Pool and amount maps: the wire carries int64 as bigint, the CLI works in plain numbers. */
+function mapAmounts(map: { [key: string]: bigint } | undefined): Record<string, number> {
+  return Object.fromEntries(Object.entries(map ?? {}).map(([key, value]) => [key, Number(value)]))
+}
+
+function toWireAmounts(map: Record<string, number> | undefined): { [key: string]: bigint } {
+  return Object.fromEntries(Object.entries(map ?? {}).map(([key, value]) => [key, BigInt(Math.trunc(value))]))
+}
+
+function optionalNumber(value: bigint | undefined): number | null {
+  return value === undefined ? null : Number(value)
+}
+
+function mapReportFields(fields: ReportField[]): ResourceReportFieldDto[] {
+  return fields.map((field) => ({ name: field.name, description: field.description, required: field.required }))
+}
+
+function mapParsers(parsers: ResultParser[]): ResourceParserDto[] {
+  return parsers.map((parser) => ({ kind: parser.kind, path: parser.path }))
+}
+
+function mapGuidance(guidance: LeaseGuidance | undefined): ResourceGuidanceDto | null {
+  if (!guidance) return null
+  return {
+    reportFields: mapReportFields(guidance.reportFields),
+    parsers: mapParsers(guidance.parsers),
+    estimatedRunP50Ms: optionalNumber(guidance.estimatedRunP50Ms),
+    estimatedRunP90Ms: optionalNumber(guidance.estimatedRunP90Ms),
+    amounts: mapAmounts(guidance.amounts),
+    memoryCapFactor: guidance.memoryCapFactor ?? null,
+  }
+}
+
+export function mapResourceLease(message: LeaseStatus): ResourceLeaseDto {
+  return {
+    leaseId: message.leaseId,
+    state: message.state,
+    kind: message.kind === "manual" || message.kind === "run" ? message.kind : null,
+    resourceKeys: [...message.resourceKeys],
+    position: message.position,
+    grantedAt: lockTime(message.grantedAt),
+    leaseExpiresAt: lockTime(message.leaseExpiresAt),
+    blockedByKey: message.blockedByKey ?? null,
+    blockedByLabel: message.blockedByLabel ?? null,
+    serverTime: lockTime(message.serverTime),
+    suggestedHeartbeatIntervalSeconds: message.suggestedHeartbeatIntervalSeconds,
+    leaseSeconds: message.leaseSeconds,
+  }
+}
+
+/** A lease answer with its guidance. The lease is always present in a successful answer. */
+export function mapResourceLeaseView(response: { lease?: LeaseStatus; guidance?: LeaseGuidance }): ResourceLeaseViewDto {
+  return { ...mapResourceLease(response.lease!), guidance: mapGuidance(response.guidance) }
+}
+
+export function mapResourceDefinition(message: ResourceDefinitionView): ResourceDefinitionDto {
+  return {
+    name: message.name,
+    type: message.type,
+    scope: message.scope,
+    request: mapAmounts(message.request),
+    pin: message.pin,
+    concurrency: message.concurrency,
+    perHour: message.perHour,
+    reportFields: mapReportFields(message.reportFields),
+    parsers: mapParsers(message.parsers),
+    sourceFile: message.sourceFile,
+    origin: message.origin,
+    status: message.status,
+    suggestedMemoryBytes: optionalNumber(message.suggestedMemoryBytes),
+    sampleCount: message.sampleCount,
+    estimatedRunP50Ms: optionalNumber(message.estimatedRunP50Ms),
+    estimatedRunP90Ms: optionalNumber(message.estimatedRunP90Ms),
+  }
+}
+
+export function mapResourceList(message: ListResourcesResponse): ListResourcesDto {
+  return {
+    resources: message.resources.map(mapResourceDefinition),
+    invalidFiles: [...message.invalidFiles],
+    pools: mapAmounts(message.pools),
+    node: message.node,
+  }
+}
+
+function mapSchedulerLease(message: SchedulerSnapshot["leases"][number]): ResourceSchedulerLeaseDto {
+  return {
+    leaseId: message.leaseId,
+    kind: message.kind,
+    resourceNames: [...message.resourceNames],
+    resourceKeys: [...message.resourceKeys],
+    sessionId: message.sessionId ?? null,
+    label: message.label ?? null,
+    projectId: message.projectId ?? null,
+    amounts: mapAmounts(message.amounts),
+    grantedAt: lockTime(message.grantedAt),
+    leaseExpiresAt: lockTime(message.leaseExpiresAt),
+    enqueuedAt: lockTime(message.enqueuedAt),
+    position: message.position,
+    memoryCurrentBytes: optionalNumber(message.memoryCurrentBytes),
+    blockedByKey: message.blockedByKey ?? null,
+    blockedByLabel: message.blockedByLabel ?? null,
+  }
+}
+
+export function mapSchedulerSnapshot(message: SchedulerSnapshot): ResourceSchedulerSnapshotDto {
+  return {
+    node: message.node,
+    revision: Number(message.revision),
+    pools: message.pools.map((pool) => ({ name: pool.name, total: Number(pool.total), reserved: Number(pool.reserved), actualUsed: optionalNumber(pool.actualUsed) })),
+    leases: message.leases.map(mapSchedulerLease),
+    queue: message.queue.map(mapSchedulerLease),
+    serverTime: lockTime(message.serverTime),
+  }
+}
+
+export function mapRunRecord(message: RunRecord): ResourceRunRecordDto {
+  return {
+    leaseId: message.leaseId,
+    resourceName: message.resourceName,
+    variant: message.variant,
+    node: message.node,
+    kind: message.kind,
+    queueMs: Number(message.queueMs),
+    runMs: Number(message.runMs),
+    memoryPeakBytes: optionalNumber(message.memoryPeakBytes),
+    cpuSeconds: message.cpuSeconds ?? null,
+    vramPeakBytes: optionalNumber(message.vramPeakBytes),
+    exitCode: message.exitCode,
+    oomKilled: message.oomKilled,
+    leaseLost: message.leaseLost,
+    forcedRelease: message.forcedRelease,
+    completedAt: lockTime(message.completedAt),
+    agentReport: { ...message.agentReport },
+    parsedResultsJson: message.parsedResultsJson ?? null,
+  }
+}
+
+export function mapRunList(message: ListRunsResponse): ListRunsDto {
+  return {
+    runs: message.runs.map(mapRunRecord),
+    suggestedMemoryBytes: optionalNumber(message.suggestedMemoryBytes),
+    sampleCount: message.sampleCount,
+    estimatedRunP50Ms: optionalNumber(message.estimatedRunP50Ms),
+    estimatedRunP90Ms: optionalNumber(message.estimatedRunP90Ms),
+  }
 }
 
 /** The Self Evolution block of a `self-evolution` inventory row; built-in and user rows leave it out. */
@@ -1923,6 +2254,31 @@ export interface HagiApi {
   requisitionLock(input: RequisitionLockInput): Promise<LockStatusDto>
   listLocks(prefix?: string): Promise<LockSummaryDto[]>
 
+  // ----- Resource leases (`hagicode.coordination.v1.ResourceService`, `hagi agent resource`). -----
+
+  /** Asks for the resources of a request: a Held lease when they are free, otherwise a Queued lease with its place. */
+  acquireResourceLease(input: AcquireResourceInput): Promise<AcquiredResourceLeaseDto>
+  /** Reads a lease. `waitSeconds` long-polls; `signal` cancels the call. */
+  getResourceLease(input: GetResourceLeaseInput, signal?: AbortSignal): Promise<ResourceLeaseViewDto>
+  /** The heartbeat of a lease; `memoryCurrentBytes` is the run's task-scope reading when it could be read. */
+  renewResourceLease(input: RenewResourceLeaseInput, signal?: AbortSignal): Promise<ResourceLeaseDto>
+  /** Gives the resources back or leaves the queue. Releasing a lease that is already gone is not an error. */
+  releaseResourceLease(input: ResourceLeaseInput): Promise<ResourceLeaseDto>
+  /** Records one finished run; the answer names an earlier successful run with the same fingerprint, when there is one. */
+  completeResourceRun(input: CompleteResourceRunInput): Promise<CompleteResourceRunDto>
+  /** The definitions that apply to a project or working directory, with the pools and the invalid definition files of this machine. */
+  listResources(input?: ListResourcesInput): Promise<ListResourcesDto>
+  /** One definition with its history: the suggested memory, the run-time estimates and the report fields. */
+  getResource(input: GetResourceInput): Promise<ResourceDefinitionDto>
+  /** Registers a host or global resource; it stays pending until it is confirmed on the web page. */
+  registerResource(input: RegisterResourceInput): Promise<ResourceDefinitionDto>
+  /** The pools, held leases and queue of this machine. Also maps each lease ID to its resource keys. */
+  getResourceSchedulerSnapshot(): Promise<ResourceSchedulerSnapshotDto>
+  /** Adds the fields the applicant reports about a lease; the server names the fields it does not declare. */
+  reportResourceRun(input: ReportRunInput): Promise<ReportRunDto>
+  /** The finished runs of one resource, newest first, with the suggestion and the estimates computed from them. */
+  listResourceRuns(input: ListRunsInput): Promise<ListRunsDto>
+
   // ----- Backlog (`hagicode.project.v1.BacklogService`). Writes return their result; a refused rule is thrown. -----
 
   /** The read-only brief for the caller: the active milestones, the caller's items, the suggested next items, what is due and what needs a look. */
@@ -2066,7 +2422,6 @@ export interface HagiApi {
   refreshCommunityPresets(): Promise<{ refreshed: true }>
   correctProposalName(sessionId: string, newProposalName: string, correctionMethod?: string): Promise<Record<string, unknown>>
   updateSessionCessionId(sessionId: string): Promise<Record<string, unknown>>
-  suggestScopeSelection(body: Record<string, unknown>): Promise<Record<string, unknown>>
   getDailyAchievements(): Promise<Record<string, unknown>>
   ingestAchievementEvent(body: Record<string, unknown>): Promise<Record<string, unknown>>
   getGlobalAchievements(): Promise<Record<string, unknown>>
@@ -2169,7 +2524,6 @@ const hagiInput = () => createClient(HagiInputService, getGrpcTransport())
 const achievements = () => createClient(HeroAchievementsService, getGrpcTransport())
 const diagnostics = () => createClient(DiagnosticsService, getGrpcTransport())
 const serverTime = () => createClient(TimeService, getGrpcTransport())
-const sessionScope = () => createClient(SessionScopeService, getGrpcTransport())
 const vaults = () => createClient(VaultService, getGrpcTransport())
 const cadenceTriggers = () => createClient(TriggerService, getGrpcTransport())
 const cadenceFirings = () => createClient(FiringService, getGrpcTransport())
@@ -2192,6 +2546,7 @@ const sessionProcessTree = () => createClient(SessionProcessTreeService, getGrpc
 const sessionWorkspace = () => createClient(SessionWorkspaceService, getGrpcTransport())
 const sessionProposal = () => createClient(SessionProposalService, getGrpcTransport())
 const resourceLocks = () => createClient(ResourceLockService, getGrpcTransport())
+const resourceLeases = () => createClient(ResourceService, getGrpcTransport())
 const gitConfig = () => createClient(GitConfigService, getGrpcTransport())
 const git = () => createClient(GitService, getGrpcTransport())
 const openSpecHistory = () => createClient(OpenSpecHistoryService, getGrpcTransport())
@@ -2820,6 +3175,105 @@ export function createGrpcHagiApi(): HagiApi {
     },
     listLocks: async (prefix) => mapLockList(await resourceLocks().listLocks({ prefix })),
 
+    acquireResourceLease: async (input) => {
+      const response = await resourceLeases().acquireLease({
+        projectId: input.projectId,
+        claims: input.claims.map((claim) => ({ name: claim.name, scope: claim.scope ?? "", workingDirectory: claim.workingDirectory })),
+        kind: input.kind,
+        sessionId: input.sessionId,
+        label: input.label,
+        leaseSeconds: input.leaseSeconds,
+        queueAliveSeconds: input.queueAliveSeconds,
+        fingerprint: input.fingerprint,
+        variant: input.variant,
+        amounts: toWireAmounts(input.amounts),
+      })
+      return { ...mapResourceLeaseView(response), priorRun: mapPriorRun(response.priorRun) }
+    },
+    getResourceLease: async (input, signal) => {
+      const response = await resourceLeases().getLease(
+        { leaseId: input.leaseId, resourceKeys: input.resourceKeys, waitSeconds: input.waitSeconds },
+        { signal },
+      )
+      return mapResourceLeaseView(response)
+    },
+    renewResourceLease: async (input, signal) => {
+      const response = await resourceLeases().renewLease(
+        {
+          leaseId: input.leaseId,
+          resourceKeys: input.resourceKeys,
+          memoryCurrentBytes: input.memoryCurrentBytes === undefined ? undefined : BigInt(Math.trunc(input.memoryCurrentBytes)),
+        },
+        { signal },
+      )
+      return mapResourceLease(response.lease!)
+    },
+    releaseResourceLease: async (input) => {
+      const response = await resourceLeases().releaseLease({ leaseId: input.leaseId, resourceKeys: input.resourceKeys })
+      return mapResourceLease(response.lease!)
+    },
+    completeResourceRun: async (input) => {
+      const response = await resourceLeases().completeRun({
+        leaseId: input.leaseId,
+        projectId: input.projectId,
+        resourceName: input.resourceName,
+        variant: input.variant,
+        fingerprint: input.fingerprint,
+        queueMs: BigInt(Math.trunc(input.queueMs)),
+        runMs: BigInt(Math.trunc(input.runMs)),
+        memoryPeakBytes: input.memoryPeakBytes === undefined ? undefined : BigInt(Math.trunc(input.memoryPeakBytes)),
+        cpuSeconds: input.cpuSeconds,
+        vramPeakBytes: input.vramPeakBytes === undefined ? undefined : BigInt(Math.trunc(input.vramPeakBytes)),
+        exitCode: input.exitCode,
+        oomKilled: input.oomKilled ?? false,
+        leaseLost: input.leaseLost ?? false,
+        resultFiles: (input.resultFiles ?? []).map((file) => ({ kind: file.kind, name: file.name, content: file.content })),
+      })
+      return { priorRun: mapPriorRun(response.priorRun), missingRequiredFields: [...response.missingRequiredFields] }
+    },
+    listResources: async (input = {}) =>
+      mapResourceList(await resourceLeases().listResources({ projectId: input.projectId, workingDirectory: input.workingDirectory })),
+    getResource: async (input) => {
+      const response = await resourceLeases().getResource({
+        name: input.name,
+        projectId: input.projectId,
+        workingDirectory: input.workingDirectory,
+        variant: input.variant,
+      })
+      return mapResourceDefinition(response.resource!)
+    },
+    registerResource: async (input) => {
+      const response = await resourceLeases().registerResource({
+        name: input.name,
+        type: input.type,
+        scope: input.scope,
+        request: toWireAmounts(input.request),
+        pin: input.pin ?? false,
+        concurrency: input.concurrency ?? 0,
+        perHour: input.perHour ?? 0,
+        reportFields: (input.reportFields ?? []).map((field) => ({ name: field.name, description: field.description, required: field.required })),
+        parsers: (input.parsers ?? []).map((parser) => ({ kind: parser.kind, path: parser.path })),
+      })
+      return mapResourceDefinition(response.resource!)
+    },
+    getResourceSchedulerSnapshot: async () => {
+      const response = await resourceLeases().getSchedulerSnapshot({})
+      return mapSchedulerSnapshot(response.snapshot!)
+    },
+    reportResourceRun: async (input) => {
+      const response = await resourceLeases().reportRun({ leaseId: input.leaseId, fields: { ...input.fields } })
+      return { reportFields: mapReportFields(response.reportFields), missingRequiredFields: [...response.missingRequiredFields] }
+    },
+    listResourceRuns: async (input) =>
+      mapRunList(
+        await resourceLeases().listRuns({
+          resourceName: input.resourceName,
+          projectId: input.projectId,
+          variant: input.variant,
+          limit: input.limit,
+        }),
+      ),
+
     getBacklogBrief: async (actor) => backlogResult(backlog().getBacklogBrief({ actor: backlogActorToProto(actor) }), mapBacklogBrief),
     listBacklogItems: async (input = {}) => {
       const response = await backlog().listBacklogItems({
@@ -3350,8 +3804,6 @@ export function createGrpcHagiApi(): HagiApi {
         }),
       ),
     updateSessionCessionId: async (sessionId) => result(UpdateCessionIdResponseSchema, sessionWorkspace().updateCessionId({ sessionId })),
-    suggestScopeSelection: async (body) =>
-      result(SuggestScopeSelectionResponseSchema, sessionScope().suggestScopeSelection(dtoToProto(SuggestScopeSelectionRequestSchema, body))),
     getDailyAchievements: async () => result(GetDailyAchievementsResponseSchema, achievements().getDailyAchievements({})),
     ingestAchievementEvent: async (body) =>
       result(IngestAchievementEventResponseSchema, achievements().ingestAchievementEvent({ body: dtoToProto(AchievementEventRequestDtoSchema, body) })),

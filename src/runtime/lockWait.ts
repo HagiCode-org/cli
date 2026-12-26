@@ -10,7 +10,25 @@ const RETRY_MAX_MS = 10_000
 
 export type LockClock = {
   now: () => number
-  sleep: (ms: number) => Promise<void>
+  sleep: (ms: number, signal?: AbortSignal) => Promise<void>
+}
+
+/** A timer that is cleared when `signal` aborts. A timer left pending would keep the process alive until it fires. */
+export function timerSleep(ms: number, signal?: AbortSignal): Promise<void> {
+  return new Promise((resolve) => {
+    if (signal?.aborted) {
+      resolve()
+      return
+    }
+
+    const done = () => {
+      clearTimeout(timer)
+      signal?.removeEventListener("abort", done)
+      resolve()
+    }
+    const timer = setTimeout(done, ms)
+    signal?.addEventListener("abort", done, { once: true })
+  })
 }
 
 /** Delay before retry number `failures` (1-based) after a transport failure: 1 s, doubling, at most 10 s. */
@@ -36,7 +54,7 @@ export async function sleepUnlessAborted(clock: LockClock, ms: number, signal?: 
   })
 
   try {
-    await Promise.race([clock.sleep(ms), aborted])
+    await Promise.race([clock.sleep(ms, signal), aborted])
   } finally {
     signal.removeEventListener("abort", onAbort)
   }

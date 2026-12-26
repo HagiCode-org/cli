@@ -2,6 +2,7 @@ import type { Command } from "commander"
 import { configureApiRuntime, type ResolvedApiRuntimeConfig } from "./apiRuntime"
 import { CliUsageError } from "./errors"
 import { createGrpcHagiApi, type HagiApi } from "./hagiApi"
+import { timerSleep } from "./lockWait"
 
 export type CliIo = {
   stdout: (value: string) => void
@@ -32,10 +33,9 @@ export function onProcessInterrupt(handler: () => void): () => void {
   }
 }
 
-export function sleepForMilliseconds(ms: number): Promise<void> {
-  return new Promise((resolve) => {
-    setTimeout(resolve, ms)
-  })
+/** Waits `ms`. With a signal the timer is cleared on abort, so a stopped heartbeat does not keep the process alive. */
+export function sleepForMilliseconds(ms: number, signal?: AbortSignal): Promise<void> {
+  return timerSleep(ms, signal)
 }
 
 export type GlobalCommandOptions = {

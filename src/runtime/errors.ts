@@ -136,6 +136,22 @@ export class CliQuestionAnswerError extends Error {
 }
 
 /**
+ * A command that ends with its own exit code: a `resource run` refusal (message printed) or the pass-through of the command it ran
+ * (`reported`, empty message, nothing printed again).
+ */
+export class CliCommandExitError extends Error {
+  readonly exitCode: number
+  readonly reported: boolean
+
+  constructor(message: string, exitCode: number, options: { reported?: boolean } = {}) {
+    super(message)
+    this.name = "CliCommandExitError"
+    this.exitCode = exitCode
+    this.reported = options.reported ?? false
+  }
+}
+
+/**
  * A `--wait` read ended at the timeout while the session was still running. Exit code 31 tells a script that the
  * session did not settle; it is not a success and not an HTTP failure.
  */
@@ -399,6 +415,13 @@ export function normalizeCliError(error: unknown, context: CliErrorContext = {})
   if (error instanceof CliNotFoundError) {
     return {
       exitCode: EXIT_CODES.HTTP_NOT_FOUND,
+      message: error.message,
+    }
+  }
+
+  if (error instanceof CliCommandExitError) {
+    return {
+      exitCode: error.exitCode,
       message: error.message,
     }
   }
