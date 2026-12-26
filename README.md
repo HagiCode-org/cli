@@ -227,7 +227,7 @@ hagi project repository manifest set --id "$PROJECT_ID" --repository repos/web -
 hagi project repository manifest set --id "$PROJECT_ID" --repository repos/web --skill-kit hagicode-extend:workflow=local-hub-source
 ```
 
-Read the OpenSpec history of a project: its sources (the project root and any checked-out child repository with its own `openspec` folder), active and archived changes, main specs and their Markdown documents. This is separate from `project openspec`, which lists the current changes of a project by id or path. `--source` takes a source id or its display name and is needed only when the project has several sources. `doc` prints the stored text; `--scope` is `active-change`, `archived-change` or `main-spec`, `--path` names the file inside a change folder, and a missing file exits with `24`:
+Read the OpenSpec history of a project: its sources (the project root and any checked-out child repository with its own `openspec` folder), active and archived changes, main specs and their Markdown documents. This is separate from `project openspec`, which lists the current changes of a project by id or path. `--source` takes a source id or its display name and is needed only when the project has several sources. `change-files` also shows the change's artifacts (status and what each still waits for) and its task progress; its `--json` output is `{ files, artifacts, artifactSource, taskProgress? }`. `doc` prints the stored text; `--scope` is `active-change`, `archived-change` or `main-spec`, `--path` names the file inside a change folder, and a missing file exits with `24`:
 
 ```bash
 hagi project openspec-history overview --id "$PROJECT_ID"
@@ -305,7 +305,7 @@ Exit codes: `2` usage error (nothing written), `30` invalid file or refused chan
 
 | Command | Purpose |
 | --- | --- |
-| `show --id <id>` | Print the version, repo directory, config path, commit-when-archive flag and one row per repository with its local Git state. `--yaml` adds the YAML preview. |
+| `show --id <id>` | Print the version, repo directory, config path, commit-when-archive flag and one row per repository with its local Git state. OpenSpec notices from the backend (code and path) follow when there are any. `--yaml` adds the YAML preview. |
 | `init --id <id>` | Initialize the configuration. An initialized project returns its existing document. |
 | `set --id <id>` | Change metadata or repositories. Options: `--version`, `--repo-directory`, `--commit-when-archive <true\|false>`, repeatable `--add-repository <path>` and `--remove-repository <path>`, and `--clone`. `--url`, `--name`, `--display-name` and `--type` apply to a single `--add-repository`. |
 | `validate --id <id>` | Validate the configuration. Exits `30` and still prints every error when it is invalid. |
