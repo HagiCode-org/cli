@@ -116,6 +116,19 @@ describe("hagi monospecs (local file commands)", () => {
     expect(read()).toBe(before)
   })
 
+  it("accepts one url on different branches and refuses it twice on the same branch", async () => {
+    const entry = (name: string, branch?: string) =>
+      `- path: "repos/${name}"\n  url: "https://github.com/acme/docs.git"\n  displayName: "${name}"\n${branch ? `  branch: "${branch}"\n` : ""}`
+    writeFileSync(file, `version: "1.0"\nrepositories:\n${entry("docs")}${entry("v1", "v1")}${entry("v2", "v2")}`)
+    expect((await hagi("monospecs", "validate")).exitCode).toBe(0)
+    expect((await hagi("monospecs", "reorder", "repos/v2")).exitCode).toBe(0)
+
+    writeFileSync(file, `version: "1.0"\nrepositories:\n${entry("a", "v1")}${entry("b", "v1")}`)
+    const bad = await hagi("monospecs", "validate")
+    expect(bad.exitCode).toBe(EXIT_CODES.OPERATION_FAILED)
+    expect(bad.stdout).toContain('already used by repositories[0] on branch "v1"')
+  })
+
   it("validate exits 30 for an invalid file and reports every error; warnings alone pass", async () => {
     writeFileSync(file, 'version: "1.0"\nrepositories:\n- path: "repos/a"\n  url: "https://github.com/acme/a.git"\n- path: "repos/a"\n  url: "https://github.com/acme/b.git"\n- path: "repos/c"\n')
     const bad = await hagi("monospecs", "validate")

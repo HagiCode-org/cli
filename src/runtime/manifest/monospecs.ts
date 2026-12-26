@@ -217,10 +217,12 @@ export function validateMonoSpecs(document: Document, root: string): Finding[] {
     if (!url) {
       error(`${where}.url`, "url is required")
     } else {
-      const key = url.replace(/\.git$/i, "").replace(/\/+$/, "").toLowerCase()
+      // One repository may be checked out several times, each entry on its own branch.
+      const branch = textOf(repository.branch)
+      const key = JSON.stringify([url.replace(/\.git$/i, "").replace(/\/+$/, "").toLowerCase(), branch ?? null])
       const first = seenUrls.get(key)
       if (first !== undefined) {
-        error(`${where}.url`, `url "${url}" is already used by repositories[${first}]`)
+        error(`${where}.url`, `url "${url}" is already used by repositories[${first}]${branch ? ` on branch "${branch}"` : ""}`)
       } else {
         seenUrls.set(key, index)
       }
