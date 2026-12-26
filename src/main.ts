@@ -1,4 +1,5 @@
 import { Command, CommanderError } from "commander"
+import { registerActivityCommands } from "./commands/activity"
 import { registerAgentCommands } from "./commands/agent"
 import { registerChatCommands } from "./commands/chat"
 import { registerCommitCommands } from "./commands/commit"
@@ -71,6 +72,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerUsageCommands(program, dependencies)
   registerQuotaCommands(program, dependencies)
   registerBacklogCommands(program, dependencies)
+  registerActivityCommands(program, dependencies)
   registerCommitCommands(program, dependencies)
   registerGitCommands(program, dependencies)
   registerMagpieCommands(program, dependencies)

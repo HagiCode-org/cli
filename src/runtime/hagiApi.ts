@@ -36,6 +36,7 @@ import type {
   SessionQuotaState,
 } from "./quotaTypes"
 import type { Message } from "@bufbuild/protobuf"
+import { ActivityLedgerService, ListActivitiesResponseSchema } from "../generated/grpc/hagicode/platform/v1/activity_pb"
 import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
 import type { GenMessage } from "@bufbuild/protobuf/codegenv2"
 import {
@@ -1575,6 +1576,35 @@ export type TokenMonitorLimitProvider = {
   windows?: TokenMonitorLimitWindow[]
 }
 
+/** One activity ledger entry. `actorSessionId` is the session an agent acted from; `data` holds summaries only. */
+export type ActivityEntryDto = {
+  seq: number
+  at: string
+  actor: string
+  via: string
+  actorSessionId?: string
+  action: string
+  projectId?: string
+  sessionId?: string
+  count: number
+  data?: Record<string, unknown>
+}
+
+/** Filters of the activity ledger. `since` is an RFC 3339 time; `limit` is per list. */
+export type ListActivitiesInput = {
+  actor?: "user" | "agent"
+  action?: string
+  sessionId?: string
+  since?: string
+  limit: number
+}
+
+/** The two ledger lists, each newest first. A list the `actor` filter leaves out is empty. */
+export type ActivityListsDto = {
+  user: ActivityEntryDto[]
+  agent: ActivityEntryDto[]
+}
+
 /** Token Monitor snapshot. `totalTokens` is a 64-bit field, so protobuf JSON carries it as a string. */
 export type TokenMonitorUsageSnapshot = {
   status: string
@@ -2335,6 +2365,8 @@ export interface HagiApi {
   getTokenMonitorHistory(input: { from: string; to: string; pageSize?: number; pageToken?: string }): Promise<Record<string, unknown>>
   getTokenMonitorHourlyUsage(input: { from: string; to: string }): Promise<unknown[]>
   getTokenMonitorTimeOfDayRates(): Promise<Record<string, unknown>>
+  /** Reads what the user did and what agents did from the backend's activity ledger. */
+  listActivities(input: ListActivitiesInput): Promise<ActivityListsDto>
   getHeroBattleReport(date?: string): Promise<Record<string, unknown>>
   getGitConfig(): Promise<Record<string, unknown>>
   updateGitConfig(body: Record<string, unknown>): Promise<Record<string, unknown>>
@@ -2561,6 +2593,7 @@ const magpie = () => createClient(MagpieService, getGrpcTransport())
 const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
 const agentCliMetadata = () => createClient(AgentCliMetadataService, getGrpcTransport())
 const backlog = () => createClient(BacklogService, getGrpcTransport())
+const activityLedger = () => createClient(ActivityLedgerService, getGrpcTransport())
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
 async function result<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T> {
@@ -3572,6 +3605,17 @@ export function createGrpcHagiApi(): HagiApi {
     getTokenMonitorHourlyUsage: async (input) =>
       result(GetTokenMonitorHourlyUsageResponseSchema, statistics().getTokenMonitorHourlyUsage(dtoToProto(GetTokenMonitorHourlyUsageRequestSchema, { from: input.from, to: input.to }))),
     getTokenMonitorTimeOfDayRates: async () => result(GetTokenMonitorTimeOfDayRatesResponseSchema, statistics().getTokenMonitorTimeOfDayRates({})),
+    listActivities: async (input) => {
+      const response = await activityLedger().listActivities({
+        actor: input.actor,
+        action: input.action,
+        sessionId: input.sessionId,
+        since: input.since ? timestampFromDate(new Date(input.since)) : undefined,
+        limit: input.limit,
+      })
+      const lists = protoToDto<{ userEntries: ActivityEntryDto[]; agentEntries: ActivityEntryDto[] }>(ListActivitiesResponseSchema, response)
+      return { user: lists.userEntries, agent: lists.agentEntries }
+    },
     getHeroBattleReport: async (date) => result(GetHeroBattleReportResponseSchema, statistics().getHeroBattleReport(date ? { date } : {})),
     getGitConfig: async () => result(GetGitConfigResponseSchema, gitConfig().getGitConfig({})),
     updateGitConfig: async (body) => result(UpdateGitConfigResponseSchema, gitConfig().updateGitConfig({ body: dtoToProto(GitConfigUpdateRequestDtoSchema, body) })),

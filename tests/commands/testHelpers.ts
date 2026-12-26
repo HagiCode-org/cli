@@ -903,6 +903,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     importOpenSpecChanges: vi.fn().mockResolvedValue({ results: [] }),
     submitAnnotations: vi.fn().mockResolvedValue({ message: "Annotations submitted", annotationCount: 1 }),
     listProjects: vi.fn().mockResolvedValue({ projects: [createProject("project-1")] }),
+    listActivities: vi.fn().mockResolvedValue({ user: [], agent: [] }),
     getTokenMonitorUsage: vi.fn().mockResolvedValue(createTokenMonitorSnapshot()),
     createProject: vi.fn().mockResolvedValue(createProject("project-2")),
     updateProject: vi.fn().mockResolvedValue({ ...createProject("project-1"), description: "updated" }),
