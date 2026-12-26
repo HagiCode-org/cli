@@ -107,7 +107,7 @@ export function registerProjectOpenSpecHistoryCommand(parent: Command, dependenc
   })
 
   addJsonOption(
-    withSourceOptions(openspec.command("change-files").description("List the files of one change folder."))
+    withSourceOptions(openspec.command("change-files").description("List the files of one change folder, with its artifacts and task progress."))
       .requiredOption("--change <name>", "Change name.")
       .option("--archived", "The change is archived.")
       .option("--folder <name>", "Exact folder name from `changes`; takes precedence over --change (needed for an archived change)."),
@@ -117,14 +117,14 @@ export function registerProjectOpenSpecHistoryCommand(parent: Command, dependenc
     const context = createCommandContext(this, dependencies)
     const sourceId = await resolveOpenSpecSourceId(context.api, projectId, options.source)
     const folderName = normalizeOptionalString(options.folder)
-    const files = await context.api.getOpenSpecChangeFiles({
+    const change = await context.api.getOpenSpecChangeFiles({
       projectId,
       sourceId,
       changeName,
       isArchived: options.archived === true,
       ...(folderName !== undefined ? { folderName } : {}),
     })
-    context.io.stdout(context.outputJson ? formatJson({ files }) : formatOpenSpecChangeFilesHuman(files))
+    context.io.stdout(context.outputJson ? formatJson(change) : formatOpenSpecChangeFilesHuman(change))
   })
 
   addJsonOption(withSourceOptions(openspec.command("specs").description("List the main specs (capabilities) of one OpenSpec source."))).action(

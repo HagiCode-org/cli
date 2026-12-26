@@ -12,4 +12,5 @@ export type PCode_Application_Contracts_Dto_MonoSpecsManagementDto = {
   yamlPreview?: string | null
   repositories?: Array<PCode_Application_Contracts_Dto_MonoSpecsManagementRepositoryDto> | null
   metadata?: Array<PCode_Application_Contracts_Dto_MonoSpecsManagementMetadataEntryDto> | null
+  openSpecNotices?: Array<{ code?: string | null; path?: string | null }> | null
 }

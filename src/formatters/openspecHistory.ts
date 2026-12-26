@@ -1,4 +1,6 @@
 import type {
+  OpenSpecArtifactDto,
+  OpenSpecChangeFilesDto,
   OpenSpecChangeHistoryDto,
   OpenSpecDocumentDto,
   OpenSpecFileEntryDto,
@@ -48,15 +50,32 @@ export function formatOpenSpecChangesHuman(history: OpenSpecChangeHistoryDto): s
   return `${lines.join("\n")}\n`
 }
 
-export function formatOpenSpecChangeFilesHuman(files: OpenSpecFileEntryDto[]): string {
+export function formatOpenSpecChangeFilesHuman(change: OpenSpecChangeFilesDto): string {
+  const { files, artifacts, artifactSource, taskProgress } = change
+  const lines: string[] = []
   if (files.length === 0) {
-    return "The change folder has no files.\n"
+    lines.push("The change folder has no files.")
+  } else {
+    const columns: TableColumn<OpenSpecFileEntryDto>[] = [
+      { header: "File", value: (item) => item.relativePath },
+      { header: "Bytes", value: (item) => String(item.sizeBytes) },
+    ]
+    lines.push(`Change files (${files.length})`, renderTable(columns, files))
   }
-  const columns: TableColumn<OpenSpecFileEntryDto>[] = [
-    { header: "File", value: (item) => item.relativePath },
-    { header: "Bytes", value: (item) => String(item.sizeBytes) },
-  ]
-  return `Change files (${files.length})\n${renderTable(columns, files)}\n`
+  if (artifacts.length > 0) {
+    const columns: TableColumn<OpenSpecArtifactDto>[] = [
+      { header: "Artifact", value: (item) => item.id },
+      { header: "Status", value: (item) => item.status },
+      { header: "Output", value: (item) => item.outputPath },
+      { header: "Waits for", value: (item) => item.missingDeps.join(",") || "-" },
+    ]
+    lines.push(`Artifacts (${artifacts.length}, from ${artifactSource})`, renderTable(columns, artifacts))
+  }
+  if (taskProgress) {
+    const warnings = taskProgress.warnings.length > 0 ? `; warnings: ${taskProgress.warnings.join(", ")}` : ""
+    lines.push(`Tasks ${taskProgress.completed}/${taskProgress.total} done, ${taskProgress.remaining} remaining (from ${taskProgress.source})${warnings}`)
+  }
+  return `${lines.join("\n")}\n`
 }
 
 export function formatOpenSpecSpecsHuman(specs: OpenSpecSpecEntryDto[]): string {

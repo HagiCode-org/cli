@@ -272,9 +272,11 @@ export function createMonoSpecsDocument(
     yamlPreview: string
     metadata: Array<{ key: string; value: string; valueKind: string }>
     repositories: Array<Record<string, unknown>>
+    openSpecNotices: Array<{ code: string; path: string }>
   }> = {},
 ) {
   return {
+    openSpecNotices: overrides.openSpecNotices ?? [],
     version: overrides.version ?? "1.0",
     repoDirectory: overrides.repoDirectory ?? "repos",
     configPath: overrides.configPath ?? "/tmp/project/monospecs.yaml",
@@ -1118,7 +1120,12 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
       nextPageToken: "next-1",
       totalCount: 7,
     }),
-    getOpenSpecChangeFiles: vi.fn().mockResolvedValue([{ relativePath: "proposal.md", sizeBytes: 120 }]),
+    getOpenSpecChangeFiles: vi.fn().mockResolvedValue({
+      files: [{ relativePath: "proposal.md", sizeBytes: 120 }],
+      artifacts: [{ id: "tasks", outputPath: "tasks.md", status: "blocked", requires: ["design"], missingDeps: ["design"], existingPaths: [] }],
+      artifactSource: "FILES",
+      taskProgress: { completed: 1, total: 3, remaining: 2, source: "FILES", warnings: ["zero-tasks"] },
+    }),
     listOpenSpecSpecs: vi.fn().mockResolvedValue([{ name: "cli", purpose: "The hagi command", requirementCount: 4 }]),
     getOpenSpecDocument: vi.fn().mockResolvedValue({ relativePath: "design.md", exists: true, sizeBytes: 9, text: "# Design" }),
     listCadenceSchedule: vi.fn().mockResolvedValue({

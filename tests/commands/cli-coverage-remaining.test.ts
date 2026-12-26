@@ -140,7 +140,20 @@ describe("hagi project openspec-history", () => {
     const files = createDependencies()
     expect(await runCli(["node", "hagi", "project", "openspec-history", "change-files", "--id", "project-1", "--change", "add-thing", "--archived", "--folder", "2026-01-01-add-thing", "--json"], files.dependencies)).toBe(0)
     expect(files.api.getOpenSpecChangeFiles).toHaveBeenCalledWith({ projectId: "project-1", sourceId: "src-root", changeName: "add-thing", isArchived: true, folderName: "2026-01-01-add-thing" })
-    expect(JSON.parse(files.stdout.join("")).files[0].relativePath).toBe("proposal.md")
+    const change = JSON.parse(files.stdout.join(""))
+    expect(change.files[0].relativePath).toBe("proposal.md")
+    expect(change.artifacts[0].id).toBe("tasks")
+    expect(change.artifactSource).toBe("FILES")
+    expect(change.taskProgress.remaining).toBe(2)
+
+    const human = createDependencies()
+    expect(await runCli(["node", "hagi", "project", "openspec-history", "change-files", "--id", "project-1", "--change", "add-thing"], human.dependencies)).toBe(0)
+    expect(human.stdout.join("")).toContain("Artifacts (1, from FILES)")
+    expect(human.stdout.join("")).toContain("Tasks 1/3 done, 2 remaining (from FILES); warnings: zero-tasks")
+
+    const empty = createDependencies({ getOpenSpecChangeFiles: vi.fn().mockResolvedValue({ files: [], artifacts: [], artifactSource: "FILES" }) })
+    expect(await runCli(["node", "hagi", "project", "openspec-history", "change-files", "--id", "project-1", "--change", "add-thing"], empty.dependencies)).toBe(0)
+    expect(empty.stdout.join("")).toBe("The change folder has no files.\n")
 
     const specs = createDependencies()
     expect(await runCli(["node", "hagi", "project", "openspec-history", "specs", "--id", "project-1"], specs.dependencies)).toBe(0)

@@ -32,7 +32,7 @@ export function registerCadenceTaskCommands(cadence: Command, dependencies: AppD
       task
         .command("create")
         .description(
-          "Create a HagiTask definition from a JSON document: { id?, name, description?, presetTaskId | promptId + scriptKey?, presetTaskInput, scope, agent: { heroId }, preflight? }. An empty id is derived from the name.",
+          "Create a HagiTask definition from a JSON document: { id?, name, description?, presetTaskId | promptId + scriptKey?, presetTaskInput, scope, agent: { heroId, quotaProfileId? }, preflight? }. An empty id is derived from the name.",
         ),
     ),
   )

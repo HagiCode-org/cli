@@ -42,6 +42,8 @@ export type MonoSpecsDocumentPayload = {
   yamlPreview: string
   metadata: MonoSpecsMetadataEntryView[]
   repositories: MonoSpecsRepositoryView[]
+  /** Notices about the OpenSpec layout; `code` is stable, `path` is relative to the project root. */
+  openSpecNotices: Array<{ code: string; path: string }>
 }
 
 export type MonoSpecsClonePayload = {
@@ -105,6 +107,7 @@ export function toMonoSpecsDocumentPayload(document: PCode_Application_Contracts
     yamlPreview: document.yamlPreview ?? "",
     metadata: (document.metadata ?? []).map(toMetadataView),
     repositories: (document.repositories ?? []).map(toRepositoryView),
+    openSpecNotices: (document.openSpecNotices ?? []).map((notice) => ({ code: notice.code ?? "", path: notice.path ?? "" })),
   }
 }
 
@@ -139,8 +142,13 @@ export function formatMonoSpecsDocumentHuman(payload: MonoSpecsDocumentPayload, 
           payload.repositories,
         )}\n`
 
+  const notices =
+    payload.openSpecNotices.length === 0
+      ? ""
+      : `\nOpenSpec notices\n${payload.openSpecNotices.map((notice) => `  ${notice.code}: ${notice.path}`).join("\n")}\n`
+
   const yaml = options.yaml ? `\nYAML\n${payload.yamlPreview}${payload.yamlPreview.endsWith("\n") ? "" : "\n"}` : ""
-  return `${summary}\n${repositories}${yaml}`
+  return `${summary}\n${repositories}${notices}${yaml}`
 }
 
 export function toMonoSpecsClonePayload(results: PCode_Application_Contracts_Dto_MonoSpecsCloneRepositoryResultDto[] | null | undefined): MonoSpecsClonePayload {

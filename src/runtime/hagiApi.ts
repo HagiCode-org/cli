@@ -1467,6 +1467,34 @@ export type OpenSpecFileEntryDto = {
   sizeBytes: number | string
 }
 
+/** One artifact of an OpenSpec change. `status` is done, ready, blocked, skipped or missing. */
+export type OpenSpecArtifactDto = {
+  id: string
+  outputPath: string
+  status: string
+  requires: string[]
+  missingDeps: string[]
+  existingPaths: string[]
+}
+
+/** Task progress of one change over every tracked task file. `source` is CLI or FILES. */
+export type OpenSpecTaskProgressDto = {
+  completed: number
+  total: number
+  remaining: number
+  source: string
+  warnings: string[]
+}
+
+export type OpenSpecChangeFilesDto = {
+  files: OpenSpecFileEntryDto[]
+  artifacts: OpenSpecArtifactDto[]
+  /** CLI or FILES: where `artifacts` came from. */
+  artifactSource: string
+  /** Absent when the change has no task file. */
+  taskProgress?: OpenSpecTaskProgressDto
+}
+
 export type OpenSpecSpecEntryDto = {
   name: string
   purpose: string
@@ -2167,8 +2195,8 @@ export interface HagiApi {
   getOpenSpecOverview(projectId: string): Promise<OpenSpecSourceDto[]>
   /** Lists the changes of one OpenSpec source, newest page first as the backend orders them. Read-only. */
   listOpenSpecChangeHistory(input: { projectId: string; sourceId: string; status?: OpenSpecChangeStatus; query?: string; pageSize?: number; pageToken?: string }): Promise<OpenSpecChangeHistoryDto>
-  /** Lists the files of one change folder. Read-only. */
-  getOpenSpecChangeFiles(input: { projectId: string; sourceId: string; changeName: string; isArchived: boolean; folderName?: string }): Promise<OpenSpecFileEntryDto[]>
+  /** Lists the files of one change folder with its artifacts and task progress. Read-only. */
+  getOpenSpecChangeFiles(input: { projectId: string; sourceId: string; changeName: string; isArchived: boolean; folderName?: string }): Promise<OpenSpecChangeFilesDto>
   /** Lists the main specs of one OpenSpec source. Read-only. */
   listOpenSpecSpecs(projectId: string, sourceId: string): Promise<OpenSpecSpecEntryDto[]>
   /** Reads one OpenSpec Markdown document. A missing file returns `exists` false with empty text. */
@@ -2924,18 +2952,16 @@ export function createGrpcHagiApi(): HagiApi {
       return protoToDto<OpenSpecChangeHistoryDto>(ListOpenSpecChangeHistoryResponseSchema, response)
     },
     getOpenSpecChangeFiles: async (input) =>
-      (
-        protoToDto<{ files?: OpenSpecFileEntryDto[] }>(
-          GetOpenSpecChangeFilesResponseSchema,
-          await openSpecHistory().getOpenSpecChangeFiles({
-            projectId: input.projectId,
-            sourceId: input.sourceId,
-            changeName: input.changeName,
-            isArchived: input.isArchived,
-            ...(input.folderName !== undefined ? { folderName: input.folderName } : {}),
-          }),
-        )
-      ).files ?? [],
+      protoToDto<OpenSpecChangeFilesDto>(
+        GetOpenSpecChangeFilesResponseSchema,
+        await openSpecHistory().getOpenSpecChangeFiles({
+          projectId: input.projectId,
+          sourceId: input.sourceId,
+          changeName: input.changeName,
+          isArchived: input.isArchived,
+          ...(input.folderName !== undefined ? { folderName: input.folderName } : {}),
+        }),
+      ),
     listOpenSpecSpecs: async (projectId, sourceId) =>
       (protoToDto<{ specs?: OpenSpecSpecEntryDto[] }>(ListOpenSpecSpecsResponseSchema, await openSpecHistory().listOpenSpecSpecs({ projectId, sourceId }))).specs ?? [],
     getOpenSpecDocument: async (input) => {

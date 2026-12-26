@@ -61,6 +61,18 @@ describe("hagi project monospecs show (registerProjectMonoSpecsShowCommand)", ()
     expect(await runCli(monospecs("show", "--id", "  "), dependencies)).toBe(EXIT_CODES.USAGE)
     expect(api.getMonoSpecsManagement).not.toHaveBeenCalled()
   })
+
+  it("keeps the OpenSpec notices in both outputs", async () => {
+    const getMonoSpecsManagement = vi.fn().mockResolvedValue(createMonoSpecsDocument({ openSpecNotices: [{ code: "project-md-migration", path: "openspec/project.md" }] }))
+
+    const human = createDependencies({ getMonoSpecsManagement })
+    expect(await runCli(monospecs("show", "--id", "p"), human.dependencies)).toBe(0)
+    expect(human.stdout.join("")).toContain("OpenSpec notices\n  project-md-migration: openspec/project.md")
+
+    const json = createDependencies({ getMonoSpecsManagement })
+    expect(await runCli(monospecs("show", "--id", "p", "--json"), json.dependencies)).toBe(0)
+    expect(JSON.parse(json.stdout.join("")).openSpecNotices).toEqual([{ code: "project-md-migration", path: "openspec/project.md" }])
+  })
 })
 
 describe("hagi project monospecs remove-checkout (registerProjectMonoSpecsRemoveCheckoutCommand)", () => {
