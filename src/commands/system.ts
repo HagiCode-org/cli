@@ -42,6 +42,13 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
     emitObject(context, await context.api.getSystemInfo())
   })
 
+  addJsonOption(
+    system.command("paths").description("Read this server instance's data, config, log, and listen paths. Agents use it instead of reading server environment variables."),
+  ).action(async function systemPathsAction(this: Command) {
+    const context = createCommandContext(this, dependencies)
+    emitObject(context, await context.api.getInstancePaths())
+  })
+
   addJsonOption(system.command("container").description("Read container runtime settings reported by the server.")).action(async function systemContainerAction(
     this: Command,
   ) {

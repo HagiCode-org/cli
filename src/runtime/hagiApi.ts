@@ -516,6 +516,7 @@ import {
   SystemService,
 } from "../generated/grpc/hagicode/platform/v1/system_pb"
 import { GetSystemInfoResponseSchema, SystemInfoService } from "../generated/grpc/hagicode/system/v1/system_info_pb"
+import { GetInstancePathsResponseSchema, InstancePathsService } from "../generated/grpc/hagicode/system/v1/instance_paths_pb"
 import {
   GetAvailableChannelsResponseSchema,
   GetLatestVersionResponseSchema,
@@ -2418,6 +2419,7 @@ export interface HagiApi {
   deleteHeroScenarioFavorite(id: string, expectedVersion: number): Promise<boolean>
   applyHeroScenarioFavorite(id: string, expectedVersion: number, expectedLive?: Record<string, unknown>): Promise<Record<string, unknown>>
   getSystemInfo(): Promise<Record<string, unknown>>
+  getInstancePaths(): Promise<Record<string, unknown>>
   getVersionInfo(): Promise<Record<string, unknown>>
   getLatestVersion(channel?: string): Promise<Record<string, unknown>>
   getAvailableChannels(): Promise<unknown[]>
@@ -2571,6 +2573,7 @@ const heroSettings = () => createClient(HeroSettingsService, getGrpcTransport())
 const heroScenarios = () => createClient(HeroScenariosService, getGrpcTransport())
 const system = () => createClient(SystemService, getGrpcTransport())
 const systemInfo = () => createClient(SystemInfoService, getGrpcTransport())
+const instancePaths = () => createClient(InstancePathsService, getGrpcTransport())
 const versions = () => createClient(VersionService, getGrpcTransport())
 const versionInfo = () => createClient(VersionInfoService, getGrpcTransport())
 const skills = () => createClient(SkillGalleryService, getGrpcTransport())
@@ -3744,6 +3747,11 @@ export function createGrpcHagiApi(): HagiApi {
         heroScenarios().applyHeroScenarioFavorite({ id, expectedVersion, ...(expectedLive ? { expectedLive: dtoToProto(HeroScenarioFavoriteLiveVersionsDtoSchema, expectedLive) } : {}) }),
       ),
     getSystemInfo: async () => protoToDto<Record<string, unknown>>(GetSystemInfoResponseSchema, await systemInfo().getSystemInfo({})),
+    getInstancePaths: async () =>
+      unimplementedBackendCall(
+        "The backend is too old for instance paths: it does not provide GetInstancePaths. Upgrade the backend and try again.",
+        async () => protoToDto<Record<string, unknown>>(GetInstancePathsResponseSchema, await instancePaths().getInstancePaths({})),
+      ),
     getVersionInfo: async () => result(GetVersionInfoResponseSchema, versionInfo().getVersionInfo({})),
     getLatestVersion: async (channel) => result(GetLatestVersionResponseSchema, versions().getLatestVersion(channel ? { channel } : {})),
     getAvailableChannels: async () => result(GetAvailableChannelsResponseSchema, versions().getAvailableChannels({})),

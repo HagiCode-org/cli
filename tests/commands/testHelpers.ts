@@ -741,6 +741,22 @@ export function createLoopDetail(): LoopDetail {
   }
 }
 
+/** Instance paths shaped like the protobuf JSON `GetInstancePathsResponse` maps to: camelCase keys, optional fields absent when unset. */
+export const INSTANCE_PATHS_FIXTURE = {
+  dataRoot: "/srv/hagicode/data",
+  savesRoot: "/srv/hagicode/data/saves",
+  activeSaveId: "default",
+  activeSaveRoot: "/srv/hagicode/data/saves/default",
+  activeSaveConfigRoot: "/srv/hagicode/data/saves/default/config",
+  activeSaveDataRoot: "/srv/hagicode/data/saves/default/data",
+  personalDataRoot: "/srv/hagicode/data/saves/default/config/personal-data",
+  configDir: "/srv/hagicode/config",
+  logsDir: "/srv/hagicode/logs",
+  listenUrls: ["http://0.0.0.0:35167"],
+  localBaseUrl: "http://127.0.0.1:35167",
+  environmentName: "Production",
+}
+
 export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
   const stdout: string[] = []
   const stderr: string[] = []
@@ -1167,6 +1183,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     deleteHeroScenarioFavorite: vi.fn().mockResolvedValue(true),
     applyHeroScenarioFavorite: vi.fn().mockResolvedValue({ favoriteId: "fav-1", favoriteVersion: 1, scenarios: [] }),
     getSystemInfo: vi.fn().mockResolvedValue({ isContainer: false, discordLink: "https://discord.gg/hagicode" }),
+    getInstancePaths: vi.fn().mockResolvedValue(INSTANCE_PATHS_FIXTURE),
     getVersionInfo: vi.fn().mockResolvedValue({ currentVersion: "1.4.0", runtimeMode: "SelfHosted" }),
     getLatestVersion: vi.fn().mockResolvedValue({ channel: "stable", version: "1.4.0" }),
     getAvailableChannels: vi.fn().mockResolvedValue([]),
