@@ -80,7 +80,7 @@ hagi agent resource register openai-api --system --type rate --scope global --co
 ## `run`
 
 ```
-hagi agent resource run <name> [--with <name>]... [--memory <amount>] [--cpu <count>] [--scope <scope>] [--variant <name>] [--timeout <seconds>] -- <command> [args...]
+hagi agent resource run <name> [--with <name>]... [--memory <amount>] [--cpu <count>] [--scope <scope>] [--variant <name>] [--timeout <seconds> | --callback] -- <command> [args...]
 ```
 
 - `--with <name>`: take this resource too. All resources of one run are granted together or not at all. Repeatable.
@@ -90,6 +90,7 @@ hagi agent resource run <name> [--with <name>]... [--memory <amount>] [--cpu <co
 - `--scope`: the scope of `<name>` (`directory`, `project`, `host` or `global`). Without it the definition's scope applies.
 - `--variant`: a group inside the resource. History and estimates are kept per variant, for example `nightly` and `quick`.
 - `--timeout <seconds>`: give up waiting in the queue after this many seconds. The command does not run and the exit code is `31`.
+- `--callback`: do not wait in the queue; see [Callback](#callback-end-your-turn-instead-of-waiting).
 
 The exit code is the command's exit code, unchanged. The CLI's own messages go to stderr, so stdout is clean for piping.
 
@@ -160,6 +161,27 @@ hagi agent resource release res-0123456789abcdef0123456789abcdef
 - If the lease is lost (the server revoked it or no longer knows it), the holder stops with exit `32` and says so. Stop using the
   resource.
 
+## Callback: end your turn instead of waiting
+
+In a HagiCode session, `run` and `acquire` can leave a queued request with the backend and wake the session later. Use it when the
+wait may be long.
+
+```
+hagi agent resource run domain-test --callback -- npm test
+hagi agent resource acquire domain-test --callback
+```
+
+- It needs `HAGI_SESSION_ID` and cannot be combined with `--timeout`.
+- If the resource is free, the command behaves as it does without the flag.
+- If it is busy, the command exits `33` at once: nothing ran and nothing is held. **End your turn.** Do not run it again, sleep or
+  poll. The session pauses when the run ends and is woken on its turn.
+- After waking, run the same command again, with the same resources and `--callback`, from the same working tree. It takes over the
+  lease that was granted to you. You have 10 minutes from the start of the woken run; after that the lease expires and the next
+  waiter gets it. If you no longer need the resource, give it back with `hagi agent resource release <leaseId>`, using the lease ID
+  in the wake message.
+- **Never pass `--callback` from a sub-agent.** Sub-agents share the parent's `HAGI_SESSION_ID`, so the wake would reach the parent
+  session.
+
 ## `report`
 
 ```
@@ -186,10 +208,11 @@ The fields to fill in are printed on grant and by `show`.
 | Code | Meaning |
 | --- | --- |
 | the command's own code | The command ran and exited with it. |
-| `2` | Usage error: a bad name, amount, scope or option, or a `report` argument that is not `key=value`. Nothing ran. |
-| `30` | A nested run asked for a resource its outer run does not hold, or the interrupt came while a run waited. Nothing ran. |
+| `2` | Usage error: a bad name, amount, scope or option, `--callback` with `--timeout` or without `HAGI_SESSION_ID`, or a `report` argument that is not `key=value`. Nothing ran. |
+| `30` | A nested run asked for a resource its outer run does not hold, the interrupt came while a run waited, or the backend is too old to register `--callback`. Nothing ran. |
 | `31` | `--timeout` ran out while queued (`run` or `acquire`). Nothing ran. |
 | `32` | The queue entry was dropped while waiting, or an `acquire` holder lost its lease. Nothing ran, or the hold ended. |
+| `33` | `--callback` was queued. Nothing ran; end your turn and run the same command again when woken. A command run by `run` can exit `33` itself; only the callback case prints `callback registered`. |
 | `60` | The backend could not be reached and the resource is not allowed to run offline (see Offline below). Nothing ran. |
 | `127` | The command could not be started (program not found). |
 | `130` | An `acquire` holder was stopped by a signal. The lease is not released; it expires unless renewed. |
@@ -225,8 +248,8 @@ files gets a fingerprint no other run can share, so it never reports a false mat
 
 1. Run tests, builds and other competing work through `resource run`, not as bare commands, so the queue sees them. Do not also take a
    `hagi agent lock` for the same work: locks and resources do not exclude each other.
-2. A queued run blocks. When it may wait a long time, start it in the background and watch the output rather than waiting in the
-   foreground. Do not start the same resource again while its run is queued.
+2. A queued run blocks. When it may wait a long time, pass `--callback` and end your turn, or start it in the background and watch
+   the output rather than waiting in the foreground. Do not start the same resource again while its run is queued.
 3. Do not run a command for a resource that a `resource run` is already using in the same working tree, unless it is a nested call
    inside that run.
 4. Read the summary line. `lease-lost` means the run continued without its hold; say so when you report the result.

@@ -48,6 +48,8 @@ Then follow the watcher protocol: `Holding` starts the heartbeat watcher before 
 | Waiter TTL | 60 seconds | A queued owner that is not polling for 60 s is dropped from the queue. |
 | Default wait timeout | 900 seconds | `acquire --wait` gives up after this long. Change it with `--timeout <seconds>`. |
 
+A queue place taken with `--callback` has no waiter TTL, and its handoff has no 30-second claim window (see [Callback](#callback-end-your-turn-instead-of-waiting)).
+
 `--lease-seconds` can request a shorter feedback timeout (30 to 600 seconds, never more than 10 minutes).
 
 ## Addressing and owner
@@ -65,7 +67,7 @@ hagi agent lock acquire --server eu-1 --game duckov --owner sess-7f2c --label "d
 
 | Command | Use |
 | --- | --- |
-| `hagi agent lock acquire` | Take the lock or join the queue. Without `--wait` it is one call and exits `0` for both `Holding` and `Queued`. With `--wait` it waits for the turn and exits `0` only when you hold the lock. It has no force option. Options: `--wait`, `--timeout <seconds>`, `--lease-seconds <n>`, `--label <text>`. |
+| `hagi agent lock acquire` | Take the lock or join the queue. Without `--wait` it is one call and exits `0` for both `Holding` and `Queued`. With `--wait` it waits for the turn and exits `0` only when you hold the lock. It has no force option. Options: `--wait`, `--timeout <seconds>`, `--callback`, `--lease-seconds <n>`, `--label <text>`. |
 | `hagi agent lock status` | Read your own state: `Holding`, `Queued`, `Expired`, `Requisitioned` or `None`. Exit `0` for all of them. `--wait-seconds <n>` is a long poll (the server caps it at 25). |
 | `hagi agent lock heartbeat` | Keep a held lock alive. Long-running and quiet on success; run it under a watcher. Options: `--epoch <n>`, `--interval <seconds>`, `--lease-seconds <n>`, `--verbose`. |
 | `hagi agent lock renew` | One renewal, a single heartbeat. Prefer `heartbeat`. Options: `--epoch <n>`, `--lease-seconds <n>`. |
@@ -80,9 +82,9 @@ Every command except `list` also takes `--lock-id`, `--server`, `--game` and `--
 | Exit code | Meaning |
 | --- | --- |
 | `0` | Success. For `acquire --wait`: you hold the lock (your turn). For `heartbeat`: it was stopped by SIGINT or SIGTERM (the lock is not released). |
-| `2` | Usage error: missing owner, conflicting lock addressing, a bad number, `--timeout` without `--wait`. No request was sent. |
+| `2` | Usage error: missing owner, conflicting lock addressing, a bad number, `--timeout` without `--wait`, or `--callback` with `--wait`, `--timeout` or no `HAGI_SESSION_ID`. No request was sent. |
 | `20` / `21` / `23` / `24` / `29` | Backend refusal: invalid argument (for example a bad lock ID, owner or reason), unauthenticated, permission denied, not found, conflict. |
-| `30` | `acquire --wait` was interrupted (the queue entry is released), or the backend refused the operation. |
+| `30` | `acquire --wait` was interrupted (the queue entry is released), the backend is too old to register `--callback` (the queue entry is released), or the backend refused the operation. |
 | `31` | Wait timeout: `acquire --wait` reached `--timeout` without the turn. The queue entry it created was released. |
 | `32` | `LOCK_LOST`: the lock is no longer yours (lease expired, taken back at the 24-hour cap, stale epoch, not the holder, or requisitioned). Stop using the resource at once. Distinct from `31`. Printed by `heartbeat`, `renew`, and by `acquire --wait` when the queue entry was dropped. |
 | `40` / `50` | Other HTTP 4xx / HTTP 5xx equivalent. |
@@ -132,10 +134,38 @@ When a watcher reports that the lock was lost, stop using the resource immediate
 
 When you lose track of whether you hold the lock (for example after your context was compacted), run `acquire` again with the same owner. It is safe: the first acquire stays valid (same epoch, same 24-hour clock) and the answer gives the windows. It does **not** refresh the lease, so it is not a heartbeat. Then check that the heartbeat watcher is running, and start it if it is not.
 
+## Callback: end your turn instead of waiting
+
+In a HagiCode session you can ask to be woken rather than keep a watcher running. Use it when the wait may be long.
+
+```bash
+hagi agent lock acquire --lock-id eu-1/duckov --owner sess-7f2c --callback --label "deploy test build"
+```
+
+- It needs `HAGI_SESSION_ID`, the session that is woken, and cannot be combined with `--wait` or `--timeout`. It exits `0` for both `Holding` and `Queued`.
+- `Holding`: carry on as usual and start the heartbeat watcher now.
+- `Queued`: **end your turn**. Do not start `acquire --wait`, sleep or poll. The session pauses when the run ends, and its queue place stays while it sleeps.
+- When the lock is yours, the session is woken with a message that names the lock ID, owner and epoch. Before any work, start the heartbeat watcher:
+
+  ```bash
+  hagi agent lock heartbeat --lock-id eu-1/duckov --owner sess-7f2c --epoch 7
+  ```
+
+  If you no longer need the lock, release it at once:
+
+  ```bash
+  hagi agent lock release --lock-id eu-1/duckov --owner sess-7f2c --epoch 7
+  ```
+
+- The lock waits for the woken run: the 10-minute lease starts when that run starts, or when the owner calls `acquire` or `renew`. A `status` read does not start it. The 24-hour cap still applies.
+- The wake is delayed, and the callback stays `pending`, while the session is at its quota pause line or no agent slot is free. An archived session, or one the user paused, is not woken and its hold is released. `status` and `list` show the callback state and the reason.
+- If the user sends a message to the paused session, or stops the run, the session is not woken by itself; the turn is delivered as a notice to a later run.
+- **Never pass `--callback` from a sub-agent.** Sub-agents share the parent's `HAGI_SESSION_ID`, so the wake would reach the parent session. A sub-agent uses `acquire --wait`.
+
 ## The seven rules for the agent
 
 1. After an `acquire`, read the windows in the answer. If the status is `Holding`, start the heartbeat watcher (a Monitor running `hagi agent lock heartbeat ...`) before doing any work. Where Monitor is not available, run the same command as a background process or in a background sub-agent whose output you read.
-2. If the status is `Queued`, start a continuous wait watcher (a Monitor, or a sub-agent, running `hagi agent lock acquire --wait ...`) and carry on with other work or stop. Do not sleep until the window and then check: the waiter TTL (60 s) would drop your queue entry and the claim window (30 s) would take back a handoff nobody noticed. The window is a guide to when to expect the turn, not a wake-up schedule.
+2. If the status is `Queued` and you asked for `--callback`, end your turn. Otherwise start a continuous wait watcher (a Monitor, or a sub-agent, running `hagi agent lock acquire --wait ...`) and carry on with other work or stop. Do not sleep until the window and then check: the waiter TTL (60 s) would drop your queue entry and the claim window (30 s) would take back a handoff nobody noticed. The window is a guide to when to expect the turn, not a wake-up schedule.
 3. When all tasks are done, stop the heartbeat watcher and then release the lock. Stopping the heartbeat alone is enough, because the backend releases the lock after 10 minutes without feedback, but `release` hands the resource over at once.
 4. When a watcher reports that the lock was lost, stop using the resource immediately. The 24-hour cap and the 10-minute timeout are not extended by retrying.
 5. If you lose track of whether you hold a lock (for example after your context is compacted), call `acquire` again with the same owner: it is safe, and the answer gives the windows. Then check that the heartbeat watcher is running.
@@ -153,6 +183,7 @@ hagi agent lock requisition --lock-id eu-1/duckov --owner sess-7f2c --reason "Us
 - Run it only after the user has explicitly ordered a forced take (rule 6). Quote the order in `--reason` (1 to 200 characters). The displaced agent is shown the reason and the backend logs it.
 - The answer prints the new epoch, the valid-until time and the windows. Start the heartbeat watcher at once (rule 7), then tell the user which owner was displaced.
 - If you already hold the lock, nothing changes. Waiters keep their order. The displaced owner is not queued again.
+- A displaced holder that acquired with `--callback` is queued again at the end with the same lease length and label, and is told at once. Its session pauses when the run ends and is woken on the next turn. Release the lock entry if the task no longer needs it.
 - When you are displaced, your next heartbeat prints the requester, the time and the reason, and exits `32`. A status read shows `Requisitioned` for 10 minutes, then `None`. Stop at once, tell the user, queue again with `acquire` only if the task still needs the resource, and never requisition back.
 - A displaced agent may keep using the resource until its next heartbeat, up to 2 minutes. The lock cannot stop work that is already running on the remote resource.
 
