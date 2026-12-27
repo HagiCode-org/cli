@@ -216,58 +216,6 @@ Transport and HTTP failures keep their usual codes. Quota comes only from the ba
       )
     })
 
-  const extreme = usage.command("extreme").description("Inspect or stop Extreme Mode sub-sessions.")
-
-  addJsonOption(extreme.command("list").description("List Extreme Mode sub-sessions for a quota provider."))
-    .requiredOption("--provider-id <id>", "Quota provider id, for example claude.")
-    .action(async function extremeListAction(this: Command, raw: { providerId: string }) {
-      const providerId = requireOptionValue(raw.providerId, "--provider-id")
-      const context = createCommandContext(this, dependencies)
-      const result = await context.api.listExtremeModeSubSessions(providerId)
-
-      if (context.outputJson) {
-        context.io.stdout(formatJson(result))
-        return
-      }
-
-      const sessions = Array.isArray(result.sessions) ? (result.sessions as Array<Record<string, unknown>>) : []
-      context.io.stdout(
-        `Extreme sub-sessions: ${String(result.runningCount ?? 0)} running / ${String(result.totalCount ?? sessions.length)} total\n${
-          sessions.length > 0
-            ? renderTable(
-                [
-                  { header: "Session ID", value: (item) => String(item.sessionId ?? "-") },
-                  { header: "Provider", value: (item) => String(item.providerId ?? "-") },
-                  { header: "Status", value: (item) => String(item.status ?? "-") },
-                  { header: "Parent", value: (item) => String(item.parentSessionId ?? "-") },
-                ],
-                sessions,
-              )
-            : "No active Extreme Mode sub-sessions."
-        }\n`,
-      )
-    })
-
-  addJsonOption(extreme.command("stop").description("Stop all running Extreme Mode sub-sessions for a provider."))
-    .requiredOption("--provider-id <id>", "Provider id to stop sub-sessions for.")
-    .action(async function extremeStopAction(this: Command, raw: { providerId: string }) {
-      const providerId = requireOptionValue(raw.providerId, "--provider-id")
-      const context = createCommandContext(this, dependencies)
-      const result = await context.api.stopExtremeModeSubSessions(providerId)
-
-      if (context.outputJson) {
-        context.io.stdout(formatJson(result))
-        return
-      }
-
-      context.io.stdout(
-        renderKeyValueTable([
-          ["providerId", String(result.providerId ?? providerId)],
-          ["stoppedCount", String(result.stoppedCount ?? 0)],
-        ]) + "\n",
-      )
-    })
-
   addJsonOption(usage.command("timeline").description("Query historical timeline events across entities, projects, or sessions."))
     .option("--from <json-or-file>", "Optional JSON GetHistoricalTimelineRequest payload (entityType, projectId, sessionId, cursor, pageSize).")
     .option("--project-id <id>", "Filter by project id.")

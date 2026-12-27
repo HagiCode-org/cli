@@ -48,7 +48,7 @@ describe("CLI Batch 2 completion commands", () => {
     expect(api.switchStoppedSessionAgent).toHaveBeenCalledWith("sess-1", "hero-2")
   })
 
-  it("supports usage history, hourly, rates, battle-report, and extreme sub-sessions", async () => {
+  it("supports usage history, hourly, rates, and battle-report", async () => {
     const { dependencies, api, stdout } = createDependencies({
       getTokenMonitorHistory: vi.fn().mockResolvedValue({ samples: [{ observedAtUtc: "2026-12-13T00:00:00Z", source: "claude", status: "Ready", totalTokens: 1200, costUsd: 0.12 }], nextPageToken: "next-2" }),
       getTokenMonitorHourlyUsage: vi.fn().mockResolvedValue([{ hourStartUtc: "2026-12-13T01:00:00Z", tokens: 500, costUsd: 0.05, estimated: false }]),
@@ -66,12 +66,6 @@ describe("CLI Batch 2 completion commands", () => {
 
     expect(await runCli(["node", "hagi", "usage", "battle-report", "--date", "2026-12-13"], dependencies)).toBe(0)
     expect(api.getHeroBattleReport).toHaveBeenCalledWith("2026-12-13")
-
-    expect(await runCli(["node", "hagi", "usage", "extreme", "list", "--provider-id", "claude"], dependencies)).toBe(0)
-    expect(api.listExtremeModeSubSessions).toHaveBeenCalledWith("claude")
-
-    expect(await runCli(["node", "hagi", "usage", "extreme", "stop", "--provider-id", "claude-code", "--json"], dependencies)).toBe(0)
-    expect(api.stopExtremeModeSubSessions).toHaveBeenCalledWith("claude-code")
   })
 
   it("supports git config, status, branch, remotes, stage/unstage, commit, and single/batch sync", async () => {

@@ -1053,8 +1053,6 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     getProjectGitWatchStatus: vi.fn().mockResolvedValue({ monitoredRepositories: ["/repos/web"], repositoryCount: 1, gitAutoRefreshEnabled: true }),
     listOpenSpecChanges: vi.fn().mockResolvedValue({ changes: [] }),
     countUnlinkedOpenSpecChanges: vi.fn().mockResolvedValue(0),
-    listExtremeModeSubSessions: vi.fn().mockResolvedValue({ totalCount: 0, runningCount: 0, sessions: [] }),
-    stopExtremeModeSubSessions: vi.fn().mockResolvedValue({ providerId: "claude-code", stoppedCount: 0 }),
     switchStoppedSessionAgent: vi.fn().mockResolvedValue(createSession("session-1")),
     getTokenMonitorHistory: vi.fn().mockResolvedValue({ samples: [], nextPageToken: null }),
     getTokenMonitorHourlyUsage: vi.fn().mockResolvedValue([]),
