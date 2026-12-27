@@ -4,7 +4,7 @@ import { formatJson } from "../../../formatters/json"
 import { addJsonOption, createCommandContext, normalizeOptionalString, onProcessInterrupt, type AppDependencies } from "../../../runtime/commandContext"
 import { CliLockLostError, CliOperationFailedError, CliUsageError, CliWaitTimeoutError } from "../../../runtime/errors"
 import type { LockStatusDto } from "../../../runtime/hagiApi"
-import { requireCallbackSession } from "../../../runtime/lockOwner"
+import { currentSessionId, requireCallbackSession } from "../../../runtime/lockOwner"
 import { DEFAULT_LOCK_WAIT_TIMEOUT_SECONDS, waitForLockTurn } from "../../../runtime/lockWait"
 import { addLockTargetOptions, guardLock, lockClock, parseWholeSeconds, resolveLockTarget, type LockTargetOptions } from "./options"
 
@@ -46,8 +46,9 @@ export function registerLockAcquireCommand(parent: Command, dependencies: AppDep
       const leaseSeconds = parseWholeSeconds(options.leaseSeconds, "--lease-seconds", 1)
       const context = createCommandContext(this, dependencies)
       const target = resolveLockTarget(options, context.env)
-      const callback = options.callback ? { sessionId: requireCallbackSession(context.env), callback: true } : {}
-      const initial = await guardLock(() => context.api.acquireLock({ ...target, leaseSeconds, label: normalizeOptionalString(options.label), ...callback }))
+      const sessionId = options.callback ? requireCallbackSession(context.env) : currentSessionId(context.env)
+      const session = { ...(sessionId ? { sessionId } : {}), ...(options.callback ? { callback: true } : {}) }
+      const initial = await guardLock(() => context.api.acquireLock({ ...target, leaseSeconds, label: normalizeOptionalString(options.label), ...session }))
       // A backend that does not know callbacks queues the request and never wakes anyone: take the place back and say so.
       if (options.callback && initial.status === "Queued" && !initial.callbackRegistered) {
         const released = await context.api.releaseLock(target).then(

@@ -36,6 +36,14 @@ export function resolveSessionId(flag: string | undefined, env: NodeJS.ProcessEn
 }
 
 /**
+ * The session a lock request is made from, when the CLI runs inside one. The backend shows it on that session while the
+ * request is queued, tells it when the lock is requisitioned, and frees the lock when the session is archived.
+ */
+export function currentSessionId(env: NodeJS.ProcessEnv): string | undefined {
+  return clean(env[SESSION_ID_ENV])
+}
+
+/**
  * The session a `--callback` request asks the backend to wake: `HAGI_SESSION_ID` only, because the CLI must run inside that
  * session. Without it the command stops before any backend call.
  */

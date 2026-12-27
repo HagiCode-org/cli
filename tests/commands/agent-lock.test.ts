@@ -130,6 +130,7 @@ describe("hagi agent lock acquire (one call)", () => {
       ownerId: "sess-env",
       leaseSeconds: 60,
       label: "deploy",
+      sessionId: "sess-env",
     })
   })
 

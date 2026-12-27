@@ -71,13 +71,20 @@ describe("hagi agent lock acquire --callback", () => {
     expect(stderr.join("")).toContain("could not be released")
   })
 
-  it("leaves the request and the output unchanged without the flag", async () => {
+  it("names the session but asks for no callback without the flag", async () => {
     const { dependencies, api, stdout } = setup({ acquireLock: vi.fn().mockResolvedValue(queued()) })
 
     expect(await runCli(lock("acquire", ...withOwner, "--json"), dependencies)).toBe(0)
-    expect(api.acquireLock).toHaveBeenCalledWith({ lockId: "eu-1/duckov", ownerId: "sess-a", leaseSeconds: undefined, label: undefined })
+    expect(api.acquireLock).toHaveBeenCalledWith({ lockId: "eu-1/duckov", ownerId: "sess-a", leaseSeconds: undefined, label: undefined, sessionId: "session-1" })
     expect(api.releaseLock).not.toHaveBeenCalled()
     expect(stdout.join("")).not.toContain("callback")
+  })
+
+  it("names no session outside a HagiCode session", async () => {
+    const { dependencies, api } = setup({ acquireLock: vi.fn().mockResolvedValue(queued()) }, { HAGI_SESSION_ID: " " })
+
+    expect(await runCli(lock("acquire", ...withOwner), dependencies)).toBe(0)
+    expect(api.acquireLock).toHaveBeenCalledWith({ lockId: "eu-1/duckov", ownerId: "sess-a", leaseSeconds: undefined, label: undefined })
   })
 })
 
