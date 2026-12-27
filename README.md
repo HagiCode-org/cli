@@ -172,6 +172,7 @@ hagi
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|   `-- resource list | show | history | report | register | run | acquire | release
 |-- commit    plan | apply | auto
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
@@ -1060,7 +1061,9 @@ Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of t
 
 | Exit code | Meaning |
 | --- | --- |
+| `1` | Saga refusal or failed check: the reasons are printed and nothing was changed |
 | `2` | CLI usage or validation failure |
+| `4` | Saga resource conflict: a `saga` write would replace existing files; re-run with `--force` to replace them |
 | `20` | HTTP 400 |
 | `21` | HTTP 401 |
 | `23` | HTTP 403 |
@@ -1070,6 +1073,7 @@ Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of t
 | `31` | Wait timed out: `--wait` on `proposal get`, `hagitask get` or `agent lock acquire` reached `--timeout` before the session settled. The last status is printed. Not a success, and not a backend error |
 | `32` | Lock lost: a `hagi agent lock` command learned that the owner no longer holds the lock (expired, taken back at the 24-hour cap, stale epoch, requisitioned). Stop using the resource. Distinct from `31` |
 | `33` | Callback queued: `agent resource run` or `resource acquire` with `--callback` found the resource busy. Nothing ran; the session is woken to run the command again. |
+| `34` | `usage limits` read no usable quota figure. The payload is printed first; nothing is claimed about the quota |
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, either by its own checks (unknown option, too many values, custom answer not allowed, too long) or by the backend (`invalid`, with its reason). Nothing was changed |
 | `36` | Question already answered or no longer open: `proposal answer` or `hagitask answer` found the question answered or cancelled. Nothing was changed by this call |
 | `37` | Node.js older than the minimum (24): the CLI stops before any command runs, prints the detected and required versions on standard error, and sends no request |
