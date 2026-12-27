@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/config/v1/planning_direction_defaults.proto.
  */
 export const file_hagicode_config_v1_planning_direction_defaults: GenFile = /*@__PURE__*/
-  fileDesc("CjRoYWdpY29kZS9jb25maWcvdjEvcGxhbm5pbmdfZGlyZWN0aW9uX2RlZmF1bHRzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiJQojR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QicAokR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icAomVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QSRgoEYm9keRgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icwonVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8iXQosUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8SEQoJYWdlbnRfY2xpGAEgASgJEhoKEmVuYWJsZWRfZGlyZWN0aW9ucxgCIAMoCSKUAQokUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJElQKCmFnZW50X2NsaXMYAiADKAsyQC5oYWdpY29kZS5jb25maWcudjEuUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8y0wIKIFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNTZXJ2aWNlEpEBChxHZXRQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzEjcuaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXF1ZXN0GjguaGFnaWNvZGUuY29uZmlnLnYxLkdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXNwb25zZRKaAQofVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0cxI6LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVxdWVzdBo7LmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw");
+  fileDesc("CjRoYWdpY29kZS9jb25maWcvdjEvcGxhbm5pbmdfZGlyZWN0aW9uX2RlZmF1bHRzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiJQojR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QicAokR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icAomVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QSRgoEYm9keRgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8icwonVXBkYXRlUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEkgKBnJlc3VsdBgBIAEoCzI4LmhhZ2ljb2RlLmNvbmZpZy52MS5Qcm9wb3NhbFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNEdG8iXQosUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8SEQoJYWdlbnRfY2xpGAEgASgJEhoKEmVuYWJsZWRfZGlyZWN0aW9ucxgCIAMoCSK8AQokUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzRHRvEhYKDnNjaGVtYV92ZXJzaW9uGAEgASgJElQKCmFnZW50X2NsaXMYAiADKAsyQC5oYWdpY29kZS5jb25maWcudjEuUHJvcG9zYWxQbGFubmluZ0RpcmVjdGlvbkFnZW50Q2xpRGVmYXVsdHNEdG8SFwoKc2tpcF9zcGVjcxgDIAEoCEgAiAEBQg0KC19za2lwX3NwZWNzIi8KHUxpc3RQbGFubmluZ0RpcmVjdGlvbnNSZXF1ZXN0Eg4KBmxvY2FsZRgBIAEoCSJeCh5MaXN0UGxhbm5pbmdEaXJlY3Rpb25zUmVzcG9uc2USPAoKZGlyZWN0aW9ucxgBIAMoCzIoLmhhZ2ljb2RlLmNvbmZpZy52MS5QbGFubmluZ0RpcmVjdGlvbkR0byK4AgoUUGxhbm5pbmdEaXJlY3Rpb25EdG8SCgoCaWQYASABKAkSDQoFbGFiZWwYAiABKAkSEwoLZGVzY3JpcHRpb24YAyABKAkSEQoJYXJ0aWZhY3RzGAQgASgJEg4KBmFjY2VudBgFIAEoCRIMCgRpY29uGAYgASgJEhcKD2RlZmF1bHRfZW5hYmxlZBgHIAEoCBISCgpzdXBlcnNlZGVzGAggAygJEkkKEHByb3Bvc2FsX3ByZXZpZXcYCSABKAsyLy5oYWdpY29kZS5jb25maWcudjEuUGxhbm5pbmdEaXJlY3Rpb25QcmV2aWV3RHRvEkcKDmRlc2lnbl9wcmV2aWV3GAogASgLMi8uaGFnaWNvZGUuY29uZmlnLnYxLlBsYW5uaW5nRGlyZWN0aW9uUHJldmlld0R0byJeChtQbGFubmluZ0RpcmVjdGlvblByZXZpZXdEdG8SDgoGc3ludGF4GAEgASgJEg0KBXRpdGxlGAIgASgJEg8KB3N1bW1hcnkYAyABKAkSDwoHc25pcHBldBgEIAEoCTLUAwogUGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1NlcnZpY2USkQEKHEdldFBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHMSNy5oYWdpY29kZS5jb25maWcudjEuR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1JlcXVlc3QaOC5oYWdpY29kZS5jb25maWcudjEuR2V0UGxhbm5pbmdEaXJlY3Rpb25EZWZhdWx0c1Jlc3BvbnNlEpoBCh9VcGRhdGVQbGFubmluZ0RpcmVjdGlvbkRlZmF1bHRzEjouaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZVBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXF1ZXN0GjsuaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZVBsYW5uaW5nRGlyZWN0aW9uRGVmYXVsdHNSZXNwb25zZRJ/ChZMaXN0UGxhbm5pbmdEaXJlY3Rpb25zEjEuaGFnaWNvZGUuY29uZmlnLnYxLkxpc3RQbGFubmluZ0RpcmVjdGlvbnNSZXF1ZXN0GjIuaGFnaWNvZGUuY29uZmlnLnYxLkxpc3RQbGFubmluZ0RpcmVjdGlvbnNSZXNwb25zZUIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbmZpZy5WMWIGcHJvdG8z");
 
 /**
  * @generated from message hagicode.config.v1.GetPlanningDirectionDefaultsRequest
@@ -111,6 +111,13 @@ export type ProposalPlanningDirectionDefaultsDto = Message<"hagicode.config.v1.P
    * @generated from field: repeated hagicode.config.v1.ProposalPlanningDirectionAgentCliDefaultsDto agent_clis = 2;
    */
   agentClis: ProposalPlanningDirectionAgentCliDefaultsDto[];
+
+  /**
+   * Whether proposal generation skips specs. Absent on an update keeps the stored value.
+   *
+   * @generated from field: optional bool skip_specs = 3;
+   */
+  skipSpecs?: boolean | undefined;
 };
 
 /**
@@ -119,6 +126,138 @@ export type ProposalPlanningDirectionDefaultsDto = Message<"hagicode.config.v1.P
  */
 export const ProposalPlanningDirectionDefaultsDtoSchema: GenMessage<ProposalPlanningDirectionDefaultsDto> = /*@__PURE__*/
   messageDesc(file_hagicode_config_v1_planning_direction_defaults, 5);
+
+/**
+ * @generated from message hagicode.config.v1.ListPlanningDirectionsRequest
+ */
+export type ListPlanningDirectionsRequest = Message<"hagicode.config.v1.ListPlanningDirectionsRequest"> & {
+  /**
+   * BCP 47 locale such as zh-CN. Empty or unknown locales use en-US.
+   *
+   * @generated from field: string locale = 1;
+   */
+  locale: string;
+};
+
+/**
+ * Describes the message hagicode.config.v1.ListPlanningDirectionsRequest.
+ * Use `create(ListPlanningDirectionsRequestSchema)` to create a new message.
+ */
+export const ListPlanningDirectionsRequestSchema: GenMessage<ListPlanningDirectionsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 6);
+
+/**
+ * @generated from message hagicode.config.v1.ListPlanningDirectionsResponse
+ */
+export type ListPlanningDirectionsResponse = Message<"hagicode.config.v1.ListPlanningDirectionsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.PlanningDirectionDto directions = 1;
+   */
+  directions: PlanningDirectionDto[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.ListPlanningDirectionsResponse.
+ * Use `create(ListPlanningDirectionsResponseSchema)` to create a new message.
+ */
+export const ListPlanningDirectionsResponseSchema: GenMessage<ListPlanningDirectionsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 7);
+
+/**
+ * @generated from message hagicode.config.v1.PlanningDirectionDto
+ */
+export type PlanningDirectionDto = Message<"hagicode.config.v1.PlanningDirectionDto"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string label = 2;
+   */
+  label: string;
+
+  /**
+   * @generated from field: string description = 3;
+   */
+  description: string;
+
+  /**
+   * @generated from field: string artifacts = 4;
+   */
+  artifacts: string;
+
+  /**
+   * @generated from field: string accent = 5;
+   */
+  accent: string;
+
+  /**
+   * data:image/avif;base64,... ; empty when the direction has no icon file.
+   *
+   * @generated from field: string icon = 6;
+   */
+  icon: string;
+
+  /**
+   * @generated from field: bool default_enabled = 7;
+   */
+  defaultEnabled: boolean;
+
+  /**
+   * @generated from field: repeated string supersedes = 8;
+   */
+  supersedes: string[];
+
+  /**
+   * @generated from field: hagicode.config.v1.PlanningDirectionPreviewDto proposal_preview = 9;
+   */
+  proposalPreview?: PlanningDirectionPreviewDto | undefined;
+
+  /**
+   * @generated from field: hagicode.config.v1.PlanningDirectionPreviewDto design_preview = 10;
+   */
+  designPreview?: PlanningDirectionPreviewDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.config.v1.PlanningDirectionDto.
+ * Use `create(PlanningDirectionDtoSchema)` to create a new message.
+ */
+export const PlanningDirectionDtoSchema: GenMessage<PlanningDirectionDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 8);
+
+/**
+ * @generated from message hagicode.config.v1.PlanningDirectionPreviewDto
+ */
+export type PlanningDirectionPreviewDto = Message<"hagicode.config.v1.PlanningDirectionPreviewDto"> & {
+  /**
+   * @generated from field: string syntax = 1;
+   */
+  syntax: string;
+
+  /**
+   * @generated from field: string title = 2;
+   */
+  title: string;
+
+  /**
+   * @generated from field: string summary = 3;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: string snippet = 4;
+   */
+  snippet: string;
+};
+
+/**
+ * Describes the message hagicode.config.v1.PlanningDirectionPreviewDto.
+ * Use `create(PlanningDirectionPreviewDtoSchema)` to create a new message.
+ */
+export const PlanningDirectionPreviewDtoSchema: GenMessage<PlanningDirectionPreviewDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_planning_direction_defaults, 9);
 
 /**
  * @generated from service hagicode.config.v1.PlanningDirectionDefaultsService
@@ -143,6 +282,16 @@ export const PlanningDirectionDefaultsService: GenService<{
     methodKind: "unary";
     input: typeof UpdatePlanningDirectionDefaultsRequestSchema;
     output: typeof UpdatePlanningDirectionDefaultsResponseSchema;
+  },
+  /**
+   * The planning direction catalog in the requested locale, in catalog order. Labels fall back to en-US when the locale has no file.
+   *
+   * @generated from rpc hagicode.config.v1.PlanningDirectionDefaultsService.ListPlanningDirections
+   */
+  listPlanningDirections: {
+    methodKind: "unary";
+    input: typeof ListPlanningDirectionsRequestSchema;
+    output: typeof ListPlanningDirectionsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_config_v1_planning_direction_defaults, 0);
