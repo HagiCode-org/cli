@@ -68,6 +68,8 @@ Explicit flags always override environment variables.
 | `HAGI_PROJECT_ID`, `HAGI_PROJECT_NAME`, `HAGI_PROJECT_PATH`, `HAGI_WORKING_DIRECTORY` | Set by HagiCode for an agent run, not read by the CLI. `HAGI_PROJECT_PATH` and `HAGI_WORKING_DIRECTORY` are file system paths. See [Session data](session-data.md#runtime-variables). |
 | `HAGI_SEND_STEER` | Turns Steer on (`1`, `true`, `yes`, `on`) or off (`0`, `false`, `no`, `off`) for `chat`, `proposal` and `hagitask send`. Any other value exits with code `2`. See [Steer for send commands](#steer-for-send-commands). |
 
+The server's instance paths (data, save, config and log directories, listen URLs) are not environment variables for an agent run. Read them with `hagi system paths [--json]`; it is read-only and returns no connection string or secret.
+
 ## Config file
 
 The base URL can also be stored in a local config file:
@@ -107,7 +109,7 @@ hagi
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input | repository-selection list|record|import
-|-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
+|-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
 `-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 ```
 

@@ -29,6 +29,10 @@ A value the user already set in the environment is kept, not replaced.
 The variables carry no secret: never a token, a credential or an API key. `HAGI_PROJECT_PATH` and `HAGI_WORKING_DIRECTORY`
 are file system paths, and anyone who can read the session can read them.
 
+The server's instance paths (its data root, save directories, config and log directories, listen URLs) are not among these
+variables. Agent runs do not inherit the server's configuration variables (such as `DATADIR`, `ServerData__*`, `ASPNETCORE_*`),
+so they are absent from your environment even when the server has them. Ask the server instead with `hagi system paths --json`.
+
 OpenCode is the one provider with a different route. An OpenCode server that HagiCode starts receives the session and project
 variables for each run, and each session gets its own server. An attached OpenCode server, one that HagiCode did not start,
 receives none of these variables, so `HAGI_SESSION_ID` may be absent there: say so and ask the user for the session ID.

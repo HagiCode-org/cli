@@ -80,6 +80,22 @@ ignore file appears in the bundle.
 After editing a prompt, update its digest in `manifest.json`. `tests/runtime/saga/assets.test.ts` fails on any mismatch
 between the files and the manifest, and `pnpm run pack:check` verifies the published contents.
 
+## Backend started to verify a change
+
+A backend started to check a change must not share a data directory or a port with a running HagiCode instance, and it must not
+inherit that instance's configuration.
+
+- Give it its own temporary data directory (`mktemp -d`) and its own port. Set both on the start command for that run only.
+- Before starting it, unset the instance variables the shell may have inherited: `DATADIR`, `ASPNETCORE_URLS`, `ASPNETCORE_ENVIRONMENT`,
+  `ServerData__Home`, and every other `ServerData__*`, `ConnectionStrings__*` and `Serilog__*` variable. For example:
+
+  ```bash
+  env -u DATADIR -u ASPNETCORE_URLS -u ASPNETCORE_ENVIRONMENT \
+    DATADIR="$(mktemp -d)" ASPNETCORE_URLS=http://127.0.0.1:<free-port> <start command>
+  ```
+
+- Read that backend's paths with `hagi system paths --json`, not from the environment.
+
 ## Release
 
 This repository has no release workflow and publishes nothing to npm. `.github/workflows/ci.yml` only checks pull requests and pushes. The released `hagi` is built by `repos/hagibuild` from this checkout with `pnpm run build:single`, with the server release version in `HAGI_CLI_VERSION`, and is bundled into the server package. To check a change before then:

@@ -20,6 +20,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | --- | --- |
 | The user asks about their projects, repositories, proposals, chat sessions, vaults, Cadence triggers or installed skills (我的项目、提案、会话、知识库、计划任务、技能) | Read it with `hagi`; see item 7 of [Choose the workflow](#choose-the-workflow) |
 | Which repositories the project has, and their paths (项目有哪些仓库) | `hagi project repositories --id "$HAGI_PROJECT_ID" --json`; do not read `.hagicode/monospecs.yaml` or list `repos/` |
+| The server's own data, save, config or log directory, or its listen URL (数据目录、日志目录、监听地址) | `hagi system paths --json`; read the field you need. Do not read `DATADIR`, `ServerData__*` or other server configuration from the environment |
 | Which proposals are in progress, and their state (进行中的提案) | `hagi proposal list --project-id "$HAGI_PROJECT_ID" --active-only --json`; do not infer it from `openspec/changes/` or `git log` |
 | Which Cadence triggers or saved HagiTask definitions exist, when scheduled work fires, and what a trigger fired or skipped (节律、触发器、触发记录、计划任务什么时候触发、什么时候触发) | `hagi cadence trigger list --project-id "$HAGI_PROJECT_ID" --json`, `hagi cadence task list ...`, `hagi cadence firing list ...`; read [`references/cadence.md`](references/cadence.md); do not read `.hagicode/cadence/`, crontab or systemd timers |
 | Which skills are installed, user versus built-in (装了哪些技能) | `hagi skills local list --json`; read `origin` and `builtIn.enabled`; do not scan skill folders |
