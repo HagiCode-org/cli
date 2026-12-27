@@ -7,7 +7,7 @@ import { claimFromOptions, collectRepeatable } from "./shared"
 import { workingTreeTopLevel } from "../../../runtime/resource/fingerprint"
 import { realpathSync } from "node:fs"
 
-type ResourceAcquireOptions = { timeout?: string; with?: string[]; memory?: string; cpu?: string; scope?: string; variant?: string; json?: boolean }
+type ResourceAcquireOptions = { timeout?: string; with?: string[]; memory?: string; cpu?: string; scope?: string; variant?: string; json?: boolean; callback?: boolean }
 
 export function registerResourceAcquireCommand(parent: Command, dependencies: AppDependencies): void {
   parent
@@ -18,6 +18,7 @@ export function registerResourceAcquireCommand(parent: Command, dependencies: Ap
     )
     .argument("<name>", "Resource name, for example domain-test.")
     .option("--timeout <seconds>", "Give up waiting in the queue after this many seconds, 900 by default and at most 86400 (exit 31; the queue entry is released).")
+    .option("--callback", "Do not wait when queued: exit 33; end your turn and the session is woken to run the same command again. Not with --timeout.")
     .option("--with <name>", "Also take this resource, granted together with the first one. Repeatable.", collectRepeatable, [])
     .option("--memory <amount>", "Memory asked for, for example 8GiB.")
     .option("--cpu <count>", "CPU count asked for.")
@@ -32,7 +33,7 @@ export function registerResourceAcquireCommand(parent: Command, dependencies: Ap
       const claim = claimFromOptions(options)
       const context = createCommandContext(this, dependencies)
       const result = await acquireResource(
-        { name, with: options.with ?? [], scope: claim.scope, amounts: claim.amounts, variant: claim.variant, timeoutSeconds, json: options.json === true },
+        { name, with: options.with ?? [], scope: claim.scope, amounts: claim.amounts, variant: claim.variant, timeoutSeconds, callback: options.callback === true, json: options.json === true },
         {
           api: context.api,
           env: context.env,

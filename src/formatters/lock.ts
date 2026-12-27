@@ -52,10 +52,15 @@ function target(status: LockStatusDto): string {
   return `--lock-id ${status.lockId} --owner ${status.ownerId}`
 }
 
+function callbackText(state: string | undefined, reason: string | undefined): string | undefined {
+  return state ? `${state}${reason ? ` (${reason})` : ""}` : undefined
+}
+
 /** Human text of one owner's lock state, with the windows and the next step the agent should take. */
 export function formatLockStatusHuman(status: LockStatusDto, source: LockStatusSource = "status"): string {
   const serverTime = status.serverTime
   const head = `Lock ${status.lockId}: ${status.status} as ${status.ownerId} (myTurn: ${status.myTurn ? "yes" : "no"})`
+  const callback = callbackText(status.callbackState, status.callbackReason)
 
   if (status.status === "Holding") {
     const table = renderKeyValueTable([
@@ -64,6 +69,7 @@ export function formatLockStatusHuman(status: LockStatusDto, source: LockStatusS
       ["Hard cap", when(status.maxHoldExpiresAt, serverTime) ? `${when(status.maxHoldExpiresAt, serverTime)}; the lock is taken back then even with heartbeats` : undefined],
       ["Check in", windowText(status.checkInWindow, serverTime)],
       ["Queue length", status.queueLength > 0 ? String(status.queueLength) : undefined],
+      ["Callback", callback],
     ])
     const lines = [head, table.trimEnd(), `Next: start the heartbeat watcher before any work: hagi agent lock heartbeat ${target(status)} --epoch ${status.epoch}`]
 
@@ -83,24 +89,31 @@ export function formatLockStatusHuman(status: LockStatusDto, source: LockStatusS
       ["Check in", windowText(status.checkInWindow, serverTime)],
       ["Your turn", windowText(status.turnWindow, serverTime) ? `${windowText(status.turnWindow, serverTime)} (a bound, usually much sooner)` : undefined],
       ["Poll interval", status.suggestedPollIntervalMs > 0 ? `${status.suggestedPollIntervalMs / 1000}s` : undefined],
+      ["Callback", callback],
     ])
-    return [head, table.trimEnd(), `Next: wait with a continuous watcher, do not sleep and re-check: hagi agent lock acquire ${target(status)} --wait`].join("\n") + "\n"
+    const next =
+      status.callbackRegistered || status.callbackState === "pending"
+        ? "Next: end your turn now. Do not wait, poll or sleep: the session pauses when this run ends and is woken when the lock is yours."
+        : `Next: wait with a continuous watcher, do not sleep and re-check: hagi agent lock acquire ${target(status)} --wait`
+    return [head, table.trimEnd(), next].join("\n") + "\n"
   }
+
+  const callbackLine = callback ? `Callback: ${callback}\n` : ""
 
   if (status.status === "Requisitioned") {
     const requisition = status.requisition
     return (
-      `${head}\nRequisitioned by ${requisition?.byOwnerId ?? "another owner"}` +
+      `${head}\n${callbackLine}Requisitioned by ${requisition?.byOwnerId ?? "another owner"}` +
       `${requisition?.at ? ` at ${requisition.at}` : ""}, reason: ${requisition?.reason ?? "not given"}.\n` +
       "Stop using the resource now. Queue again only if your task still needs it, and never requisition it back.\n"
     )
   }
 
   if (status.status === "Expired") {
-    return `${head}\nYour hold or queue entry has ended (lease or claim window ran out, hard cap passed, or the entry was dropped). ` + "Stop using the resource. Acquire again to queue at the back.\n"
+    return `${head}\n${callbackLine}Your hold or queue entry has ended (lease or claim window ran out, hard cap passed, or the entry was dropped). ` + "Stop using the resource. Acquire again to queue at the back.\n"
   }
 
-  return `${head}\nThe backend has no hold or queue entry for this owner. Acquire to queue.\n`
+  return `${head}\n${callbackLine}The backend has no hold or queue entry for this owner. Acquire to queue.\n`
 }
 
 /** One line for a queue change while `acquire --wait` runs. */
@@ -139,6 +152,17 @@ export function formatLockListHuman(locks: LockSummaryDto[]): string {
     return "No busy locks.\n"
   }
 
+  // The column appears only when some lock has a callback, so the table is unchanged otherwise.
+  const callbackColumn = locks.some((lock) => lock.holderCallbackState !== undefined || lock.callbackWaiterCount !== undefined)
+    ? [
+        {
+          header: "CALLBACK",
+          value: (lock: LockSummaryDto) =>
+            [lock.holderCallbackState ? `holder ${lock.holderCallbackState}` : "", lock.callbackWaiterCount ? `${lock.callbackWaiterCount} waiting` : ""].filter(Boolean).join(", ") || "-",
+        },
+      ]
+    : []
+
   return `Locks (${locks.length})\n${renderTable<LockSummaryDto>(
     [
       { header: "LOCK", value: (lock) => lock.lockId },
@@ -147,6 +171,7 @@ export function formatLockListHuman(locks: LockSummaryDto[]): string {
       { header: "EPOCH", value: (lock) => String(lock.epoch) },
       { header: "LEASE EXPIRES", value: (lock) => lock.leaseExpiresAt ?? "" },
       { header: "QUEUE", value: (lock) => String(lock.queueLength) },
+      ...callbackColumn,
     ],
     locks,
   )}\n`

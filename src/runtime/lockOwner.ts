@@ -35,6 +35,19 @@ export function resolveSessionId(flag: string | undefined, env: NodeJS.ProcessEn
   return sessionId
 }
 
+/**
+ * The session a `--callback` request asks the backend to wake: `HAGI_SESSION_ID` only, because the CLI must run inside that
+ * session. Without it the command stops before any backend call.
+ */
+export function requireCallbackSession(env: NodeJS.ProcessEnv): string {
+  const sessionId = clean(env[SESSION_ID_ENV])
+  if (!sessionId) {
+    throw new CliUsageError(`--callback wakes a HagiCode session, so it needs ${SESSION_ID_ENV}. Outside a session, wait without --callback.`)
+  }
+
+  return sessionId
+}
+
 export type LockAddress = {
   lockId?: string
   server?: string

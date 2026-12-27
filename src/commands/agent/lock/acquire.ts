@@ -4,6 +4,7 @@ import { formatJson } from "../../../formatters/json"
 import { addJsonOption, createCommandContext, normalizeOptionalString, onProcessInterrupt, type AppDependencies } from "../../../runtime/commandContext"
 import { CliLockLostError, CliOperationFailedError, CliUsageError, CliWaitTimeoutError } from "../../../runtime/errors"
 import type { LockStatusDto } from "../../../runtime/hagiApi"
+import { requireCallbackSession } from "../../../runtime/lockOwner"
 import { DEFAULT_LOCK_WAIT_TIMEOUT_SECONDS, waitForLockTurn } from "../../../runtime/lockWait"
 import { addLockTargetOptions, guardLock, lockClock, parseWholeSeconds, resolveLockTarget, type LockTargetOptions } from "./options"
 
@@ -12,6 +13,7 @@ type LockAcquireOptions = LockTargetOptions & {
   timeout?: string
   leaseSeconds?: string
   label?: string
+  callback?: boolean
   json?: boolean
 }
 
@@ -20,14 +22,22 @@ export function registerLockAcquireCommand(parent: Command, dependencies: AppDep
     addJsonOption(
       parent
         .command("acquire")
-        .description("Take the lock or join its queue. Without --wait: one call, exit 0 for Holding and Queued. With --wait: wait for the turn, exit 0 only when Holding. There is no force option."),
+        .description(
+          "Take the lock or join its queue. Without --wait: one call, exit 0 for Holding and Queued. With --wait: wait for the turn, exit 0 only when Holding. " +
+            "With --callback: one call; when queued, end your turn and the session is woken on your turn. There is no force option.",
+        ),
     ),
   )
     .option("--wait", "Keep waiting in the queue (long-poll) until you hold the lock. Run it as a continuous watcher.")
     .option("--timeout <seconds>", `With --wait: give up after this many seconds (default ${DEFAULT_LOCK_WAIT_TIMEOUT_SECONDS}), release the queue entry, exit code 31.`)
     .option("--lease-seconds <n>", "Requested lease length in seconds (the backend clamps it to 30 to 600).")
     .option("--label <text>", "Short label shown to others as the holder (at most 200 characters).")
+    .option("--callback", "Do not wait: when queued, end your turn; the session (HAGI_SESSION_ID) pauses and is woken on your turn. Not with --wait or --timeout.")
     .action(async function lockAcquireAction(this: Command, options: LockAcquireOptions) {
+      if (options.callback && (options.wait || options.timeout !== undefined)) {
+        throw new CliUsageError("--callback cannot be used with --wait or --timeout: the session is woken instead of waiting.")
+      }
+
       if (!options.wait && options.timeout !== undefined) {
         throw new CliUsageError("--timeout needs --wait.")
       }
@@ -36,7 +46,19 @@ export function registerLockAcquireCommand(parent: Command, dependencies: AppDep
       const leaseSeconds = parseWholeSeconds(options.leaseSeconds, "--lease-seconds", 1)
       const context = createCommandContext(this, dependencies)
       const target = resolveLockTarget(options, context.env)
-      const initial = await guardLock(() => context.api.acquireLock({ ...target, leaseSeconds, label: normalizeOptionalString(options.label) }))
+      const callback = options.callback ? { sessionId: requireCallbackSession(context.env), callback: true } : {}
+      const initial = await guardLock(() => context.api.acquireLock({ ...target, leaseSeconds, label: normalizeOptionalString(options.label), ...callback }))
+      // A backend that does not know callbacks queues the request and never wakes anyone: take the place back and say so.
+      if (options.callback && initial.status === "Queued" && !initial.callbackRegistered) {
+        const released = await context.api.releaseLock(target).then(
+          () => true,
+          () => false,
+        )
+        throw new CliOperationFailedError(
+          `The backend did not register the callback (it is older than this CLI). ${released ? "The queue entry was released" : "The queue entry could not be released and will expire on its own"}; use --wait instead.`,
+        )
+      }
+
       const printStatus = (status: LockStatusDto) => context.io.stdout(context.outputJson ? formatJson(status) : formatLockStatusHuman(status, "acquire"))
 
       if (timeoutSeconds === undefined || initial.status === "Holding") {

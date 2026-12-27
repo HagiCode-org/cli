@@ -17,6 +17,8 @@ export const EXIT_CODES = {
   WAIT_TIMEOUT: 31,
   /** A resource lock command learned that the owner no longer holds the lock (expired, taken back, stale epoch, requisitioned). */
   LOCK_LOST: 32,
+  /** `resource run` or `resource acquire` with `--callback` was queued: nothing ran and nothing is held; the session is woken later. */
+  CALLBACK_QUEUED: 33,
   /** `usage limits` could not read a usable quota figure (plain read, or after a wait's retries). Nothing is known, so nothing is claimed. */
   QUOTA_UNKNOWN: 34,
   /** `answer` refused the answer: the CLI or the backend rejected it (unknown option, too many values, too long, invalid...). The reason is printed. */
@@ -320,6 +322,9 @@ export function readBackendFailure(error: unknown): BackendFailure | undefined {
   }
 }
 
+/** The backend cannot wake the session named for a callback: it does not exist or is archived. No lock is involved. */
+const SESSION_UNAVAILABLE_CODES = new Set(["PCode.Lock.SessionUnavailable", "PCode.Resource.SessionUnavailable"])
+
 /**
  * Lock commands read a backend `FailedPrecondition` (not the holder, expired, stale epoch, requisitioned) as a lost lock.
  * Returns the error to throw instead, or undefined when the failure is of another kind.
@@ -330,6 +335,10 @@ export function toLockLostError(error: unknown): CliLockLostError | undefined {
   }
 
   const failure = readBackendFailure(error)
+  if (failure?.code !== undefined && SESSION_UNAVAILABLE_CODES.has(failure.code)) {
+    return undefined
+  }
+
   return new CliLockLostError(failure?.message ?? error.rawMessage, { errorCode: failure?.code })
 }
 

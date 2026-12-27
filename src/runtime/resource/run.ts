@@ -5,6 +5,7 @@ import { tmpdir } from "node:os"
 import { join } from "node:path"
 import type { AcquiredResourceLeaseDto, HagiApi, PriorResourceRunDto, ResourceClaimInput, ResourceGuidanceDto, ResourceLeaseDto, ResourceLeaseViewDto, ResourceScope } from "../hagiApi"
 import { CliCommandExitError, CliLockLostError, CliOperationFailedError, CliUsageError, CliWaitTimeoutError, EXIT_CODES, normalizeCliError } from "../errors"
+import { requireCallbackSession } from "../lockOwner"
 import { sleepUnlessAborted, timerSleep, type LockClock } from "../lockWait"
 import { formatLeaseState, estimateText, grantLines, missingFieldsLine, formatSeconds, formatMebibytes } from "../../formatters/resource"
 import {
@@ -69,6 +70,8 @@ export type ResourceRunOptions = {
   command: string[]
   /** Seconds to wait in the queue before giving up (exit 31; the command does not run). */
   timeoutSeconds?: number
+  /** Do not wait when queued: register a callback, run nothing and exit 33 (design D12). */
+  callback?: boolean
   /** More resources granted together with `name` (design D6). */
   with?: string[]
   /** The scope of `name`; absent means the definition's scope. */
@@ -155,8 +158,13 @@ export async function runResource(options: ResourceRunOptions, environment: Reso
     throw new CliUsageError("resource run needs the command to run after --, for example: resource run domain-test -- npm test.")
   }
 
+  if (options.callback && options.timeoutSeconds !== undefined) {
+    throw new CliUsageError("--callback cannot be used with --timeout: the session is woken instead of waiting.")
+  }
+
   const names = [...new Set([options.name, ...(options.with ?? [])])]
   const { api, env, clock, stderr } = environment
+  const callbackSession = options.callback ? requireCallbackSession(env) : undefined
   const topLevel = environment.topLevel(environment.cwd)
   const projectId = env.HAGI_PROJECT_ID?.trim() || undefined
   const key = directoryResourceKey(options.name, topLevel, projectId)
@@ -195,7 +203,8 @@ export async function runResource(options: ResourceRunOptions, environment: Reso
       projectId,
       claims,
       kind: "run",
-      sessionId: env.HAGI_SESSION_ID?.trim() || undefined,
+      sessionId: callbackSession ?? (env.HAGI_SESSION_ID?.trim() || undefined),
+      ...(options.callback ? { callback: true } : {}),
       label: `resource run ${names.join("+")}`,
       queueAliveSeconds: RUN_QUEUE_ALIVE_SECONDS,
       queueTimeoutSeconds: options.timeoutSeconds,
@@ -234,7 +243,41 @@ export async function runResource(options: ResourceRunOptions, environment: Reso
   }
   writeCacheBestEffort(environment, nextCache)
   printPriorRun(environment, options.name, lease.priorRun ?? null)
+  if (options.callback && lease.state === "Queued") {
+    return endQueuedForCallback(environment, lease, key, names.join(", "))
+  }
+
   return runLeased(environment, { ...options, variant, names }, key, lease, requestedAt, { topLevel, fingerprint: acquireFingerprint })
+}
+
+/**
+ * A queued `--callback` request (design D12): nothing waits and nothing runs. The command ends with exit 33 and the session
+ * is woken on its turn, then runs the same command again. A backend that did not register the callback gets the queue entry back.
+ */
+export async function endQueuedForCallback(
+  environment: { api: Pick<HagiApi, "releaseResourceLease">; stderr: (text: string) => void },
+  lease: AcquiredResourceLeaseDto,
+  key: string,
+  label: string,
+): Promise<number> {
+  if (!lease.callbackRegistered) {
+    const released = await environment.api.releaseResourceLease({ leaseId: lease.leaseId, resourceKeys: lease.resourceKeys.length > 0 ? [...lease.resourceKeys] : [key] }).then(
+      () => true,
+      () => false,
+    )
+    throw new CliOperationFailedError(
+      `The backend did not register the callback (it is older than this CLI). ${released ? "The queue entry was released" : "The queue entry could not be released and will expire on its own"}; run without --callback instead.`,
+    )
+  }
+
+  const estimate = estimateText(lease.guidance?.estimatedRunP50Ms, lease.guidance?.estimatedRunP90Ms)
+  environment.stderr(
+    `hagi-resource: ${label} is busy; queued at position ${lease.position} behind ${lease.blockedByLabel ?? "another holder"}${estimate ? `; ${estimate}` : ""}.\n`,
+  )
+  environment.stderr(
+    "hagi-resource: callback registered; nothing ran and nothing is held. End your turn now: the session pauses when this run ends and is woken on its turn. Then run the same command again.\n",
+  )
+  return EXIT_CODES.CALLBACK_QUEUED
 }
 
 /** Names the earlier successful run of this code state, before the run starts (design D8). Nothing is printed when there is none. */

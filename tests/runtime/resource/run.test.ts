@@ -423,3 +423,45 @@ describe("resource run (P1 flow)", () => {
     expect(lines.join("")).toContain("waiting for hagi-res-res-old.scope to finish")
   })
 })
+
+describe("resource run --callback", () => {
+  let clock: ManualClock
+
+  beforeEach(() => {
+    clock = new ManualClock()
+  })
+
+  const options = { name: "domain-test", command: ["npm", "test"], callback: true }
+
+  it("executes nothing when queued and returns 33", async () => {
+    const api = fakeApi(clock, {
+      acquireResourceLease: vi.fn(async () => ({ ...lease({ state: "Queued", position: 1 }), callbackRegistered: true })),
+    })
+    const { environment } = buildEnvironment(api, clock)
+
+    expect(await runResource(options, environment)).toBe(33)
+    expect(environment.runScope).not.toHaveBeenCalled()
+    expect(api.getResourceLease).not.toHaveBeenCalled()
+    expect(api.releaseResourceLease).not.toHaveBeenCalled()
+    expect(api.completeResourceRun).not.toHaveBeenCalled()
+  })
+
+  it("takes over the held lease on the re-run, runs the command under it and releases it", async () => {
+    const api = fakeApi(clock, { acquireResourceLease: vi.fn(async () => ({ ...lease(), callbackRegistered: true })) })
+    const { environment } = buildEnvironment(api, clock, { scopeAvailable: true })
+
+    expect(await runResource(options, environment)).toBe(0)
+    expect(environment.runScope).toHaveBeenCalledOnce()
+    expect(api.getResourceLease).not.toHaveBeenCalled()
+    expect(api.completeResourceRun).toHaveBeenCalledWith(expect.objectContaining({ leaseId: LEASE_ID }))
+    expect(api.releaseResourceLease).toHaveBeenCalledWith({ leaseId: LEASE_ID, resourceKeys: [KEY] })
+  })
+
+  it("is a usage error before any request without a session or with a timeout", async () => {
+    const api = fakeApi(clock)
+
+    await expect(runResource(options, buildEnvironment(api, clock, { env: {} }).environment)).rejects.toThrow(CliUsageError)
+    await expect(runResource({ ...options, timeoutSeconds: 5 }, buildEnvironment(api, clock).environment)).rejects.toThrow(CliUsageError)
+    expect(api.acquireResourceLease).not.toHaveBeenCalled()
+  })
+})

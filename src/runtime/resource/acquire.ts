@@ -1,9 +1,10 @@
 import type { AcquiredResourceLeaseDto, HagiApi, ResourceClaimInput, ResourceGuidanceDto, ResourceLeaseViewDto, ResourceScope } from "../hagiApi"
-import { normalizeCliError } from "../errors"
+import { CliUsageError, normalizeCliError } from "../errors"
+import { requireCallbackSession } from "../lockOwner"
 import { sleepUnlessAborted, type LockClock } from "../lockWait"
 import { estimateText, grantLines, formatSeconds } from "../../formatters/resource"
 import { assertResourceName, assertScope, directoryResourceKey, resourceProjectId, type ResourceScopeName } from "./definitions"
-import { heartbeatIntervalMs, RUN_POLL_SECONDS, RUN_QUEUE_ALIVE_SECONDS, DEFAULT_RUN_VARIANT } from "./run"
+import { endQueuedForCallback, heartbeatIntervalMs, RUN_POLL_SECONDS, RUN_QUEUE_ALIVE_SECONDS, DEFAULT_RUN_VARIANT } from "./run"
 
 /** The exit code of an acquire holder whose lease was lost (design D4; the same code as the lock lost rule). */
 export const ACQUIRE_LOST_EXIT = 32
@@ -23,6 +24,8 @@ export type AcquireOptions = {
   amounts?: Record<string, number>
   variant?: string
   timeoutSeconds?: number
+  /** Do not wait when queued: register a callback and exit 33 (design D12). */
+  callback?: boolean
   json?: boolean
 }
 
@@ -51,9 +54,13 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
   for (const name of options.with ?? []) assertResourceName(name)
   if (options.scope !== undefined) assertScope(options.scope)
   if (options.variant !== undefined) assertResourceName(options.variant)
+  if (options.callback && options.timeoutSeconds !== undefined) {
+    throw new CliUsageError("--callback cannot be used with --timeout: the session is woken instead of waiting.")
+  }
   const names = [...new Set([options.name, ...(options.with ?? [])])]
 
   const { api, env, clock, stdout, stderr } = environment
+  const callbackSession = options.callback ? requireCallbackSession(env) : undefined
   const topLevel = environment.topLevel(environment.cwd)
   const projectId = env.HAGI_PROJECT_ID?.trim() || undefined
   const claims: ResourceClaimInput[] = names.map((name) => ({
@@ -67,7 +74,8 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
     projectId,
     claims,
     kind: "manual",
-    sessionId: env.HAGI_SESSION_ID?.trim() || undefined,
+    sessionId: callbackSession ?? (env.HAGI_SESSION_ID?.trim() || undefined),
+    ...(options.callback ? { callback: true } : {}),
     label: `resource acquire ${names.join("+")}`,
     queueAliveSeconds: RUN_QUEUE_ALIVE_SECONDS,
     queueTimeoutSeconds: timeoutSeconds,
@@ -77,6 +85,10 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
 
   const leaseId = initial.leaseId
   const resourceKeys = initial.resourceKeys.length > 0 ? [...initial.resourceKeys] : [directoryResourceKey(options.name, topLevel, resourceProjectId(env))]
+  if (options.callback && initial.state === "Queued") {
+    return { exitCode: await endQueuedForCallback(environment, initial, resourceKeys[0]!, names.join(", ")) }
+  }
+
   const interrupt = new AbortController()
   const removeInterrupt = environment.onInterrupt(() => interrupt.abort())
   try {

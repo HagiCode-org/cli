@@ -343,14 +343,12 @@ import {
   CreateSessionRequestSchema,
   DeleteSessionResponseSchema,
   GetSessionResponseSchema,
-  ListExtremeModeSubSessionsResponseSchema,
   ListSessionsResponseSchema,
   OpenChatSessionResponseSchema,
   OpenSessionResponseSchema,
   SaveSessionResponseSchema,
   SessionsService,
   StartHagiTaskSessionResponseSchema,
-  StopExtremeModeSubSessionsResponseSchema,
   SwitchStoppedAgentResponseSchema,
   SwitchStoppedSessionAgentRequestSchema,
   UpdateSessionRequestSchema,
@@ -877,6 +875,12 @@ export type LockStatusDto = {
   checkInWindow: LockWindowDto | null
   /** For a queued owner: when its turn can come. The latest value is a bound, never a promise. */
   turnWindow: LockWindowDto | null
+  /** pending | delivered | skipped | failed. Absent without a turn callback. */
+  callbackState?: string
+  /** Why the callback is still pending, or why it was skipped or failed. */
+  callbackReason?: string
+  /** Set on an acquire that was granted or queued with the requested callback. */
+  callbackRegistered?: boolean
 }
 
 export type LockReleaseDto = {
@@ -895,10 +899,14 @@ export type LockSummaryDto = {
   leaseExpiresAt: string | null
   holdStartedAt: string | null
   queueLength: number
+  /** State of the holder's turn callback. Absent without one. */
+  holderCallbackState?: string
+  /** Queued owners that are woken instead of polling. Absent when there are none. */
+  callbackWaiterCount?: number
 }
 
 export type LockOwnerInput = { lockId: string; ownerId: string }
-export type AcquireLockInput = LockOwnerInput & { leaseSeconds?: number; label?: string; sessionId?: string }
+export type AcquireLockInput = LockOwnerInput & { leaseSeconds?: number; label?: string; sessionId?: string; callback?: boolean }
 export type LockStatusInput = LockOwnerInput & { waitSeconds?: number }
 export type RenewLockInput = LockOwnerInput & { leaseSeconds?: number; epoch?: number }
 export type ReleaseLockInput = LockOwnerInput & { epoch?: number }
@@ -954,6 +962,8 @@ export type AcquireResourceInput = {
   variant?: string
   /** Amounts named on the command line, by pool: memory in bytes, cpu as a count. Only what the user typed. */
   amounts?: Record<string, number>
+  /** Ask to be woken on the turn instead of polling. Needs `sessionId`. */
+  callback?: boolean
 }
 export type ResourceLeaseInput = { leaseId: string; resourceKeys: string[] }
 export type GetResourceLeaseInput = ResourceLeaseInput & { waitSeconds?: number }
@@ -979,7 +989,11 @@ export type CompleteResourceRunInput = {
 }
 export type PriorResourceRunDto = { leaseId: string; exitCode: number; runMs: number; completedAt: string | null }
 /** An acquire answer: the lease, its guidance, and the prior run when a fingerprint was sent and one exists. */
-export type AcquiredResourceLeaseDto = ResourceLeaseViewDto & { priorRun: PriorResourceRunDto | null }
+export type AcquiredResourceLeaseDto = ResourceLeaseViewDto & {
+  priorRun: PriorResourceRunDto | null
+  /** Set when the lease was granted or queued with the requested callback. */
+  callbackRegistered?: boolean
+}
 export type CompleteResourceRunDto = { priorRun: PriorResourceRunDto | null; missingRequiredFields: string[] }
 /** One resource definition as it applies to a request. `suggestedMemoryBytes` is null with fewer than 5 valid samples. */
 export type ResourceDefinitionDto = {
@@ -1111,6 +1125,8 @@ export function mapLockStatus(message: LockStatus): LockStatusDto {
         : null,
     checkInWindow: lockWindow(message.checkInEarliestAt, message.checkInLatestAt),
     turnWindow: lockWindow(message.turnEarliestAt, message.turnLatestAt),
+    ...(message.callbackState ? { callbackState: message.callbackState } : {}),
+    ...(message.callbackReason ? { callbackReason: message.callbackReason } : {}),
   }
 }
 
@@ -1123,6 +1139,8 @@ export function mapLockSummary(message: LockSummary): LockSummaryDto {
     leaseExpiresAt: lockTime(message.leaseExpiresAt),
     holdStartedAt: lockTime(message.holdStartedAt),
     queueLength: message.queueLength,
+    ...(message.holderCallbackState ? { holderCallbackState: message.holderCallbackState } : {}),
+    ...(message.callbackWaiterCount > 0 ? { callbackWaiterCount: message.callbackWaiterCount } : {}),
   }
 }
 
@@ -2362,8 +2380,6 @@ export interface HagiApi {
   getProjectGitWatchStatus(projectId: string): Promise<Record<string, unknown>>
   listOpenSpecChanges(input: { projectId?: string; projectPath?: string }): Promise<Record<string, unknown>>
   countUnlinkedOpenSpecChanges(projectId: string): Promise<number>
-  listExtremeModeSubSessions(providerId: string): Promise<Record<string, unknown>>
-  stopExtremeModeSubSessions(providerId: string): Promise<Record<string, unknown>>
   switchStoppedSessionAgent(sessionId: string, heroId: string): Promise<PCode_Models_SessionResponseDto>
   getTokenMonitorHistory(input: { from: string; to: string; pageSize?: number; pageToken?: string }): Promise<Record<string, unknown>>
   getTokenMonitorHourlyUsage(input: { from: string; to: string }): Promise<unknown[]>
@@ -3128,8 +3144,9 @@ export function createGrpcHagiApi(): HagiApi {
         leaseSeconds: input.leaseSeconds,
         label: input.label,
         sessionId: input.sessionId,
+        callback: input.callback,
       })
-      return mapLockStatus(response.result!)
+      return { ...mapLockStatus(response.result!), ...(response.callbackRegistered ? { callbackRegistered: true } : {}) }
     },
     getLockStatus: async (input, signal) => {
       const response = await resourceLocks().getLockStatus({ lockId: input.lockId, ownerId: input.ownerId, waitSeconds: input.waitSeconds }, { signal })
@@ -3207,8 +3224,13 @@ export function createGrpcHagiApi(): HagiApi {
         fingerprint: input.fingerprint,
         variant: input.variant,
         amounts: toWireAmounts(input.amounts),
+        callback: input.callback,
       })
-      return { ...mapResourceLeaseView(response), priorRun: mapPriorRun(response.priorRun) }
+      return {
+        ...mapResourceLeaseView(response),
+        priorRun: mapPriorRun(response.priorRun),
+        ...(response.callbackRegistered ? { callbackRegistered: true } : {}),
+      }
     },
     getResourceLease: async (input, signal) => {
       const response = await resourceLeases().getLease(
@@ -3576,9 +3598,6 @@ export function createGrpcHagiApi(): HagiApi {
     listOpenSpecChanges: async (input) =>
       result(ListOpenSpecChangesResponseSchema, openspec().listOpenSpecChanges({ ...(input.projectId ? { projectId: input.projectId } : {}), ...(input.projectPath ? { projectPath: input.projectPath } : {}) })),
     countUnlinkedOpenSpecChanges: async (projectId) => result(CountUnlinkedOpenSpecChangesResponseSchema, sessionProposal().countUnlinkedOpenSpecChanges({ projectId })),
-    listExtremeModeSubSessions: async (providerId) =>
-      result(ListExtremeModeSubSessionsResponseSchema, sessions().listExtremeModeSubSessions({ providerId })),
-    stopExtremeModeSubSessions: async (providerId) => result(StopExtremeModeSubSessionsResponseSchema, sessions().stopExtremeModeSubSessions({ providerId })),
     switchStoppedSessionAgent: async (sessionId, heroId) =>
       result(SwitchStoppedAgentResponseSchema, sessions().switchStoppedAgent({ sessionId, body: dtoToProto(SwitchStoppedSessionAgentRequestSchema, { heroId }) })),
     getTokenMonitorHistory: async (input) =>
