@@ -32,6 +32,8 @@ To commit with no agent writing the plan, run `hagi commit auto --repository-pat
 
 `ai-generated-new` is not available in `hagi commit apply`: choose the branch name yourself and use `new-custom`. The same workflow-form check applies before you commit or push (see "Check the workflow form first"), and the explicit-request rule below applies too.
 
+After it makes a commit, `apply` and `auto` report that commit to the server: the repository relative to the project root (for example `repos/cli`) and the commit SHA. A `commit.completed` subscription matches the report (see [`session-events.md`](session-events.md)). A failed report is only a warning on stderr; the commits and the exit code are unchanged. A plain `git commit` is not reported and does not trigger `commit.completed`, so use `hagi commit` whenever someone waits for the commit.
+
 ## Start it: a prompt, not a preset task
 
 Super Commit is started with a prompt id:

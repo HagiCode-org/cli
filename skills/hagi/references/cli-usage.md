@@ -110,7 +110,9 @@ hagi
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input | repository-selection list|record|import
 |-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
-`-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|   |-- event   types | subscribe | list | unsubscribe | emit | show
+|   `-- resource list | show | history | report | register | run | acquire | release
 ```
 
 ## Saga commands
@@ -457,6 +459,23 @@ hagi agent lock list --prefix eu-1/
 ## Agent resource commands
 
 `hagi agent resource` takes turns on shared resources. `run <name> [--with <name>] [--memory <amount>] [--cpu <count>] [--scope <scope>] [--variant <name>] [--timeout <seconds>] -- <command>` queues, runs the command in its own scope with a heartbeat, records the run and releases. `acquire <name>` holds a resource until `release <leaseId>`; `report <leaseId> key=value ...` fills in the report fields; `list`, `show <name>` and `history <name>` read definitions and past runs; `register <name>` adds a project resource to `.hagicode/resources.yaml` or, with `--system`, a host or global resource that stays pending until it is confirmed on the web page. `--json` works on the read and register commands. The command's exit code is passed through by `run`; the CLI's messages go to stderr. The protocol, the exit codes and the rules for agents are in [`resources.md`](resources.md).
+## Agent event commands
+
+`hagi agent event` subscribes your session to events, so that a notice arrives instead of polling. The model, the delivery modes, the limits and the event types are in [`session-events.md`](session-events.md); read it before the first subscription.
+
+```bash
+hagi agent event types [--json]
+hagi agent event subscribe <type> [--param name=value ...] [--wake] [--repeat] [--ttl <duration>] [--note <text>] [--target <session-id>] [--json]
+hagi agent event list [--json]
+hagi agent event unsubscribe <id> [--json]
+hagi agent event emit <name> [--data <text>] [--json]
+hagi agent event show <delivery-id> [--json]
+```
+
+- `types` prints the catalog the server serves: each type's category, whether it repeats, its description and its parameters. The CLI shows what the server returns; a type it does not know is shown as returned.
+- `subscribe` and `list` need `HAGI_SESSION_ID` (the subscriber); without it they exit `2` before any request. `subscribe` takes `--param name=value` repeatedly (a name given again adds a value), `--wake`, `--repeat`, `--ttl` (seconds, or a number with `s`, `m`, `h` or `d`; default 24h, the server caps it at 7d), `--note` and `--target` (default: your session, in the same project). It prints the subscription ID, the delivery mode, whether the first delivery was made now, and for a webhook the path and the secret, which is shown once.
+- `unsubscribe` cancels by ID. `emit` sends a named signal (`[a-z0-9._-]`, 1 to 64 characters) with up to 4 KB of data that only the delivery keeps. `show` reads one delivery in full; the notice gives you its ID and the command to run.
+
 ## Hero commands
 
 Every `hero` command takes its Hero as `--hero <name-or-id>`. A GUID (any letter case) is read as a Hero id; any other nonblank value is a name, matched without regard to case against every Hero, built-in ones included. A blank value is exit `2`, sent nothing. A name that matches no Hero is exit `24`. A name that matches two or more Heroes is exit `2`, changes nothing, and prints the id of each match: rerun with one of those ids.
@@ -511,6 +530,23 @@ hagi usage limits --provider claude --wait-until-above 10 --max-wait 480 --json
 - The text output begins `READY`, `LOW`, `UNAVAILABLE` for a wait, and `READ` or `UNAVAILABLE` for a plain read. It names the blocking windows and their reset times, or the reason.
 
 The saga orchestrator runs this wait before every Worker it dispatches; see [`saga.md`](saga.md).
+
+## Quota dispatch commands
+
+`hagi quota` reads and steers quota dispatch. `overview` is read-only; the other three change how sessions behave, so run them only when the user asked for it.
+
+```bash
+hagi quota overview --json
+hagi quota command send --sessions <id>,<id> --preset saveQuota --end-rule nextReset --json
+hagi quota command end --id <command-id> --json
+hagi quota policy set --sessions <id> --low-action suspend --warning-percent 40 --json
+```
+
+- `overview` returns `agents` (each agent type's `policy` and `source`: `remainingPercent`, `resetsAt`, `level`, `stale`), `sessions` (status, `pauseReason`, `override`, `effective` rule) and `commands` (live ones, with `id`). `--sessions <ids>` limits the session list. With `source.stale` true there is no usable reading.
+- `command send` takes exactly one target (`--sessions`, `--agent <type>` or `--all`), a `--preset` (`sprint`, `speedUp`, `saveQuota`, `deepCheck`, `wrapUp`, `custom`) or `--text`, and `--end-rule` (`oneOff` default, `nextReset`, or `time` with `--ends-at`). It prints the command ids; keep them to end the commands later. A retry with the same `--request-id` sends nothing again.
+- `command end --id <id>` ends live commands by id. An id that is not live is not an error.
+- `policy set` overrides `--warning-percent`, `--low-action` (`decide`, `slow`, `suspend`, `notify`), `--surplus-action` or `--reset-action` of sessions; an omitted field is kept and `inherit` removes the override. Read the old values from `overview` first: overrides do not expire.
+- Commands and low quota actions are advice a session acts on itself. Only the agent type's pause line pauses a session, and `hagi quota` does not change it.
 
 ## Exit codes
 
