@@ -1,0 +1,127 @@
+import { describe, expect, it, vi } from "vite-plus/test"
+import { QUOTA_PRESET_TEXTS } from "../../src/commands/quota"
+import { runCli } from "../../src/main"
+import { EXIT_CODES } from "../../src/runtime/errors"
+import type { QuotaOverview } from "../../src/runtime/quotaTypes"
+import { createDependencies } from "./testHelpers"
+
+const overview: QuotaOverview = {
+  agents: [
+    {
+      agentType: "ClaudeCodeCli",
+      sessionCount: 1,
+      policy: { warningPercent: 15, lowAction: "decide", surplusAction: "notify", resetAction: "resume", surplusWithinMinutes: 30, surplusMinRemainingPercent: 30 },
+      source: { sourceKey: "claude", dataSource: "tokenMonitor", providerId: "claude", stale: false, remainingPercent: 42, level: "normal", surplus: false, windows: [] },
+    },
+  ],
+  sessions: [
+    {
+      sessionId: "session-1",
+      title: "Translate docs",
+      agentType: "ClaudeCodeCli",
+      status: "Running",
+      override: { lowAction: "suspend" },
+      effective: { origin: "override", action: "suspend", reason: "session override" },
+    },
+  ],
+  commands: [{ id: "c1", batchId: "b1", tier: "session", sessionIds: ["session-1"], text: "Slow down", preset: "saveQuota", endRule: "nextReset", state: "live" }],
+}
+
+async function run(...args: string[]) {
+  const context = createDependencies({
+    getQuotaOverview: vi.fn().mockResolvedValue(overview),
+    updateQuotaSessionPolicies: vi.fn().mockResolvedValue(overview.sessions),
+    sendQuotaCommand: vi.fn().mockResolvedValue({
+      batchId: "b1",
+      commandIds: ["c1"],
+      actual: { immediate: 1, waiting: 0, skipped: 0, targets: [{ sessionId: "session-1", title: "Translate docs", agentType: "ClaudeCodeCli", outcome: "immediate" }] },
+    }),
+    endQuotaCommands: vi.fn().mockResolvedValue(["c1"]),
+  })
+  const code = await runCli(["node", "hagi", ...args], context.dependencies)
+  return { ...context, code, out: context.stdout.join(""), err: context.stderr.join("") }
+}
+
+describe("hagi quota", () => {
+  it("shows the overview as tables and as JSON", async () => {
+    const human = await run("quota", "overview")
+    expect(human.code).toBe(0)
+    expect(human.api.getQuotaOverview).toHaveBeenCalledWith([])
+    expect(human.out).toContain("ClaudeCodeCli")
+    expect(human.out).toContain("override:suspend")
+    expect(human.out).toContain("lowAction=suspend")
+    expect(human.out).toContain("c1")
+
+    const json = await run("quota", "overview", "--sessions", "a,b", "--sessions", "a", "--json")
+    expect(json.api.getQuotaOverview).toHaveBeenCalledWith(["a", "b"])
+    expect(JSON.parse(json.out).agents[0].source.remainingPercent).toBe(42)
+  })
+
+  it("sends a preset command with the preset text and a new request id", async () => {
+    const sent = await run("quota", "command", "send", "--sessions", "session-1", "--preset", "saveQuota", "--end-rule", "nextReset")
+    expect(sent.code).toBe(0)
+    expect(sent.api.sendQuotaCommand).toHaveBeenCalledWith(
+      expect.objectContaining({
+        scope: "sessions",
+        sessionIds: ["session-1"],
+        preset: "saveQuota",
+        endRule: "nextReset",
+        text: QUOTA_PRESET_TEXTS.saveQuota,
+        clientRequestId: expect.stringMatching(/^[0-9a-f-]{36}$/),
+      }),
+    )
+    expect(sent.out).toContain("Sent c1: 1 immediate")
+  })
+
+  it("keeps a given text and request id for an agent type", async () => {
+    const sent = await run("quota", "command", "send", "--agent", "CodexCli", "--include-new-sessions", "--text", "Hold on", "--request-id", "r1", "--end-rule", "time", "--ends-at", "2027-01-01T00:00:00Z")
+    expect(sent.code).toBe(0)
+    expect(sent.api.sendQuotaCommand).toHaveBeenCalledWith(
+      expect.objectContaining({ scope: "agent", agentType: "CodexCli", includeNewSessions: true, preset: "custom", text: "Hold on", clientRequestId: "r1", endsAt: "2027-01-01T00:00:00.000Z" }),
+    )
+  })
+
+  it("refuses an unclear command before calling the backend", async () => {
+    for (const args of [
+      ["--preset", "saveQuota"],
+      ["--all", "--sessions", "s", "--preset", "saveQuota"],
+      ["--sessions", "s"],
+      ["--sessions", "s", "--preset", "nope"],
+      ["--sessions", "s", "--preset", "wrapUp", "--end-rule", "time"],
+      ["--sessions", "s", "--preset", "wrapUp", "--include-new-sessions"],
+    ]) {
+      const refused = await run("quota", "command", "send", ...args)
+      expect(refused.code).toBe(EXIT_CODES.USAGE)
+      expect(refused.api.sendQuotaCommand).not.toHaveBeenCalled()
+    }
+  })
+
+  it("ends commands by id only", async () => {
+    const ended = await run("quota", "command", "end", "--id", "c1", "--id", "c2")
+    expect(ended.code).toBe(0)
+    expect(ended.api.endQuotaCommands).toHaveBeenCalledWith(["c1", "c2"])
+
+    const refused = await run("quota", "command", "end")
+    expect(refused.code).toBe(EXIT_CODES.USAGE)
+    expect(refused.api.endQuotaCommands).not.toHaveBeenCalled()
+  })
+
+  it("changes only the given policy fields", async () => {
+    const set = await run("quota", "policy", "set", "--sessions", "session-1", "--low-action", "suspend", "--warning-percent", "47")
+    expect(set.code).toBe(0)
+    expect(JSON.parse(JSON.stringify(set.api.updateQuotaSessionPolicies.mock.calls[0][0]))).toEqual({
+      sessionIds: ["session-1"],
+      lowAction: { mode: "override", value: "suspend" },
+      warningPercent: { mode: "override", value: 47 },
+    })
+
+    const restore = await run("quota", "policy", "set", "--sessions", "session-1", "--low-action", "inherit", "--warning-percent", "inherit")
+    expect(restore.api.updateQuotaSessionPolicies).toHaveBeenCalledWith(expect.objectContaining({ lowAction: { mode: "inherit" }, warningPercent: { mode: "inherit" } }))
+
+    for (const args of [[], ["--warning-percent", "0"], ["--low-action", "stop"]]) {
+      const refused = await run("quota", "policy", "set", "--sessions", "session-1", ...args)
+      expect(refused.code).toBe(EXIT_CODES.USAGE)
+      expect(refused.api.updateQuotaSessionPolicies).not.toHaveBeenCalled()
+    }
+  })
+})
