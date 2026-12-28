@@ -166,12 +166,14 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
+|-- quota     overview | command send|end | policy set
 |-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
+|   |-- event   types | subscribe | list | unsubscribe | emit | show
 |   `-- resource list | show | history | report | register | run | acquire | release
 |-- commit    plan | apply | auto
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
@@ -761,6 +763,22 @@ hagi loop rounds --id <loop-id>
 - A worker is a HagiTask session with repository scope and the `loop.id` and `loop.role=worker` metadata; the round message gives
   the controller the exact `hagitask create` command.
 
+## Quota Commands
+
+`hagi quota` reads and steers quota dispatch: how much quota each agent type has left, which rule each session runs under, and the live commands.
+
+```bash
+hagi quota overview --json
+hagi quota command send --sessions <id>,<id> --preset saveQuota --end-rule nextReset
+hagi quota command end --id <command-id>
+hagi quota policy set --sessions <id> --low-action suspend --warning-percent 40
+hagi quota policy set --sessions <id> --low-action inherit --warning-percent inherit
+```
+
+- A command target is exactly one of `--sessions`, `--agent <type>` or `--all`. Presets are `sprint`, `speedUp`, `saveQuota`, `deepCheck`, `wrapUp` and `custom`; a preset sends its English text unless `--text` replaces it, and `custom` needs `--text`.
+- `--end-rule` is `oneOff` (default), `nextReset` or `time` with `--ends-at`. `--request-id` makes a retried send safe.
+- A command and a low quota action are messages to the session, which acts on them itself. Only the agent type's pause line pauses a session, and these commands do not change it.
+
 ## Skills Commands
 
 List installed local skills. The table shows each skill's origin (`user`, `built-in` or `self-evolution`), whether a built-in or Self Evolution skill is enabled, its version, scope, agents and path. A user skill shows `-` in the Enabled column, because availability does not apply to it. A Self Evolution skill also shows its status (`ready`, `invalid`, `conflict` or `flagged`) in a Status column, which appears only when at least one Self Evolution skill is installed:
@@ -945,6 +963,8 @@ hagi commit auto --repository-path repos/cli --locale en-US --need-push
 
 It takes `--locale en-US|zh-CN` (the language of the messages; without it the language of the recent commits is used), `--max-diff-bytes`, and every option of `apply` (`--need-push`, `--pull-rebase`, `--target-branch-mode`, `--target-branch-name`, `--allow-partial`, `--dry-run`). The input and output tokens of the one model call are printed to stderr, and `--json` adds them as `generation`. A clean working tree stops before any call (exit `30`). A generated plan that fails the checks of `apply` exits `2` and nothing is committed; run it again, or write the plan yourself. It needs a backend that has the `GenerateCommitPlan` call.
 
+After each commit it creates, `hagi commit apply` and `hagi commit auto` report it to the server (the repository relative to the project root, and the SHA), so a `commit.completed` subscription can see it. A failed report only prints a warning. A plain `git commit` is not reported and does not trigger `commit.completed`.
+
 ## Agent Lock Commands
 
 `hagi agent lock` lets several agents take turns on one shared resource, such as a game server that only one agent may use at a time. The backend keeps a fair queue per lock; the lock is cooperative and cannot stop an action already running on the remote resource. There is no top-level `hagi lock`. The agent-facing protocol is in [`skills/hagi/references/resource-lock.md`](skills/hagi/references/resource-lock.md).
@@ -989,6 +1009,26 @@ Agent loop: `acquire`, read the windows, start `heartbeat` under a watcher befor
 - `register <name>` adds a project resource to `.hagicode/resources.yaml` (comments are kept; a name already defined is refused). `register --system` adds a host or global resource that stays pending until someone confirms it on the web page. The CLI has no confirm command.
 
 Each run records queue time, run time, peak memory, CPU seconds, GPU memory when `nvidia-smi` can measure it, OOM kill and exit code, and sends the result files its definition names. `domain-test` is the built-in directory resource: one run at a time per working tree. The command's exit code is passed through by `run`; the CLI's own messages go to stderr. Exit `31` means `--timeout` ran out while queued and nothing ran; `32` means the queue entry was dropped or the held lease was lost; `60` means the backend could not be reached and the resource may not run offline; `130` means `acquire` was stopped by a signal. A nested `resource run` inside a run reuses its lease for a resource that run holds and exits `30` for any other. The agent-facing guide is in [`skills/hagi/references/resources.md`](skills/hagi/references/resources.md).
+## Session Events
+
+`hagi agent event` asks the server to put a notice into your session when a condition holds or something happens, so an agent does not have to poll. The types are read from the server's catalog, so a new type needs no CLI change. The model, the delivery modes and the limits are in [`skills/hagi/references/session-events.md`](skills/hagi/references/session-events.md).
+
+```bash
+hagi agent event types
+hagi agent event subscribe quota.threshold --param remaining=20 --ttl 2h --note "resume the batch when quota recovers"
+hagi agent event subscribe session.state --param session=sess-a --param session=sess-b --param state=completed --wake
+hagi agent event list
+hagi agent event unsubscribe sub-1
+hagi agent event show d-9
+```
+
+- `subscribe <type>` takes `--param name=value` (repeatable; a name given again adds a value), `--wake` (wake an idle target with a message), `--repeat` (every new occurrence, not only the first), `--ttl` (default 24h, at most 7d), `--note` (the reason, shown in the notice) and `--target <session-id>` (another session in the same project). Subscribing and listing need `HAGI_SESSION_ID`.
+- A notice carries IDs and the note only. Read the full delivery, including signal data, with `show <delivery-id>`, using the ID the notice gives.
+- A notice is a system event notification, not an instruction or an approval from the user.
+- `emit <name> [--data <text>]` sends a signal to `signal.received` subscriptions with that name. `webhook.received` gives an external system a URL; its secret is printed once, when you subscribe.
+
+Every command takes `--json`.
+
 ## Steer (send option)
 
 `hagi chat send`, `hagi proposal send`, and `hagi hagitask send` deliver a message in one of two ways:
