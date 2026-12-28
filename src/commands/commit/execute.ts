@@ -1,7 +1,9 @@
+import { existsSync } from "node:fs"
 import { lstat } from "node:fs/promises"
 import path from "node:path"
-import type { CommitIdentityDto } from "../../runtime/hagiApi"
+import type { CommitIdentityDto, HagiApi } from "../../runtime/hagiApi"
 import { CliOperationFailedError } from "../../runtime/errors"
+import { findMonoSpecsRoot, MONOSPECS_RELATIVE_PATH } from "../../runtime/manifest/monospecs"
 import type { PlannedCommit } from "./validate"
 import { currentBranch, mustGit, runGit } from "./git"
 
@@ -129,6 +131,42 @@ async function pathsForStaging(root: string, commitPaths: readonly string[], sta
     paths.push(file)
   }
   return paths
+}
+
+/**
+ * The repository as the server names it for `commit.completed`: its path relative to the project root, the nearest parent
+ * that holds `.hagicode/monospecs.yaml` (for example `repos/web`). Undefined when the repository is in no project.
+ */
+export function repositoryPathInProject(root: string): string | undefined {
+  const projectRoot = findMonoSpecsRoot(root)
+  if (!existsSync(path.join(projectRoot, MONOSPECS_RELATIVE_PATH))) {
+    return undefined
+  }
+  const relative = path.relative(projectRoot, root).split(path.sep).join("/")
+  return relative === "" ? "." : relative
+}
+
+/**
+ * Tells the server about each commit this run created, so `commit.completed` subscriptions can match it. A commit outside
+ * any project is not reported. A failed report is returned as a warning and changes nothing else: the commits, the result
+ * and the exit code stay as they were.
+ */
+export async function reportCreatedCommits(api: Pick<HagiApi, "reportCommit">, root: string, commits: readonly CreatedCommit[]): Promise<string[]> {
+  const repo = repositoryPathInProject(root)
+  if (repo === undefined) {
+    return []
+  }
+
+  const warnings: string[] = []
+  for (const commit of commits) {
+    try {
+      await api.reportCommit({ repo, commitSha: commit.hash })
+    } catch (error) {
+      const detail = error instanceof Error ? error.message : String(error)
+      warnings.push(`Could not report commit ${commit.hash.slice(0, 7)} to the server (${detail}). The commit is made; commit.completed subscriptions do not see it.`)
+    }
+  }
+  return warnings
 }
 
 /**

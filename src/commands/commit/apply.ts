@@ -4,7 +4,7 @@ import { formatJson } from "../../formatters/json"
 import { addJsonOption, createCommandContext, normalizeOptionalString, type AppDependencies } from "../../runtime/commandContext"
 import { CliCommitIncompleteError, CliUsageError } from "../../runtime/errors"
 import { loadStructuredJson } from "../../runtime/inputLoader"
-import { executeCommits, type BranchMode, type CommitRunResult } from "./execute"
+import { executeCommits, reportCreatedCommits, type BranchMode, type CommitRunResult } from "./execute"
 import { loadCommitConfig } from "./config"
 import { readChangedFiles, resolveRepositoryRoot, runGit } from "./git"
 import { inspectFiles, RULE_IDS, splitFindings, type Finding } from "./inspect"
@@ -141,6 +141,10 @@ export async function runCommitStage(
     },
     changed.map((file) => file.path),
   )
+  // The report is best effort: a failure is a warning on stderr and never changes the result or the exit code.
+  for (const warning of await reportCreatedCommits(context.api, root, result.commits)) {
+    context.io.stderr(`Warning [commit.report] ${warning}\n`)
+  }
   if (result.uncommitted.length > 0 && options.allowPartial !== true && result.status === "created") {
     result.status = "incomplete"
     result.problems.push("Changed files are not in any commit. Add them to the plan, or run again with --allow-partial.")
