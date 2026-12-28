@@ -3,9 +3,30 @@ import type { ReleaseNotes } from "../runtime/systemTypes"
 import { formatJson } from "../formatters/json"
 import { emitRecord } from "../formatters/object"
 import { renderKeyValueTable, renderTable } from "../formatters/table"
-import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../runtime/commandContext"
+import { addJsonOption, createCommandContext, normalizeOptionalString, requireOptionValue, type AppDependencies } from "../runtime/commandContext"
 import { CliUsageError } from "../runtime/errors"
 import { loadStructuredJson } from "../runtime/inputLoader"
+
+const RESTART_DELAY_UNIT_SECONDS: Record<string, number> = { s: 1, m: 60, h: 3600, d: 86400 }
+const MIN_RESTART_DELAY_SECONDS = 1
+const MAX_RESTART_DELAY_SECONDS = 86400
+
+/**
+ * `--in` of `system announce-restart`: a number of seconds, or a number with s, m, h or d (`5m`, `2h`). Returns seconds.
+ * Only 1 second to 24 hours is accepted; the server refuses the same range, so the usage error comes first.
+ */
+export function parseRestartDelaySeconds(raw: string): number {
+  const match = /^(\d+)([smhd])?$/.exec(raw.trim())
+  if (!match) {
+    throw new CliUsageError("--in takes a duration: a number of seconds, or a number with s, m, h or d, for example 5m or 2h.")
+  }
+
+  const seconds = Number(match[1]) * RESTART_DELAY_UNIT_SECONDS[match[2] ?? "s"]
+  if (seconds < MIN_RESTART_DELAY_SECONDS || seconds > MAX_RESTART_DELAY_SECONDS) {
+    throw new CliUsageError("--in must be between 1 second and 24 hours, for example 30s, 5m or 2h.")
+  }
+  return seconds
+}
 
 function emitObject(context: ReturnType<typeof createCommandContext>, payload: Record<string, unknown>): void {
   if (context.outputJson) {
@@ -170,6 +191,22 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
       emitRecord(context, await context.api.getServerTime())
     },
   )
+
+  addJsonOption(
+    system
+      .command("announce-restart")
+      .description(
+        "Announce that this server will restart in the given time. Subscribers of system.restarting get a notice before it. The server does not restart itself.",
+      ),
+  )
+    .option("--in <duration>", "When the restart happens, from now: seconds, or a number with s, m, h or d. 1 second to 24 hours. Default 5m.", "5m")
+    .option("--note <text>", "Why the restart happens. Shown in the notice.")
+    .action(async function systemAnnounceRestartAction(this: Command, raw: { in: string; note?: string }) {
+      const delaySeconds = parseRestartDelaySeconds(raw.in)
+      const context = createCommandContext(this, dependencies)
+      const announced = await context.api.announceRestart({ delaySeconds, note: normalizeOptionalString(raw.note) })
+      emitObject(context, announced)
+    })
 
   const diagnostics = system.command("diagnostics").description("Inspect runtime counters, concurrency limits/overclock, and DLC debug state.")
 
