@@ -22,6 +22,18 @@ import type {
   UpdateLoopLedgerBody,
   UpdateLoopSettingsBody,
 } from "./loopTypes"
+import type { QuotaCommandResult, QuotaOverview, QuotaSessionRow, SendQuotaCommandBody, UpdateQuotaSessionPoliciesBody } from "./quotaTypes"
+import type {
+  EmitSignalResult,
+  ReportCommitResult,
+  AnnounceRestartBody,
+  AnnounceRestartResult,
+  SessionEventDelivery,
+  SessionEventSubscribeResult,
+  SessionEventSubscription,
+  SessionEventType,
+  SubscribeSessionEventBody,
+} from "./sessionEventTypes"
 import type { ReleaseNotes, RepositorySelectionEntry } from "./systemTypes"
 import type { Message } from "@bufbuild/protobuf"
 import { ActivityLedgerService, ListActivitiesResponseSchema } from "../generated/grpc/hagicode/platform/v1/activity_pb"
@@ -436,6 +448,31 @@ import {
   UpdatePlanningDirectionDefaultsResponseSchema,
 } from "../generated/grpc/hagicode/config/v1/planning_direction_defaults_pb"
 import { AgentCliMetadataService, GetAgentCliMetadataResponseSchema } from "../generated/grpc/hagicode/agentcli/v1/agent_cli_metadata_pb"
+import {
+  EndCommandsDtoSchema,
+  EndCommandsResponseSchema,
+  GetDispatchOverviewResponseSchema,
+  QuotaCommandRequestDtoSchema,
+  QuotaDispatchService,
+  SendCommandResponseSchema,
+  UpdateSessionPoliciesDtoSchema,
+  UpdateSessionPoliciesResponseSchema,
+} from "../generated/grpc/hagicode/coordination/v1/quota_dispatch_pb"
+import {
+  EmitSignalDtoSchema,
+  EmitSignalResponseSchema,
+  GetDeliveryResponseSchema,
+  ListEventTypesResponseSchema,
+  ListSubscriptionsResponseSchema,
+  AnnounceRestartDtoSchema,
+  AnnounceRestartResponseSchema,
+  ReportCommitDtoSchema,
+  ReportCommitResponseSchema,
+  SessionEventService,
+  SubscribeEventDtoSchema,
+  SubscribeResponseSchema,
+  UnsubscribeResponseSchema,
+} from "../generated/grpc/hagicode/coordination/v1/session_event_pb"
 import { ResourceLockService, type ListLocksResponse, type LockStatus, type LockSummary } from "../generated/grpc/hagicode/coordination/v1/resource_lock_pb"
 import {
   ResourceService,
@@ -2307,6 +2344,31 @@ export interface HagiApi {
   requisitionLock(input: RequisitionLockInput): Promise<LockStatusDto>
   listLocks(prefix?: string): Promise<LockSummaryDto[]>
 
+  // ----- Quota dispatch (`hagicode.coordination.v1.QuotaDispatchService`, `hagi quota`). -----
+
+  /** The quota and policy per agent type, the sessions with their effective rule (current ones when the list is empty) and the live commands. */
+  getQuotaOverview(sessionIds: string[]): Promise<QuotaOverview>
+  updateQuotaSessionPolicies(body: UpdateQuotaSessionPoliciesBody): Promise<QuotaSessionRow[]>
+  sendQuotaCommand(body: SendQuotaCommandBody): Promise<QuotaCommandResult>
+  /** Returns the ids of the commands that were live and are now ended. */
+  endQuotaCommands(commandIds: string[]): Promise<string[]>
+
+  // ----- Session event subscriptions (`hagicode.coordination.v1.SessionEventService`, `hagi agent event`). -----
+
+  /** The event catalog the server serves: type names, descriptions and parameter schemas. The CLI renders it as returned. */
+  listSessionEventTypes(): Promise<SessionEventType[]>
+  /** Subscribes the session in HAGI_SESSION_ID (sent as X-Hagi-Session). */
+  subscribeSessionEvent(body: SubscribeSessionEventBody): Promise<SessionEventSubscribeResult>
+  /** The subscriptions of the session in HAGI_SESSION_ID, with their recent deliveries. */
+  listSessionEventSubscriptions(): Promise<SessionEventSubscription[]>
+  unsubscribeSessionEvent(subscriptionId: string): Promise<SessionEventSubscription>
+  emitSessionSignal(body: { name: string; data?: string }): Promise<EmitSignalResult>
+  getSessionEventDelivery(deliveryId: string): Promise<SessionEventDelivery>
+  /** Reports a commit made by `hagi commit`, so that commit.completed subscriptions can match it. `repo` is relative to the project root. */
+  reportCommit(body: { repo: string; commitSha: string }): Promise<ReportCommitResult>
+  /** Announces a server restart `delaySeconds` from now (1 to 86400). The server does not restart itself; system.restarting subscribers get a notice. */
+  announceRestart(body: AnnounceRestartBody): Promise<AnnounceRestartResult>
+
   // ----- Resource leases (`hagicode.coordination.v1.ResourceService`, `hagi agent resource`). -----
 
   /** Asks for the resources of a request: a Held lease when they are free, otherwise a Queued lease with its place. */
@@ -2607,6 +2669,8 @@ const git = () => createClient(GitService, getGrpcTransport())
 const openSpecHistory = () => createClient(OpenSpecHistoryService, getGrpcTransport())
 const cadenceSchedule = () => createClient(ScheduleService, getGrpcTransport())
 const loops = () => createClient(LoopService, getGrpcTransport())
+const quotaDispatch = () => createClient(QuotaDispatchService, getGrpcTransport())
+const sessionEvents = () => createClient(SessionEventService, getGrpcTransport())
 const releaseNotes = () => createClient(ReleaseNotesService, getGrpcTransport())
 const repositorySelections = () => createClient(RepositorySelectionService, getGrpcTransport())
 const openspec = () => createClient(OpenSpecService, getGrpcTransport())
@@ -2719,6 +2783,20 @@ export function skillKitCall<T>(call: () => Promise<T>): Promise<T> {
  */
 export function createGrpcHagiApi(): HagiApi {
   return {
+    getQuotaOverview: async (sessionIds) => result(GetDispatchOverviewResponseSchema, quotaDispatch().getDispatchOverview({ sessionIds })),
+    updateQuotaSessionPolicies: async (body) =>
+      result(UpdateSessionPoliciesResponseSchema, quotaDispatch().updateSessionPolicies({ body: dtoToProto(UpdateSessionPoliciesDtoSchema, body) })),
+    sendQuotaCommand: async (body) => result(SendCommandResponseSchema, quotaDispatch().sendCommand({ body: dtoToProto(QuotaCommandRequestDtoSchema, body) })),
+    endQuotaCommands: async (commandIds) =>
+      result(EndCommandsResponseSchema, quotaDispatch().endCommands({ body: dtoToProto(EndCommandsDtoSchema, { commandIds }) })),
+    listSessionEventTypes: async () => result(ListEventTypesResponseSchema, sessionEvents().listEventTypes({})),
+    subscribeSessionEvent: async (body) => result(SubscribeResponseSchema, sessionEvents().subscribe({ body: dtoToProto(SubscribeEventDtoSchema, body) })),
+    listSessionEventSubscriptions: async () => result(ListSubscriptionsResponseSchema, sessionEvents().listSubscriptions({})),
+    unsubscribeSessionEvent: async (subscriptionId) => result(UnsubscribeResponseSchema, sessionEvents().unsubscribe({ subscriptionId })),
+    emitSessionSignal: async (body) => result(EmitSignalResponseSchema, sessionEvents().emitSignal({ body: dtoToProto(EmitSignalDtoSchema, body) })),
+    getSessionEventDelivery: async (deliveryId) => result(GetDeliveryResponseSchema, sessionEvents().getDelivery({ deliveryId })),
+    reportCommit: async (body) => result(ReportCommitResponseSchema, sessionEvents().reportCommit({ body: dtoToProto(ReportCommitDtoSchema, body) })),
+    announceRestart: async (body) => result(AnnounceRestartResponseSchema, sessionEvents().announceRestart({ body: dtoToProto(AnnounceRestartDtoSchema, body) })),
     listLoops: async (input) => result(ListLoopsResponseSchema, loops().listLoops({ projectId: input.projectId, includeArchived: input.includeArchived })),
     getLoop: async (loopId) => result(GetLoopResponseSchema, loops().getLoop({ loopId })),
     createLoop: async (body) => result(CreateLoopResponseSchema, loops().createLoop({ body: dtoToProto(CreateLoopRequestDtoSchema, body) })),

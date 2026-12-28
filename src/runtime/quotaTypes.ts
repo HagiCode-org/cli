@@ -1,0 +1,131 @@
+/**
+ * Quota dispatch DTO shapes, in the protobuf JSON names the facade returns. Hand-maintained like `loopTypes.ts`:
+ * they mirror `QuotaDispatchService` of `hagicode.coordination.v1` in `repos/hagicode-core/protos`. Optional proto
+ * fields are absent, not null, when unset.
+ */
+
+export const QUOTA_LOW_ACTIONS = ["decide", "slow", "suspend", "notify"] as const
+export const QUOTA_SURPLUS_ACTIONS = ["suggestSprint", "notify", "ignore"] as const
+export const QUOTA_RESET_ACTIONS = ["resume", "notify"] as const
+export const QUOTA_COMMAND_PRESETS = ["sprint", "speedUp", "saveQuota", "deepCheck", "wrapUp", "custom"] as const
+export const QUOTA_END_RULES = ["oneOff", "nextReset", "time"] as const
+
+export type QuotaCommandPreset = (typeof QUOTA_COMMAND_PRESETS)[number]
+export type QuotaEndRule = (typeof QUOTA_END_RULES)[number]
+
+export type QuotaAgentPolicy = {
+  warningPercent: number
+  lowAction: string
+  surplusAction: string
+  resetAction: string
+  surplusWithinMinutes: number
+  surplusMinRemainingPercent: number
+  /** The system pause line. Absent means off. */
+  pausePercent?: number
+}
+
+export type QuotaSource = {
+  sourceKey: string
+  dataSource: string
+  providerId: string
+  /** No fresh usable reading: nothing is paused, resumed or suggested from it. */
+  stale: boolean
+  remainingPercent?: number
+  limitingWindow?: string
+  resetsAt?: string
+  windows: Array<{ kind: string; remainingPercent: number; resetsAt?: string; windowMinutes?: number }>
+  /** normal, notice, tight, critical, exhausted or stale. */
+  level: string
+  surplus: boolean
+}
+
+export type QuotaAgentView = {
+  /** Executor type name, for example ClaudeCodeCli. */
+  agentType: string
+  policy?: QuotaAgentPolicy
+  source?: QuotaSource
+  sessionCount: number
+}
+
+export type QuotaSessionOverride = {
+  warningPercent?: number
+  lowAction?: string
+  surplusAction?: string
+  resetAction?: string
+}
+
+export type QuotaSessionRow = {
+  sessionId: string
+  title: string
+  projectId?: string
+  projectName?: string
+  agentType: string
+  status: string
+  /** User, Quota or Resource. */
+  pauseReason?: string
+  override?: QuotaSessionOverride
+  effective?: {
+    /** systemLimit, userPause, quotaPause, resourcePause, unknownPause, sessionCommand, agentCommand, override or default. */
+    origin: string
+    action: string
+    warningPercent?: number
+    commandId?: string
+    reason: string
+  }
+}
+
+export type QuotaCommandView = {
+  id: string
+  batchId: string
+  tier: string
+  agentType?: string
+  sessionIds: string[]
+  text: string
+  preset: string
+  issuedAt?: string
+  endRule: string
+  endsAt?: string
+  /** scheduled, live or ended. */
+  state: string
+}
+
+export type QuotaOverview = {
+  agents: QuotaAgentView[]
+  sessions: QuotaSessionRow[]
+  commands: QuotaCommandView[]
+  generatedAt?: string
+}
+
+export type QuotaValueChange<T> = { mode: "keep" | "inherit" | "override"; value?: T }
+
+export type UpdateQuotaSessionPoliciesBody = {
+  sessionIds: string[]
+  warningPercent?: QuotaValueChange<number>
+  lowAction?: QuotaValueChange<string>
+  surplusAction?: QuotaValueChange<string>
+  resetAction?: QuotaValueChange<string>
+}
+
+export type SendQuotaCommandBody = {
+  scope: "all" | "agent" | "sessions"
+  agentType?: string
+  sessionIds?: string[]
+  includeNewSessions?: boolean
+  text: string
+  preset: QuotaCommandPreset
+  endRule: QuotaEndRule
+  endsAt?: string
+  /** A repeated ID returns the first result and sends nothing again. */
+  clientRequestId: string
+}
+
+export type QuotaCommandResult = {
+  batchId: string
+  commandIds: string[]
+  actual?: {
+    immediate: number
+    waiting: number
+    skipped: number
+    targets: Array<{ sessionId: string; title: string; agentType: string; outcome: string; reason?: string }>
+  }
+}
