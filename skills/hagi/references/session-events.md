@@ -76,6 +76,9 @@ The catalog from `hagi agent event types` is the authority. The table lists the 
 | `git.remote_advanced` | activity | `repo`, `branch` | the remote branch moves ahead |
 | `git.concurrent_change` | activity | `repo`, `paths` (several) | another session changes a file (see below) |
 | `webhook.received` | activity | `key` | an external request arrives for the key (see below) |
+| `ci.completed` | activity | `repo`, `ref` | a GitHub Actions run set for a commit finishes (see below) |
+| `pr.activity` | activity | `repo`, `pr`, `kind` | a pull request gets a new review or comment, or is merged or closed (see below) |
+| `system.restarting` | state | `within` | a restart announced with `hagi system announce-restart` is within `within` (see below) |
 
 ### git.concurrent_change
 
@@ -124,6 +127,34 @@ hagi agent event subscribe webhook.received --param key=ci-main --wake --note "C
 - The sender must reach the server. Whether an outside system can reach it depends on how the server is deployed.
 - The sender signs or authenticates each request in one of two ways: the header `X-Hagi-Webhook-Secret` with the secret, or `X-Hub-Signature-256: sha256=<HMAC-SHA256 of the body, keyed with the secret>` (GitHub and Gitea send this form). The server checks the request and discards the body. The body is limited to 1 MB and each endpoint accepts 30 requests a minute.
 - The notice carries the key and the delivery state, not the body. `show` does not return a body either, because none is stored.
+
+### ci.completed and pr.activity (GitHub)
+
+These two types read GitHub through the `gh` CLI on the server. Before the subscription is accepted, the server checks that the project's repository has a GitHub remote (`github` first, then `origin`), that `gh` is installed, and that `gh` is logged in. Without them it refuses the subscription and says which check failed. Gitea hosts are not supported; use `webhook.received` there. The server polls about every 60 seconds, and a failed query is retried on the next round.
+
+- `ci.completed` takes `repo` (a path relative to the project root) and `ref` (a branch or commit SHA; without it, the branch checked out when you subscribe). It counts only runs that finish after you subscribe. It fires once per commit, when every run of that commit has finished, with the result `success` or `failure`.
+- `pr.activity` takes `repo`, `pr` (the pull request number) and `kind` = `review`, `comment`, `merged`, `closed` or `any` (default `any`). It records a baseline when you subscribe and reports only what comes after. The subscription ends when the pull request is merged or closed.
+
+```bash
+hagi agent event subscribe ci.completed --param repo=repos/cli --param ref=main --wake --note "publish once main is green"
+hagi agent event subscribe pr.activity --param repo=repos/web --param pr=123 --param kind=review --note "answer the review"
+```
+
+A notice carries the repository, the commit or pull request number, the result or the count of new items, and the `gh` command to read the details (`gh run view`, `gh pr view`). It never carries comment text, commit messages or workflow logs; read those with the command shown.
+
+### system.restarting and announce-restart
+
+Announce a restart the server will have, so sessions can finish or save work first:
+
+```bash
+hagi system announce-restart --in 10m --note "upgrading the local deployment"
+hagi agent event subscribe system.restarting --param within=15m --note "save the work before the restart"
+```
+
+- `--in` takes seconds or a number with `s`, `m`, `h` or `d`, from 1 second to 24 hours. Default `5m`.
+- The announcement is for the whole server, not one project. `system.restarting` holds when an announcement is still pending and its time is within `within` (default `10m`).
+- A subscription to `system.restarting` does not take `--wake`. Waking an idle session just before a restart would start a run that the restart interrupts.
+- The announcement is only a notice. The server does not restart itself. If the server restarts before the scheduled time, the announcement is void. A notice not delivered before its time is not sent after a restart.
 
 ## Errors
 

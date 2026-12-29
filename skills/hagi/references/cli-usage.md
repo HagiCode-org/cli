@@ -109,7 +109,7 @@ hagi
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input | repository-selection list|record|import
-|-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | app
+|-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | announce-restart --in <duration> [--note <text>] | app
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |   |-- event   types | subscribe | list | unsubscribe | emit | show
 |   `-- resource list | show | history | report | register | run | acquire | release
@@ -468,6 +468,7 @@ hagi agent event types [--json]
 hagi agent event subscribe <type> [--param name=value ...] [--wake] [--repeat] [--ttl <duration>] [--note <text>] [--target <session-id>] [--json]
 hagi agent event list [--json]
 hagi agent event unsubscribe <id> [--json]
+hagi system announce-restart [--in <duration>] [--note <text>] [--json]
 hagi agent event emit <name> [--data <text>] [--json]
 hagi agent event show <delivery-id> [--json]
 ```
