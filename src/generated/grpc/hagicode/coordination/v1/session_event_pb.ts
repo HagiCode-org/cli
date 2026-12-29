@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/coordination/v1/session_event.proto.
  */
 export const file_hagicode_coordination_v1_session_event: GenFile = /*@__PURE__*/
-  fileDesc("CixoYWdpY29kZS9jb29yZGluYXRpb24vdjEvc2Vzc2lvbl9ldmVudC5wcm90bxIYaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxIqMBChNFdmVudFBhcmFtU2NoZW1hRHRvEgwKBG5hbWUYASABKAkSEAoIcmVxdWlyZWQYAiABKAgSEAoIbXVsdGlwbGUYAyABKAgSEgoKdmFsdWVfdHlwZRgEIAEoCRIWCg5kZXNjcmlwdGlvbl96aBgFIAEoCRIWCg5kZXNjcmlwdGlvbl9lbhgGIAEoCRIWCg5hbGxvd2VkX3ZhbHVlcxgHIAMoCSLTAQoMRXZlbnRUeXBlRHRvEgwKBHR5cGUYASABKAkSEAoIY2F0ZWdvcnkYAiABKAkSDwoHbmFtZV96aBgDIAEoCRIPCgduYW1lX2VuGAQgASgJEhYKDmRlc2NyaXB0aW9uX3poGAUgASgJEhYKDmRlc2NyaXB0aW9uX2VuGAYgASgJEhIKCnJlcGVhdGFibGUYByABKAgSPQoGcGFyYW1zGAggAygLMi0uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkV2ZW50UGFyYW1TY2hlbWFEdG8iFwoVTGlzdEV2ZW50VHlwZXNSZXF1ZXN0IlAKFkxpc3RFdmVudFR5cGVzUmVzcG9uc2USNgoGcmVzdWx0GAEgAygLMiYuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkV2ZW50VHlwZUR0byItCg1FdmVudFBhcmFtRHRvEgwKBG5hbWUYASABKAkSDgoGdmFsdWVzGAIgAygJIvQBChFTdWJzY3JpYmVFdmVudER0bxIMCgR0eXBlGAEgASgJEjcKBnBhcmFtcxgCIAMoCzInLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5FdmVudFBhcmFtRHRvEgwKBHdha2UYAyABKAgSDgoGcmVwZWF0GAQgASgIEhgKC3R0bF9zZWNvbmRzGAUgASgDSACIAQESEQoEbm90ZRgGIAEoCUgBiAEBEh4KEXRhcmdldF9zZXNzaW9uX2lkGAcgASgJSAKIAQFCDgoMX3R0bF9zZWNvbmRzQgcKBV9ub3RlQhQKEl90YXJnZXRfc2Vzc2lvbl9pZCJNChBTdWJzY3JpYmVSZXF1ZXN0EjkKBGJvZHkYASABKAsyKy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuU3Vic2NyaWJlRXZlbnREdG8ijAIKElN1YnNjcmliZVJlc3VsdER0bxIXCg9zdWJzY3JpcHRpb25faWQYASABKAkSDAoEdHlwZRgCIAEoCRIVCg1kZWxpdmVyeV9tb2RlGAMgASgJEhUKDWRlbGl2ZXJ5X25vdGUYBCABKAkSFQoNY29uZGl0aW9uX21ldBgFIAEoCBIuCgpleHBpcmVzX2F0GAYgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIbCg53ZWJob29rX3NlY3JldBgHIAEoCUgAiAEBEhkKDHdlYmhvb2tfcGF0aBgIIAEoCUgBiAEBQhEKD193ZWJob29rX3NlY3JldEIPCg1fd2ViaG9va19wYXRoIlEKEVN1YnNjcmliZVJlc3BvbnNlEjwKBnJlc3VsdBgBIAEoCzIsLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5TdWJzY3JpYmVSZXN1bHREdG8iuQIKF1Nlc3Npb25FdmVudERlbGl2ZXJ5RHRvEgoKAmlkGAEgASgJEhcKD3N1YnNjcmlwdGlvbl9pZBgCIAEoCRIMCgR0eXBlGAMgASgJEg0KBXN0YXRlGAQgASgJEhMKBnJlYXNvbhgFIAEoCUgAiAEBEhIKCm9iamVjdF9pZHMYBiADKAkSLwoLb2NjdXJyZWRfYXQYByABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjUKDGRlbGl2ZXJlZF9hdBgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBIAYgBARIRCgRkYXRhGAkgASgJSAKIAQESEwoLb2NjdXJyZW5jZXMYCiABKAVCCQoHX3JlYXNvbkIPCg1fZGVsaXZlcmVkX2F0QgcKBV9kYXRhIssDChtTZXNzaW9uRXZlbnRTdWJzY3JpcHRpb25EdG8SCgoCaWQYASABKAkSDAoEdHlwZRgCIAEoCRIdChVzdWJzY3JpYmVyX3Nlc3Npb25faWQYAyABKAkSGQoRdGFyZ2V0X3Nlc3Npb25faWQYBCABKAkSNwoGcGFyYW1zGAUgAygLMicuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkV2ZW50UGFyYW1EdG8SDAoEd2FrZRgGIAEoCBIOCgZyZXBlYXQYByABKAgSDQoFc3RhdGUYCCABKAkSLgoKY3JlYXRlZF9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZXhwaXJlc19hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASEQoEbm90ZRgLIAEoCUgAiAEBEkwKEXJlY2VudF9kZWxpdmVyaWVzGAwgAygLMjEuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlNlc3Npb25FdmVudERlbGl2ZXJ5RHRvEhgKC3dlYmhvb2tfa2V5GA0gASgJSAGIAQFCBwoFX25vdGVCDgoMX3dlYmhvb2tfa2V5IkIKGExpc3RTdWJzY3JpcHRpb25zUmVxdWVzdBIXCgpzZXNzaW9uX2lkGAEgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiYgoZTGlzdFN1YnNjcmlwdGlvbnNSZXNwb25zZRJFCgZyZXN1bHQYASADKAsyNS5oYWdpY29kZS5jb29yZGluYXRpb24udjEuU2Vzc2lvbkV2ZW50U3Vic2NyaXB0aW9uRHRvIi0KElVuc3Vic2NyaWJlUmVxdWVzdBIXCg9zdWJzY3JpcHRpb25faWQYASABKAkiXAoTVW5zdWJzY3JpYmVSZXNwb25zZRJFCgZyZXN1bHQYASABKAsyNS5oYWdpY29kZS5jb29yZGluYXRpb24udjEuU2Vzc2lvbkV2ZW50U3Vic2NyaXB0aW9uRHRvIjkKDUVtaXRTaWduYWxEdG8SDAoEbmFtZRgBIAEoCRIRCgRkYXRhGAIgASgJSACIAQFCBwoFX2RhdGEiSgoRRW1pdFNpZ25hbFJlcXVlc3QSNQoEYm9keRgBIAEoCzInLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5FbWl0U2lnbmFsRHRvIjwKFUVtaXRTaWduYWxSZXNwb25zZUR0bxIMCgRuYW1lGAEgASgJEhUKDW1hdGNoZWRfY291bnQYAiABKAUiVQoSRW1pdFNpZ25hbFJlc3BvbnNlEj8KBnJlc3VsdBgBIAEoCzIvLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5FbWl0U2lnbmFsUmVzcG9uc2VEdG8iKQoSR2V0RGVsaXZlcnlSZXF1ZXN0EhMKC2RlbGl2ZXJ5X2lkGAEgASgJIlgKE0dldERlbGl2ZXJ5UmVzcG9uc2USQQoGcmVzdWx0GAEgASgLMjEuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlNlc3Npb25FdmVudERlbGl2ZXJ5RHRvIjMKD1JlcG9ydENvbW1pdER0bxIMCgRyZXBvGAEgASgJEhIKCmNvbW1pdF9zaGEYAiABKAkiTgoTUmVwb3J0Q29tbWl0UmVxdWVzdBI3CgRib2R5GAEgASgLMikuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlJlcG9ydENvbW1pdER0byI+ChdSZXBvcnRDb21taXRSZXNwb25zZUR0bxIMCgRyZXBvGAEgASgJEhUKDW1hdGNoZWRfY291bnQYAiABKAUiWQoUUmVwb3J0Q29tbWl0UmVzcG9uc2USQQoGcmVzdWx0GAEgASgLMjEuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlJlcG9ydENvbW1pdFJlc3BvbnNlRHRvIkcKEkFubm91bmNlUmVzdGFydER0bxIVCg1kZWxheV9zZWNvbmRzGAEgASgDEhEKBG5vdGUYAiABKAlIAIgBAUIHCgVfbm90ZSJUChZBbm5vdW5jZVJlc3RhcnRSZXF1ZXN0EjoKBGJvZHkYASABKAsyLC5oYWdpY29kZS5jb29yZGluYXRpb24udjEuQW5ub3VuY2VSZXN0YXJ0RHRvIpwBChhBbm5vdW5jZVJlc3RhcnRSZXN1bHREdG8SFwoPYW5ub3VuY2VtZW50X2lkGAEgASgJEjAKDHNjaGVkdWxlZF9hdBgCIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNQoRc2VydmVyX3N0YXJ0ZWRfYXQYAyABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIl0KF0Fubm91bmNlUmVzdGFydFJlc3BvbnNlEkIKBnJlc3VsdBgBIAEoCzIyLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5Bbm5vdW5jZVJlc3RhcnRSZXN1bHREdG8ylgcKE1Nlc3Npb25FdmVudFNlcnZpY2UScwoOTGlzdEV2ZW50VHlwZXMSLy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuTGlzdEV2ZW50VHlwZXNSZXF1ZXN0GjAuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkxpc3RFdmVudFR5cGVzUmVzcG9uc2USZAoJU3Vic2NyaWJlEiouaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlN1YnNjcmliZVJlcXVlc3QaKy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuU3Vic2NyaWJlUmVzcG9uc2USfAoRTGlzdFN1YnNjcmlwdGlvbnMSMi5oYWdpY29kZS5jb29yZGluYXRpb24udjEuTGlzdFN1YnNjcmlwdGlvbnNSZXF1ZXN0GjMuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkxpc3RTdWJzY3JpcHRpb25zUmVzcG9uc2USagoLVW5zdWJzY3JpYmUSLC5oYWdpY29kZS5jb29yZGluYXRpb24udjEuVW5zdWJzY3JpYmVSZXF1ZXN0Gi0uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlVuc3Vic2NyaWJlUmVzcG9uc2USZwoKRW1pdFNpZ25hbBIrLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5FbWl0U2lnbmFsUmVxdWVzdBosLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5FbWl0U2lnbmFsUmVzcG9uc2USagoLR2V0RGVsaXZlcnkSLC5oYWdpY29kZS5jb29yZGluYXRpb24udjEuR2V0RGVsaXZlcnlSZXF1ZXN0Gi0uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkdldERlbGl2ZXJ5UmVzcG9uc2USbQoMUmVwb3J0Q29tbWl0Ei0uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlJlcG9ydENvbW1pdFJlcXVlc3QaLi5oYWdpY29kZS5jb29yZGluYXRpb24udjEuUmVwb3J0Q29tbWl0UmVzcG9uc2USdgoPQW5ub3VuY2VSZXN0YXJ0EjAuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkFubm91bmNlUmVzdGFydFJlcXVlc3QaMS5oYWdpY29kZS5jb29yZGluYXRpb24udjEuQW5ub3VuY2VSZXN0YXJ0UmVzcG9uc2VCLqoCK1BDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db29yZGluYXRpb24uVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("CixoYWdpY29kZS9jb29yZGluYXRpb24vdjEvc2Vzc2lvbl9ldmVudC5wcm90bxIYaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxIqMBChNFdmVudFBhcmFtU2NoZW1hRHRvEgwKBG5hbWUYASABKAkSEAoIcmVxdWlyZWQYAiABKAgSEAoIbXVsdGlwbGUYAyABKAgSEgoKdmFsdWVfdHlwZRgEIAEoCRIWCg5kZXNjcmlwdGlvbl96aBgFIAEoCRIWCg5kZXNjcmlwdGlvbl9lbhgGIAEoCRIWCg5hbGxvd2VkX3ZhbHVlcxgHIAMoCSLqAQoMRXZlbnRUeXBlRHRvEgwKBHR5cGUYASABKAkSEAoIY2F0ZWdvcnkYAiABKAkSDwoHbmFtZV96aBgDIAEoCRIPCgduYW1lX2VuGAQgASgJEhYKDmRlc2NyaXB0aW9uX3poGAUgASgJEhYKDmRlc2NyaXB0aW9uX2VuGAYgASgJEhIKCnJlcGVhdGFibGUYByABKAgSPQoGcGFyYW1zGAggAygLMi0uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkV2ZW50UGFyYW1TY2hlbWFEdG8SFQoNY3JlYXRpb25fbW9kZRgJIAEoCSIXChVMaXN0RXZlbnRUeXBlc1JlcXVlc3QiUAoWTGlzdEV2ZW50VHlwZXNSZXNwb25zZRI2CgZyZXN1bHQYASADKAsyJi5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRXZlbnRUeXBlRHRvIi0KDUV2ZW50UGFyYW1EdG8SDAoEbmFtZRgBIAEoCRIOCgZ2YWx1ZXMYAiADKAki9AEKEVN1YnNjcmliZUV2ZW50RHRvEgwKBHR5cGUYASABKAkSNwoGcGFyYW1zGAIgAygLMicuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkV2ZW50UGFyYW1EdG8SDAoEd2FrZRgDIAEoCBIOCgZyZXBlYXQYBCABKAgSGAoLdHRsX3NlY29uZHMYBSABKANIAIgBARIRCgRub3RlGAYgASgJSAGIAQESHgoRdGFyZ2V0X3Nlc3Npb25faWQYByABKAlIAogBAUIOCgxfdHRsX3NlY29uZHNCBwoFX25vdGVCFAoSX3RhcmdldF9zZXNzaW9uX2lkIk0KEFN1YnNjcmliZVJlcXVlc3QSOQoEYm9keRgBIAEoCzIrLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5TdWJzY3JpYmVFdmVudER0byKMAgoSU3Vic2NyaWJlUmVzdWx0RHRvEhcKD3N1YnNjcmlwdGlvbl9pZBgBIAEoCRIMCgR0eXBlGAIgASgJEhUKDWRlbGl2ZXJ5X21vZGUYAyABKAkSFQoNZGVsaXZlcnlfbm90ZRgEIAEoCRIVCg1jb25kaXRpb25fbWV0GAUgASgIEi4KCmV4cGlyZXNfYXQYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhsKDndlYmhvb2tfc2VjcmV0GAcgASgJSACIAQESGQoMd2ViaG9va19wYXRoGAggASgJSAGIAQFCEQoPX3dlYmhvb2tfc2VjcmV0Qg8KDV93ZWJob29rX3BhdGgiUQoRU3Vic2NyaWJlUmVzcG9uc2USPAoGcmVzdWx0GAEgASgLMiwuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlN1YnNjcmliZVJlc3VsdER0byK5AgoXU2Vzc2lvbkV2ZW50RGVsaXZlcnlEdG8SCgoCaWQYASABKAkSFwoPc3Vic2NyaXB0aW9uX2lkGAIgASgJEgwKBHR5cGUYAyABKAkSDQoFc3RhdGUYBCABKAkSEwoGcmVhc29uGAUgASgJSACIAQESEgoKb2JqZWN0X2lkcxgGIAMoCRIvCgtvY2N1cnJlZF9hdBgHIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASNQoMZGVsaXZlcmVkX2F0GAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEgBiAEBEhEKBGRhdGEYCSABKAlIAogBARITCgtvY2N1cnJlbmNlcxgKIAEoBUIJCgdfcmVhc29uQg8KDV9kZWxpdmVyZWRfYXRCBwoFX2RhdGEiswQKG1Nlc3Npb25FdmVudFN1YnNjcmlwdGlvbkR0bxIKCgJpZBgBIAEoCRIMCgR0eXBlGAIgASgJEh0KFXN1YnNjcmliZXJfc2Vzc2lvbl9pZBgDIAEoCRIZChF0YXJnZXRfc2Vzc2lvbl9pZBgEIAEoCRI3CgZwYXJhbXMYBSADKAsyJy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRXZlbnRQYXJhbUR0bxIMCgR3YWtlGAYgASgIEg4KBnJlcGVhdBgHIAEoCBINCgVzdGF0ZRgIIAEoCRIuCgpjcmVhdGVkX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIuCgpleHBpcmVzX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIRCgRub3RlGAsgASgJSACIAQESTAoRcmVjZW50X2RlbGl2ZXJpZXMYDCADKAsyMS5oYWdpY29kZS5jb29yZGluYXRpb24udjEuU2Vzc2lvbkV2ZW50RGVsaXZlcnlEdG8SGAoLd2ViaG9va19rZXkYDSABKAlIAYgBARJTCg5mYWlsdXJlX3JlYXNvbhgOIAEoCzI2LmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5TZXNzaW9uRXZlbnRGYWlsdXJlUmVhc29uRHRvSAKIAQFCBwoFX25vdGVCDgoMX3dlYmhvb2tfa2V5QhEKD19mYWlsdXJlX3JlYXNvbiI9ChxTZXNzaW9uRXZlbnRGYWlsdXJlUmVhc29uRHRvEgwKBGNvZGUYASABKAkSDwoHbWVzc2FnZRgCIAEoCSJCChhMaXN0U3Vic2NyaXB0aW9uc1JlcXVlc3QSFwoKc2Vzc2lvbl9pZBgBIAEoCUgAiAEBQg0KC19zZXNzaW9uX2lkImIKGUxpc3RTdWJzY3JpcHRpb25zUmVzcG9uc2USRQoGcmVzdWx0GAEgAygLMjUuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlNlc3Npb25FdmVudFN1YnNjcmlwdGlvbkR0byItChJVbnN1YnNjcmliZVJlcXVlc3QSFwoPc3Vic2NyaXB0aW9uX2lkGAEgASgJIlwKE1Vuc3Vic2NyaWJlUmVzcG9uc2USRQoGcmVzdWx0GAEgASgLMjUuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlNlc3Npb25FdmVudFN1YnNjcmlwdGlvbkR0byI5Cg1FbWl0U2lnbmFsRHRvEgwKBG5hbWUYASABKAkSEQoEZGF0YRgCIAEoCUgAiAEBQgcKBV9kYXRhIkoKEUVtaXRTaWduYWxSZXF1ZXN0EjUKBGJvZHkYASABKAsyJy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRW1pdFNpZ25hbER0byI8ChVFbWl0U2lnbmFsUmVzcG9uc2VEdG8SDAoEbmFtZRgBIAEoCRIVCg1tYXRjaGVkX2NvdW50GAIgASgFIlUKEkVtaXRTaWduYWxSZXNwb25zZRI/CgZyZXN1bHQYASABKAsyLy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRW1pdFNpZ25hbFJlc3BvbnNlRHRvIikKEkdldERlbGl2ZXJ5UmVxdWVzdBITCgtkZWxpdmVyeV9pZBgBIAEoCSJYChNHZXREZWxpdmVyeVJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5TZXNzaW9uRXZlbnREZWxpdmVyeUR0byIzCg9SZXBvcnRDb21taXREdG8SDAoEcmVwbxgBIAEoCRISCgpjb21taXRfc2hhGAIgASgJIk4KE1JlcG9ydENvbW1pdFJlcXVlc3QSNwoEYm9keRgBIAEoCzIpLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5SZXBvcnRDb21taXREdG8iPgoXUmVwb3J0Q29tbWl0UmVzcG9uc2VEdG8SDAoEcmVwbxgBIAEoCRIVCg1tYXRjaGVkX2NvdW50GAIgASgFIlkKFFJlcG9ydENvbW1pdFJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5SZXBvcnRDb21taXRSZXNwb25zZUR0byJHChJBbm5vdW5jZVJlc3RhcnREdG8SFQoNZGVsYXlfc2Vjb25kcxgBIAEoAxIRCgRub3RlGAIgASgJSACIAQFCBwoFX25vdGUiVAoWQW5ub3VuY2VSZXN0YXJ0UmVxdWVzdBI6CgRib2R5GAEgASgLMiwuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkFubm91bmNlUmVzdGFydER0byKcAQoYQW5ub3VuY2VSZXN0YXJ0UmVzdWx0RHRvEhcKD2Fubm91bmNlbWVudF9pZBgBIAEoCRIwCgxzY2hlZHVsZWRfYXQYAiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjUKEXNlcnZlcl9zdGFydGVkX2F0GAMgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcCJdChdBbm5vdW5jZVJlc3RhcnRSZXNwb25zZRJCCgZyZXN1bHQYASABKAsyMi5oYWdpY29kZS5jb29yZGluYXRpb24udjEuQW5ub3VuY2VSZXN0YXJ0UmVzdWx0RHRvMpYHChNTZXNzaW9uRXZlbnRTZXJ2aWNlEnMKDkxpc3RFdmVudFR5cGVzEi8uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkxpc3RFdmVudFR5cGVzUmVxdWVzdBowLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5MaXN0RXZlbnRUeXBlc1Jlc3BvbnNlEmQKCVN1YnNjcmliZRIqLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5TdWJzY3JpYmVSZXF1ZXN0GisuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlN1YnNjcmliZVJlc3BvbnNlEnwKEUxpc3RTdWJzY3JpcHRpb25zEjIuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkxpc3RTdWJzY3JpcHRpb25zUmVxdWVzdBozLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5MaXN0U3Vic2NyaXB0aW9uc1Jlc3BvbnNlEmoKC1Vuc3Vic2NyaWJlEiwuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlVuc3Vic2NyaWJlUmVxdWVzdBotLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5VbnN1YnNjcmliZVJlc3BvbnNlEmcKCkVtaXRTaWduYWwSKy5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRW1pdFNpZ25hbFJlcXVlc3QaLC5oYWdpY29kZS5jb29yZGluYXRpb24udjEuRW1pdFNpZ25hbFJlc3BvbnNlEmoKC0dldERlbGl2ZXJ5EiwuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkdldERlbGl2ZXJ5UmVxdWVzdBotLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5HZXREZWxpdmVyeVJlc3BvbnNlEm0KDFJlcG9ydENvbW1pdBItLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5SZXBvcnRDb21taXRSZXF1ZXN0Gi4uaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLlJlcG9ydENvbW1pdFJlc3BvbnNlEnYKD0Fubm91bmNlUmVzdGFydBIwLmhhZ2ljb2RlLmNvb3JkaW5hdGlvbi52MS5Bbm5vdW5jZVJlc3RhcnRSZXF1ZXN0GjEuaGFnaWNvZGUuY29vcmRpbmF0aW9uLnYxLkFubm91bmNlUmVzdGFydFJlc3BvbnNlQi6qAitQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29vcmRpbmF0aW9uLlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
 
 /**
  * One parameter of an event type. The CLI renders the schema as given and does not hard-code type names.
@@ -114,6 +114,13 @@ export type EventTypeDto = Message<"hagicode.coordination.v1.EventTypeDto"> & {
    * @generated from field: repeated hagicode.coordination.v1.EventParamSchemaDto params = 8;
    */
   params: EventParamSchemaDto[];
+
+  /**
+   * How the type is offered when a HagiTask is created: none | tick | params.
+   *
+   * @generated from field: string creation_mode = 9;
+   */
+  creationMode: string;
 };
 
 /**
@@ -442,7 +449,7 @@ export type SessionEventSubscriptionDto = Message<"hagicode.coordination.v1.Sess
   repeat: boolean;
 
   /**
-   * active | fired | expired | cancelled | objectGone
+   * active | fired | expired | cancelled | objectGone | failed
    *
    * @generated from field: string state = 8;
    */
@@ -474,6 +481,13 @@ export type SessionEventSubscriptionDto = Message<"hagicode.coordination.v1.Sess
    * @generated from field: optional string webhook_key = 13;
    */
   webhookKey?: string | undefined;
+
+  /**
+   * Set when state is failed: the callback was chosen at creation and could not be registered.
+   *
+   * @generated from field: optional hagicode.coordination.v1.SessionEventFailureReasonDto failure_reason = 14;
+   */
+  failureReason?: SessionEventFailureReasonDto | undefined;
 };
 
 /**
@@ -482,6 +496,28 @@ export type SessionEventSubscriptionDto = Message<"hagicode.coordination.v1.Sess
  */
 export const SessionEventSubscriptionDtoSchema: GenMessage<SessionEventSubscriptionDto> = /*@__PURE__*/
   messageDesc(file_hagicode_coordination_v1_session_event, 10);
+
+/**
+ * @generated from message hagicode.coordination.v1.SessionEventFailureReasonDto
+ */
+export type SessionEventFailureReasonDto = Message<"hagicode.coordination.v1.SessionEventFailureReasonDto"> & {
+  /**
+   * @generated from field: string code = 1;
+   */
+  code: string;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+};
+
+/**
+ * Describes the message hagicode.coordination.v1.SessionEventFailureReasonDto.
+ * Use `create(SessionEventFailureReasonDtoSchema)` to create a new message.
+ */
+export const SessionEventFailureReasonDtoSchema: GenMessage<SessionEventFailureReasonDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_coordination_v1_session_event, 11);
 
 /**
  * @generated from message hagicode.coordination.v1.ListSubscriptionsRequest
@@ -500,7 +536,7 @@ export type ListSubscriptionsRequest = Message<"hagicode.coordination.v1.ListSub
  * Use `create(ListSubscriptionsRequestSchema)` to create a new message.
  */
 export const ListSubscriptionsRequestSchema: GenMessage<ListSubscriptionsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 11);
+  messageDesc(file_hagicode_coordination_v1_session_event, 12);
 
 /**
  * @generated from message hagicode.coordination.v1.ListSubscriptionsResponse
@@ -517,7 +553,7 @@ export type ListSubscriptionsResponse = Message<"hagicode.coordination.v1.ListSu
  * Use `create(ListSubscriptionsResponseSchema)` to create a new message.
  */
 export const ListSubscriptionsResponseSchema: GenMessage<ListSubscriptionsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 12);
+  messageDesc(file_hagicode_coordination_v1_session_event, 13);
 
 /**
  * @generated from message hagicode.coordination.v1.UnsubscribeRequest
@@ -534,7 +570,7 @@ export type UnsubscribeRequest = Message<"hagicode.coordination.v1.UnsubscribeRe
  * Use `create(UnsubscribeRequestSchema)` to create a new message.
  */
 export const UnsubscribeRequestSchema: GenMessage<UnsubscribeRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 13);
+  messageDesc(file_hagicode_coordination_v1_session_event, 14);
 
 /**
  * @generated from message hagicode.coordination.v1.UnsubscribeResponse
@@ -551,7 +587,7 @@ export type UnsubscribeResponse = Message<"hagicode.coordination.v1.UnsubscribeR
  * Use `create(UnsubscribeResponseSchema)` to create a new message.
  */
 export const UnsubscribeResponseSchema: GenMessage<UnsubscribeResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 14);
+  messageDesc(file_hagicode_coordination_v1_session_event, 15);
 
 /**
  * @generated from message hagicode.coordination.v1.EmitSignalDto
@@ -577,7 +613,7 @@ export type EmitSignalDto = Message<"hagicode.coordination.v1.EmitSignalDto"> & 
  * Use `create(EmitSignalDtoSchema)` to create a new message.
  */
 export const EmitSignalDtoSchema: GenMessage<EmitSignalDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 15);
+  messageDesc(file_hagicode_coordination_v1_session_event, 16);
 
 /**
  * @generated from message hagicode.coordination.v1.EmitSignalRequest
@@ -594,7 +630,7 @@ export type EmitSignalRequest = Message<"hagicode.coordination.v1.EmitSignalRequ
  * Use `create(EmitSignalRequestSchema)` to create a new message.
  */
 export const EmitSignalRequestSchema: GenMessage<EmitSignalRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 16);
+  messageDesc(file_hagicode_coordination_v1_session_event, 17);
 
 /**
  * @generated from message hagicode.coordination.v1.EmitSignalResponseDto
@@ -618,7 +654,7 @@ export type EmitSignalResponseDto = Message<"hagicode.coordination.v1.EmitSignal
  * Use `create(EmitSignalResponseDtoSchema)` to create a new message.
  */
 export const EmitSignalResponseDtoSchema: GenMessage<EmitSignalResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 17);
+  messageDesc(file_hagicode_coordination_v1_session_event, 18);
 
 /**
  * @generated from message hagicode.coordination.v1.EmitSignalResponse
@@ -635,7 +671,7 @@ export type EmitSignalResponse = Message<"hagicode.coordination.v1.EmitSignalRes
  * Use `create(EmitSignalResponseSchema)` to create a new message.
  */
 export const EmitSignalResponseSchema: GenMessage<EmitSignalResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 18);
+  messageDesc(file_hagicode_coordination_v1_session_event, 19);
 
 /**
  * @generated from message hagicode.coordination.v1.GetDeliveryRequest
@@ -652,7 +688,7 @@ export type GetDeliveryRequest = Message<"hagicode.coordination.v1.GetDeliveryRe
  * Use `create(GetDeliveryRequestSchema)` to create a new message.
  */
 export const GetDeliveryRequestSchema: GenMessage<GetDeliveryRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 19);
+  messageDesc(file_hagicode_coordination_v1_session_event, 20);
 
 /**
  * @generated from message hagicode.coordination.v1.GetDeliveryResponse
@@ -669,7 +705,7 @@ export type GetDeliveryResponse = Message<"hagicode.coordination.v1.GetDeliveryR
  * Use `create(GetDeliveryResponseSchema)` to create a new message.
  */
 export const GetDeliveryResponseSchema: GenMessage<GetDeliveryResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 20);
+  messageDesc(file_hagicode_coordination_v1_session_event, 21);
 
 /**
  * @generated from message hagicode.coordination.v1.ReportCommitDto
@@ -693,7 +729,7 @@ export type ReportCommitDto = Message<"hagicode.coordination.v1.ReportCommitDto"
  * Use `create(ReportCommitDtoSchema)` to create a new message.
  */
 export const ReportCommitDtoSchema: GenMessage<ReportCommitDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 21);
+  messageDesc(file_hagicode_coordination_v1_session_event, 22);
 
 /**
  * @generated from message hagicode.coordination.v1.ReportCommitRequest
@@ -710,7 +746,7 @@ export type ReportCommitRequest = Message<"hagicode.coordination.v1.ReportCommit
  * Use `create(ReportCommitRequestSchema)` to create a new message.
  */
 export const ReportCommitRequestSchema: GenMessage<ReportCommitRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 22);
+  messageDesc(file_hagicode_coordination_v1_session_event, 23);
 
 /**
  * @generated from message hagicode.coordination.v1.ReportCommitResponseDto
@@ -732,7 +768,7 @@ export type ReportCommitResponseDto = Message<"hagicode.coordination.v1.ReportCo
  * Use `create(ReportCommitResponseDtoSchema)` to create a new message.
  */
 export const ReportCommitResponseDtoSchema: GenMessage<ReportCommitResponseDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 23);
+  messageDesc(file_hagicode_coordination_v1_session_event, 24);
 
 /**
  * @generated from message hagicode.coordination.v1.ReportCommitResponse
@@ -749,7 +785,7 @@ export type ReportCommitResponse = Message<"hagicode.coordination.v1.ReportCommi
  * Use `create(ReportCommitResponseSchema)` to create a new message.
  */
 export const ReportCommitResponseSchema: GenMessage<ReportCommitResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 24);
+  messageDesc(file_hagicode_coordination_v1_session_event, 25);
 
 /**
  * @generated from message hagicode.coordination.v1.AnnounceRestartDto
@@ -775,7 +811,7 @@ export type AnnounceRestartDto = Message<"hagicode.coordination.v1.AnnounceResta
  * Use `create(AnnounceRestartDtoSchema)` to create a new message.
  */
 export const AnnounceRestartDtoSchema: GenMessage<AnnounceRestartDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 25);
+  messageDesc(file_hagicode_coordination_v1_session_event, 26);
 
 /**
  * @generated from message hagicode.coordination.v1.AnnounceRestartRequest
@@ -792,7 +828,7 @@ export type AnnounceRestartRequest = Message<"hagicode.coordination.v1.AnnounceR
  * Use `create(AnnounceRestartRequestSchema)` to create a new message.
  */
 export const AnnounceRestartRequestSchema: GenMessage<AnnounceRestartRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 26);
+  messageDesc(file_hagicode_coordination_v1_session_event, 27);
 
 /**
  * @generated from message hagicode.coordination.v1.AnnounceRestartResultDto
@@ -821,7 +857,7 @@ export type AnnounceRestartResultDto = Message<"hagicode.coordination.v1.Announc
  * Use `create(AnnounceRestartResultDtoSchema)` to create a new message.
  */
 export const AnnounceRestartResultDtoSchema: GenMessage<AnnounceRestartResultDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 27);
+  messageDesc(file_hagicode_coordination_v1_session_event, 28);
 
 /**
  * @generated from message hagicode.coordination.v1.AnnounceRestartResponse
@@ -838,7 +874,7 @@ export type AnnounceRestartResponse = Message<"hagicode.coordination.v1.Announce
  * Use `create(AnnounceRestartResponseSchema)` to create a new message.
  */
 export const AnnounceRestartResponseSchema: GenMessage<AnnounceRestartResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_coordination_v1_session_event, 28);
+  messageDesc(file_hagicode_coordination_v1_session_event, 29);
 
 /**
  * Session event subscriptions: an agent asks to be told when a condition holds or an event happens, and the server

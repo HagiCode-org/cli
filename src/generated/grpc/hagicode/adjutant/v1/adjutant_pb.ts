@@ -12,7 +12,182 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/adjutant/v1/adjutant.proto.
  */
 export const file_hagicode_adjutant_v1_adjutant: GenFile = /*@__PURE__*/
-  fileDesc("CiNoYWdpY29kZS9hZGp1dGFudC92MS9hZGp1dGFudC5wcm90bxIUaGFnaWNvZGUuYWRqdXRhbnQudjEi6wMKCEFkanV0YW50Eg8KB2VuYWJsZWQYASABKAgSHAoPaG9zdF9wcm9qZWN0X2lkGAIgASgJSACIAQESFAoHaGVyb19pZBgDIAEoCUgBiAEBEhgKEGludGVydmFsX21pbnV0ZXMYBCABKAUSGgoNY3VzdG9tX3Byb21wdBgFIAEoCUgCiAEBEhgKEGVmZmVjdGl2ZV9wcm9tcHQYBiABKAkSFgoOZGVmYXVsdF9wcm9tcHQYByABKAkSFwoKc2Vzc2lvbl9pZBgIIAEoCUgDiAEBEjAKDGxhc3Rfd2FrZV9hdBgJIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASMAoMbmV4dF93YWtlX2F0GAogASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBJCChBsYXN0X3NraXBfcmVhc29uGAsgASgOMiguaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRTa2lwUmVhc29uEjAKDGxhc3Rfc2tpcF9hdBgMIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXBCEgoQX2hvc3RfcHJvamVjdF9pZEIKCghfaGVyb19pZEIQCg5fY3VzdG9tX3Byb21wdEINCgtfc2Vzc2lvbl9pZCIUChJHZXRBZGp1dGFudFJlcXVlc3QiRwoTR2V0QWRqdXRhbnRSZXNwb25zZRIwCghhZGp1dGFudBgBIAEoCzIeLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50Iu8BChVVcGRhdGVBZGp1dGFudFJlcXVlc3QSFAoHZW5hYmxlZBgBIAEoCEgAiAEBEhwKD2hvc3RfcHJvamVjdF9pZBgCIAEoCUgBiAEBEhQKB2hlcm9faWQYAyABKAlIAogBARIdChBpbnRlcnZhbF9taW51dGVzGAQgASgFSAOIAQESGgoNY3VzdG9tX3Byb21wdBgFIAEoCUgEiAEBQgoKCF9lbmFibGVkQhIKEF9ob3N0X3Byb2plY3RfaWRCCgoIX2hlcm9faWRCEwoRX2ludGVydmFsX21pbnV0ZXNCEAoOX2N1c3RvbV9wcm9tcHQiSgoWVXBkYXRlQWRqdXRhbnRSZXNwb25zZRIwCghhZGp1dGFudBgBIAEoCzIeLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50IhUKE1dha2VBZGp1dGFudFJlcXVlc3QiSAoUV2FrZUFkanV0YW50UmVzcG9uc2USMAoIYWRqdXRhbnQYASABKAsyHi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudCrHAgoSQWRqdXRhbnRTa2lwUmVhc29uEiQKIEFESlVUQU5UX1NLSVBfUkVBU09OX1VOU1BFQ0lGSUVEEAASHQoZQURKVVRBTlRfU0tJUF9SRUFTT05fQlVTWRABEh8KG0FESlVUQU5UX1NLSVBfUkVBU09OX1BBVVNFRBACEiAKHEFESlVUQU5UX1NLSVBfUkVBU09OX05PX1NMT1QQAxItCilBREpVVEFOVF9TS0lQX1JFQVNPTl9IT1NUX1BST0pFQ1RfTUlTU0lORxAEEiYKIkFESlVUQU5UX1NLSVBfUkVBU09OX0NSRUFURV9GQUlMRUQQBRIsCihBREpVVEFOVF9TS0lQX1JFQVNPTl9BR0VOVF9TV0lUQ0hfRkFJTEVEEAYSJAogQURKVVRBTlRfU0tJUF9SRUFTT05fU0VORF9GQUlMRUQQBzLJAgoPQWRqdXRhbnRTZXJ2aWNlEmIKC0dldEFkanV0YW50EiguaGFnaWNvZGUuYWRqdXRhbnQudjEuR2V0QWRqdXRhbnRSZXF1ZXN0GikuaGFnaWNvZGUuYWRqdXRhbnQudjEuR2V0QWRqdXRhbnRSZXNwb25zZRJrCg5VcGRhdGVBZGp1dGFudBIrLmhhZ2ljb2RlLmFkanV0YW50LnYxLlVwZGF0ZUFkanV0YW50UmVxdWVzdBosLmhhZ2ljb2RlLmFkanV0YW50LnYxLlVwZGF0ZUFkanV0YW50UmVzcG9uc2USZQoMV2FrZUFkanV0YW50EikuaGFnaWNvZGUuYWRqdXRhbnQudjEuV2FrZUFkanV0YW50UmVxdWVzdBoqLmhhZ2ljb2RlLmFkanV0YW50LnYxLldha2VBZGp1dGFudFJlc3BvbnNlQiqqAidQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQWRqdXRhbnQuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+  fileDesc("CiNoYWdpY29kZS9hZGp1dGFudC92MS9hZGp1dGFudC5wcm90bxIUaGFnaWNvZGUuYWRqdXRhbnQudjEigAEKEEFkanV0YW50VHJpZ2dlcnMSHgoWcmVtYWluaW5nX2Ryb3BfcGVyY2VudBgBIAEoBRIcChRwcm9qZWN0ZWRfZXhoYXVzdGlvbhgCIAEoCBIUCgx3aW5kb3dfcmVzZXQYAyABKAgSGAoQY29vbGRvd25fbWludXRlcxgEIAEoBSLwAQoMQWRqdXRhbnREdXR5EgoKAmlkGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSNgoFbGV2ZWwYAyABKA4yJy5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudER1dHlMZXZlbBJBChBzdXBwb3J0ZWRfbGV2ZWxzGAQgAygOMicuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnREdXR5TGV2ZWwSGQoMaW5zdHJ1Y3Rpb25zGAUgASgJSACIAQESHAoUZGVmYXVsdF9pbnN0cnVjdGlvbnMYBiABKAlCDwoNX2luc3RydWN0aW9ucyK1AQoSQWRqdXRhbnREdXR5VXBkYXRlEgoKAmlkGAEgASgJEhQKB2VuYWJsZWQYAiABKAhIAIgBARI7CgVsZXZlbBgDIAEoDjInLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eUxldmVsSAGIAQESGQoMaW5zdHJ1Y3Rpb25zGAQgASgJSAKIAQFCCgoIX2VuYWJsZWRCCAoGX2xldmVsQg8KDV9pbnN0cnVjdGlvbnMigAIKEkFkanV0YW50U3VnZ2VzdGlvbhIKCgJpZBgBIAEoCRIPCgdkdXR5X2lkGAIgASgJEg8KB3N1bW1hcnkYAyABKAkSLgoKY3JlYXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZXhwaXJlc19hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPgoGc3RhdHVzGAYgASgOMi4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRTdWdnZXN0aW9uU3RhdHVzEhIKBWVycm9yGAcgASgJSACIAQFCCAoGX2Vycm9yIqcGCghBZGp1dGFudBIPCgdlbmFibGVkGAEgASgIEhwKD2hvc3RfcHJvamVjdF9pZBgCIAEoCUgAiAEBEhQKB2hlcm9faWQYAyABKAlIAYgBARIYChBpbnRlcnZhbF9taW51dGVzGAQgASgFEhoKDWN1c3RvbV9wcm9tcHQYBSABKAlIAogBARIYChBlZmZlY3RpdmVfcHJvbXB0GAYgASgJEhYKDmRlZmF1bHRfcHJvbXB0GAcgASgJEhcKCnNlc3Npb25faWQYCCABKAlIA4gBARIwCgxsYXN0X3dha2VfYXQYCSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjAKDG5leHRfd2FrZV9hdBgKIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASQgoQbGFzdF9za2lwX3JlYXNvbhgLIAEoDjIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50U2tpcFJlYXNvbhIwCgxsYXN0X3NraXBfYXQYDCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEjgKCHRyaWdnZXJzGA0gASgLMiYuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRUcmlnZ2VycxIyCgZkdXRpZXMYDiADKAsyIi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudER1dHkSHwoSZXh0cmFfaW5zdHJ1Y3Rpb25zGA8gASgJSASIAQESIQoUbGVnYWN5X3Byb21wdF9iYWNrdXAYECABKAlIBYgBARI9CgtzdWdnZXN0aW9ucxgRIAMoCzIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50U3VnZ2VzdGlvbhIZChFoaWRkZW5fZnJvbV92aWV3cxgSIAEoCEISChBfaG9zdF9wcm9qZWN0X2lkQgoKCF9oZXJvX2lkQhAKDl9jdXN0b21fcHJvbXB0Qg0KC19zZXNzaW9uX2lkQhUKE19leHRyYV9pbnN0cnVjdGlvbnNCFwoVX2xlZ2FjeV9wcm9tcHRfYmFja3VwIhQKEkdldEFkanV0YW50UmVxdWVzdCJHChNHZXRBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQijwQKFVVwZGF0ZUFkanV0YW50UmVxdWVzdBIUCgdlbmFibGVkGAEgASgISACIAQESHAoPaG9zdF9wcm9qZWN0X2lkGAIgASgJSAGIAQESFAoHaGVyb19pZBgDIAEoCUgCiAEBEh0KEGludGVydmFsX21pbnV0ZXMYBCABKAVIA4gBARIaCg1jdXN0b21fcHJvbXB0GAUgASgJSASIAQESOAoIdHJpZ2dlcnMYBiABKAsyJi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFRyaWdnZXJzEjgKBmR1dGllcxgHIAMoCzIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eVVwZGF0ZRIfChJleHRyYV9pbnN0cnVjdGlvbnMYCCABKAlIBYgBARIiChVtaWdyYXRlX2N1c3RvbV9wcm9tcHQYCSABKAhIBogBARIeChFoaWRkZW5fZnJvbV92aWV3cxgKIAEoCEgHiAEBQgoKCF9lbmFibGVkQhIKEF9ob3N0X3Byb2plY3RfaWRCCgoIX2hlcm9faWRCEwoRX2ludGVydmFsX21pbnV0ZXNCEAoOX2N1c3RvbV9wcm9tcHRCFQoTX2V4dHJhX2luc3RydWN0aW9uc0IYChZfbWlncmF0ZV9jdXN0b21fcHJvbXB0QhQKEl9oaWRkZW5fZnJvbV92aWV3cyJKChZVcGRhdGVBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQiFQoTV2FrZUFkanV0YW50UmVxdWVzdCJIChRXYWtlQWRqdXRhbnRSZXNwb25zZRIwCghhZGp1dGFudBgBIAEoCzIeLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50Ij8KIFJlc29sdmVBZGp1dGFudFN1Z2dlc3Rpb25SZXF1ZXN0EgoKAmlkGAEgASgJEg8KB2FwcHJvdmUYAiABKAgiVQohUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvblJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQq6QIKEkFkanV0YW50U2tpcFJlYXNvbhIkCiBBREpVVEFOVF9TS0lQX1JFQVNPTl9VTlNQRUNJRklFRBAAEh0KGUFESlVUQU5UX1NLSVBfUkVBU09OX0JVU1kQARIfChtBREpVVEFOVF9TS0lQX1JFQVNPTl9QQVVTRUQQAhIgChxBREpVVEFOVF9TS0lQX1JFQVNPTl9OT19TTE9UEAMSLQopQURKVVRBTlRfU0tJUF9SRUFTT05fSE9TVF9QUk9KRUNUX01JU1NJTkcQBBImCiJBREpVVEFOVF9TS0lQX1JFQVNPTl9DUkVBVEVfRkFJTEVEEAUSLAooQURKVVRBTlRfU0tJUF9SRUFTT05fQUdFTlRfU1dJVENIX0ZBSUxFRBAGEiQKIEFESlVUQU5UX1NLSVBfUkVBU09OX1NFTkRfRkFJTEVEEAcSIAocQURKVVRBTlRfU0tJUF9SRUFTT05fTk9fRFVUWRAIKpcBChFBZGp1dGFudER1dHlMZXZlbBIjCh9BREpVVEFOVF9EVVRZX0xFVkVMX1VOU1BFQ0lGSUVEEAASHgoaQURKVVRBTlRfRFVUWV9MRVZFTF9SRVBPUlQQARIfChtBREpVVEFOVF9EVVRZX0xFVkVMX1NVR0dFU1QQAhIcChhBREpVVEFOVF9EVVRZX0xFVkVMX0FVVE8QAyq5AgoYQWRqdXRhbnRTdWdnZXN0aW9uU3RhdHVzEioKJkFESlVUQU5UX1NVR0dFU1RJT05fU1RBVFVTX1VOU1BFQ0lGSUVEEAASJgoiQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfUEVORElORxABEigKJEFESlVUQU5UX1NVR0dFU1RJT05fU1RBVFVTX0VYRUNVVElORxACEicKI0FESlVUQU5UX1NVR0dFU1RJT05fU1RBVFVTX0VYRUNVVEVEEAMSJwojQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfUkVKRUNURUQQBBImCiJBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19FWFBJUkVEEAUSJQohQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfRkFJTEVEEAYy2AMKD0FkanV0YW50U2VydmljZRJiCgtHZXRBZGp1dGFudBIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkdldEFkanV0YW50UmVxdWVzdBopLmhhZ2ljb2RlLmFkanV0YW50LnYxLkdldEFkanV0YW50UmVzcG9uc2USawoOVXBkYXRlQWRqdXRhbnQSKy5oYWdpY29kZS5hZGp1dGFudC52MS5VcGRhdGVBZGp1dGFudFJlcXVlc3QaLC5oYWdpY29kZS5hZGp1dGFudC52MS5VcGRhdGVBZGp1dGFudFJlc3BvbnNlEmUKDFdha2VBZGp1dGFudBIpLmhhZ2ljb2RlLmFkanV0YW50LnYxLldha2VBZGp1dGFudFJlcXVlc3QaKi5oYWdpY29kZS5hZGp1dGFudC52MS5XYWtlQWRqdXRhbnRSZXNwb25zZRKMAQoZUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvbhI2LmhhZ2ljb2RlLmFkanV0YW50LnYxLlJlc29sdmVBZGp1dGFudFN1Z2dlc3Rpb25SZXF1ZXN0GjcuaGFnaWNvZGUuYWRqdXRhbnQudjEuUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvblJlc3BvbnNlQiqqAidQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQWRqdXRhbnQuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
+
+/**
+ * The quota changes that wake the adjutant between two interval wakes.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantTriggers
+ */
+export type AdjutantTriggers = Message<"hagicode.adjutant.v1.AdjutantTriggers"> & {
+  /**
+   * Points a quota window loses since the last wake; 0 turns it off.
+   *
+   * @generated from field: int32 remaining_drop_percent = 1;
+   */
+  remainingDropPercent: number;
+
+  /**
+   * At the current pace a window runs out before it resets.
+   *
+   * @generated from field: bool projected_exhaustion = 2;
+   */
+  projectedExhaustion: boolean;
+
+  /**
+   * @generated from field: bool window_reset = 3;
+   */
+  windowReset: boolean;
+
+  /**
+   * The shortest time between a wake and a triggered one, 1 to 60.
+   *
+   * @generated from field: int32 cooldown_minutes = 4;
+   */
+  cooldownMinutes: number;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantTriggers.
+ * Use `create(AdjutantTriggersSchema)` to create a new message.
+ */
+export const AdjutantTriggersSchema: GenMessage<AdjutantTriggers> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 0);
+
+/**
+ * One duty of the adjutant. Duties are registered on the server; the client renders them as sent.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantDuty
+ */
+export type AdjutantDuty = Message<"hagicode.adjutant.v1.AdjutantDuty"> & {
+  /**
+   * The registered ID, such as quotaPacing.
+   *
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: bool enabled = 2;
+   */
+  enabled: boolean;
+
+  /**
+   * @generated from field: hagicode.adjutant.v1.AdjutantDutyLevel level = 3;
+   */
+  level: AdjutantDutyLevel;
+
+  /**
+   * The levels this duty accepts. A duty with one level only reports.
+   *
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantDutyLevel supported_levels = 4;
+   */
+  supportedLevels: AdjutantDutyLevel[];
+
+  /**
+   * Unset while the default instructions are in use.
+   *
+   * @generated from field: optional string instructions = 5;
+   */
+  instructions?: string | undefined;
+
+  /**
+   * @generated from field: string default_instructions = 6;
+   */
+  defaultInstructions: string;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantDuty.
+ * Use `create(AdjutantDutySchema)` to create a new message.
+ */
+export const AdjutantDutySchema: GenMessage<AdjutantDuty> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 1);
+
+/**
+ * A change to one duty. Unset fields keep their value. An empty instructions string restores the default.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantDutyUpdate
+ */
+export type AdjutantDutyUpdate = Message<"hagicode.adjutant.v1.AdjutantDutyUpdate"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: optional bool enabled = 2;
+   */
+  enabled?: boolean | undefined;
+
+  /**
+   * @generated from field: optional hagicode.adjutant.v1.AdjutantDutyLevel level = 3;
+   */
+  level?: AdjutantDutyLevel | undefined;
+
+  /**
+   * @generated from field: optional string instructions = 4;
+   */
+  instructions?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantDutyUpdate.
+ * Use `create(AdjutantDutyUpdateSchema)` to create a new message.
+ */
+export const AdjutantDutyUpdateSchema: GenMessage<AdjutantDutyUpdate> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 2);
+
+/**
+ * A write the adjutant asked for and the server recorded instead of running.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantSuggestion
+ */
+export type AdjutantSuggestion = Message<"hagicode.adjutant.v1.AdjutantSuggestion"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: string duty_id = 2;
+   */
+  dutyId: string;
+
+  /**
+   * @generated from field: string summary = 3;
+   */
+  summary: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 4;
+   */
+  createdAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp expires_at = 5;
+   */
+  expiresAt?: Timestamp | undefined;
+
+  /**
+   * @generated from field: hagicode.adjutant.v1.AdjutantSuggestionStatus status = 6;
+   */
+  status: AdjutantSuggestionStatus;
+
+  /**
+   * Why an approved suggestion failed.
+   *
+   * @generated from field: optional string error = 7;
+   */
+  error?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantSuggestion.
+ * Use `create(AdjutantSuggestionSchema)` to create a new message.
+ */
+export const AdjutantSuggestionSchema: GenMessage<AdjutantSuggestion> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 3);
 
 /**
  * @generated from message hagicode.adjutant.v1.Adjutant
@@ -83,6 +258,48 @@ export type Adjutant = Message<"hagicode.adjutant.v1.Adjutant"> & {
    * @generated from field: google.protobuf.Timestamp last_skip_at = 12;
    */
   lastSkipAt?: Timestamp | undefined;
+
+  /**
+   * Always set: the saved triggers, or the defaults.
+   *
+   * @generated from field: hagicode.adjutant.v1.AdjutantTriggers triggers = 13;
+   */
+  triggers?: AdjutantTriggers | undefined;
+
+  /**
+   * The registered duties in their fixed order, with their saved settings or the defaults.
+   *
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantDuty duties = 14;
+   */
+  duties: AdjutantDuty[];
+
+  /**
+   * Extra instructions the user added; appended after the duties.
+   *
+   * @generated from field: optional string extra_instructions = 15;
+   */
+  extraInstructions?: string | undefined;
+
+  /**
+   * The text of the last custom prompt moved aside by a migration; unset when there is none.
+   *
+   * @generated from field: optional string legacy_prompt_backup = 16;
+   */
+  legacyPromptBackup?: string | undefined;
+
+  /**
+   * Pending, executing and recent suggestions, newest first.
+   *
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantSuggestion suggestions = 17;
+   */
+  suggestions: AdjutantSuggestion[];
+
+  /**
+   * The user's choice to leave the adjutant's session out of the session views, on every device.
+   *
+   * @generated from field: bool hidden_from_views = 18;
+   */
+  hiddenFromViews: boolean;
 };
 
 /**
@@ -90,7 +307,7 @@ export type Adjutant = Message<"hagicode.adjutant.v1.Adjutant"> & {
  * Use `create(AdjutantSchema)` to create a new message.
  */
 export const AdjutantSchema: GenMessage<Adjutant> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 0);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 4);
 
 /**
  * @generated from message hagicode.adjutant.v1.GetAdjutantRequest
@@ -103,7 +320,7 @@ export type GetAdjutantRequest = Message<"hagicode.adjutant.v1.GetAdjutantReques
  * Use `create(GetAdjutantRequestSchema)` to create a new message.
  */
 export const GetAdjutantRequestSchema: GenMessage<GetAdjutantRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 1);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 5);
 
 /**
  * @generated from message hagicode.adjutant.v1.GetAdjutantResponse
@@ -120,7 +337,7 @@ export type GetAdjutantResponse = Message<"hagicode.adjutant.v1.GetAdjutantRespo
  * Use `create(GetAdjutantResponseSchema)` to create a new message.
  */
 export const GetAdjutantResponseSchema: GenMessage<GetAdjutantResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 2);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 6);
 
 /**
  * @generated from message hagicode.adjutant.v1.UpdateAdjutantRequest
@@ -152,6 +369,41 @@ export type UpdateAdjutantRequest = Message<"hagicode.adjutant.v1.UpdateAdjutant
    * @generated from field: optional string custom_prompt = 5;
    */
   customPrompt?: string | undefined;
+
+  /**
+   * Replaces all trigger settings. The request that creates the adjutant must carry it.
+   *
+   * @generated from field: hagicode.adjutant.v1.AdjutantTriggers triggers = 6;
+   */
+  triggers?: AdjutantTriggers | undefined;
+
+  /**
+   * Changes to individual duties.
+   *
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantDutyUpdate duties = 7;
+   */
+  duties: AdjutantDutyUpdate[];
+
+  /**
+   * Replaces the extra instructions; an empty string clears them.
+   *
+   * @generated from field: optional string extra_instructions = 8;
+   */
+  extraInstructions?: string | undefined;
+
+  /**
+   * Moves the saved custom prompt into a backup file and clears it, so the duty settings take effect.
+   *
+   * @generated from field: optional bool migrate_custom_prompt = 9;
+   */
+  migrateCustomPrompt?: boolean | undefined;
+
+  /**
+   * True leaves the adjutant's session out of the session views; false lists it again.
+   *
+   * @generated from field: optional bool hidden_from_views = 10;
+   */
+  hiddenFromViews?: boolean | undefined;
 };
 
 /**
@@ -159,7 +411,7 @@ export type UpdateAdjutantRequest = Message<"hagicode.adjutant.v1.UpdateAdjutant
  * Use `create(UpdateAdjutantRequestSchema)` to create a new message.
  */
 export const UpdateAdjutantRequestSchema: GenMessage<UpdateAdjutantRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 3);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 7);
 
 /**
  * @generated from message hagicode.adjutant.v1.UpdateAdjutantResponse
@@ -176,7 +428,7 @@ export type UpdateAdjutantResponse = Message<"hagicode.adjutant.v1.UpdateAdjutan
  * Use `create(UpdateAdjutantResponseSchema)` to create a new message.
  */
 export const UpdateAdjutantResponseSchema: GenMessage<UpdateAdjutantResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 4);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 8);
 
 /**
  * @generated from message hagicode.adjutant.v1.WakeAdjutantRequest
@@ -189,7 +441,7 @@ export type WakeAdjutantRequest = Message<"hagicode.adjutant.v1.WakeAdjutantRequ
  * Use `create(WakeAdjutantRequestSchema)` to create a new message.
  */
 export const WakeAdjutantRequestSchema: GenMessage<WakeAdjutantRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 5);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 9);
 
 /**
  * @generated from message hagicode.adjutant.v1.WakeAdjutantResponse
@@ -206,7 +458,48 @@ export type WakeAdjutantResponse = Message<"hagicode.adjutant.v1.WakeAdjutantRes
  * Use `create(WakeAdjutantResponseSchema)` to create a new message.
  */
 export const WakeAdjutantResponseSchema: GenMessage<WakeAdjutantResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_adjutant_v1_adjutant, 6);
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 10);
+
+/**
+ * @generated from message hagicode.adjutant.v1.ResolveAdjutantSuggestionRequest
+ */
+export type ResolveAdjutantSuggestionRequest = Message<"hagicode.adjutant.v1.ResolveAdjutantSuggestionRequest"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * True runs the recorded call; false dismisses it.
+   *
+   * @generated from field: bool approve = 2;
+   */
+  approve: boolean;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.ResolveAdjutantSuggestionRequest.
+ * Use `create(ResolveAdjutantSuggestionRequestSchema)` to create a new message.
+ */
+export const ResolveAdjutantSuggestionRequestSchema: GenMessage<ResolveAdjutantSuggestionRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 11);
+
+/**
+ * @generated from message hagicode.adjutant.v1.ResolveAdjutantSuggestionResponse
+ */
+export type ResolveAdjutantSuggestionResponse = Message<"hagicode.adjutant.v1.ResolveAdjutantSuggestionResponse"> & {
+  /**
+   * @generated from field: hagicode.adjutant.v1.Adjutant adjutant = 1;
+   */
+  adjutant?: Adjutant | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.ResolveAdjutantSuggestionResponse.
+ * Use `create(ResolveAdjutantSuggestionResponseSchema)` to create a new message.
+ */
+export const ResolveAdjutantSuggestionResponseSchema: GenMessage<ResolveAdjutantSuggestionResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 12);
 
 /**
  * @generated from enum hagicode.adjutant.v1.AdjutantSkipReason
@@ -251,6 +544,13 @@ export enum AdjutantSkipReason {
    * @generated from enum value: ADJUTANT_SKIP_REASON_SEND_FAILED = 7;
    */
   SEND_FAILED = 7,
+
+  /**
+   * No duty is enabled for this wake, so nothing was sent.
+   *
+   * @generated from enum value: ADJUTANT_SKIP_REASON_NO_DUTY = 8;
+   */
+  NO_DUTY = 8,
 }
 
 /**
@@ -258,6 +558,93 @@ export enum AdjutantSkipReason {
  */
 export const AdjutantSkipReasonSchema: GenEnum<AdjutantSkipReason> = /*@__PURE__*/
   enumDesc(file_hagicode_adjutant_v1_adjutant, 0);
+
+/**
+ * How far a duty may act. Report only never runs a write command; suggest records the write for the user to approve; auto runs it.
+ *
+ * @generated from enum hagicode.adjutant.v1.AdjutantDutyLevel
+ */
+export enum AdjutantDutyLevel {
+  /**
+   * @generated from enum value: ADJUTANT_DUTY_LEVEL_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ADJUTANT_DUTY_LEVEL_REPORT = 1;
+   */
+  REPORT = 1,
+
+  /**
+   * @generated from enum value: ADJUTANT_DUTY_LEVEL_SUGGEST = 2;
+   */
+  SUGGEST = 2,
+
+  /**
+   * @generated from enum value: ADJUTANT_DUTY_LEVEL_AUTO = 3;
+   */
+  AUTO = 3,
+}
+
+/**
+ * Describes the enum hagicode.adjutant.v1.AdjutantDutyLevel.
+ */
+export const AdjutantDutyLevelSchema: GenEnum<AdjutantDutyLevel> = /*@__PURE__*/
+  enumDesc(file_hagicode_adjutant_v1_adjutant, 1);
+
+/**
+ * @generated from enum hagicode.adjutant.v1.AdjutantSuggestionStatus
+ */
+export enum AdjutantSuggestionStatus {
+  /**
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * Waiting for the user to approve or dismiss it.
+   *
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_PENDING = 1;
+   */
+  PENDING = 1,
+
+  /**
+   * Approved; the server is running it now.
+   *
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_EXECUTING = 2;
+   */
+  EXECUTING = 2,
+
+  /**
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_EXECUTED = 3;
+   */
+  EXECUTED = 3,
+
+  /**
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_REJECTED = 4;
+   */
+  REJECTED = 4,
+
+  /**
+   * Timed out, or the duty was turned off or its level changed.
+   *
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_EXPIRED = 5;
+   */
+  EXPIRED = 5,
+
+  /**
+   * Approved, but the server's check or the call itself failed; the error says why.
+   *
+   * @generated from enum value: ADJUTANT_SUGGESTION_STATUS_FAILED = 6;
+   */
+  FAILED = 6,
+}
+
+/**
+ * Describes the enum hagicode.adjutant.v1.AdjutantSuggestionStatus.
+ */
+export const AdjutantSuggestionStatusSchema: GenEnum<AdjutantSuggestionStatus> = /*@__PURE__*/
+  enumDesc(file_hagicode_adjutant_v1_adjutant, 2);
 
 /**
  * The adjutant: one chat session the server wakes on an interval to keep quota use on pace.
@@ -274,7 +661,7 @@ export const AdjutantService: GenService<{
     output: typeof GetAdjutantResponseSchema;
   },
   /**
-   * Changes only the fields that are set. Enabling wakes the adjutant at once; the first enable needs a host project and a hero.
+   * Changes only the fields that are set. Enabling wakes the adjutant at once; the first enable needs a host project, a hero and triggers.
    *
    * @generated from rpc hagicode.adjutant.v1.AdjutantService.UpdateAdjutant
    */
@@ -292,6 +679,16 @@ export const AdjutantService: GenService<{
     methodKind: "unary";
     input: typeof WakeAdjutantRequestSchema;
     output: typeof WakeAdjutantResponseSchema;
+  },
+  /**
+   * Approves or dismisses a pending suggestion. Approving runs the recorded call once the server has checked it again.
+   *
+   * @generated from rpc hagicode.adjutant.v1.AdjutantService.ResolveAdjutantSuggestion
+   */
+  resolveAdjutantSuggestion: {
+    methodKind: "unary";
+    input: typeof ResolveAdjutantSuggestionRequestSchema;
+    output: typeof ResolveAdjutantSuggestionResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_adjutant_v1_adjutant, 0);
