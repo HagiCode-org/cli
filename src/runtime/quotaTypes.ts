@@ -129,3 +129,52 @@ export type QuotaCommandResult = {
     targets: Array<{ sessionId: string; title: string; agentType: string; outcome: string; reason?: string }>
   }
 }
+
+/** A command as `PreviewCommand` takes it: no request ID, because nothing is saved. */
+export type PreviewQuotaCommandBody = Omit<SendQuotaCommandBody, "clientRequestId">
+
+export type QuotaCommandPreview = NonNullable<QuotaCommandResult["actual"]>
+
+/** `pausePercent` absent means the pause line is off. */
+export type UpdateQuotaAgentPolicyBody = { agentType: string; policy: QuotaAgentPolicy }
+
+export type QuotaCommandTemplate = {
+  /** Empty on save creates a template; a known ID replaces the whole template. */
+  id: string
+  name: string
+  text: string
+  preset: string
+  endRule: string
+  durationMinutes?: number
+  maxParallelChildren?: number
+  floorPercent?: number
+}
+
+export type QuotaDispatchRecord = {
+  id: string
+  sessionId: string
+  sessionTitle?: string
+  agentType?: string
+  commandId?: string
+  noticeId?: string
+  /** notice, command, pause, resume, child or resource. */
+  kind: string
+  event: string
+  /** issued, delivered, responded, executed, skipped or failed. */
+  status: string
+  reason?: string
+  decision?: string
+  decisionReason?: string
+  resourceName?: string
+  createdAt?: string
+  updatedAt?: string
+}
+
+export type ListQuotaRecordsInput = { sessionId?: string; agentType?: string; commandId?: string; limit?: number }
+
+export type QuotaResourceWait = {
+  sessionId: string
+  pauseReason?: string
+  resourceNames: string[]
+  queuedResourceNames: string[]
+}

@@ -2,7 +2,16 @@ import { randomUUID } from "node:crypto"
 import type { Command } from "commander"
 import { formatJson } from "../formatters/json"
 import { collectRepeatable } from "../formatters/object"
-import { formatQuotaCommandResultHuman, formatQuotaOverviewHuman, formatQuotaSessionTable } from "../formatters/quota"
+import {
+  formatQuotaAgentPolicyHuman,
+  formatQuotaCommandResultHuman,
+  formatQuotaOverviewHuman,
+  formatQuotaPreviewHuman,
+  formatQuotaRecordsHuman,
+  formatQuotaSessionTable,
+  formatQuotaTemplatesHuman,
+  formatQuotaWaitsHuman,
+} from "../formatters/quota"
 import { addJsonOption, createCommandContext, normalizeOptionalString, type AppDependencies } from "../runtime/commandContext"
 import { CliUsageError } from "../runtime/errors"
 import {
@@ -11,7 +20,9 @@ import {
   QUOTA_LOW_ACTIONS,
   QUOTA_RESET_ACTIONS,
   QUOTA_SURPLUS_ACTIONS,
+  type QuotaAgentPolicy,
   type QuotaCommandPreset,
+  type QuotaCommandTemplate,
   type QuotaEndRule,
   type QuotaValueChange,
   type SendQuotaCommandBody,
@@ -41,6 +52,30 @@ type SendOptions = {
   requestId?: string
 }
 
+type AgentPolicyOptions = {
+  agent?: string
+  warningPercent?: string
+  lowAction?: string
+  surplusAction?: string
+  resetAction?: string
+  surplusWithinMinutes?: string
+  surplusMinRemainingPercent?: string
+  pausePercent?: string
+}
+
+type TemplateOptions = {
+  id?: string
+  name?: string
+  text?: string
+  preset?: string
+  endRule?: string
+  durationMinutes?: string
+  maxParallelChildren?: string
+  floorPercent?: string
+}
+
+type RecordOptions = { session?: string; agent?: string; command?: string; limit?: string }
+
 type PolicyOptions = {
   sessions?: string[]
   warningPercent?: string
@@ -65,21 +100,54 @@ export function registerQuotaCommands(program: Command, dependencies: AppDepende
 
   const command = quota.command("command").description("Send and end quota commands. A command is a message to sessions; a session acts on it itself.")
 
-  addJsonOption(command.command("send").description("Send a command to sessions, to one agent type or to all current sessions."))
-    .option("--sessions <ids>", "Session ids (comma separated, repeatable).", collectRepeatable)
-    .option("--agent <type>", "Every current session of this agent type, as `quota overview` names it.")
-    .option("--all", "Every current session.")
-    .option("--include-new-sessions", "With --agent or --all: also sessions created while the command is live.")
-    .option("--preset <preset>", `${QUOTA_COMMAND_PRESETS.join(", ")}. Default custom.`)
-    .option("--text <text>", "The message. Required without a preset; replaces the preset's text.")
-    .option("--end-rule <rule>", `${QUOTA_END_RULES.join(", ")}. Default oneOff.`)
-    .option("--ends-at <timestamp>", "End time (RFC 3339), with --end-rule time.")
+  addCommandOptions(command.command("send").description("Send a command to sessions, to one agent type or to all current sessions."))
     .option("--request-id <id>", "Repeat a send safely: the same id returns the first result and sends nothing again.")
     .action(async function quotaCommandSendAction(this: Command, options: SendOptions) {
       const body = buildCommandBody(options)
       const context = createCommandContext(this, dependencies)
       const result = await context.api.sendQuotaCommand(body)
       context.io.stdout(context.outputJson ? formatJson(result) : formatQuotaCommandResultHuman(result))
+    })
+
+  addCommandOptions(command.command("preview").description("Show what a command would do. Nothing is saved or sent."))
+    .action(async function quotaCommandPreviewAction(this: Command, options: SendOptions) {
+      const { clientRequestId: _unused, ...body } = buildCommandBody(options)
+      const context = createCommandContext(this, dependencies)
+      const preview = await context.api.previewQuotaCommand(body)
+      context.io.stdout(context.outputJson ? formatJson(preview) : formatQuotaPreviewHuman(preview))
+    })
+
+  const template = command.command("template").description("Saved commands: list, save or delete them.")
+
+  addJsonOption(template.command("list").description("List the saved commands.")).action(async function quotaTemplateListAction(this: Command) {
+    const context = createCommandContext(this, dependencies)
+    const templates = await context.api.listQuotaCommandTemplates()
+    context.io.stdout(context.outputJson ? formatJson({ templates }) : formatQuotaTemplatesHuman(templates))
+  })
+
+  addJsonOption(template.command("save").description("Save a command. With --id the whole saved command is replaced."))
+    .option("--id <templateId>", "Replace this saved command. Omit to create one.")
+    .option("--name <name>", "Name of the saved command.")
+    .option("--preset <preset>", `${QUOTA_COMMAND_PRESETS.join(", ")}. Default custom.`)
+    .option("--text <text>", "The message. Required without a preset; replaces the preset's text.")
+    .option("--end-rule <rule>", `${QUOTA_END_RULES.join(", ")}. Default oneOff.`)
+    .option("--duration-minutes <n>", "How long the command lasts, with --end-rule time.")
+    .option("--max-parallel-children <n>", "Limit of parallel sub-sessions.")
+    .option("--floor-percent <n>", "Remaining quota percentage at which to stop, 0 to 100.")
+    .action(async function quotaTemplateSaveAction(this: Command, options: TemplateOptions) {
+      const body = buildTemplate(options)
+      const context = createCommandContext(this, dependencies)
+      const saved = await context.api.saveQuotaCommandTemplate(body)
+      context.io.stdout(context.outputJson ? formatJson(saved) : `Saved ${saved.id} (${saved.name}).\n`)
+    })
+
+  addJsonOption(template.command("delete").description("Delete a saved command."))
+    .option("--id <templateId>", "Saved command id.")
+    .action(async function quotaTemplateDeleteAction(this: Command, options: { id?: string }) {
+      const id = required(options.id, "--id <templateId>")
+      const context = createCommandContext(this, dependencies)
+      const deleted = await context.api.deleteQuotaCommandTemplate(id)
+      context.io.stdout(context.outputJson ? formatJson({ deleted }) : deleted ? `Deleted ${id}.\n` : "No saved command matched.\n")
     })
 
   addJsonOption(command.command("end").description("End live commands by id. Session policies stay."))
@@ -127,6 +195,127 @@ export function registerQuotaCommands(program: Command, dependencies: AppDepende
       const sessions = await context.api.updateQuotaSessionPolicies({ sessionIds, ...changes })
       context.io.stdout(context.outputJson ? formatJson({ sessions }) : `${formatQuotaSessionTable(sessions)}\n`)
     })
+
+  addJsonOption(
+    policy
+      .command("set-agent")
+      .description("Change the default policy of one agent type, for all its sessions, at once. An omitted field is kept."),
+  )
+    .option("--agent <type>", "Agent type, as `quota overview` names it.")
+    .option("--warning-percent <n>", "1 to 100, above the pause line.")
+    .option("--low-action <action>", `${QUOTA_LOW_ACTIONS.join(", ")}.`)
+    .option("--surplus-action <action>", `${QUOTA_SURPLUS_ACTIONS.join(", ")}.`)
+    .option("--reset-action <action>", `${QUOTA_RESET_ACTIONS.join(", ")}.`)
+    .option("--surplus-within-minutes <n>", "1 to 1440.")
+    .option("--surplus-min-remaining-percent <n>", "0 to 100.")
+    .option("--pause-percent <n>", "The system pause line, 0 to 100, or off. It pauses sessions.")
+    .action(async function quotaPolicySetAgentAction(this: Command, options: AgentPolicyOptions) {
+      const agentType = required(options.agent, "--agent <type>")
+      const changes = agentPolicyChanges(options)
+      const context = createCommandContext(this, dependencies)
+      // The backend replaces the whole policy, so the current one is read first.
+      const current = (await context.api.getQuotaOverview([])).agents.find((agent) => agent.agentType === agentType)?.policy
+      if (!current) {
+        throw new CliUsageError(`No quota policy for agent type ${agentType}; see \`hagi quota overview\`.`)
+      }
+      const saved = await context.api.updateQuotaAgentPolicy({ agentType, policy: { ...current, ...changes } })
+      context.io.stdout(context.outputJson ? formatJson({ agentType, policy: saved }) : formatQuotaAgentPolicyHuman(agentType, saved))
+    })
+
+  addJsonOption(quota.command("records").description("List dispatch records, newest first."))
+    .option("--session <id>", "Only this session.")
+    .option("--agent <type>", "Only this agent type.")
+    .option("--command <commandId>", "Only this command.")
+    .option("--limit <n>", "1 to 500. Default 100.")
+    .action(async function quotaRecordsAction(this: Command, options: RecordOptions) {
+      const input = {
+        sessionId: normalizeOptionalString(options.session),
+        agentType: normalizeOptionalString(options.agent),
+        commandId: normalizeOptionalString(options.command),
+        limit: wholeNumber(options.limit, "--limit", 1, 500),
+      }
+      const context = createCommandContext(this, dependencies)
+      const records = await context.api.listQuotaDispatchRecords(input)
+      context.io.stdout(context.outputJson ? formatJson({ records }) : formatQuotaRecordsHuman(records))
+    })
+
+  addJsonOption(quota.command("waits").description("List the sessions that wait for a lock or a resource.")).action(async function quotaWaitsAction(this: Command) {
+    const context = createCommandContext(this, dependencies)
+    const waits = await context.api.listQuotaResourceWaits()
+    context.io.stdout(context.outputJson ? formatJson({ waits }) : formatQuotaWaitsHuman(waits))
+  })
+}
+
+function required(value: string | undefined, flag: string): string {
+  const trimmed = normalizeOptionalString(value)
+  if (trimmed === undefined) {
+    throw new CliUsageError(`${flag} is required.`)
+  }
+  return trimmed
+}
+
+function wholeNumber(value: string | undefined, flag: string, min: number, max = 2147483647): number | undefined {
+  if (value === undefined) {
+    return undefined
+  }
+  const parsed = /^\d+$/.test(value.trim()) ? Number(value.trim()) : Number.NaN
+  if (!(parsed >= min && parsed <= max)) {
+    throw new CliUsageError(`${flag} must be a whole number from ${min} to ${max}.`)
+  }
+  return parsed
+}
+
+/** Only the given fields; `pausePercent: undefined` turns the pause line off. */
+function agentPolicyChanges(options: AgentPolicyOptions): Partial<QuotaAgentPolicy> {
+  const changes: Partial<QuotaAgentPolicy> = {}
+  if (options.warningPercent !== undefined) changes.warningPercent = wholeNumber(options.warningPercent, "--warning-percent", 1, 100)
+  if (options.lowAction !== undefined) changes.lowAction = oneOf(options.lowAction.trim(), "--low-action", QUOTA_LOW_ACTIONS)
+  if (options.surplusAction !== undefined) changes.surplusAction = oneOf(options.surplusAction.trim(), "--surplus-action", QUOTA_SURPLUS_ACTIONS)
+  if (options.resetAction !== undefined) changes.resetAction = oneOf(options.resetAction.trim(), "--reset-action", QUOTA_RESET_ACTIONS)
+  if (options.surplusWithinMinutes !== undefined) {
+    changes.surplusWithinMinutes = wholeNumber(options.surplusWithinMinutes, "--surplus-within-minutes", 1, 1440)
+  }
+  if (options.surplusMinRemainingPercent !== undefined) {
+    changes.surplusMinRemainingPercent = wholeNumber(options.surplusMinRemainingPercent, "--surplus-min-remaining-percent", 0, 100)
+  }
+  if (options.pausePercent !== undefined) {
+    changes.pausePercent = options.pausePercent.trim() === "off" ? undefined : wholeNumber(options.pausePercent, "--pause-percent", 0, 100)
+  }
+  if (Object.keys(changes).length === 0) {
+    throw new CliUsageError("Give at least one policy field to change.")
+  }
+  return changes
+}
+
+function buildTemplate(options: TemplateOptions): QuotaCommandTemplate {
+  const name = required(options.name, "--name <name>")
+  const preset: QuotaCommandPreset = oneOf(options.preset?.trim() || "custom", "--preset", QUOTA_COMMAND_PRESETS)
+  const text = normalizeOptionalString(options.text) ?? (preset === "custom" ? undefined : QUOTA_PRESET_TEXTS[preset])
+  if (text === undefined) {
+    throw new CliUsageError("--text is required without a preset.")
+  }
+  return {
+    id: normalizeOptionalString(options.id) ?? "",
+    name,
+    text,
+    preset,
+    endRule: oneOf(options.endRule?.trim() || "oneOff", "--end-rule", QUOTA_END_RULES),
+    durationMinutes: wholeNumber(options.durationMinutes, "--duration-minutes", 1),
+    maxParallelChildren: wholeNumber(options.maxParallelChildren, "--max-parallel-children", 1),
+    floorPercent: wholeNumber(options.floorPercent, "--floor-percent", 0, 100),
+  }
+}
+
+function addCommandOptions(command: Command): Command {
+  return addJsonOption(command)
+    .option("--sessions <ids>", "Session ids (comma separated, repeatable).", collectRepeatable)
+    .option("--agent <type>", "Every current session of this agent type, as `quota overview` names it.")
+    .option("--all", "Every current session.")
+    .option("--include-new-sessions", "With --agent or --all: also sessions created while the command is live.")
+    .option("--preset <preset>", `${QUOTA_COMMAND_PRESETS.join(", ")}. Default custom.`)
+    .option("--text <text>", "The message. Required without a preset; replaces the preset's text.")
+    .option("--end-rule <rule>", `${QUOTA_END_RULES.join(", ")}. Default oneOff.`)
+    .option("--ends-at <timestamp>", "End time (RFC 3339), with --end-rule time.")
 }
 
 function splitIds(values: string[] | undefined): string[] {

@@ -22,6 +22,16 @@ import type {
   UpdateLoopLedgerBody,
   UpdateLoopSettingsBody,
 } from "./loopTypes"
+import type {
+  ListQuotaRecordsInput,
+  PreviewQuotaCommandBody,
+  QuotaAgentPolicy,
+  QuotaCommandPreview,
+  QuotaCommandTemplate,
+  QuotaDispatchRecord,
+  QuotaResourceWait,
+  UpdateQuotaAgentPolicyBody,
+} from "./quotaTypes"
 import type { QuotaCommandResult, QuotaOverview, QuotaSessionRow, SendQuotaCommandBody, UpdateQuotaSessionPoliciesBody } from "./quotaTypes"
 import type {
   EmitSignalResult,
@@ -449,6 +459,15 @@ import {
 } from "../generated/grpc/hagicode/config/v1/planning_direction_defaults_pb"
 import { AgentCliMetadataService, GetAgentCliMetadataResponseSchema } from "../generated/grpc/hagicode/agentcli/v1/agent_cli_metadata_pb"
 import {
+  DeleteCommandTemplateResponseSchema,
+  ListCommandTemplatesResponseSchema,
+  ListDispatchRecordsResponseSchema,
+  ListResourceWaitsResponseSchema,
+  PreviewCommandResponseSchema,
+  QuotaCommandTemplateDtoSchema,
+  SaveCommandTemplateResponseSchema,
+  UpdateAgentPolicyDtoSchema,
+  UpdateAgentPolicyResponseSchema,
   EndCommandsDtoSchema,
   EndCommandsResponseSchema,
   GetDispatchOverviewResponseSchema,
@@ -2352,6 +2371,17 @@ export interface HagiApi {
   sendQuotaCommand(body: SendQuotaCommandBody): Promise<QuotaCommandResult>
   /** Returns the ids of the commands that were live and are now ended. */
   endQuotaCommands(commandIds: string[]): Promise<string[]>
+  /** Replaces the default policy of one agent type, pause line included. */
+  updateQuotaAgentPolicy(body: UpdateQuotaAgentPolicyBody): Promise<QuotaAgentPolicy>
+  /** What sending the command would do; nothing is saved or sent. */
+  previewQuotaCommand(body: PreviewQuotaCommandBody): Promise<QuotaCommandPreview>
+  listQuotaCommandTemplates(): Promise<QuotaCommandTemplate[]>
+  saveQuotaCommandTemplate(body: QuotaCommandTemplate): Promise<QuotaCommandTemplate>
+  /** False when no template had the id. */
+  deleteQuotaCommandTemplate(id: string): Promise<boolean>
+  /** Newest first. */
+  listQuotaDispatchRecords(input: ListQuotaRecordsInput): Promise<QuotaDispatchRecord[]>
+  listQuotaResourceWaits(): Promise<QuotaResourceWait[]>
 
   // ----- Session event subscriptions (`hagicode.coordination.v1.SessionEventService`, `hagi agent event`). -----
 
@@ -2789,6 +2819,15 @@ export function createGrpcHagiApi(): HagiApi {
     sendQuotaCommand: async (body) => result(SendCommandResponseSchema, quotaDispatch().sendCommand({ body: dtoToProto(QuotaCommandRequestDtoSchema, body) })),
     endQuotaCommands: async (commandIds) =>
       result(EndCommandsResponseSchema, quotaDispatch().endCommands({ body: dtoToProto(EndCommandsDtoSchema, { commandIds }) })),
+    updateQuotaAgentPolicy: async (body) =>
+      result(UpdateAgentPolicyResponseSchema, quotaDispatch().updateAgentPolicy({ body: dtoToProto(UpdateAgentPolicyDtoSchema, body) })),
+    previewQuotaCommand: async (body) => result(PreviewCommandResponseSchema, quotaDispatch().previewCommand({ body: dtoToProto(QuotaCommandRequestDtoSchema, body) })),
+    listQuotaCommandTemplates: async () => result(ListCommandTemplatesResponseSchema, quotaDispatch().listCommandTemplates({})),
+    saveQuotaCommandTemplate: async (body) =>
+      result(SaveCommandTemplateResponseSchema, quotaDispatch().saveCommandTemplate({ body: dtoToProto(QuotaCommandTemplateDtoSchema, body) })),
+    deleteQuotaCommandTemplate: async (id) => result(DeleteCommandTemplateResponseSchema, quotaDispatch().deleteCommandTemplate({ id })),
+    listQuotaDispatchRecords: async (input) => result(ListDispatchRecordsResponseSchema, quotaDispatch().listDispatchRecords(input)),
+    listQuotaResourceWaits: async () => result(ListResourceWaitsResponseSchema, quotaDispatch().listResourceWaits({})),
     listSessionEventTypes: async () => result(ListEventTypesResponseSchema, sessionEvents().listEventTypes({})),
     subscribeSessionEvent: async (body) => result(SubscribeResponseSchema, sessionEvents().subscribe({ body: dtoToProto(SubscribeEventDtoSchema, body) })),
     listSessionEventSubscriptions: async () => result(ListSubscriptionsResponseSchema, sessionEvents().listSubscriptions({})),

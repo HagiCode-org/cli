@@ -534,20 +534,30 @@ The saga orchestrator runs this wait before every Worker it dispatches; see [`sa
 
 ## Quota dispatch commands
 
-`hagi quota` reads and steers quota dispatch. `overview` is read-only; the other three change how sessions behave, so run them only when the user asked for it.
+`hagi quota` reads and steers quota dispatch. `overview`, `records`, `waits`, `command preview` and `command template list` are read-only; the others change how sessions behave or what is saved, so run them only when the user asked for it.
 
 ```bash
 hagi quota overview --json
 hagi quota command send --sessions <id>,<id> --preset saveQuota --end-rule nextReset --json
 hagi quota command end --id <command-id> --json
 hagi quota policy set --sessions <id> --low-action suspend --warning-percent 40 --json
+hagi quota policy set-agent --agent <type> --warning-percent 30 --pause-percent off --json
+hagi quota command preview --all --preset saveQuota --json
+hagi quota command template list --json
+hagi quota command template save --name "Night wrap up" --preset wrapUp --json
+hagi quota command template delete --id <template-id> --json
+hagi quota records --session <id> --limit 20 --json
+hagi quota waits --json
 ```
 
 - `overview` returns `agents` (each agent type's `policy` and `source`: `remainingPercent`, `resetsAt`, `level`, `stale`), `sessions` (status, `pauseReason`, `override`, `effective` rule) and `commands` (live ones, with `id`). `--sessions <ids>` limits the session list. With `source.stale` true there is no usable reading.
 - `command send` takes exactly one target (`--sessions`, `--agent <type>` or `--all`), a `--preset` (`sprint`, `speedUp`, `saveQuota`, `deepCheck`, `wrapUp`, `custom`) or `--text`, and `--end-rule` (`oneOff` default, `nextReset`, or `time` with `--ends-at`). It prints the command ids; keep them to end the commands later. A retry with the same `--request-id` sends nothing again.
 - `command end --id <id>` ends live commands by id. An id that is not live is not an error.
 - `policy set` overrides `--warning-percent`, `--low-action` (`decide`, `slow`, `suspend`, `notify`), `--surplus-action` or `--reset-action` of sessions; an omitted field is kept and `inherit` removes the override. Read the old values from `overview` first: overrides do not expire.
-- Commands and low quota actions are advice a session acts on itself. Only the agent type's pause line pauses a session, and `hagi quota` does not change it.
+- Commands and low quota actions are advice a session acts on itself. Only the agent type's pause line pauses a session, and only `policy set-agent --pause-percent` changes it.
+- `policy set-agent` changes the default policy of one agent type and affects all its sessions at once. An omitted field is kept. Read the old values from `overview` first.
+- `command preview` takes the options of `command send` and sends nothing. `command template save --id <id>` replaces the whole saved command; without `--id` it creates one.
+- `records` lists dispatch records, newest first (`--session`, `--agent`, `--command`, `--limit` 1 to 500). `waits` lists the sessions waiting for a lock or a resource.
 
 ## Exit codes
 

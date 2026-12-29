@@ -37,6 +37,13 @@ async function run(...args: string[]) {
       actual: { immediate: 1, waiting: 0, skipped: 0, targets: [{ sessionId: "session-1", title: "Translate docs", agentType: "ClaudeCodeCli", outcome: "immediate" }] },
     }),
     endQuotaCommands: vi.fn().mockResolvedValue(["c1"]),
+    previewQuotaCommand: vi.fn().mockResolvedValue({ immediate: 1, waiting: 0, skipped: 0, targets: [] }),
+    updateQuotaAgentPolicy: vi.fn().mockImplementation(async (body) => body.policy),
+    listQuotaCommandTemplates: vi.fn().mockResolvedValue([]),
+    saveQuotaCommandTemplate: vi.fn().mockImplementation(async (body) => ({ ...body, id: "t1" })),
+    deleteQuotaCommandTemplate: vi.fn().mockResolvedValue(false),
+    listQuotaDispatchRecords: vi.fn().mockResolvedValue([]),
+    listQuotaResourceWaits: vi.fn().mockResolvedValue([{ sessionId: "session-1", resourceNames: ["domain-test"], queuedResourceNames: [] }]),
   })
   const code = await runCli(["node", "hagi", ...args], context.dependencies)
   return { ...context, code, out: context.stdout.join(""), err: context.stderr.join("") }
@@ -123,5 +130,48 @@ describe("hagi quota", () => {
       expect(refused.code).toBe(EXIT_CODES.USAGE)
       expect(refused.api.updateQuotaSessionPolicies).not.toHaveBeenCalled()
     }
+  })
+
+  it("previews a command without sending it", async () => {
+    const preview = await run("quota", "command", "preview", "--all", "--preset", "wrapUp")
+    expect(preview.code).toBe(0)
+    expect(preview.api.previewQuotaCommand.mock.calls[0][0]).not.toHaveProperty("clientRequestId")
+    expect(preview.api.sendQuotaCommand).not.toHaveBeenCalled()
+    expect(preview.out).toContain("Nothing was sent")
+  })
+
+  it("keeps the omitted fields of an agent policy and turns the pause line off", async () => {
+    const set = await run("quota", "policy", "set-agent", "--agent", "ClaudeCodeCli", "--low-action", "slow", "--pause-percent", "off")
+    expect(set.code).toBe(0)
+    const body = set.api.updateQuotaAgentPolicy.mock.calls[0][0]
+    expect(body.policy).toMatchObject({ warningPercent: 15, lowAction: "slow", resetAction: "resume" })
+    expect(body.policy.pausePercent).toBeUndefined()
+
+    for (const args of [["--agent", "ClaudeCodeCli"], ["--agent", "Nope", "--low-action", "slow"], ["--low-action", "slow"]]) {
+      const refused = await run("quota", "policy", "set-agent", ...args)
+      expect(refused.code).toBe(EXIT_CODES.USAGE)
+      expect(refused.api.updateQuotaAgentPolicy).not.toHaveBeenCalled()
+    }
+  })
+
+  it("lists, saves and deletes saved commands", async () => {
+    expect((await run("quota", "command", "template", "list")).out).toContain("No saved commands")
+
+    const saved = await run("quota", "command", "template", "save", "--name", "Wrap", "--preset", "wrapUp")
+    expect(saved.api.saveQuotaCommandTemplate).toHaveBeenCalledWith(
+      expect.objectContaining({ id: "", name: "Wrap", text: QUOTA_PRESET_TEXTS.wrapUp, endRule: "oneOff" }),
+    )
+    expect(saved.out).toContain("Saved t1")
+
+    const deleted = await run("quota", "command", "template", "delete", "--id", "t9")
+    expect(deleted.api.deleteQuotaCommandTemplate).toHaveBeenCalledWith("t9")
+    expect(deleted.out).toContain("No saved command matched")
+  })
+
+  it("reads records and resource waits", async () => {
+    const records = await run("quota", "records", "--session", "session-1", "--limit", "5")
+    expect(records.api.listQuotaDispatchRecords).toHaveBeenCalledWith(expect.objectContaining({ sessionId: "session-1", limit: 5 }))
+    expect((await run("quota", "records", "--limit", "501")).code).toBe(EXIT_CODES.USAGE)
+    expect((await run("quota", "waits")).out).toContain("domain-test")
   })
 })

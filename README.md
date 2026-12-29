@@ -166,7 +166,7 @@ hagi
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
-|-- quota     overview | command send|end | policy set
+|-- quota     overview | command send|preview|end|template | policy set|set-agent | records | waits
 |-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
@@ -773,11 +773,22 @@ hagi quota command send --sessions <id>,<id> --preset saveQuota --end-rule nextR
 hagi quota command end --id <command-id>
 hagi quota policy set --sessions <id> --low-action suspend --warning-percent 40
 hagi quota policy set --sessions <id> --low-action inherit --warning-percent inherit
+hagi quota policy set-agent --agent <type> --warning-percent 30 --pause-percent off
+hagi quota command preview --all --preset saveQuota
+hagi quota command template list
+hagi quota command template save --name "Night wrap up" --preset wrapUp
+hagi quota command template delete --id <template-id>
+hagi quota records --session <id> --limit 20
+hagi quota waits
 ```
 
 - A command target is exactly one of `--sessions`, `--agent <type>` or `--all`. Presets are `sprint`, `speedUp`, `saveQuota`, `deepCheck`, `wrapUp` and `custom`; a preset sends its English text unless `--text` replaces it, and `custom` needs `--text`.
 - `--end-rule` is `oneOff` (default), `nextReset` or `time` with `--ends-at`. `--request-id` makes a retried send safe.
-- A command and a low quota action are messages to the session, which acts on them itself. Only the agent type's pause line pauses a session, and these commands do not change it.
+- A command and a low quota action are messages to the session, which acts on them itself. Only the agent type's pause line pauses a session, and of these commands only `policy set-agent --pause-percent` changes it.
+- `command preview` takes the options of `command send` and reports the targets without sending anything.
+- `command template save --id <id>` replaces the whole saved command; without `--id` it creates one.
+- `policy set-agent` changes the default of one agent type for all its sessions, at once. An omitted field is kept.
+- `records` lists dispatch records, newest first (`--session`, `--agent`, `--command`, `--limit` 1 to 500, default 100). `waits` lists the sessions waiting for a lock or a resource.
 
 ## Skills Commands
 

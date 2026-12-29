@@ -7,6 +7,11 @@ import {
   EndCommandsRequestSchema,
   QuotaDispatchService,
   SendCommandRequestSchema,
+  UpdateAgentPolicyRequestSchema,
+  PreviewCommandRequestSchema,
+  SaveCommandTemplateRequestSchema,
+  DeleteCommandTemplateRequestSchema,
+  ListDispatchRecordsRequestSchema,
   UpdateSessionPoliciesRequestSchema,
   GetDispatchOverviewRequestSchema,
   GetDispatchOverviewResponseSchema,
@@ -40,6 +45,28 @@ async function stubBackend() {
           requests.push(toJson(SendCommandRequestSchema, request))
           return { result: { batchId: "b1", commandIds: ["c1"], actual: { immediate: 1 } } }
         },
+        updateAgentPolicy: (request) => {
+          requests.push(toJson(UpdateAgentPolicyRequestSchema, request))
+          return { result: request.body?.policy }
+        },
+        previewCommand: (request) => {
+          requests.push(toJson(PreviewCommandRequestSchema, request))
+          return { result: { immediate: 2 } }
+        },
+        listCommandTemplates: () => ({ result: [{ id: "t1", name: "Wrap" }] }),
+        saveCommandTemplate: (request) => {
+          requests.push(toJson(SaveCommandTemplateRequestSchema, request))
+          return { result: { id: "t1", name: "Wrap" } }
+        },
+        deleteCommandTemplate: (request) => {
+          requests.push(toJson(DeleteCommandTemplateRequestSchema, request))
+          return { result: true }
+        },
+        listDispatchRecords: (request) => {
+          requests.push(toJson(ListDispatchRecordsRequestSchema, request))
+          return { result: [{ id: "r1", sessionId: "s1", kind: "command" }] }
+        },
+        listResourceWaits: () => ({ result: [{ sessionId: "s1", resourceNames: ["domain-test"] }] }),
         endCommands: (request) => {
           requests.push(toJson(EndCommandsRequestSchema, request))
           return { result: ["c1"] }
@@ -94,6 +121,21 @@ describe("hagi quota on the wire", () => {
       { body: { sessionIds: ["s1"], lowAction: { mode: "override", value: "suspend" }, warningPercent: { mode: "inherit" } } },
       { body: { scope: "all", text: "Slow down", preset: "custom", endRule: "time", endsAt: "2027-01-01T00:00:00Z", clientRequestId: "r1" } },
       { body: { commandIds: ["c1"] } },
+    ])
+
+    requests.length = 0
+    expect((await run(url, "quota", "command", "preview", "--all", "--text", "Slow")).immediate).toBe(2)
+    expect((await run(url, "quota", "command", "template", "list")).templates[0].id).toBe("t1")
+    await run(url, "quota", "command", "template", "save", "--name", "Wrap", "--text", "Stop")
+    expect(await run(url, "quota", "command", "template", "delete", "--id", "t1")).toEqual({ deleted: true })
+    expect((await run(url, "quota", "records", "--session", "s1", "--limit", "5")).records[0].kind).toBe("command")
+    expect((await run(url, "quota", "waits")).waits[0].resourceNames).toEqual(["domain-test"])
+
+    expect(requests).toEqual([
+      { body: { scope: "all", text: "Slow", preset: "custom", endRule: "oneOff" } },
+      { body: { name: "Wrap", text: "Stop", preset: "custom", endRule: "oneOff" } },
+      { id: "t1" },
+      { sessionId: "s1", limit: 5 },
     ])
   })
 })
