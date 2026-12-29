@@ -52,7 +52,8 @@ function addNewLoopOptions(command: Command): Command {
     .requiredOption("--acceptance <text>", "Acceptance criteria that tell when the goal is met.")
     .option("--name <name>", "Loop name.")
     .option("--repository <path>", "Folder inside the project the Loop may change, for example repos/web. Repeat for more, 16 at most.", collectRepeatable)
-    .option("--show-in-session-list", "Show the sessions of the Loop in session lists.")
+    .option("--show-in-session-list", "Show the sessions of the Loop in session lists (default).")
+    .option("--no-show-in-session-list", "Hide the sessions of the Loop from session lists.")
     .option("--allow-push", "Let the controller push. Without it the round message asks for local commits only.")
     .option("--max-rounds-per-day <n>", "Most rounds a day, 1 to 1000.")
     .option("--max-cost-usd-per-day <amount>", "Most spend a day in US dollars. Only Claude Code reports spend.")
@@ -65,7 +66,7 @@ function newLoopBody(options: NewLoopOptions): CreateLoopBody {
     acceptanceCriteria: requireOptionValue(options.acceptance, "--acceptance"),
     name: normalizeOptionalString(options.name),
     writableRepositories: options.repository,
-    showInSessionList: options.showInSessionList ? true : undefined,
+    showInSessionList: options.showInSessionList,
     allowPush: options.allowPush ? true : undefined,
     maxRoundsPerDay: optionalWholeInt(options.maxRoundsPerDay, "--max-rounds-per-day", 1),
     maxCostUsdPerDay: optionalPositiveAmount(options.maxCostUsdPerDay, "--max-cost-usd-per-day"),

@@ -32,6 +32,12 @@ describe("hagi loop", () => {
       expect.objectContaining({ projectId: "project-1", heroId: "hero-1", goal: "g", acceptanceCriteria: "a", writableRepositories: ["repos/web", "repos/cli"] }),
     )
 
+    // Left unsaid, the flag is not sent and the server shows the sessions.
+    expect(create.api.createLoop.mock.calls[0][0].showInSessionList).toBeUndefined()
+
+    const hidden = await run("loop", "create", "--project-id", "project-1", "--hero-id", "hero-1", "--goal", "g", "--acceptance", "a", "--no-show-in-session-list")
+    expect(hidden.api.createLoop).toHaveBeenCalledWith(expect.objectContaining({ showInSessionList: false }))
+
     const convert = await run("loop", "convert", "--session-id", "chat-1", "--goal", "g", "--acceptance", "a", "--max-cost-usd-per-day", "2.5")
     expect(convert.code).toBe(0)
     expect(convert.api.convertSessionToLoop).toHaveBeenCalledWith("chat-1", expect.objectContaining({ maxCostUsdPerDay: 2.5 }))
