@@ -779,6 +779,8 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     setLoopEnabled: vi.fn().mockResolvedValue(createLoopSummary()),
     stopLoopNow: vi.fn().mockResolvedValue(createLoopSummary()),
     runLoopNow: vi.fn().mockResolvedValue(createLoopSummary()),
+    wakeLoop: vi.fn().mockResolvedValue(createLoopSummary()),
+    sleepLoop: vi.fn().mockResolvedValue(createLoopSummary()),
     pauseAllLoops: vi.fn().mockResolvedValue([createLoopSummary()]),
     archiveLoop: vi.fn().mockResolvedValue(createLoopSummary()),
     resolveLoopDecision: vi.fn().mockResolvedValue(createLoopDetail()),
@@ -832,6 +834,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     sendMessage: vi.fn().mockResolvedValue({ message: "Queued" }),
     steerSession: vi.fn().mockResolvedValue({ outcome: "steered" }),
     cancelSession: vi.fn().mockResolvedValue({ sessionId: "session-1", status: "Cancelled", cancelledAt: "2026-12-13T00:00:00Z" }),
+    pauseSession: vi.fn().mockResolvedValue({ sessionId: "session-1", status: "Paused", pausedAt: "2026-12-29T00:00:00Z" }),
     getSessionProcessingStatus: vi.fn().mockResolvedValue({
       sessionId: "session-1",
       isProcessing: false,

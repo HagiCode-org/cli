@@ -30,6 +30,9 @@ function definition(overrides: Partial<ResourceDefinitionDto> = {}): ResourceDef
     sampleCount: 2,
     estimatedRunP50Ms: null,
     estimatedRunP90Ms: null,
+    displayName: "",
+    description: "",
+    tags: [],
     ...overrides,
   }
 }
@@ -233,6 +236,29 @@ describe("hagi agent resource register (task 5.1)", () => {
     expect(await runCli(resource("register", "openai-api", "--system", "--scope", "directory"), dependencies)).toBe(EXIT_CODES.USAGE)
     expect(await runCli(resource("register", "openai-api", "--scope", "host"), dependencies)).toBe(EXIT_CODES.USAGE)
     expect(api.registerResource).not.toHaveBeenCalled()
+  })
+
+  it("records the display name, description and tags, and lists by tag", async () => {
+    const root = inTemporaryTree(seed)
+    const { dependencies, stdout } = createDependencies({
+      listResources: vi.fn().mockResolvedValue({
+        resources: [definition({ name: "chrome-1", tags: ["Browser"], displayName: "Chrome one" }), definition({ name: "duckov-1", tags: ["game"] })],
+        invalidFiles: [],
+        pools: {},
+        node: "node-a",
+      }),
+    })
+
+    expect(await runCli(resource("register", "shot", "--display-name", "截图", "--description", "for walkthroughs", "--tag", "browser,ui", "--tag", "UI"), dependencies)).toBe(0)
+    const text = readFileSync(join(root, ".hagicode", "resources.yaml"), "utf8")
+    expect(text).toContain("displayName: 截图")
+    expect(text).toContain("description: for walkthroughs")
+    expect(text).toMatch(/tags:\s+- browser\s+- ui\s*$/)
+
+    stdout.length = 0
+    expect(await runCli(resource("list", "--tag", "browser"), dependencies)).toBe(0)
+    expect(stdout.join("")).toContain("Chrome one")
+    expect(stdout.join("")).not.toContain("duckov-1")
   })
 
   it("has no command that confirms a registration", async () => {

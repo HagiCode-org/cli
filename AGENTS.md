@@ -34,17 +34,20 @@ Requires Node.js 24+.
 - Nothing is published to npm from this repository: `npm-publish.yml` (dev builds and `latest`) was removed.
 - This repository no longer drafts or publishes its own releases (`release-draft-action.yml` and `release-publish-scheduled.yml` were removed). The CLI version is the server version: `hagibuild` (`../hagibuild`, `pybuild/hagi_cli.py`) builds the single-file `hagi` from this checkout with `pnpm run build:single`, sets `HAGI_CLI_VERSION` to the server release version (read by `resolveCliVersion` in `buildTools/vite-cli-shared.ts`), bundles it into the server package, and tags this repository `v<version>` through `versionTagSync`. `package.json` `version` is only the local and CI fallback.
 - `.github/workflows/ci.yml` runs build, typecheck, test, `pack:check` and the single-file verification on every pull request and push to `main`; keep it green.
+- `.gitea/workflows/sync-main.yml` fast-forwards GitHub's `main` to `main` on the NAS (on push and every 30 minutes).
 
 ## Key Paths
 
 - `dev-bin/hagi`, `dev-bin/hagi.cmd`: source launchers (tsx on `src/cli.ts`). A server run from source (Local 0) finds them through `BundledHagiLocator` in `repos/hagicode-core` and reports `HAGI_CLI_PATH`; they are not in the npm package and not bundled into a server package.
 - `src/`: CLI source (bin entry: `dist/cli.js`)
-- `src/commands/`: one command family per file/dir, all registered in `src/main.ts` (activity, agent, backlog, cadence, chat, commit, config, git, hagitask, hero, loop, magpie, monospecs, project, projectFile, prompts, proposal, saga, session, skills, system, usage, vault)
+- `src/commands/`: one command family per file/dir, all registered in `src/main.ts` (activity, agent, backlog, cadence, chat, commit, config, git, hagitask, hero, loop, magpie, monospecs, project, projectFile, prompts, proposal, quota, saga, session, skills, system, usage, vault)
 - `src/formatters/`: human table and deterministic `--json` output
 - `src/runtime/`: API runtime, `HagiApi` facade (`hagiApi.ts`, one gRPC call per method), `grpc/` transport and proto-to-DTO mapper, error mapping (`ConnectError` to exit codes)
 - `src/generated/grpc/`: generated gRPC stubs (`buf generate`), committed; regenerate instead of hand-editing
 - `src/generated/api/models/`: DTO types only, committed and now maintained by hand. They were once generated from the backend's OpenAPI document; that generator was removed because the document now lists only the retained REST routes, so regenerating would delete the types of every removed route. There is no REST client or runtime. Edit or add a type by hand when a proto DTO changes
-- `tests/`: Vitest suites (commands, formatters, runtime, release)
+- `tests/`: Vitest suites (commands, formatters, runtime, release, docs)
+- `resources/saga/`: Saga method prompts, their manifest and the ignore-rule template; shipped in the package and embedded into the single file (`buildTools/vite-saga-embed.ts`)
+- `buildTools/`: gRPC generation and Vite build helpers; `scripts/`: package, single-file and registry checks
 - `skills/`: canonical embedded Hagi skill for AI-oriented guidance. A commit, merge/pull or rebase that changes `skills/hagi/` triggers the `.githooks/` hooks (`post-commit`, `post-merge`, `post-rewrite`), which sync it into `../built-in-skills` (see `skills/README.md`); run `pnpm run hooks:install` once per clone
 - `dist/`: published build output
 

@@ -27,6 +27,6 @@ export function registerChatCommands(program: Command, dependencies: AppDependen
     description: "Answer the newest pending question of a chat session.",
     command: "chat",
   })
-  registerSessionControlCommands(chat, dependencies, { label: "chat session" })
+  registerSessionControlCommands(chat, dependencies, { label: "chat session", includePause: true })
   registerChatExtrasCommands(chat, dependencies)
 }

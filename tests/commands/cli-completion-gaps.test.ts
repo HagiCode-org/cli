@@ -127,6 +127,26 @@ describe("shared session controls (cancel, queue, process, workspace)", () => {
     expect(JSON.parse(made.stdout.join("")).status).toBe("Cancelled")
   })
 
+  it("pauses an active chat session", async () => {
+    const made = createDependencies()
+
+    expect(await runCli(cli("chat", "pause", "--session-id", "chat-1", "--json"), made.dependencies)).toBe(0)
+    expect(made.api.pauseSession).toHaveBeenCalledExactlyOnceWith("chat-1")
+    expect(JSON.parse(made.stdout.join("")).status).toBe("Paused")
+  })
+
+  it("requires a session id to pause and offers pause on chat only", async () => {
+    const missing = createDependencies()
+    expect(await runCli(cli("chat", "pause"), missing.dependencies)).toBe(EXIT_CODES.USAGE)
+    expect(missing.api.pauseSession).not.toHaveBeenCalled()
+
+    for (const family of ["proposal", "hagitask"]) {
+      const made = createDependencies()
+      expect(await runCli(cli(family, "pause", "--session-id", "s-1"), made.dependencies)).toBe(EXIT_CODES.USAGE)
+      expect(made.api.pauseSession).not.toHaveBeenCalled()
+    }
+  })
+
   it("reads queue status, cancels pending/scheduled messages, and steers queued messages", async () => {
     const made = createDependencies({
       getSessionProcessingStatus: vi.fn().mockResolvedValue({

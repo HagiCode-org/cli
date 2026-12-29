@@ -10,7 +10,9 @@ type ControlAction = {
   name: string
   description: string
   heading: string
-  run: (api: HagiApi, loopId: string) => Promise<LoopSummary>
+  /** Offers `--note <text>`. */
+  takesNote?: boolean
+  run: (api: HagiApi, loopId: string, note?: string) => Promise<LoopSummary>
 }
 
 const ACTIONS: ControlAction[] = [
@@ -23,15 +25,32 @@ const ACTIONS: ControlAction[] = [
     heading: "Round requested",
     run: (api, id) => api.runLoopNow(id),
   },
+  {
+    name: "wake",
+    description: "Wake a sleeping Loop and start a round. An awake Loop gets the note in its next round. Refused while paused.",
+    heading: "Loop woken",
+    takesNote: true,
+    run: (api, id, note) => api.wakeLoop(id, note),
+  },
+  {
+    name: "sleep",
+    description: "Put a Loop to sleep now, or after the running round. Turns a paused Loop on.",
+    heading: "Sleep requested",
+    run: (api, id) => api.sleepLoop(id),
+  },
   { name: "archive", description: "Stop a Loop for good.", heading: "Loop archived", run: (api, id) => api.archiveLoop(id) },
 ]
 
 export function registerLoopControlCommands(loop: Command, dependencies: AppDependencies): void {
   for (const action of ACTIONS) {
-    addLoopIdOption(addJsonOption(loop.command(action.name).description(action.description))).action(async function loopControlAction(this: Command, options: LoopIdOptions) {
+    const command = addLoopIdOption(addJsonOption(loop.command(action.name).description(action.description)))
+    if (action.takesNote) {
+      command.option("--note <text>", "Message for the round.")
+    }
+    command.action(async function loopControlAction(this: Command, options: LoopIdOptions & { note?: string }) {
       const loopId = requireLoopId(options)
       const context = createCommandContext(this, dependencies)
-      const summary = await action.run(context.api, loopId)
+      const summary = await action.run(context.api, loopId, options.note)
       context.io.stdout(context.outputJson ? formatJson({ loop: summary }) : `${action.heading}\n${formatLoopSummaryHuman(summary)}`)
     })
   }

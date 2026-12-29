@@ -25,6 +25,28 @@ describe("hagi loop", () => {
     expect(JSON.parse(json.out).ledger.revision).toBe(7)
   })
 
+  it("wakes and sleeps Loops", async () => {
+    const wake = await run("loop", "wake", "--id", "loop-1", "--note", "check the queue")
+    expect(wake.code).toBe(0)
+    expect(wake.api.wakeLoop).toHaveBeenCalledExactlyOnceWith("loop-1", "check the queue")
+    expect(wake.out).toContain("Loop woken")
+
+    const bare = await run("loop", "wake", "--id", "loop-1")
+    expect(bare.api.wakeLoop).toHaveBeenCalledExactlyOnceWith("loop-1", undefined)
+
+    const sleep = await run("loop", "sleep", "--id", "loop-1", "--json")
+    expect(sleep.code).toBe(0)
+    expect(sleep.api.sleepLoop).toHaveBeenCalledExactlyOnceWith("loop-1")
+    expect(JSON.parse(sleep.out).loop).toBeDefined()
+
+    for (const name of ["wake", "sleep"]) {
+      const missing = await run("loop", name)
+      expect(missing.code).toBe(EXIT_CODES.USAGE)
+      expect(missing.api.wakeLoop).not.toHaveBeenCalled()
+      expect(missing.api.sleepLoop).not.toHaveBeenCalled()
+    }
+  })
+
   it("creates and converts", async () => {
     const create = await run("loop", "create", "--project-id", "project-1", "--hero-id", "hero-1", "--goal", "g", "--acceptance", "a", "--repository", "repos/web", "--repository", "repos/cli")
     expect(create.code).toBe(0)

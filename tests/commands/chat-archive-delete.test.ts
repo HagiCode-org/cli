@@ -28,6 +28,7 @@ describe("registerChatCommands (src/commands/chat.ts)", () => {
       "get",
       "list",
       "messages",
+      "pause",
       "process",
       "queue",
       "rename",

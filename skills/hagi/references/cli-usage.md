@@ -96,10 +96,10 @@ hagi
 |-- vault     list | create | update | delete
 |   `-- files list | preview
 |-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
-|-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
+|-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | pause | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
-|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
+|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | wake | sleep | archive | pause-all
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set

@@ -25,6 +25,39 @@ export type ProjectResourceInput = {
   perHour?: number
   reportAgent?: ReportAgentEntry[]
   parsers?: ParserEntry[]
+  /** Display text: it helps to find a resource and takes no part in scheduling. */
+  displayName?: string
+  description?: string
+  tags?: string[]
+}
+
+/** The limits the server applies; a project file outside them would be ignored as a whole. */
+const MAX_DISPLAY_NAME = 64
+const MAX_DESCRIPTION = 500
+const MAX_TAG = 32
+const MAX_TAGS = 10
+const CONTROL = /[\u0000-\u001f\u007f-\u009f]/
+
+/** `--tag a,b --tag c` as a list: trimmed, repeats dropped whatever their case. */
+export function parseTagOptions(values: readonly string[]): string[] {
+  const tags = new Map<string, string>()
+  for (const part of values.flatMap((value) => value.split(","))) {
+    const tag = part.trim()
+    if (tag.length === 0) continue
+    if (tag.length > MAX_TAG || CONTROL.test(tag)) throw new CliUsageError(`--tag '${tag}' must be 1 to ${MAX_TAG} characters on one line.`)
+    if (!tags.has(tag.toLowerCase())) tags.set(tag.toLowerCase(), tag)
+  }
+  if (tags.size > MAX_TAGS) throw new CliUsageError(`A resource takes at most ${MAX_TAGS} tags.`)
+  return [...tags.values()]
+}
+
+export function assertDisplayText(displayName: string | undefined, description: string | undefined): void {
+  if (displayName !== undefined && (displayName.trim().length > MAX_DISPLAY_NAME || CONTROL.test(displayName.trim()))) {
+    throw new CliUsageError(`--display-name must be at most ${MAX_DISPLAY_NAME} characters on one line.`)
+  }
+  if (description !== undefined && description.trim().length > MAX_DESCRIPTION) {
+    throw new CliUsageError(`--description must be at most ${MAX_DESCRIPTION} characters.`)
+  }
 }
 
 const PARSER_KINDS = ["trx", "junit"] as const
@@ -33,6 +66,8 @@ const POOL_NAME = /^[a-z0-9][a-z0-9-]{0,31}$/
 /** Checks what a project file may say, so a bad registration is refused before anything is written. */
 export function validateProjectResource(input: ProjectResourceInput): void {
   assertResourceName(input.name)
+  assertDisplayText(input.displayName, input.description)
+  parseTagOptions(input.tags ?? [])
   if (input.type !== "exclusive" && input.type !== "rate") {
     throw new CliUsageError("--type must be exclusive or rate.")
   }
@@ -92,6 +127,9 @@ export function projectResourceValue(input: ProjectResourceInput): Record<string
     }
     value.report = report
   }
+  if (input.displayName?.trim()) value.displayName = input.displayName.trim()
+  if (input.description?.trim()) value.description = input.description.trim()
+  if (input.tags && input.tags.length > 0) value.tags = input.tags
   return value
 }
 

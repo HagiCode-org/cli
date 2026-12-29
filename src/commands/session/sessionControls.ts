@@ -7,6 +7,7 @@ import { CliNotFoundError, CliOperationFailedError, CliUsageError } from "../../
 export type SessionControlCommandOptions = {
   label: string
   includeOpenSpec?: boolean
+  includePause?: boolean
 }
 
 function parseNonNegativeWholeNumber(raw: string, flag: string): number {
@@ -55,6 +56,30 @@ export function registerSessionControlCommands(
         ]) + "\n",
       )
     })
+
+  if (options.includePause) {
+    addJsonOption(parent.command("pause").description(`Pause an active ${options.label} run.`))
+      .requiredOption("--session-id <id>", "Session id to pause.")
+      .action(async function sessionPauseAction(this: Command, raw: { sessionId: string }) {
+        const sessionId = requireOptionValue(raw.sessionId, "--session-id")
+        const context = createCommandContext(this, dependencies)
+        const result = await context.api.pauseSession(sessionId)
+
+        if (context.outputJson) {
+          context.io.stdout(formatJson(result))
+          return
+        }
+
+        context.io.stdout(
+          renderKeyValueTable([
+            ["sessionId", result.sessionId],
+            ["status", result.status],
+            ["pausedAt", result.pausedAt ?? "-"],
+            ["runId", result.runId ?? undefined],
+          ]) + "\n",
+        )
+      })
+  }
 
   const queue = parent.command("queue").description(`Inspect and manage queued or scheduled messages of a ${options.label}.`)
 

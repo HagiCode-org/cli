@@ -69,6 +69,9 @@ export function formatResourceList(list: ListResourcesDto): string {
       : `${renderTable<ResourceDefinitionDto>(
           [
             { header: "NAME", value: (row) => row.name },
+            // The display columns appear only when some definition has something to put in them.
+            ...(list.resources.some((row) => row.displayName) ? [{ header: "DISPLAY NAME", value: (row: ResourceDefinitionDto) => row.displayName || "-" }] : []),
+            ...(list.resources.some((row) => row.tags.length > 0) ? [{ header: "TAGS", value: (row: ResourceDefinitionDto) => row.tags.join(", ") || "-" }] : []),
             { header: "TYPE", value: (row) => row.type },
             { header: "SCOPE", value: (row) => row.scope },
             { header: "ORIGIN", value: (row) => row.origin },
@@ -87,6 +90,9 @@ export function formatResourceList(list: ListResourcesDto): string {
 export function formatResourceDefinition(resource: ResourceDefinitionDto): string {
   const rows: Array<[string, string | undefined]> = [
     ["Name", resource.name],
+    ["Display name", resource.displayName || undefined],
+    ["Description", resource.description || undefined],
+    ["Tags", resource.tags.join(", ") || undefined],
     ["Type", resource.type],
     ["Scope", resource.scope],
     ["Origin", resource.origin],

@@ -4,19 +4,27 @@ import { formatResourceDefinition, formatResourceList, formatRunHistory, formatR
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../../runtime/commandContext"
 import { CliUsageError } from "../../../runtime/errors"
 import { assertResourceName } from "../../../runtime/resource/definitions"
-import { parseBoundedInteger, resourceScopeContext } from "./shared"
+import { parseTagOptions } from "../../../runtime/resource/register"
+import { collectRepeatable, parseBoundedInteger, resourceScopeContext } from "./shared"
 
 type VariantOptions = { variant?: string }
 
 /** `resource list`, `show`, `history`, `report`: the read and report commands of the resource group (design D11). */
 export function registerResourceInspectCommands(parent: Command, dependencies: AppDependencies): void {
-  addJsonOption(parent.command("list").description("List the resource definitions that apply here: project files, host and global definitions, and their status.")).action(
-    async function resourceListAction(this: Command) {
+  addJsonOption(parent.command("list").description("List the resource definitions that apply here: project files, host and global definitions, and their status."))
+    .option("--tag <tag>", "Only resources with this tag. Repeatable, or comma-separated: a resource needs one of them.", collectRepeatable, [])
+    .action(async function resourceListAction(this: Command, options: { tag?: string[] }) {
+      const wanted = parseTagOptions(options.tag ?? []).map((tag) => tag.toLowerCase())
       const context = createCommandContext(this, dependencies)
-      const list = await context.api.listResources(resourceScopeContext(context.env))
+      const all = await context.api.listResources(resourceScopeContext(context.env))
+      const list =
+        wanted.length === 0 ? all : { ...all, resources: all.resources.filter((resource) => resource.tags.some((tag) => wanted.includes(tag.toLowerCase()))) }
+      if (!context.outputJson && wanted.length > 0 && list.resources.length === 0) {
+        context.io.stdout(`No resource has the tag ${wanted.join(" or ")}.\n`)
+        return
+      }
       context.io.stdout(context.outputJson ? formatJson(list) : formatResourceList(list))
-    },
-  )
+    })
 
   addJsonOption(
     parent

@@ -43,6 +43,9 @@ resources:
       memory: 8GiB
       cpu: 4
     pin: false
+    displayName: Domain tests
+    description: One run of the domain tests per working tree.
+    tags: [test]
     report:
       agent:
         - name: purpose
@@ -59,6 +62,9 @@ resources:
 - `pin`: `true` keeps the request as written even when history suggests another memory.
 - `report.agent`: the fields the applicant reports. Declaring any field replaces the default three (`purpose`, `scope`, `verdict`).
 - `report.parsers`: result files to collect after a run: `trx` or `junit`, and the glob they match.
+- `displayName`, `description`, `tags`: optional display text. It helps to find a resource and takes no part in scheduling; a claim
+  still uses the name. A display name has at most 64 characters on one line, a description 500, and there are at most 10 tags of 32
+  characters without commas. A server without these keys ignores the whole file that has them.
 
 A project file cannot set pool sizes or commands. A name with no definition is a directory resource with no amounts.
 
@@ -76,6 +82,7 @@ hagi agent resource register openai-api --system --type rate --scope global --co
 - `--request` takes `pool=amount` and can be repeated or comma-separated. `--field` and `--required-field` take `name=description`.
 - `--type` (`exclusive` or `rate`), `--scope`, `--concurrency` and `--per-hour` set the same fields as the YAML above. `--pin` sets `pin: true`.
   `--parser` takes `trx=<glob>` or `junit=<glob>`.
+- `--display-name`, `--description` and `--tag` (repeatable or comma-separated) set the display text.
 
 ## `run`
 
@@ -197,7 +204,7 @@ The fields to fill in are printed on grant and by `show`.
 
 ## `list`, `show`, `history`
 
-- `list` shows the definitions that apply here, with origin, status, scope and request. Invalid project or system files are named.
+- `list` shows the definitions that apply here, with origin, status, scope and request, and with `--tag <tag>` only those with one of the given tags. Invalid project or system files are named.
 - `show <name>` shows one definition: its report fields, its suggested memory with the number of samples, and its run-time estimate.
   The estimate row appears only when history has at least 5 valid runs.
 - `history <name>` lists the finished runs (newest first) with queue time, run time, peak memory, VRAM, OOM and lease-lost flags, and

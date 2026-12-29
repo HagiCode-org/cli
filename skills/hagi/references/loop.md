@@ -17,6 +17,8 @@ context, sends it the ledger, lets it work (itself or through **worker** session
 | `loop resolve-decision --id --decision-id` with `--answer <text>` or `--ignore` | Closes one open decision; the next round is told. |
 | `loop note --id` with `--text <text>` or `--clear` | Message held for the next round. |
 | `loop enable`, `disable`, `stop`, `run`, `archive --id`, and `loop pause-all` | `disable` lets the round finish; `stop` cancels it; `run` starts a round now; `archive` is final. |
+| `loop wake --id [--note <text>]` | Wakes a sleeping Loop and starts a round; an awake Loop gets the note in its next round. Refused while paused. |
+| `loop sleep --id` | Puts the Loop to sleep now, or after the running round. **It turns a paused Loop on.** |
 
 Every command that is not a read needs an explicit request from the user. Only the user changes a Loop's goal and criteria.
 

@@ -3,7 +3,7 @@ import { formatJson } from "../../../formatters/json"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../../runtime/commandContext"
 import { CliUsageError } from "../../../runtime/errors"
 import { parsePoolAmount } from "../../../runtime/resource/amounts"
-import { addProjectResource, projectResourceFile, type ParserEntry, type ReportAgentEntry } from "../../../runtime/resource/register"
+import { addProjectResource, assertDisplayText, parseTagOptions, projectResourceFile, type ParserEntry, type ReportAgentEntry } from "../../../runtime/resource/register"
 import { assertResourceName } from "../../../runtime/resource/definitions"
 import { collectRepeatable, currentWorkingDirectory } from "./shared"
 
@@ -18,6 +18,9 @@ type RegisterOptions = {
   field?: string[]
   requiredField?: string[]
   parser?: string[]
+  displayName?: string
+  description?: string
+  tag?: string[]
   json?: boolean
 }
 
@@ -78,6 +81,9 @@ export function registerResourceRegisterCommand(parent: Command, dependencies: A
     .option("--field <name=description>", "A report field the applicant fills in. Repeatable. Declaring any field replaces the default three.", collectRepeatable, [])
     .option("--required-field <name=description>", "A report field that must be filled in. Repeatable.", collectRepeatable, [])
     .option("--parser <kind=glob>", "A result parser: trx or junit, and the glob of its files. Repeatable.", collectRepeatable, [])
+    .option("--display-name <text>", "A name people read; the resource is still claimed by <name>.")
+    .option("--description <text>", "What the resource is and when to use it.")
+    .option("--tag <tag>", "A label to find the resource by. Repeatable, or comma-separated.", collectRepeatable, [])
     .action(async function resourceRegisterAction(this: Command, name: string, options: RegisterOptions) {
       assertResourceName(name)
       const type = options.type ?? "exclusive"
@@ -88,6 +94,9 @@ export function registerResourceRegisterCommand(parent: Command, dependencies: A
       ]
       const parsers = (options.parser ?? []).map(parseParserOption)
       const request = parseRequestOptions(options.request ?? [])
+      assertDisplayText(options.displayName, options.description)
+      const tags = parseTagOptions(options.tag ?? [])
+      const display = { displayName: options.displayName?.trim(), description: options.description?.trim(), tags }
       const context = createCommandContext(this, dependencies)
 
       if (options.system) {
@@ -104,6 +113,7 @@ export function registerResourceRegisterCommand(parent: Command, dependencies: A
           perHour: parseInteger(options.perHour, "--per-hour"),
           reportFields: reportAgent,
           parsers,
+          ...display,
         })
         if (context.outputJson) {
           context.io.stdout(formatJson(definition))
@@ -132,6 +142,7 @@ export function registerResourceRegisterCommand(parent: Command, dependencies: A
         perHour: parseInteger(options.perHour, "--per-hour"),
         reportAgent,
         parsers,
+        ...display,
       })
       if (context.outputJson) {
         context.io.stdout(formatJson({ name, type, scope, file, created: result.created }))

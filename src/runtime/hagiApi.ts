@@ -303,6 +303,7 @@ import {
   CancelPendingMessageResponseSchema,
   CancelScheduledMessageResponseSchema,
   CancelSessionResponseSchema,
+  PauseSessionResponseSchema,
   GetSessionContinuationResponseSchema,
   GetSessionMessagesResponseSchema,
   GetSessionProcessingStatusResponseSchema,
@@ -426,6 +427,8 @@ import {
   SetLoopEnabledResponseSchema,
   SetLoopNextRoundNoteResponseSchema,
   StopLoopNowResponseSchema,
+  SleepLoopResponseSchema,
+  WakeLoopResponseSchema,
   UpdateLoopLedgerRequestDtoSchema,
   UpdateLoopLedgerResponseSchema,
   UpdateLoopSettingsRequestDtoSchema,
@@ -1069,6 +1072,10 @@ export type ResourceDefinitionDto = {
   sampleCount: number
   estimatedRunP50Ms: number | null
   estimatedRunP90Ms: number | null
+  /** Empty when the definition gives none; `name` stays the identity. */
+  displayName: string
+  description: string
+  tags: string[]
 }
 export type ListResourcesInput = { projectId?: string; workingDirectory?: string }
 export type ListResourcesDto = { resources: ResourceDefinitionDto[]; invalidFiles: string[]; pools: Record<string, number>; node: string }
@@ -1084,6 +1091,9 @@ export type RegisterResourceInput = {
   perHour?: number
   reportFields?: ResourceReportFieldDto[]
   parsers?: ResourceParserDto[]
+  displayName?: string
+  description?: string
+  tags?: string[]
 }
 export type ResourceSchedulerLeaseDto = {
   leaseId: string
@@ -1278,6 +1288,9 @@ export function mapResourceDefinition(message: ResourceDefinitionView): Resource
     sourceFile: message.sourceFile,
     origin: message.origin,
     status: message.status,
+    displayName: message.displayName,
+    description: message.description,
+    tags: [...message.tags],
     suggestedMemoryBytes: optionalNumber(message.suggestedMemoryBytes),
     sampleCount: message.sampleCount,
     estimatedRunP50Ms: optionalNumber(message.estimatedRunP50Ms),
@@ -1712,6 +1725,13 @@ export type CancelSessionDto = {
   runId?: string | null
 }
 
+export type PauseSessionDto = {
+  sessionId: string
+  status: string
+  pausedAt?: string
+  runId?: string | null
+}
+
 export type QueueMessageSummaryDto = {
   index: number
   mode: number
@@ -2117,6 +2137,8 @@ export interface HagiApi {
   updateLoopSettings(loopId: string, body: UpdateLoopSettingsBody): Promise<LoopDetail>
   setLoopEnabled(loopId: string, enabled: boolean): Promise<LoopSummary>
   stopLoopNow(loopId: string): Promise<LoopSummary>
+  wakeLoop(loopId: string, note?: string): Promise<LoopSummary>
+  sleepLoop(loopId: string): Promise<LoopSummary>
   runLoopNow(loopId: string): Promise<LoopSummary>
   pauseAllLoops(): Promise<LoopSummary[]>
   archiveLoop(loopId: string): Promise<LoopSummary>
@@ -2185,6 +2207,7 @@ export interface HagiApi {
   steerSession(sessionId: string, requestBody: PCode_Application_Contracts_Dto_SessionSteerRequestDto): Promise<PCode_Application_Contracts_Dto_SessionSteerResponseDto>
   /** Cancels an active session run through `CancelSession`. */
   cancelSession(sessionId: string): Promise<CancelSessionDto>
+  pauseSession(sessionId: string): Promise<PauseSessionDto>
   /** Reads the session's processing, queued, and scheduled message status. */
   getSessionProcessingStatus(sessionId: string): Promise<ProcessingStatusDto>
   /** Cancels one queued message at `queueIndex`. */
@@ -2847,6 +2870,8 @@ export function createGrpcHagiApi(): HagiApi {
       result(UpdateLoopSettingsResponseSchema, loops().updateLoopSettings({ loopId, body: dtoToProto(UpdateLoopSettingsRequestDtoSchema, body) })),
     setLoopEnabled: async (loopId, enabled) => result(SetLoopEnabledResponseSchema, loops().setLoopEnabled({ loopId, enabled })),
     stopLoopNow: async (loopId) => result(StopLoopNowResponseSchema, loops().stopLoopNow({ loopId })),
+    wakeLoop: async (loopId, note) => result(WakeLoopResponseSchema, loops().wakeLoop({ loopId, note })),
+    sleepLoop: async (loopId) => result(SleepLoopResponseSchema, loops().sleepLoop({ loopId })),
     runLoopNow: async (loopId) => result(RunLoopNowResponseSchema, loops().runLoopNow({ loopId })),
     pauseAllLoops: async () => result(PauseAllLoopsResponseSchema, loops().pauseAllLoops({})),
     archiveLoop: async (loopId) => result(ArchiveLoopResponseSchema, loops().archiveLoop({ loopId })),
@@ -2942,6 +2967,7 @@ export function createGrpcHagiApi(): HagiApi {
       result(PostSessionMessageResponseSchema, sessionMessaging().postSessionMessage({ sessionId, body: dtoToProto(PostMessageRequestSchema, requestBody) })),
     steerSession: async (sessionId, requestBody) => result(SteerSessionResponseSchema, sessionMessaging().steerSession({ sessionId, body: dtoToProto(SessionSteerRequestDtoSchema, requestBody) })),
     cancelSession: async (sessionId) => result(CancelSessionResponseSchema, sessionMessaging().cancelSession({ sessionId })),
+    pauseSession: async (sessionId) => result(PauseSessionResponseSchema, sessionMessaging().pauseSession({ sessionId })),
     getSessionProcessingStatus: async (sessionId) => result(GetSessionProcessingStatusResponseSchema, sessionMessaging().getSessionProcessingStatus({ sessionId })),
     cancelPendingMessage: async (sessionId, queueIndex) => result(CancelPendingMessageResponseSchema, sessionMessaging().cancelPendingMessage({ sessionId, queueIndex })),
     cancelScheduledMessage: async (sessionId, scheduledMessageId) =>
@@ -3412,6 +3438,9 @@ export function createGrpcHagiApi(): HagiApi {
         perHour: input.perHour ?? 0,
         reportFields: (input.reportFields ?? []).map((field) => ({ name: field.name, description: field.description, required: field.required })),
         parsers: (input.parsers ?? []).map((parser) => ({ kind: parser.kind, path: parser.path })),
+        displayName: input.displayName ?? "",
+        description: input.description ?? "",
+        tags: input.tags ?? [],
       })
       return mapResourceDefinition(response.resource!)
     },
