@@ -86,6 +86,9 @@ export async function runCommitStage(
   const branch = parseBranch(options)
   readResultLanguage(options.resultLanguage)
   const changed = await readChangedFiles(root)
+  if (inputs.length === 0 && changed.length > 0) {
+    throw new CliUsageError("An empty commit plan only pushes earlier commits, and needs a clean working tree. Put the uncommitted changes in commits.")
+  }
   // Every rule is checked before the first Git command that changes anything.
   const config = await loadCommitConfig(root, RULE_IDS)
   const commits = validateCommitInputs(inputs, changed, config)
@@ -212,12 +215,12 @@ export function registerCommitApplyCommand(parent: Command, dependencies: AppDep
         ),
     ).requiredOption(
       "--commits <file|->",
-      'The commit plan as JSON: { "commits": [{ "files": [...], "type": "feat", "scope": "cli", "subject": "...", "description": "..." }] }. A file, or - for stdin.',
+      'The commit plan as JSON: { "commits": [{ "files": [...], "type": "feat", "scope": "cli", "subject": "...", "description": "..." }] }. A file, or - for stdin. With --need-push and a clean working tree, { "commits": [] } pushes the earlier commits.',
     ),
   ).action(async function commitApplyAction(this: Command, options: ApplyOptions) {
     parseBranch(options)
     const input = await loadStructuredJson<unknown>(options.commits ?? "")
-    const inputs = readCommitInputs(input)
+    const inputs = readCommitInputs(input, options.needPush === true)
     const root = await resolveRepositoryRoot(normalizeOptionalString(options.repositoryPath))
     await runCommitStage(this, dependencies, root, inputs, options)
   })

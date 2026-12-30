@@ -335,6 +335,104 @@ describe("hagi commit apply", () => {
       expect(git(remote, "log", "main", "-n", "2", "--format=%s")).toContain("chore: remote work")
     })
 
+    function moveRemote(file: string, content: string) {
+      const other = path.join(scratch, "other")
+      execFileSync("git", ["clone", remote, other])
+      writeFileSync(path.join(other, file), content)
+      git(other, "add", "-A")
+      git(other, "commit", "-m", "chore: remote work")
+      git(other, "push", "origin", "main")
+    }
+
+    const applyWithRebase = async (commits: unknown, ...extra: string[]) => {
+      const captured = createDependencies()
+      const args = ["node", "hagi", "commit", "apply", "--repository-path", repo, "--commits", plan(commits), "--need-push", "--pull-rebase", ...extra]
+      return { code: await runCli(args, captured.dependencies), out: captured.stdout.join(""), err: captured.stderr.join("") }
+    }
+
+    it("pushes with --pull-rebase while other files are uncommitted and the remote has not moved", async () => {
+      write("README.md", "# edited by somebody else\n")
+
+      const { code, out } = await applyWithRebase([commit()], "--allow-partial")
+
+      expect(code).toBe(0)
+      expect(out).toContain("**Push:** pushed to origin/main")
+      expect(git(repo, "status", "--porcelain")).toBe(" M README.md\n")
+    })
+
+    it("rebases around uncommitted files and keeps what was staged staged", async () => {
+      write("notes.txt", "one\n")
+      git(repo, "add", "notes.txt")
+      git(repo, "commit", "-m", "chore: add notes")
+      git(repo, "push", "origin", "main")
+      moveRemote("remote.txt", "x\n")
+      write("notes.txt", "staged\n")
+      git(repo, "add", "notes.txt")
+      write("notes.txt", "staged\nunstaged\n")
+      write("README.md", "# unstaged\n")
+
+      const { code, out } = await applyWithRebase([commit()], "--allow-partial")
+
+      expect(code).toBe(0)
+      expect(out).toContain("**Push:** pushed to origin/main")
+      expect(git(repo, "status", "--porcelain")).toBe(" M README.md\nMM notes.txt\n")
+      expect(git(repo, "show", ":notes.txt")).toBe("staged\n")
+      expect(git(repo, "stash", "list")).toBe("")
+    })
+
+    it("does not rebase when the remote changed a file that has uncommitted edits", async () => {
+      moveRemote("README.md", "# remote\n")
+      write("README.md", "# local\n")
+
+      const { code, out } = await applyWithRebase([commit()], "--allow-partial")
+
+      expect(code).toBe(EXIT_CODES.OPERATION_FAILED)
+      expect(out).toContain("uncommitted changes to files that origin/main also changed: README.md")
+      expect(git(repo, "status", "--porcelain")).toBe(" M README.md\n")
+      expect(git(repo, "log", "-n", "1", "--format=%s").trim()).toBe("feat(auth): add login handler")
+    })
+
+    it("aborts a conflicting rebase and leaves the branch and the uncommitted files as they were", async () => {
+      moveRemote("src-conflict.txt", "remote\n")
+      write("src-conflict.txt", "local\n")
+      write("README.md", "# unstaged\n")
+
+      const { code, out } = await applyWithRebase([commit({ files: ["src-conflict.txt", "src/auth/login.ts"] })], "--allow-partial")
+
+      expect(code).toBe(EXIT_CODES.OPERATION_FAILED)
+      expect(out).toContain("skipped (git pull --rebase failed:")
+      expect(git(repo, "branch", "--show-current").trim()).toBe("main")
+      expect(git(repo, "status", "--porcelain")).toBe(" M README.md\n")
+      expect(git(repo, "stash", "list")).toBe("")
+    })
+
+    it("pushes earlier commits with an empty plan when the working tree is clean", async () => {
+      git(repo, "commit", "-am", "feat: left unpushed")
+
+      const { code, out } = await applyWithRebase([])
+
+      expect(code).toBe(0)
+      expect(out).toContain("**Push:** pushed to origin/main")
+      expect(git(remote, "log", "main", "-n", "1", "--format=%s").trim()).toBe("feat: left unpushed")
+    })
+
+    it("rejects an empty plan while there are uncommitted changes", async () => {
+      const { code, err } = await applyWithRebase([])
+
+      expect(code).toBe(EXIT_CODES.USAGE)
+      expect(err).toContain("empty commit plan")
+    })
+
+    it("lets auto push earlier commits of a clean tree without a model call", async () => {
+      git(repo, "commit", "-am", "feat: left unpushed")
+      const { dependencies, api, stdout } = createDependencies()
+
+      expect(await runCli(["node", "hagi", "commit", "auto", "--repository-path", repo, "--need-push"], dependencies)).toBe(0)
+
+      expect(stdout.join("")).toContain("**Push:** pushed to origin/main")
+      expect(api.generateCommitPlan).not.toHaveBeenCalled()
+    })
+
     it("creates the remote branch for a new custom branch", async () => {
       const { dependencies, stdout } = createDependencies()
 

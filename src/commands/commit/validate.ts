@@ -31,10 +31,10 @@ export const DEFAULT_RULES: CommitRules = { types: COMMIT_TYPES, scope: "optiona
 
 const length = (value: string) => Array.from(value).length
 
-/** Accepts `{ "commits": [...] }` or a bare array. */
-export function readCommitInputs(raw: unknown): CommitInput[] {
+/** Accepts `{ "commits": [...] }` or a bare array. An empty list is only for a push of earlier commits (`allowEmpty`). */
+export function readCommitInputs(raw: unknown, allowEmpty = false): CommitInput[] {
   const list = Array.isArray(raw) ? raw : raw && typeof raw === "object" ? (raw as { commits?: unknown }).commits : undefined
-  if (!Array.isArray(list) || list.length === 0) {
+  if (!Array.isArray(list) || (list.length === 0 && !allowEmpty)) {
     throw new CliUsageError('The commit plan must be a JSON array, or an object with a non-empty "commits" array.')
   }
   return list as CommitInput[]

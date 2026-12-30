@@ -5,7 +5,7 @@ import type { CommitIdentityDto, HagiApi } from "../../runtime/hagiApi"
 import { CliOperationFailedError } from "../../runtime/errors"
 import { findMonoSpecsRoot, MONOSPECS_RELATIVE_PATH } from "../../runtime/manifest/monospecs"
 import type { PlannedCommit } from "./validate"
-import { currentBranch, mustGit, runGit } from "./git"
+import { currentBranch, mustGit, runGit, type GitResult } from "./git"
 
 export type BranchMode = "current" | "new-custom"
 
@@ -77,6 +77,65 @@ async function verifyCommits(root: string, count: number, identity: CommitIdenti
   return problems
 }
 
+const lastLine = (result: GitResult) => (result.stderr || result.stdout).trim().split("\n").slice(-1)[0]
+
+/** The paths a `git diff --name-only` call lists. */
+async function diffPaths(root: string, ...args: string[]): Promise<string[]> {
+  const output = await mustGit(root, ["diff", ...args, "--name-only", "--no-renames", "-z"], "list changed files")
+  return output.split("\0").filter(Boolean)
+}
+
+/** The staged changes as `git update-index` arguments, so they can be staged again after a rebase. */
+async function stagedEntries(root: string): Promise<string[][]> {
+  const output = await mustGit(root, ["diff", "--cached", "--raw", "--no-renames", "--no-abbrev", "-z"], "read the index")
+  const fields = output.split("\0")
+  const entries: string[][] = []
+  for (let i = 0; i + 1 < fields.length; i += 2) {
+    const [, mode, , hash] = fields[i].split(" ")
+    const file = fields[i + 1]
+    entries.push(mode === "000000" ? ["--force-remove", "--", file] : ["--add", "--cacheinfo", `${mode},${hash},${file}`])
+  }
+  return entries
+}
+
+/**
+ * Brings the commits on the remote under the local ones. Nothing is rebased when the remote has not moved, so other
+ * uncommitted work (another session editing the same tree) does not block the push. When it has moved, Git stashes the
+ * uncommitted files around the rebase; that is only done when the remote changed none of them, so they apply back cleanly.
+ * Returns why the push must be skipped, or undefined.
+ */
+async function pullRemote(root: string, branch: string, identity: CommitIdentityDto): Promise<string | undefined> {
+  const failed = (result: GitResult) => `git pull --rebase failed: ${lastLine(result)}`
+  const fetched = await runGit(root, ["fetch", "origin", branch])
+  if (fetched.code !== 0) {
+    return failed(fetched)
+  }
+  if ((await runGit(root, ["merge-base", "--is-ancestor", "FETCH_HEAD", "HEAD"])).code === 0) {
+    return undefined
+  }
+
+  const incoming = new Set(await diffPaths(root, "HEAD...FETCH_HEAD"))
+  const dirty = new Set([...(await diffPaths(root, "HEAD")), ...(await diffPaths(root, "--cached"))])
+  const both = [...dirty].filter((file) => incoming.has(file))
+  if (both.length > 0) {
+    return `uncommitted changes to files that origin/${branch} also changed: ${both.join(", ")}`
+  }
+
+  const staged = await stagedEntries(root)
+  // A rebase replays our commits and needs a committer identity; a clone without one configured (a CI runner) would fail.
+  const pull = await runGit(root, [...identityArgs(identity), "pull", "--rebase", "--autostash", "origin", branch])
+  if (pull.code !== 0) {
+    // A conflict stops in the middle of the rebase; going back also restores the stashed files.
+    await runGit(root, ["rebase", "--abort"])
+    return failed(pull)
+  }
+  // The stash comes back unstaged, so what was staged is staged again.
+  for (const entry of staged) {
+    await mustGit(root, ["update-index", ...entry], "stage a file again")
+  }
+  return undefined
+}
+
 async function pushBranch(root: string, branch: string, pullRebase: boolean, allowPull: boolean, identity: CommitIdentityDto): Promise<{ outcome: string; pushed: boolean }> {
   const remotes = (await runGit(root, ["remote"])).stdout.split("\n").filter(Boolean)
   if (!remotes.includes("origin")) {
@@ -84,11 +143,9 @@ async function pushBranch(root: string, branch: string, pullRebase: boolean, all
   }
 
   if (pullRebase && allowPull) {
-    // A rebase replays our commits and needs a committer identity; a clone without one configured (a CI runner) would fail.
-    const pull = await runGit(root, [...identityArgs(identity), "pull", "--rebase", "origin", branch])
-    if (pull.code !== 0) {
-      const detail = (pull.stderr || pull.stdout).trim().split("\n").slice(-1)[0]
-      return { outcome: `skipped (git pull --rebase failed: ${detail})`, pushed: false }
+    const skipped = await pullRemote(root, branch, identity)
+    if (skipped) {
+      return { outcome: `skipped (${skipped})`, pushed: false }
     }
   } else {
     // Without a pull, the remote branch must still be known locally for the fast-forward check.
@@ -171,7 +228,7 @@ export async function reportCreatedCommits(api: Pick<HagiApi, "reportCommit">, r
 
 /**
  * Makes the commits of an already validated plan: the branch, one commit per group with the server's identity and trailer
- * block, a read-back check, and the push. It never resets, stashes or discards anything. A failure stops the run and is
+ * block, a read-back check, and the push. It never resets or discards anything; only the pull stashes, see `pullRemote`. A failure stops the run and is
  * reported in the result; files that were not committed are listed.
  */
 export async function executeCommits(options: ExecuteOptions, changedPaths: readonly string[]): Promise<CommitRunResult> {

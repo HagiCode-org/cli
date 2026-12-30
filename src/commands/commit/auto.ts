@@ -48,6 +48,10 @@ export function registerCommitAutoCommand(parent: Command, dependencies: AppDepe
 
     const root = await resolveRepositoryRoot(normalizeOptionalString(options.repositoryPath))
     const snapshot = await readRepositorySnapshot(root, limit)
+    if (snapshot.files.length === 0 && options.needPush === true) {
+      await runCommitStage(this, dependencies, root, [], { ...options, resultLanguage: options.resultLanguage ?? locale })
+      return
+    }
     if (snapshot.files.length === 0) {
       throw new CliOperationFailedError("There is nothing to commit: the working tree is clean.")
     }
