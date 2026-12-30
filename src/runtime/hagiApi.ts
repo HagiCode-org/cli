@@ -679,6 +679,8 @@ import {
   type BacklogSettingsWriteDto,
 } from "./backlogMapping"
 import { CliOperationFailedError } from "./errors"
+import { AdjutantPace, AdjutantService, type AdjutantReport as ProtoAdjutantReport } from "../generated/grpc/hagicode/adjutant/v1/adjutant_pb"
+import { ADJUTANT_PACES, type AdjutantPaceName, type AdjutantReportInput, type AdjutantReportView } from "./adjutantTypes"
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
 import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto"
 import { dtoToProto, protoToDto, resultOf } from "./grpc/mappers"
@@ -2666,9 +2668,40 @@ export interface HagiApi {
   getMessageDatabaseFileDetail(shardKey: string): Promise<Record<string, unknown>>
   validateMessageDatabaseFile(shardKey: string): Promise<Record<string, unknown>>
   deleteMessageDatabaseFile(shardKey: string): Promise<Record<string, unknown>>
+  submitAdjutantReport(input: AdjutantReportInput): Promise<AdjutantReportView>
+  listAdjutantReports(limit: number): Promise<AdjutantReportView[]>
+}
+
+const ADJUTANT_PACE_VALUES: Record<AdjutantPaceName, AdjutantPace> = {
+  fast: AdjutantPace.FAST,
+  ok: AdjutantPace.OK,
+  slow: AdjutantPace.SLOW,
+  stale: AdjutantPace.STALE,
+}
+
+function toAdjutantReport(report: ProtoAdjutantReport | undefined): AdjutantReportView {
+  if (!report) {
+    throw new CliOperationFailedError("The server returned no report.")
+  }
+  const time = (value: Parameters<typeof timestampDate>[0] | undefined) => (value ? timestampDate(value).toISOString() : null)
+  return {
+    id: report.id,
+    createdAt: time(report.createdAt),
+    changed: report.changed,
+    needsUser: report.needsUser,
+    quota: report.quota.map((item) => ({
+      platform: item.platform,
+      remainingPercent: item.remainingPercent,
+      pace: ADJUTANT_PACES.find((name) => ADJUTANT_PACE_VALUES[name] === item.pace) ?? "stale",
+    })),
+    stillInEffect: report.stillInEffect,
+    note: report.note,
+    actions: report.actions.map((action) => ({ dutyId: action.dutyId, summary: action.summary, suggested: action.suggested, at: time(action.at) })),
+  }
 }
 
 // One Connect client per call: the transport is cached per base URL, so the active runtime settings always apply.
+const adjutantClient = () => createClient(AdjutantService, getGrpcTransport())
 const projects = () => createClient(ProjectService, getGrpcTransport())
 const projectPrompts = () => createClient(ProjectPromptService, getGrpcTransport())
 const prompts = () => createClient(PromptsService, getGrpcTransport())
@@ -4131,5 +4164,10 @@ export function createGrpcHagiApi(): HagiApi {
       result(ValidateMessageDatabaseFileResponseSchema, appManagement().validateMessageDatabaseFile({ shardKey })),
     deleteMessageDatabaseFile: async (shardKey) =>
       result(DeleteMessageDatabaseFileResponseSchema, appManagement().deleteMessageDatabaseFile({ shardKey })),
+    submitAdjutantReport: async (input) => {
+      const request = { ...input, quota: input.quota.map((item) => ({ ...item, pace: ADJUTANT_PACE_VALUES[item.pace] })) }
+      return toAdjutantReport((await adjutantClient().submitAdjutantReport(request)).report)
+    },
+    listAdjutantReports: async (limit) => (await adjutantClient().listAdjutantReports({ limit })).reports.map(toAdjutantReport),
   }
 }

@@ -20,6 +20,7 @@ import { registerSagaCommands } from "./commands/saga"
 import { registerSkillsCommands } from "./commands/skills"
 import { registerBacklogCommands } from "./commands/backlog"
 import { registerSystemCommands } from "./commands/system"
+import { registerAdjutantCommands } from "./commands/adjutant"
 import { registerHeroCommands } from "./commands/hero"
 import { registerUsageCommands } from "./commands/usage"
 import { registerVaultCommands } from "./commands/vault"
@@ -70,6 +71,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerAgentCommands(program, dependencies)
   registerSagaCommands(program, dependencies)
   registerHeroCommands(program, dependencies)
+  registerAdjutantCommands(program, dependencies)
   registerUsageCommands(program, dependencies)
   registerQuotaCommands(program, dependencies)
   registerBacklogCommands(program, dependencies)
