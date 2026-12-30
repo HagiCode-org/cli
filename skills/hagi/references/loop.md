@@ -7,6 +7,7 @@ context, sends it the ledger, lets it work (itself or through **worker** session
 
 | Command | Effect |
 | --- | --- |
+| `loop templates --project-id <id>` | Read. The project's `.hagicode/loop/templates`, and the files that could not be used. |
 | `loop list [--project-id <id>] [--include-archived]` | Read. Status, attention, round, open decisions, why it waits. |
 | `loop get --id <id>` | Read. Settings, ledger (with `revision`), decisions, current round. |
 | `loop rounds --id <id> [--page <n>] [--page-size <n>]` | Read. Newest first, with each round's header message id. |

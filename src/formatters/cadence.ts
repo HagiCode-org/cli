@@ -157,6 +157,7 @@ export function formatCadenceTaskHuman(task: CadenceTaskDefinition): string {
     ["Prompt ID", task.promptId],
     ["Script key", task.scriptKey],
     ["Hero", task.agent?.heroId],
+    ["Events", task.eventSubscriptions?.map((event) => event.type).join(", ") || undefined],
     ["Preflight", task.preflight ? `${task.preflight.runtime} ${task.preflight.file} (${task.preflight.timeoutSeconds ?? 30}s)` : undefined],
   ])
 }

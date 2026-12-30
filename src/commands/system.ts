@@ -170,12 +170,38 @@ export function registerSystemCommands(program: Command, dependencies: AppDepend
     },
   )
 
-  const planning = system.command("planning-directions").description("Read or update global default Proposal planning directions per Agent CLI.")
+  const planning = system.command("planning-directions").description("List planning directions, and read or update their global defaults per Agent CLI.")
 
   addJsonOption(planning.command("get").description("Read global default planning directions.")).action(async function planningGetAction(this: Command) {
     const context = createCommandContext(this, dependencies)
     emitObject(context, await context.api.getPlanningDirectionDefaults())
   })
+
+  addJsonOption(planning.command("list").description("List the planning direction catalog (the ids that planning-directions set accepts). Icons are left out."))
+    .option("--locale <locale>", "Language of the labels, for example zh-CN. Default en-US.")
+    .action(async function planningListAction(this: Command, raw: { locale?: string }) {
+      const context = createCommandContext(this, dependencies)
+      const found = await context.api.listPlanningDirections(normalizeOptionalString(raw.locale))
+      const directions = found.map(({ icon: _icon, ...direction }) => direction)
+      if (context.outputJson) {
+        context.io.stdout(formatJson({ directions }))
+        return
+      }
+      if (directions.length === 0) {
+        context.io.stdout("No planning directions found.\n")
+        return
+      }
+      context.io.stdout(
+        `${renderTable(
+          [
+            { header: "ID", value: (item) => item.id },
+            { header: "Label", value: (item) => item.label },
+            { header: "Default", value: (item) => (item.defaultEnabled ? "yes" : "no") },
+          ],
+          directions,
+        )}\n`,
+      )
+    })
 
   addJsonOption(planning.command("set").description("Update global default planning directions from structured JSON input."))
     .requiredOption("--from <json-or-file>", "JSON ProposalPlanningDirectionDefaultsDto payload.")

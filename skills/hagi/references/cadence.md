@@ -11,6 +11,8 @@ Cadence keeps reusable HagiTask **definitions** in a project and fires them from
 
 Every command except `cadence fire` needs `--project-id <id>`. All of them take `--json`.
 
+Event callbacks: a task definition may carry `eventSubscriptions: [{ type, params: [{ name, values }] }]`; every run registers them on the new session.
+
 ## Commands
 
 ```text

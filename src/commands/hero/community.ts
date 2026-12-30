@@ -1,3 +1,4 @@
+import { renderKeyValueTable } from "../../formatters/table"
 import type { Command } from "commander"
 import { formatJson } from "../../formatters/json"
 import { collectRepeatable, emitRecord } from "../../formatters/object"
@@ -94,6 +95,31 @@ export function registerHeroCommunityCommands(hero: Command, dependencies: AppDe
     const items = await context.api.listSharedCustomAvatars()
     context.io.stdout(context.outputJson ? formatJson(items) : `Shared custom avatars (${items.length}): ${JSON.stringify(items)}\n`)
   })
+
+  addJsonOption(avatar.command("portrait").description("Read the portrait of an avatar: its size and the pictures of each state."))
+    .requiredOption("--id <avatar-id>", "Avatar id.")
+    .action(async function avatarPortraitAction(this: Command, raw: { id: string }) {
+      const avatarId = requireOptionValue(raw.id, "--id")
+      const context = createCommandContext(this, dependencies)
+      const portrait = await context.api.getHeroAvatarPortrait(avatarId)
+      if (context.outputJson) {
+        context.io.stdout(formatJson({ portrait: portrait ?? null }))
+        return
+      }
+      if (!portrait) {
+        context.io.stdout(`Avatar ${avatarId} has no portrait.\n`)
+        return
+      }
+      const adjutant = portrait.adjutant ? Object.keys(portrait.adjutant.states).sort().join(", ") : "-"
+      context.io.stdout(
+        `${renderKeyValueTable([
+          ["avatarId", portrait.avatarId],
+          ["size", `${portrait.width}x${portrait.height}`],
+          ["states", Object.keys(portrait.states).sort().join(", ") || "-"],
+          ["adjutantStates", adjutant],
+        ])}\n`,
+      )
+    })
 
   addJsonOption(avatar.command("delete").description("Delete a shared custom Hero avatar."))
     .requiredOption("--id <avatar-id>", "Custom avatar id.")

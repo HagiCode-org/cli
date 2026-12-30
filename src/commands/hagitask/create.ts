@@ -5,6 +5,8 @@ import { formatSessionSummaryHuman, toSessionView } from "../../formatters/sessi
 import { addJsonOption, createCommandContext, normalizeOptionalString, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliOperationFailedError, CliUsageError } from "../../runtime/errors"
 import { parseHeroReference } from "../../runtime/heroReference"
+import type { SessionEventParam } from "../../runtime/sessionEventTypes"
+import { parseEventParams } from "../agent/event"
 import { loadStructuredJson } from "../../runtime/inputLoader"
 import type { HagiApi, SessionMetadataMap } from "../../runtime/hagiApi"
 import { addMetadataOptions, resolveMetadataOptions } from "../../runtime/metadataOptions"
@@ -36,6 +38,7 @@ type HagiTaskCreateOptions = {
   targetBranchMode?: string
   targetBranchName?: string
   scriptKey?: string
+  event?: string[]
   metadata?: string[]
   metadataJson?: string[]
   json?: boolean
@@ -56,6 +59,15 @@ async function addMetadataToCreatedSession(api: HagiApi, created: PCode_Models_S
     const reason = error instanceof Error ? error.message : String(error)
     throw new CliOperationFailedError(`HagiTask session ${sessionId} was created, but its metadata was not written: ${reason}`, { details: { sessionId } })
   }
+}
+
+/** `--event type[;name=value...]` as an event callback. A name given again adds a value to it. */
+export function parseEventCallback(raw: string): { type: string; params: SessionEventParam[] } {
+  const [type = "", ...params] = raw.split(";")
+  if (!type.trim() || type.includes("=")) {
+    throw new CliUsageError(`--event '${raw}' must start with an event type, for example --event '<type>;name=value'. List the types with \`hagi agent event types\`.`)
+  }
+  return { type: type.trim(), params: parseEventParams(params.filter((param) => param !== "")) }
 }
 
 /** Collects a repeatable option into an array. */
@@ -177,7 +189,13 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
       .option("--pull-rebase", "Run git pull --rebase before pushing, when push is requested.")
       .option("--target-branch-mode <mode>", "Target branch mode: current, new-custom or ai-generated-new. new-custom needs --target-branch-name.")
       .option("--target-branch-name <name>", "Custom target branch name. Requires --target-branch-mode new-custom.")
-      .option("--script-key <key>", "Optional stable scenario script key."),
+      .option("--script-key <key>", "Optional stable scenario script key.")
+      .option(
+        "--event <type[;name=value...]>",
+        "An event callback the new session registers, for example '<type>;name=value'. Repeatable. The types and parameters come from `agent event types`.",
+        collectOption,
+        [],
+      ),
     "hagitask create",
     '--title "<title>" --project-id <id> --prompt-id <id>',
   ).action(async function hagiTaskCreateAction(this: Command, options: HagiTaskCreateOptions) {
@@ -187,6 +205,7 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
     // Parsed before any request, so a usage error never reaches the backend.
     const metadata = resolveMetadataOptions({ entries: options.metadata, jsonSources: options.metadataJson })
     const hero = options.hero !== undefined ? parseHeroReference(options.hero) : undefined
+    const eventSubscriptions = (options.event ?? []).map(parseEventCallback)
 
     const scopeFlags = parseScopeFlags({
       repository: options.repository,
@@ -228,12 +247,15 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
       targetBranchMode: normalizeOptionalString(options.targetBranchMode),
       targetBranchName: normalizeOptionalString(options.targetBranchName),
       scriptKey: normalizeOptionalString(options.scriptKey),
+      eventSubscriptions: eventSubscriptions.length ? eventSubscriptions : undefined,
     }
 
     // Only a session the backend returned is reported as created. A rejection propagates unchanged.
     const created = await context.api.createHagiTaskSession(request)
     const session = metadata ? await addMetadataToCreatedSession(context.api, created, metadata) : created
     const view = toSessionView(session)
+    // Only the creation response reports these; the session read back after the metadata write does not.
+    const eventFailures = created.eventSubscriptionFailures?.length ? created.eventSubscriptionFailures : undefined
 
     if (context.outputJson) {
       context.io.stdout(
@@ -243,6 +265,7 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
           promptId: request.promptId ?? null,
           scope: request.scope ?? null,
           requested: request,
+          ...(eventFailures ? { eventSubscriptionFailures: eventFailures } : {}),
         }),
       )
       return
@@ -260,7 +283,8 @@ export function registerHagiTaskCreateCommand(parent: Command, dependencies: App
         ["heroId", request.heroId ?? undefined],
         ["heroName", request.heroName ?? undefined],
         ["heroSelectionMode", request.heroSelectionMode ?? undefined],
-      ])}`,
+        ["events", request.eventSubscriptions?.map((event) => event.type).join(", ")],
+      ])}${(eventFailures ?? []).map((failure) => `\nEvent callback not registered: ${failure.type} (${failure.code}): ${failure.message}`).join("")}`,
     )
   })
 }

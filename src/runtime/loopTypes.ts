@@ -145,3 +145,18 @@ export type UpdateLoopSettingsBody = {
   removeMaxCostUsdPerDay?: boolean
   timeZone?: string
 }
+
+export type LoopTemplate = {
+  /** The file name without its extension. */
+  id: string
+  name: string
+  description?: string
+  goal: string
+  acceptanceCriteria: string
+  [key: string]: unknown
+}
+
+export type LoopTemplateList = {
+  templates: LoopTemplate[]
+  problems: Array<{ filePath: string; message: string }>
+}

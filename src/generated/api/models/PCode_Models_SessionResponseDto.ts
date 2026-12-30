@@ -39,6 +39,10 @@ export type PCode_Models_SessionResponseDto = {
   metadata: string | null
   chatExecutorType?: PCode_Models_AIProviderType
   chatHero?: PCode_Models_ChatHeroSummaryDto
+  /** show or hide; absent when the session has no choice of its own. */
+  portraitVisibility?: string
+  /** The event callbacks chosen at creation that could not be registered. Set only by the creation response. */
+  eventSubscriptionFailures?: Array<{ type: string; params?: Array<{ name: string; values: string[] }>; code: string; message: string }>
   stageExecutorMap?: Record<string, PCode_Models_StageExecutorInfoDto> | null
   stageHeroSelectionMap?: Record<string, PCode_Models_StageHeroSelectionDto> | null
 }

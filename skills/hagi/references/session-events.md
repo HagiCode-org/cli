@@ -4,6 +4,10 @@ A session event subscription is how you ask to be told when something happens, i
 
 Every command here is `hagi agent event ...`. Subscribing and listing need `HAGI_SESSION_ID` (you are the subscriber); without it the command exits `2` and sends nothing.
 
+## Callbacks chosen at creation
+
+`hagitask create --event '<type>[;name=value...]'` (repeatable) registers callbacks on the new session; the server sets wake, repeat and lifetime. Read the output: a callback that was not registered is reported there and the session is still created. Cadence task definitions take `eventSubscriptions`.
+
 ## When to subscribe instead of polling
 
 - Subscribe when you wait for something that takes a while (a quota recovering, sub-sessions finishing, a lock that others queue for, a time, a commit, an external webhook) and you have other work, or you are about to end your turn. The notice arrives when it is due; you act on it then.

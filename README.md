@@ -167,11 +167,11 @@ hagi
 |-- vault     list | create | update | delete
 |   `-- files list | preview
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
-|-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
+|-- session   continuation | telemetry get|list|export | unread | read | portrait   (any chat, proposal or HagiTask session)
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source list|add|enable|disable|remove|refresh|reorder | gallery index|get|install|upgrade
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
 |-- quota     overview | command send|preview|end|template | policy set|set-agent | records | waits
-|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
+|-- loop      list | templates | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | archive | pause-all
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | loads-for-every-hero | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
@@ -183,8 +183,8 @@ hagi
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend get|set|reset-notifications | phrases get|set | favorite list|get|create|update|delete | quick-action list|run | docs index|provider | voice-reminders | chat-profile | images list|get|delete | hagi-input | repository-selection list|record|import
-|-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
-|-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|delete|reorder|rotation|apply-rotation|plugin-enable
+|-- system    info | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions list|get|set | time | diagnostics counters|concurrency|limit|overclock|dlc-get|dlc-set | app db-info|images|image-files|image-detail|image-delete|image-delete-bulk|messages|message-files|message-detail|message-validate|message-delete|saves|activate-save|clean-archived|reset
+|-- hero      list | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | achievements daily|global|points|ingest | template agent-manifest|agent-types|agent|character-manifest|character | avatar catalog|list|portrait|delete|reorder|rotation|apply-rotation|plugin-enable
 |   `-- scenario list | selectable | save | favorite list|get|create|rename|update|delete|apply
 |-- activity    list [--limit] [--actor user|agent] [--action] [--session-id] [--since]
 |-- backlog     brief | list | milestone list | create | update | set-status | archive | unarchive | item show | by-ref | create | update | rank | set-status | assign | claim | close | reopen | archive | unarchive | link | unlink | adopt | hand-to-agent | settings show | update | feed | check
@@ -558,7 +558,7 @@ printf '{"role":"worker","master":"%s"}' "$MASTER_ID" | hagi chat create --title
 
 ## Session Commands
 
-`hagi session` reads any session, whether a chat, a proposal or a HagiTask run; the session id is the same in every family. Both commands are read-only: they write nothing and create no file, except `session telemetry export --output`, which writes the JSON you name.
+`hagi session` reads any session, whether a chat, a proposal or a HagiTask run; the session id is the same in every family. `continuation` and `telemetry` are read-only: they write nothing and create no file, except `session telemetry export --output`, which writes the JSON you name.
 
 - `session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries the session's outcome into a new target, with the repositories and vaults it may edit (`Edit scope`) and those it may only reference (`Reference scope`). `--locale` sets the language, and `--next-step <text>` (repeatable) adds steps to the text. The backend may summarize the conversation first, so this can take a while.
 - `session telemetry get --session-id <id>` prints the aggregated statistics of one session: startup (Hero, AgentCLI, model), end status, loaded skills, skill invocations, tool calls, edited files, tokens per model and turns. A record holds counts and labels only, never message bodies, command contents, file contents or paths. The `Dynamic Skill Kits` block lists the dynamic Skill Kits the session loaded and the selector's entries for them (`dynamic-kit` namespace). When collection is switched off on the backend, the command says so and prints no zero statistics.
@@ -574,7 +574,17 @@ hagi session telemetry export --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:
 
 Exit codes: `2` for a missing or invalid flag (a bad time, `--from` not before `--to`, an unknown target or end status) before any backend call.
 
+`session unread` lists the unread sessions (session id, `waiting` or `completed`, time). `session read --session-id <id>` marks one read; a session that is read already, or does not exist, changes nothing. `session portrait --session-id <id> --visibility <show|hide|auto>` sets whether the session shows its Agent portrait; `auto` clears the session's own choice. `read` and `portrait` change state.
+
+```bash
+hagi session unread --json
+hagi session read --session-id <session-id>
+hagi session portrait --session-id <session-id> --visibility hide
+```
+
 ## HagiTask Commands
+
+`hagitask create --event '<type>[;name=value...]'` (repeatable) registers event callbacks on the new session; a name given twice collects several values, and the types and parameters come from `hagi agent event types`. A callback the backend could not register does not fail the command: each one is printed as `Event callback not registered: ...` and listed as `eventSubscriptionFailures` in `--json`. A Cadence task definition takes the same callbacks as `eventSubscriptions: [{ "type": "...", "params": [{ "name": "...", "values": ["..."] }] }]`.
 
 A HagiTask is a preset task with a structured input. Read its schema first, write the input from the schema, then create the session. `hagitask list` shows the active tasks:
 
@@ -746,6 +756,8 @@ hagi git changed-files --project-id "$PROJECT_ID" --repository-path repos/web --
 
 ## Loop Commands
 
+`loop templates --project-id <id>` lists the templates in the project's `.hagicode/loop/templates`, and the files that could not be used with the reason.
+
 An Agent Loop keeps one goal running in rounds: a controller session is woken again and again, dispatches workers and records
 progress in a ledger the server keeps. A server older than the Loop service answers `Service is unimplemented` (exit code `50`).
 
@@ -859,6 +871,8 @@ Low quota is a successful reading: `ready` and `low` both exit `0`. Exit `34` me
 
 ## Hero Commands
 
+`hero avatar portrait --id <avatar-id>` reads the portrait of an avatar: its size and the states that have pictures (`--json` gives the asset paths). An avatar without a portrait prints so, and `--json` gives `{ "portrait": null }`.
+
 `hagi hero` manages the Heroes the backend supports. `list` and `get` are read-only; `list --all` also returns each Hero's enabled, built-in and read-only flags. A Hero is named by name or id. Look up the AgentCLI and model ids that `create`, `batch-create` and `update` accept with `hero equipment list`, and bind Skill Kits with `--skill-kit <name-or-id>` (repeat it to bind up to 10 kits in order; on `update` the list replaces the current binding; `default` alone means the Global Skill Kit; `--clear-skill-kit` on `update` unbinds). `update --model` with another model id also drops the old runtime model value and the stored AgentCLI / model summary, so the backend fills them from the new model. `delete` removes nothing without `--yes`. Skill changes (`hero skills train`, `untrain`, `reset`) apply to agent runs that start afterwards.
 
 An Antigravity Hero (executor `AntigravityCli`) has an `effort` setting, kept apart from its model: `hero update --effort <level>` sets it and `--clear-effort` drops it, so the provider default applies. The value is passed on as written and the backend decides which levels the provider accepts. `hero get` shows the `Effort` line for such a Hero only. `--effort` on any other executor is refused with exit `2` before any change. `--effort` may be combined with `--cli` in the same call, so a Hero switched to Antigravity can take its effort at once.
@@ -879,6 +893,10 @@ hagi adjutant reports --limit 10
 ```
 
 `report` stores the status of one wake. Only the adjutant's own session may run it (`X-Hagi-Session`). The server adds the writes it saw the adjutant make and answers whether anything changed since the report before; a smaller remaining percent or a different note alone is no change. `reports` lists the stored reports, newest first (20 by default, at most 100).
+
+## Planning Directions
+
+`system planning-directions list [--locale <locale>]` lists the planning direction catalog (id, label, whether it is on by default; icons are left out). `system planning-directions get` and `set --from <json-or-file>` read and change the global defaults per Agent CLI.
 
 ## Activity Commands
 
@@ -1111,9 +1129,11 @@ gRPC status codes keep the exit codes below: `InvalidArgument` is `20`, `Unauthe
 
 ### Backend RPCs the CLI does not call
 
-Every other backend RPC has a facade method and a command. These are left out on purpose (8 of the 363 RPCs):
+Every other backend RPC has a facade method and a command. These are left out on purpose (13 of the 401 RPCs):
 
 - `SoulMarketplaceService` (all four RPCs): the in-app SOUL marketplace is retired. The backend answers every call with a 410 failure (`Unimplemented`) that points to `https://soul.hagicode.com`, and its request and response messages carry no fields. To give a Hero a Soul preset, use `hero create --soul-catalog-id <id>`.
+- `AdjutantService.GetAdjutant`, `UpdateAdjutant`, `WakeAdjutant` and `ResolveAdjutantSuggestion`: the Adjutant switch, settings, wake-up and suggestions are handled on the web panel.
+- `ResourceService.ConfirmResource`: a host or global resource is confirmed on the web page only.
 - `SessionsService.StartLegacyHagiTaskSession`: an alias of `StartHagiTaskSession`, which `hagitask create` already calls.
 - `SkillGalleryService.GetSkillKitEvolutionSettings`, `SetSkillKitEvolutionSettings` and `ResetSkillKitEvolutionSettings`: deprecated. The backend retired per-kit overrides, so `skills kit evolution get|set` call `GetEvolutionSettings` and `SetEvolutionSettings`, and nothing can reset.
 

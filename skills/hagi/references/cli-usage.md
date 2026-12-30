@@ -95,21 +95,21 @@ hagi
 |-- saga      init | new | list | status | items | mark | claim | assert-owner | release | freeze | check | tick | block | set-status | amend | archive | session create | session list | log append | remote list|summary|file
 |-- vault     list | create | update | delete
 |   `-- files list | preview
-|-- session   continuation | telemetry get|list|export   (any chat, proposal or HagiTask session; read-only)
+|-- session   continuation | telemetry get|list|export | unread | read | portrait   (any chat, proposal or HagiTask session)
 |-- chat      list | get | messages | create | rename | archive | delete | send | answer | cancel | pause | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | cession-id
 |-- hagitask  list | catalog | check | schema | create | delete | send | get | messages | answer | cancel | queue status|cancel-pending|cancel-scheduled|steer | process tree|terminate | workspace files|diff|open | switch-agent | source | gallery
 |-- cadence   trigger list|get|create|update|delete|enable|disable|bind|unbind|bindings|run | task list|get|create|update|delete|run | firing list|confirm|cancel | fire | schedule
-|-- loop      list | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | wake | sleep | archive | pause-all
+|-- loop      list | templates | get | rounds | create | convert | ledger set | settings | resolve-decision | note | enable | disable | stop | run | wake | sleep | archive | pause-all
 |-- skills    local list | enable | disable | detail | check
 |   |-- base  list | add | remove | rescan | exclude | rules | enable | disable
 |   |-- kit   list | get | create | rename | delete | skills | base-skills list | set | add | remove | files list | get | set | remove | evolution get | set
 |   `-- preset list | install | enable | disable | uninstall | refresh | gallery-install
-|-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar
+|-- hero      list [--all] | get | equipment list | create | batch-create | update | clone | delete | skills list | train | untrain | reset | dashboard | cli enable|disable|clear-icon | model create|update|sync|delete | emergency get|set | default get|set | scenario | achievements | template | avatar (catalog|list|portrait|...)
 |-- usage     limits [--provider] [--wait-until-above <percent> --max-wait <seconds> --jitter-seconds <seconds>] | history | hourly | rates | battle-report | timeline | timeline-samples
 |-- git       config get|set | status | changed-files | branch | remotes | stage | unstage | commit | push | pull | rebase
 |-- magpie    config get|save | test | status | catalog | refresh
 |-- config    frontend | phrases | favorite | quick-action | docs | voice-reminders | chat-profile | images | hagi-input | repository-selection list|record|import
-|-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions get|set | time | diagnostics | announce-restart --in <duration> [--note <text>] | app
+|-- system    info | paths [--json] | container | deployment | version | release-notes | promotes | cli-metadata | planning-directions list|get|set | time | diagnostics | announce-restart --in <duration> [--note <text>] | app
 |-- agent     lock acquire | status | renew | heartbeat | release | requisition | list
 |   |-- event   types | subscribe | list | unsubscribe | emit | show
 |   `-- resource list | show | history | report | register | run | acquire | release

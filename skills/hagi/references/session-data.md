@@ -213,3 +213,7 @@ When you name the action and its target before running `proposal create`, name i
 | other non-zero | Backend (gRPC status) or unknown error | Quote the error message and stop. |
 
 When a command fails, report the failure. Do not fill the gap with guesses about the user's data.
+
+## Unread sessions and portrait choice
+
+`hagi session unread --json` lists the unread sessions and is read-only. `session read --session-id <id>` marks one read, and `session portrait --session-id <id> --visibility <show|hide|auto>` changes whether the session shows its Agent portrait; run these two only when the user asks.

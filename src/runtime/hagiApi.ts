@@ -19,6 +19,7 @@ import type {
   LoopDetail,
   LoopRoundPage,
   LoopSummary,
+  LoopTemplateList,
   UpdateLoopLedgerBody,
   UpdateLoopSettingsBody,
 } from "./loopTypes"
@@ -375,6 +376,8 @@ import {
   SwitchStoppedAgentResponseSchema,
   SwitchStoppedSessionAgentRequestSchema,
   UpdateSessionRequestSchema,
+  ListUnreadSessionsResponseSchema,
+  SetSessionPortraitVisibilityResponseSchema,
 } from "../generated/grpc/hagicode/session/v1/sessions_pb"
 import {
   GetGitConfigResponseSchema,
@@ -433,6 +436,7 @@ import {
   UpdateLoopLedgerResponseSchema,
   UpdateLoopSettingsRequestDtoSchema,
   UpdateLoopSettingsResponseSchema,
+  ListLoopTemplatesResponseSchema,
 } from "../generated/grpc/hagicode/loop/v1/loop_pb"
 import {
   GetRepositorySelectionHistoryResponseSchema,
@@ -441,6 +445,7 @@ import {
   RecordRepositorySelectionsResponseSchema,
   RepositorySelectionService,
 } from "../generated/grpc/hagicode/config/v1/repository_selection_pb"
+import type { HeroPortrait, PlanningDirection, UnreadSession } from "./portraitTypes"
 import { GetReleaseNotesResponseSchema, ReleaseNotesService } from "../generated/grpc/hagicode/releasenotes/v1/release_notes_pb"
 import { ListScheduleResponseSchema, ScheduleService } from "../generated/grpc/hagicode/cadence/v1/schedule_pb"
 import {
@@ -456,6 +461,7 @@ import {
 } from "../generated/grpc/hagicode/config/v1/magpie_pb"
 import {
   GetPlanningDirectionDefaultsResponseSchema,
+  ListPlanningDirectionsResponseSchema,
   PlanningDirectionDefaultsService,
   ProposalPlanningDirectionDefaultsDtoSchema,
   UpdatePlanningDirectionDefaultsResponseSchema,
@@ -549,6 +555,7 @@ import {
   UpdateHeroModelResponseSchema,
   UpdateHeroSpecialEmergencyTeamDtoSchema,
   UpdateSpecialEmergencyTeamResponseSchema,
+  GetHeroAvatarPortraitResponseSchema,
 } from "../generated/grpc/hagicode/hero/v1/hero_settings_pb"
 import {
   ApplyHeroScenarioFavoriteResponseSchema,
@@ -2130,6 +2137,8 @@ export type SessionTelemetryListInput = SessionTelemetryRangeInput & {
 export interface HagiApi {
   /** Lists Agent Loops through `ListLoops`. */
   listLoops(input: { projectId?: string; includeArchived?: boolean }): Promise<LoopSummary[]>
+  /** The Loop templates of a project's `.hagicode/loop/templates`, and the files that could not be used. */
+  listLoopTemplates(projectId: string): Promise<LoopTemplateList>
   getLoop(loopId: string): Promise<LoopDetail>
   createLoop(body: CreateLoopBody): Promise<LoopDetail>
   /** Turns an idle chat session into the controller of a new Loop. */
@@ -2153,6 +2162,12 @@ export interface HagiApi {
   getReleaseNotes(): Promise<ReleaseNotes>
   recordRepositorySelections(input: { projectKey: string; taskType?: string; paths: string[] }): Promise<RepositorySelectionEntry[]>
   importRepositorySelections(entries: RepositorySelectionEntry[]): Promise<RepositorySelectionEntry[]>
+  /** The unread sessions, newest event first. */
+  listUnreadSessions(): Promise<UnreadSession[]>
+  /** Marks a session read. A session that is read already, or does not exist, changes nothing. */
+  markSessionRead(sessionId: string): Promise<void>
+  /** Sets the session's portrait choice (`show` or `hide`); an absent value clears it. */
+  setSessionPortraitVisibility(sessionId: string, visibility?: string): Promise<PCode_Models_SessionResponseDto>
   listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
   getSession(sessionId: string): Promise<PCode_Models_SessionResponseDto>
   /** Reads one page of a session's messages through the `GetSessionMessages` RPC. */
@@ -2529,6 +2544,8 @@ export interface HagiApi {
   getMagpieCatalog(): Promise<Record<string, unknown>>
   refreshMagpieCatalog(executorId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
   getPlanningDirectionDefaults(): Promise<Record<string, unknown>>
+  /** The planning direction catalog in a locale, through `ListPlanningDirections`. Read-only. */
+  listPlanningDirections(locale?: string): Promise<PlanningDirection[]>
   updatePlanningDirectionDefaults(body: Record<string, unknown>): Promise<Record<string, unknown>>
   getAgentCliMetadata(): Promise<Record<string, unknown>>
   getHeroRealtimeDashboard(limit?: number): Promise<Record<string, unknown>>
@@ -2647,6 +2664,8 @@ export interface HagiApi {
   createDemoProject(): Promise<Record<string, unknown>>
   persistHagiInput(body: { content?: string; sourceContext?: string; timestamp?: string }): Promise<Record<string, unknown>>
   listSharedCustomAvatars(): Promise<unknown[]>
+  /** The portrait of one avatar, or `undefined` when it has none. */
+  getHeroAvatarPortrait(avatarId: string): Promise<HeroPortrait | undefined>
   deleteSharedCustomAvatar(avatarId: string): Promise<unknown[]>
   reorderSharedCustomAvatars(avatarIds: string[]): Promise<unknown[]>
   getHeroAvatarRotationSettings(): Promise<Record<string, unknown>>
@@ -2893,6 +2912,7 @@ export function createGrpcHagiApi(): HagiApi {
     reportCommit: async (body) => result(ReportCommitResponseSchema, sessionEvents().reportCommit({ body: dtoToProto(ReportCommitDtoSchema, body) })),
     announceRestart: async (body) => result(AnnounceRestartResponseSchema, sessionEvents().announceRestart({ body: dtoToProto(AnnounceRestartDtoSchema, body) })),
     listLoops: async (input) => result(ListLoopsResponseSchema, loops().listLoops({ projectId: input.projectId, includeArchived: input.includeArchived })),
+    listLoopTemplates: async (projectId) => result(ListLoopTemplatesResponseSchema, loops().listLoopTemplates({ projectId })),
     getLoop: async (loopId) => result(GetLoopResponseSchema, loops().getLoop({ loopId })),
     createLoop: async (body) => result(CreateLoopResponseSchema, loops().createLoop({ body: dtoToProto(CreateLoopRequestDtoSchema, body) })),
     convertSessionToLoop: async (sessionId, body) =>
@@ -2917,6 +2937,12 @@ export function createGrpcHagiApi(): HagiApi {
     recordRepositorySelections: async (input) => result(RecordRepositorySelectionsResponseSchema, repositorySelections().recordRepositorySelections(input)),
     importRepositorySelections: async (entries) =>
       result(ImportRepositorySelectionsResponseSchema, repositorySelections().importRepositorySelections(dtoToProto(ImportRepositorySelectionsRequestSchema, { entries }))),
+    listUnreadSessions: async () => result(ListUnreadSessionsResponseSchema, sessions().listUnreadSessions({})),
+    markSessionRead: async (sessionId) => {
+      await sessions().markSessionRead({ sessionId })
+    },
+    setSessionPortraitVisibility: async (sessionId, visibility) =>
+      result(SetSessionPortraitVisibilityResponseSchema, sessions().setSessionPortraitVisibility({ sessionId, visibility })),
     listSessions: async (input) =>
       result(
         ListSessionsResponseSchema,
@@ -3895,6 +3921,8 @@ export function createGrpcHagiApi(): HagiApi {
     getMagpieCatalog: async () => result(GetMagpieCatalogResponseSchema, magpie().getMagpieCatalog({})),
     refreshMagpieCatalog: async (executorId, body) =>
       result(RefreshMagpieCatalogResponseSchema, magpie().refreshMagpieCatalog({ executorId, body: dtoToProto(RefreshMagpieModelCatalogDtoSchema, body) })),
+    listPlanningDirections: async (locale) =>
+      protoToDto<{ directions: PlanningDirection[] }>(ListPlanningDirectionsResponseSchema, await planningDirections().listPlanningDirections({ locale: locale ?? "" })).directions,
     getPlanningDirectionDefaults: async () => result(GetPlanningDirectionDefaultsResponseSchema, planningDirections().getPlanningDirectionDefaults({})),
     updatePlanningDirectionDefaults: async (body) =>
       result(
@@ -4119,6 +4147,7 @@ export function createGrpcHagiApi(): HagiApi {
           }),
         }),
       ),
+    getHeroAvatarPortrait: async (avatarId) => result(GetHeroAvatarPortraitResponseSchema, heroSettings().getHeroAvatarPortrait({ avatarId })),
     listSharedCustomAvatars: async () => result(ListSharedCustomAvatarsResponseSchema, heroes().listSharedCustomAvatars({})),
     deleteSharedCustomAvatar: async (avatarId) => result(DeleteSharedCustomAvatarResponseSchema, heroes().deleteSharedCustomAvatar({ avatarId })),
     reorderSharedCustomAvatars: async (avatarIds) =>

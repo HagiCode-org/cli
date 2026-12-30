@@ -170,6 +170,7 @@ export type CadenceTaskDefinition = {
   scope?: unknown
   agent?: { heroId: string }
   preflight?: { runtime: string; file: string; timeoutSeconds?: number }
+  eventSubscriptions?: Array<{ type: string }>
 }
 
 export type CadenceTaskDefinitionList = {

@@ -129,4 +129,6 @@ export type PCode_Web_Controllers_CreateHagiTaskSessionRequest = {
    * An explicit HeroId always takes precedence over this mode.
    */
   heroSelectionMode?: string | null
+  /** The event callbacks to register once the first message is sent. */
+  eventSubscriptions?: Array<{ type: string; params: Array<{ name: string; values: string[] }> }>
 }
