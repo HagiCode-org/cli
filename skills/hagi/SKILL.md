@@ -118,6 +118,7 @@ The current top-level command families are:
 - `agent`
 - `saga`
 - `hero`
+- `adjutant`
 - `usage`
 - `backlog`
 - `activity`
@@ -126,6 +127,8 @@ The current top-level command families are:
 - `magpie`
 - `config`
 - `system`
+
+`hagi adjutant report` stores the status of one adjutant wake (`--quota <platform>:<percent>:<fast|ok|slow|stale>`, `--needs-user`, `--still-in-effect`, `--note`); only the adjutant's own session may run it, and the server decides whether anything changed. `hagi adjutant reports [--limit n]` lists the stored reports.
 
 `hagi saga` works on host-local Saga files: `saga init`, `saga new`, `saga list`, `saga status`, or `saga items`, and `saga method <name>`, plus `mark`, the ownership, check and write commands (`claim`, `assert-owner`, `release`, `freeze`, `check`, `tick`, `block`, `set-status`, `amend`, `archive`), `session create`, `session list`, `log append`, and backend read queries `remote list|summary|file`. With `--path` they need no backend, except `session create` and `remote`. Creating a Worker changes state: run `session create` only when the user or a Saga run explicitly asks for it. Read [`references/saga.md`](references/saga.md) before the first Saga write; it has the full command overview, tokens, offline behavior and read-only query guarantees.
 
