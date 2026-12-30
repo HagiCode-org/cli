@@ -21,9 +21,13 @@ import { createDefaultDependencies } from "../../src/runtime/commandContext"
 
 const servers: Server[] = []
 
-/** A gRPC-Web stub of QuotaDispatchService under /grpc that records each request in its protobuf JSON form. */
-async function stubBackend() {
+/**
+ * A gRPC-Web stub of QuotaDispatchService under /grpc that records each request in its protobuf JSON form.
+ * With `withRates` false it behaves like an older server: the same windows, none carrying `rate`.
+ */
+async function stubBackend(withRates = true) {
   const requests: unknown[] = []
+  const rate = (value: object) => (withRates ? value : undefined)
   const handler = connectNodeAdapter({
     requestPathPrefix: "/grpc",
     routes: (router) => {
@@ -32,7 +36,37 @@ async function stubBackend() {
           requests.push(toJson(GetDispatchOverviewRequestSchema, request))
           return create(GetDispatchOverviewResponseSchema, {
             result: {
-              agents: [{ agentType: "ClaudeCodeCli", sessionCount: 2, source: { remainingPercent: 0, level: "exhausted" } }],
+              agents: [
+                {
+                  agentType: "ClaudeCodeCli",
+                  sessionCount: 2,
+                  source: {
+                    remainingPercent: 0,
+                    level: "exhausted",
+                    windows: [
+                      {
+                        kind: "session",
+                        remainingPercent: 52,
+                        windowMinutes: 300,
+                        resetsAt: { seconds: 1800000000n },
+                        rate: rate({ actualPercentPerHour: 24, availablePercentPerHour: 16, verdict: "fast", exhaustsAt: { seconds: 1799990000n } }),
+                      },
+                      // A real zero reading must survive; a weekly window with plenty of room is "spare".
+                      {
+                        kind: "weekly",
+                        remainingPercent: 45,
+                        windowMinutes: 10080,
+                        resetsAt: { seconds: 1800600000n },
+                        rate: rate({ actualPercentPerHour: 0, availablePercentPerHour: 0.29, verdict: "spare" }),
+                      },
+                      // Unknown carries its reason and no actual rate.
+                      { kind: "premium_interactions", remainingPercent: 0, rate: rate({ verdict: "unknown", reason: "empty" }) },
+                      // A window without rate is not given a default one.
+                      { kind: "gemini-5h", remainingPercent: 30 },
+                    ],
+                  },
+                },
+              ],
               generatedAt: { seconds: 0n },
             },
           })
@@ -137,5 +171,31 @@ describe("hagi quota on the wire", () => {
       { id: "t1" },
       { sessionId: "s1", limit: 5 },
     ])
+  })
+
+  it("passes each window rate through as the backend sets it", async () => {
+    const { url } = await stubBackend()
+
+    const windows = (await run(url, "quota", "overview")).agents[0].source.windows
+    expect(windows[0].rate).toEqual({ actualPercentPerHour: 24, availablePercentPerHour: 16, verdict: "fast", exhaustsAt: expect.any(String) })
+    // Zero is a real reading and stays; an unset rate is not filled in.
+    expect(windows[1].rate).toEqual({ actualPercentPerHour: 0, availablePercentPerHour: 0.29, verdict: "spare" })
+    // Unknown has its reason and no actual rate, and no exhaustion time.
+    expect(windows[2].rate).toEqual({ verdict: "unknown", reason: "empty" })
+    expect(windows[2].rate).not.toHaveProperty("actualPercentPerHour")
+    expect(windows[2].rate).not.toHaveProperty("exhaustsAt")
+    // A window the backend gave no rate has no rate key at all.
+    expect(windows[3]).toEqual({ kind: "gemini-5h", remainingPercent: 30 })
+    expect(windows[3]).not.toHaveProperty("rate")
+  })
+
+  it("leaves the rate out of every window when the server does not send one", async () => {
+    const { url } = await stubBackend(false)
+
+    const windows = (await run(url, "quota", "overview")).agents[0].source.windows
+    expect(windows).toHaveLength(4)
+    for (const window of windows) {
+      expect(window).not.toHaveProperty("rate")
+    }
   })
 })

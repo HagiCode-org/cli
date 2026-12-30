@@ -24,6 +24,31 @@ export type QuotaAgentPolicy = {
   pausePercent?: number
 }
 
+/**
+ * The consumption rate of one account window, as the backend sets it in the overview. The CLI does not compute it:
+ * an absent field is not set by the backend, and `0` is a real reading.
+ */
+export type QuotaRate = {
+  /** Points per hour over the sampling span. Absent when too little was observed. */
+  actualPercentPerHour?: number
+  /** Points per hour that use the window up exactly at its reset. Absent without a future reset. */
+  availablePercentPerHour?: number
+  /** fast, spare, onPace or unknown. */
+  verdict: string
+  /** Why the verdict is unknown: staleReading, noResetTime, notEnoughSamples, empty or historyUnavailable. */
+  reason?: string
+  /** RFC 3339 time at which the window is empty at the actual rate. Absent when it lasts until the reset. */
+  exhaustsAt?: string
+}
+
+export type QuotaSourceWindow = {
+  kind: string
+  remainingPercent: number
+  resetsAt?: string
+  windowMinutes?: number
+  rate?: QuotaRate
+}
+
 export type QuotaSource = {
   sourceKey: string
   dataSource: string
@@ -33,7 +58,7 @@ export type QuotaSource = {
   remainingPercent?: number
   limitingWindow?: string
   resetsAt?: string
-  windows: Array<{ kind: string; remainingPercent: number; resetsAt?: string; windowMinutes?: number }>
+  windows: QuotaSourceWindow[]
   /** normal, notice, tight, critical, exhausted or stale. */
   level: string
   surplus: boolean

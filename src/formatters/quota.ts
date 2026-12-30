@@ -5,9 +5,11 @@ import type {
   QuotaCommandTemplate,
   QuotaDispatchRecord,
   QuotaOverview,
+  QuotaRate,
   QuotaResourceWait,
   QuotaSessionOverride,
   QuotaSessionRow,
+  QuotaSourceWindow,
 } from "../runtime/quotaTypes"
 import { renderTable } from "./table"
 
@@ -29,6 +31,22 @@ export function formatQuotaOverviewHuman(overview: QuotaOverview): string {
     overview.agents,
   )
 
+  const windows = quotaWindowRows(overview)
+  const windowsSection = windows.some((row) => row.window.rate !== undefined)
+    ? `Windows\n${renderTable(
+        [
+          { header: "Agent", value: (row) => row.agentType },
+          { header: "Window", value: (row) => row.window.kind },
+          { header: "Remaining %", value: (row) => String(row.window.remainingPercent) },
+          { header: "Resets At", value: (row) => row.window.resetsAt ?? "-" },
+          { header: "Actual %/h", value: (row) => formatRatePerHour(row.window.rate?.actualPercentPerHour) },
+          { header: "Available %/h", value: (row) => formatRatePerHour(row.window.rate?.availablePercentPerHour) },
+          { header: "Verdict", value: (row) => formatVerdict(row.window.rate) },
+        ],
+        windows,
+      )}\n\n`
+    : ""
+
   const sessions =
     overview.sessions.length === 0 ? "No current sessions." : formatQuotaSessionTable(overview.sessions)
 
@@ -47,7 +65,25 @@ export function formatQuotaOverviewHuman(overview: QuotaOverview): string {
           overview.commands,
         )
 
-  return `Quota by agent\n${agents}\n\nSessions\n${sessions}\n\nCommands\n${commands}\n`
+  return `Quota by agent\n${agents}\n\n${windowsSection}Sessions\n${sessions}\n\nCommands\n${commands}\n`
+}
+
+type QuotaWindowRow = { agentType: string; window: QuotaSourceWindow }
+
+/** Every account window of every agent, in overview order. */
+function quotaWindowRows(overview: QuotaOverview): QuotaWindowRow[] {
+  return overview.agents.flatMap((agent) => (agent.source?.windows ?? []).map((window) => ({ agentType: agent.agentType, window })))
+}
+
+function formatRatePerHour(value: number | undefined): string {
+  return value === undefined ? "-" : value.toFixed(2)
+}
+
+function formatVerdict(rate: QuotaRate | undefined): string {
+  if (rate === undefined) {
+    return "-"
+  }
+  return rate.reason ? `${rate.verdict} (${rate.reason})` : rate.verdict
 }
 
 export function formatQuotaSessionTable(rows: QuotaSessionRow[]): string {

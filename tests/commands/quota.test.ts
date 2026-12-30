@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vite-plus/test"
 import { QUOTA_PRESET_TEXTS } from "../../src/commands/quota"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
-import type { QuotaOverview } from "../../src/runtime/quotaTypes"
+import type { QuotaOverview, QuotaSourceWindow } from "../../src/runtime/quotaTypes"
 import { createDependencies } from "./testHelpers"
 
 const overview: QuotaOverview = {
@@ -174,4 +174,50 @@ describe("hagi quota", () => {
     expect((await run("quota", "records", "--limit", "501")).code).toBe(EXIT_CODES.USAGE)
     expect((await run("quota", "waits")).out).toContain("domain-test")
   })
+
+  it("shows every account window with its rate in a Windows table after the agent table", async () => {
+    const rated = withWindows(overview, [
+      { kind: "session", remainingPercent: 52, resetsAt: "2026-12-30T23:50:00Z", rate: { actualPercentPerHour: 24, availablePercentPerHour: 16, verdict: "fast" } },
+      { kind: "weekly", remainingPercent: 45, resetsAt: "2027-01-06T04:29:25Z", windowMinutes: 10080, rate: { actualPercentPerHour: 0, availablePercentPerHour: 0.29, verdict: "onPace" } },
+      { kind: "premium_interactions", remainingPercent: 0, rate: { verdict: "unknown", reason: "empty" } },
+      { kind: "gemini-5h", remainingPercent: 30 },
+    ])
+    const out = (await runWith(rated, "quota", "overview")).out
+
+    // "Sessions" also ends the agent table's header line, so the section is cut at the blank line before the Sessions heading.
+    const windowsSection = out.slice(out.indexOf("Windows\n"), out.indexOf("\n\nSessions\n"))
+    const lines = windowsSection.trimEnd().split("\n")
+    expect(lines[0]).toBe("Windows")
+    expect(lines[1]).toMatch(/^Agent\s+Window\s+Remaining %\s+Resets At\s+Actual %\/h\s+Available %\/h\s+Verdict$/)
+    expect(lines[3]).toMatch(/^ClaudeCodeCli\s+session\s+52\s+2026-12-30T23:50:00Z\s+24\.00\s+16\.00\s+fast$/)
+    expect(lines[4]).toMatch(/^ClaudeCodeCli\s+weekly\s+45\s+2027-01-06T04:29:25Z\s+0\.00\s+0\.29\s+onPace$/)
+    expect(lines[5]).toMatch(/^ClaudeCodeCli\s+premium_interactions\s+0\s+-\s+-\s+-\s+unknown \(empty\)$/)
+    expect(lines[6]).toMatch(/^ClaudeCodeCli\s+gemini-5h\s+30\s+-\s+-\s+-\s+-$/)
+    expect(lines).toHaveLength(7)
+    expect(out.indexOf("Windows\n")).toBeGreaterThan(out.indexOf("Quota by agent\n"))
+  })
+
+  it("prints no Windows section, and the same output as before, when no window carries a rate", async () => {
+    const withoutRates = withWindows(overview, [
+      { kind: "session", remainingPercent: 52, resetsAt: "2026-12-30T23:50:00Z" },
+      { kind: "weekly", remainingPercent: 45, windowMinutes: 10080 },
+    ])
+    const before = (await runWith(overview, "quota", "overview")).out
+    const after = (await runWith(withoutRates, "quota", "overview")).out
+
+    expect(after).not.toContain("Windows")
+    expect(after).toBe(before)
+  })
 })
+
+/** The overview with the given account windows on its one agent. */
+function withWindows(base: QuotaOverview, windows: QuotaSourceWindow[]): QuotaOverview {
+  const [agent] = base.agents
+  return { ...base, agents: [{ ...agent, source: { ...agent.source!, windows } }] }
+}
+
+async function runWith(custom: QuotaOverview, ...args: string[]) {
+  const context = createDependencies({ getQuotaOverview: vi.fn().mockResolvedValue(custom) })
+  const code = await runCli(["node", "hagi", ...args], context.dependencies)
+  return { code, out: context.stdout.join("") }
+}
