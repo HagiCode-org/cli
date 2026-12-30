@@ -12,7 +12,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/adjutant/v1/adjutant.proto.
  */
 export const file_hagicode_adjutant_v1_adjutant: GenFile = /*@__PURE__*/
-  fileDesc("CiNoYWdpY29kZS9hZGp1dGFudC92MS9hZGp1dGFudC5wcm90bxIUaGFnaWNvZGUuYWRqdXRhbnQudjEigAEKEEFkanV0YW50VHJpZ2dlcnMSHgoWcmVtYWluaW5nX2Ryb3BfcGVyY2VudBgBIAEoBRIcChRwcm9qZWN0ZWRfZXhoYXVzdGlvbhgCIAEoCBIUCgx3aW5kb3dfcmVzZXQYAyABKAgSGAoQY29vbGRvd25fbWludXRlcxgEIAEoBSLwAQoMQWRqdXRhbnREdXR5EgoKAmlkGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSNgoFbGV2ZWwYAyABKA4yJy5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudER1dHlMZXZlbBJBChBzdXBwb3J0ZWRfbGV2ZWxzGAQgAygOMicuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnREdXR5TGV2ZWwSGQoMaW5zdHJ1Y3Rpb25zGAUgASgJSACIAQESHAoUZGVmYXVsdF9pbnN0cnVjdGlvbnMYBiABKAlCDwoNX2luc3RydWN0aW9ucyK1AQoSQWRqdXRhbnREdXR5VXBkYXRlEgoKAmlkGAEgASgJEhQKB2VuYWJsZWQYAiABKAhIAIgBARI7CgVsZXZlbBgDIAEoDjInLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eUxldmVsSAGIAQESGQoMaW5zdHJ1Y3Rpb25zGAQgASgJSAKIAQFCCgoIX2VuYWJsZWRCCAoGX2xldmVsQg8KDV9pbnN0cnVjdGlvbnMigAIKEkFkanV0YW50U3VnZ2VzdGlvbhIKCgJpZBgBIAEoCRIPCgdkdXR5X2lkGAIgASgJEg8KB3N1bW1hcnkYAyABKAkSLgoKY3JlYXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZXhwaXJlc19hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPgoGc3RhdHVzGAYgASgOMi4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRTdWdnZXN0aW9uU3RhdHVzEhIKBWVycm9yGAcgASgJSACIAQFCCAoGX2Vycm9yIjoKE0FkanV0YW50QWxsb3dlZFRhc2sSEgoKcHJvamVjdF9pZBgBIAEoCRIPCgd0YXNrX2lkGAIgASgJIlMKF0FkanV0YW50QWxsb3dlZFRhc2tMaXN0EjgKBXRhc2tzGAEgAygLMikuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRBbGxvd2VkVGFzayKABwoIQWRqdXRhbnQSDwoHZW5hYmxlZBgBIAEoCBIcCg9ob3N0X3Byb2plY3RfaWQYAiABKAlIAIgBARIUCgdoZXJvX2lkGAMgASgJSAGIAQESGAoQaW50ZXJ2YWxfbWludXRlcxgEIAEoBRIaCg1jdXN0b21fcHJvbXB0GAUgASgJSAKIAQESGAoQZWZmZWN0aXZlX3Byb21wdBgGIAEoCRIWCg5kZWZhdWx0X3Byb21wdBgHIAEoCRIXCgpzZXNzaW9uX2lkGAggASgJSAOIAQESMAoMbGFzdF93YWtlX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxuZXh0X3dha2VfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEkIKEGxhc3Rfc2tpcF9yZWFzb24YCyABKA4yKC5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFNraXBSZWFzb24SMAoMbGFzdF9za2lwX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI4Cgh0cmlnZ2VycxgNIAEoCzImLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50VHJpZ2dlcnMSMgoGZHV0aWVzGA4gAygLMiIuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnREdXR5Eh8KEmV4dHJhX2luc3RydWN0aW9ucxgPIAEoCUgEiAEBEiEKFGxlZ2FjeV9wcm9tcHRfYmFja3VwGBAgASgJSAWIAQESPQoLc3VnZ2VzdGlvbnMYESADKAsyKC5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFN1Z2dlc3Rpb24SGQoRaGlkZGVuX2Zyb21fdmlld3MYEiABKAgSQAoNYWxsb3dlZF90YXNrcxgTIAMoCzIpLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50QWxsb3dlZFRhc2sSFQoNaGlkZV9wb3J0cmFpdBgUIAEoCEISChBfaG9zdF9wcm9qZWN0X2lkQgoKCF9oZXJvX2lkQhAKDl9jdXN0b21fcHJvbXB0Qg0KC19zZXNzaW9uX2lkQhUKE19leHRyYV9pbnN0cnVjdGlvbnNCFwoVX2xlZ2FjeV9wcm9tcHRfYmFja3VwIhQKEkdldEFkanV0YW50UmVxdWVzdCJHChNHZXRBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQigwUKFVVwZGF0ZUFkanV0YW50UmVxdWVzdBIUCgdlbmFibGVkGAEgASgISACIAQESHAoPaG9zdF9wcm9qZWN0X2lkGAIgASgJSAGIAQESFAoHaGVyb19pZBgDIAEoCUgCiAEBEh0KEGludGVydmFsX21pbnV0ZXMYBCABKAVIA4gBARIaCg1jdXN0b21fcHJvbXB0GAUgASgJSASIAQESOAoIdHJpZ2dlcnMYBiABKAsyJi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFRyaWdnZXJzEjgKBmR1dGllcxgHIAMoCzIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eVVwZGF0ZRIfChJleHRyYV9pbnN0cnVjdGlvbnMYCCABKAlIBYgBARIiChVtaWdyYXRlX2N1c3RvbV9wcm9tcHQYCSABKAhIBogBARIeChFoaWRkZW5fZnJvbV92aWV3cxgKIAEoCEgHiAEBEkQKDWFsbG93ZWRfdGFza3MYCyABKAsyLS5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudEFsbG93ZWRUYXNrTGlzdBIaCg1oaWRlX3BvcnRyYWl0GAwgASgISAiIAQFCCgoIX2VuYWJsZWRCEgoQX2hvc3RfcHJvamVjdF9pZEIKCghfaGVyb19pZEITChFfaW50ZXJ2YWxfbWludXRlc0IQCg5fY3VzdG9tX3Byb21wdEIVChNfZXh0cmFfaW5zdHJ1Y3Rpb25zQhgKFl9taWdyYXRlX2N1c3RvbV9wcm9tcHRCFAoSX2hpZGRlbl9mcm9tX3ZpZXdzQhAKDl9oaWRlX3BvcnRyYWl0IkoKFlVwZGF0ZUFkanV0YW50UmVzcG9uc2USMAoIYWRqdXRhbnQYASABKAsyHi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudCIVChNXYWtlQWRqdXRhbnRSZXF1ZXN0IkgKFFdha2VBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQiPwogUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvblJlcXVlc3QSCgoCaWQYASABKAkSDwoHYXBwcm92ZRgCIAEoCCJVCiFSZXNvbHZlQWRqdXRhbnRTdWdnZXN0aW9uUmVzcG9uc2USMAoIYWRqdXRhbnQYASABKAsyHi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudCrpAgoSQWRqdXRhbnRTa2lwUmVhc29uEiQKIEFESlVUQU5UX1NLSVBfUkVBU09OX1VOU1BFQ0lGSUVEEAASHQoZQURKVVRBTlRfU0tJUF9SRUFTT05fQlVTWRABEh8KG0FESlVUQU5UX1NLSVBfUkVBU09OX1BBVVNFRBACEiAKHEFESlVUQU5UX1NLSVBfUkVBU09OX05PX1NMT1QQAxItCilBREpVVEFOVF9TS0lQX1JFQVNPTl9IT1NUX1BST0pFQ1RfTUlTU0lORxAEEiYKIkFESlVUQU5UX1NLSVBfUkVBU09OX0NSRUFURV9GQUlMRUQQBRIsCihBREpVVEFOVF9TS0lQX1JFQVNPTl9BR0VOVF9TV0lUQ0hfRkFJTEVEEAYSJAogQURKVVRBTlRfU0tJUF9SRUFTT05fU0VORF9GQUlMRUQQBxIgChxBREpVVEFOVF9TS0lQX1JFQVNPTl9OT19EVVRZEAgqlwEKEUFkanV0YW50RHV0eUxldmVsEiMKH0FESlVUQU5UX0RVVFlfTEVWRUxfVU5TUEVDSUZJRUQQABIeChpBREpVVEFOVF9EVVRZX0xFVkVMX1JFUE9SVBABEh8KG0FESlVUQU5UX0RVVFlfTEVWRUxfU1VHR0VTVBACEhwKGEFESlVUQU5UX0RVVFlfTEVWRUxfQVVUTxADKrkCChhBZGp1dGFudFN1Z2dlc3Rpb25TdGF0dXMSKgomQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfVU5TUEVDSUZJRUQQABImCiJBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19QRU5ESU5HEAESKAokQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfRVhFQ1VUSU5HEAISJwojQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfRVhFQ1VURUQQAxInCiNBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19SRUpFQ1RFRBAEEiYKIkFESlVUQU5UX1NVR0dFU1RJT05fU1RBVFVTX0VYUElSRUQQBRIlCiFBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19GQUlMRUQQBjLYAwoPQWRqdXRhbnRTZXJ2aWNlEmIKC0dldEFkanV0YW50EiguaGFnaWNvZGUuYWRqdXRhbnQudjEuR2V0QWRqdXRhbnRSZXF1ZXN0GikuaGFnaWNvZGUuYWRqdXRhbnQudjEuR2V0QWRqdXRhbnRSZXNwb25zZRJrCg5VcGRhdGVBZGp1dGFudBIrLmhhZ2ljb2RlLmFkanV0YW50LnYxLlVwZGF0ZUFkanV0YW50UmVxdWVzdBosLmhhZ2ljb2RlLmFkanV0YW50LnYxLlVwZGF0ZUFkanV0YW50UmVzcG9uc2USZQoMV2FrZUFkanV0YW50EikuaGFnaWNvZGUuYWRqdXRhbnQudjEuV2FrZUFkanV0YW50UmVxdWVzdBoqLmhhZ2ljb2RlLmFkanV0YW50LnYxLldha2VBZGp1dGFudFJlc3BvbnNlEowBChlSZXNvbHZlQWRqdXRhbnRTdWdnZXN0aW9uEjYuaGFnaWNvZGUuYWRqdXRhbnQudjEuUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvblJlcXVlc3QaNy5oYWdpY29kZS5hZGp1dGFudC52MS5SZXNvbHZlQWRqdXRhbnRTdWdnZXN0aW9uUmVzcG9uc2VCKqoCJ1BDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5BZGp1dGFudC5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("CiNoYWdpY29kZS9hZGp1dGFudC92MS9hZGp1dGFudC5wcm90bxIUaGFnaWNvZGUuYWRqdXRhbnQudjEigAEKEEFkanV0YW50VHJpZ2dlcnMSHgoWcmVtYWluaW5nX2Ryb3BfcGVyY2VudBgBIAEoBRIcChRwcm9qZWN0ZWRfZXhoYXVzdGlvbhgCIAEoCBIUCgx3aW5kb3dfcmVzZXQYAyABKAgSGAoQY29vbGRvd25fbWludXRlcxgEIAEoBSLwAQoMQWRqdXRhbnREdXR5EgoKAmlkGAEgASgJEg8KB2VuYWJsZWQYAiABKAgSNgoFbGV2ZWwYAyABKA4yJy5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudER1dHlMZXZlbBJBChBzdXBwb3J0ZWRfbGV2ZWxzGAQgAygOMicuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnREdXR5TGV2ZWwSGQoMaW5zdHJ1Y3Rpb25zGAUgASgJSACIAQESHAoUZGVmYXVsdF9pbnN0cnVjdGlvbnMYBiABKAlCDwoNX2luc3RydWN0aW9ucyK1AQoSQWRqdXRhbnREdXR5VXBkYXRlEgoKAmlkGAEgASgJEhQKB2VuYWJsZWQYAiABKAhIAIgBARI7CgVsZXZlbBgDIAEoDjInLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eUxldmVsSAGIAQESGQoMaW5zdHJ1Y3Rpb25zGAQgASgJSAKIAQFCCgoIX2VuYWJsZWRCCAoGX2xldmVsQg8KDV9pbnN0cnVjdGlvbnMigAIKEkFkanV0YW50U3VnZ2VzdGlvbhIKCgJpZBgBIAEoCRIPCgdkdXR5X2lkGAIgASgJEg8KB3N1bW1hcnkYAyABKAkSLgoKY3JlYXRlZF9hdBgEIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKZXhwaXJlc19hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASPgoGc3RhdHVzGAYgASgOMi4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRTdWdnZXN0aW9uU3RhdHVzEhIKBWVycm9yGAcgASgJSACIAQFCCAoGX2Vycm9yIjoKE0FkanV0YW50QWxsb3dlZFRhc2sSEgoKcHJvamVjdF9pZBgBIAEoCRIPCgd0YXNrX2lkGAIgASgJIlMKF0FkanV0YW50QWxsb3dlZFRhc2tMaXN0EjgKBXRhc2tzGAEgAygLMikuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRBbGxvd2VkVGFzayKABwoIQWRqdXRhbnQSDwoHZW5hYmxlZBgBIAEoCBIcCg9ob3N0X3Byb2plY3RfaWQYAiABKAlIAIgBARIUCgdoZXJvX2lkGAMgASgJSAGIAQESGAoQaW50ZXJ2YWxfbWludXRlcxgEIAEoBRIaCg1jdXN0b21fcHJvbXB0GAUgASgJSAKIAQESGAoQZWZmZWN0aXZlX3Byb21wdBgGIAEoCRIWCg5kZWZhdWx0X3Byb21wdBgHIAEoCRIXCgpzZXNzaW9uX2lkGAggASgJSAOIAQESMAoMbGFzdF93YWtlX2F0GAkgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIwCgxuZXh0X3dha2VfYXQYCiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEkIKEGxhc3Rfc2tpcF9yZWFzb24YCyABKA4yKC5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFNraXBSZWFzb24SMAoMbGFzdF9za2lwX2F0GAwgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBI4Cgh0cmlnZ2VycxgNIAEoCzImLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50VHJpZ2dlcnMSMgoGZHV0aWVzGA4gAygLMiIuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnREdXR5Eh8KEmV4dHJhX2luc3RydWN0aW9ucxgPIAEoCUgEiAEBEiEKFGxlZ2FjeV9wcm9tcHRfYmFja3VwGBAgASgJSAWIAQESPQoLc3VnZ2VzdGlvbnMYESADKAsyKC5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFN1Z2dlc3Rpb24SGQoRaGlkZGVuX2Zyb21fdmlld3MYEiABKAgSQAoNYWxsb3dlZF90YXNrcxgTIAMoCzIpLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50QWxsb3dlZFRhc2sSFQoNaGlkZV9wb3J0cmFpdBgUIAEoCEISChBfaG9zdF9wcm9qZWN0X2lkQgoKCF9oZXJvX2lkQhAKDl9jdXN0b21fcHJvbXB0Qg0KC19zZXNzaW9uX2lkQhUKE19leHRyYV9pbnN0cnVjdGlvbnNCFwoVX2xlZ2FjeV9wcm9tcHRfYmFja3VwIhQKEkdldEFkanV0YW50UmVxdWVzdCJHChNHZXRBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQigwUKFVVwZGF0ZUFkanV0YW50UmVxdWVzdBIUCgdlbmFibGVkGAEgASgISACIAQESHAoPaG9zdF9wcm9qZWN0X2lkGAIgASgJSAGIAQESFAoHaGVyb19pZBgDIAEoCUgCiAEBEh0KEGludGVydmFsX21pbnV0ZXMYBCABKAVIA4gBARIaCg1jdXN0b21fcHJvbXB0GAUgASgJSASIAQESOAoIdHJpZ2dlcnMYBiABKAsyJi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFRyaWdnZXJzEjgKBmR1dGllcxgHIAMoCzIoLmhhZ2ljb2RlLmFkanV0YW50LnYxLkFkanV0YW50RHV0eVVwZGF0ZRIfChJleHRyYV9pbnN0cnVjdGlvbnMYCCABKAlIBYgBARIiChVtaWdyYXRlX2N1c3RvbV9wcm9tcHQYCSABKAhIBogBARIeChFoaWRkZW5fZnJvbV92aWV3cxgKIAEoCEgHiAEBEkQKDWFsbG93ZWRfdGFza3MYCyABKAsyLS5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudEFsbG93ZWRUYXNrTGlzdBIaCg1oaWRlX3BvcnRyYWl0GAwgASgISAiIAQFCCgoIX2VuYWJsZWRCEgoQX2hvc3RfcHJvamVjdF9pZEIKCghfaGVyb19pZEITChFfaW50ZXJ2YWxfbWludXRlc0IQCg5fY3VzdG9tX3Byb21wdEIVChNfZXh0cmFfaW5zdHJ1Y3Rpb25zQhgKFl9taWdyYXRlX2N1c3RvbV9wcm9tcHRCFAoSX2hpZGRlbl9mcm9tX3ZpZXdzQhAKDl9oaWRlX3BvcnRyYWl0IkoKFlVwZGF0ZUFkanV0YW50UmVzcG9uc2USMAoIYWRqdXRhbnQYASABKAsyHi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudCIVChNXYWtlQWRqdXRhbnRSZXF1ZXN0IkgKFFdha2VBZGp1dGFudFJlc3BvbnNlEjAKCGFkanV0YW50GAEgASgLMh4uaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnQiPwogUmVzb2x2ZUFkanV0YW50U3VnZ2VzdGlvblJlcXVlc3QSCgoCaWQYASABKAkSDwoHYXBwcm92ZRgCIAEoCCJVCiFSZXNvbHZlQWRqdXRhbnRTdWdnZXN0aW9uUmVzcG9uc2USMAoIYWRqdXRhbnQYASABKAsyHi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudCJyChFBZGp1dGFudFF1b3RhUGFjZRIQCghwbGF0Zm9ybRgBIAEoCRIZChFyZW1haW5pbmdfcGVyY2VudBgCIAEoARIwCgRwYWNlGAMgASgOMiIuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRQYWNlInMKFEFkanV0YW50UmVwb3J0QWN0aW9uEg8KB2R1dHlfaWQYASABKAkSDwoHc3VtbWFyeRgCIAEoCRIRCglzdWdnZXN0ZWQYAyABKAgSJgoCYXQYBCABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wIpsCCg5BZGp1dGFudFJlcG9ydBIKCgJpZBgBIAEoCRIuCgpjcmVhdGVkX2F0GAIgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIPCgdjaGFuZ2VkGAMgASgIEhIKCm5lZWRzX3VzZXIYBCADKAkSNgoFcXVvdGEYBSADKAsyJy5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFF1b3RhUGFjZRIXCg9zdGlsbF9pbl9lZmZlY3QYBiADKAkSEQoEbm90ZRgHIAEoCUgAiAEBEjsKB2FjdGlvbnMYCCADKAsyKi5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFJlcG9ydEFjdGlvbkIHCgVfbm90ZSKeAQobU3VibWl0QWRqdXRhbnRSZXBvcnRSZXF1ZXN0EhIKCm5lZWRzX3VzZXIYASADKAkSNgoFcXVvdGEYAiADKAsyJy5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFF1b3RhUGFjZRIXCg9zdGlsbF9pbl9lZmZlY3QYAyADKAkSEQoEbm90ZRgEIAEoCUgAiAEBQgcKBV9ub3RlIlQKHFN1Ym1pdEFkanV0YW50UmVwb3J0UmVzcG9uc2USNAoGcmVwb3J0GAEgASgLMiQuaGFnaWNvZGUuYWRqdXRhbnQudjEuQWRqdXRhbnRSZXBvcnQiKwoaTGlzdEFkanV0YW50UmVwb3J0c1JlcXVlc3QSDQoFbGltaXQYASABKAUiVAobTGlzdEFkanV0YW50UmVwb3J0c1Jlc3BvbnNlEjUKB3JlcG9ydHMYASADKAsyJC5oYWdpY29kZS5hZGp1dGFudC52MS5BZGp1dGFudFJlcG9ydCrpAgoSQWRqdXRhbnRTa2lwUmVhc29uEiQKIEFESlVUQU5UX1NLSVBfUkVBU09OX1VOU1BFQ0lGSUVEEAASHQoZQURKVVRBTlRfU0tJUF9SRUFTT05fQlVTWRABEh8KG0FESlVUQU5UX1NLSVBfUkVBU09OX1BBVVNFRBACEiAKHEFESlVUQU5UX1NLSVBfUkVBU09OX05PX1NMT1QQAxItCilBREpVVEFOVF9TS0lQX1JFQVNPTl9IT1NUX1BST0pFQ1RfTUlTU0lORxAEEiYKIkFESlVUQU5UX1NLSVBfUkVBU09OX0NSRUFURV9GQUlMRUQQBRIsCihBREpVVEFOVF9TS0lQX1JFQVNPTl9BR0VOVF9TV0lUQ0hfRkFJTEVEEAYSJAogQURKVVRBTlRfU0tJUF9SRUFTT05fU0VORF9GQUlMRUQQBxIgChxBREpVVEFOVF9TS0lQX1JFQVNPTl9OT19EVVRZEAgqlwEKEUFkanV0YW50RHV0eUxldmVsEiMKH0FESlVUQU5UX0RVVFlfTEVWRUxfVU5TUEVDSUZJRUQQABIeChpBREpVVEFOVF9EVVRZX0xFVkVMX1JFUE9SVBABEh8KG0FESlVUQU5UX0RVVFlfTEVWRUxfU1VHR0VTVBACEhwKGEFESlVUQU5UX0RVVFlfTEVWRUxfQVVUTxADKrkCChhBZGp1dGFudFN1Z2dlc3Rpb25TdGF0dXMSKgomQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfVU5TUEVDSUZJRUQQABImCiJBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19QRU5ESU5HEAESKAokQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfRVhFQ1VUSU5HEAISJwojQURKVVRBTlRfU1VHR0VTVElPTl9TVEFUVVNfRVhFQ1VURUQQAxInCiNBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19SRUpFQ1RFRBAEEiYKIkFESlVUQU5UX1NVR0dFU1RJT05fU1RBVFVTX0VYUElSRUQQBRIlCiFBREpVVEFOVF9TVUdHRVNUSU9OX1NUQVRVU19GQUlMRUQQBiqMAQoMQWRqdXRhbnRQYWNlEh0KGUFESlVUQU5UX1BBQ0VfVU5TUEVDSUZJRUQQABIWChJBREpVVEFOVF9QQUNFX0ZBU1QQARIUChBBREpVVEFOVF9QQUNFX09LEAISFgoSQURKVVRBTlRfUEFDRV9TTE9XEAMSFwoTQURKVVRBTlRfUEFDRV9TVEFMRRAEMtMFCg9BZGp1dGFudFNlcnZpY2USYgoLR2V0QWRqdXRhbnQSKC5oYWdpY29kZS5hZGp1dGFudC52MS5HZXRBZGp1dGFudFJlcXVlc3QaKS5oYWdpY29kZS5hZGp1dGFudC52MS5HZXRBZGp1dGFudFJlc3BvbnNlEmsKDlVwZGF0ZUFkanV0YW50EisuaGFnaWNvZGUuYWRqdXRhbnQudjEuVXBkYXRlQWRqdXRhbnRSZXF1ZXN0GiwuaGFnaWNvZGUuYWRqdXRhbnQudjEuVXBkYXRlQWRqdXRhbnRSZXNwb25zZRJlCgxXYWtlQWRqdXRhbnQSKS5oYWdpY29kZS5hZGp1dGFudC52MS5XYWtlQWRqdXRhbnRSZXF1ZXN0GiouaGFnaWNvZGUuYWRqdXRhbnQudjEuV2FrZUFkanV0YW50UmVzcG9uc2USjAEKGVJlc29sdmVBZGp1dGFudFN1Z2dlc3Rpb24SNi5oYWdpY29kZS5hZGp1dGFudC52MS5SZXNvbHZlQWRqdXRhbnRTdWdnZXN0aW9uUmVxdWVzdBo3LmhhZ2ljb2RlLmFkanV0YW50LnYxLlJlc29sdmVBZGp1dGFudFN1Z2dlc3Rpb25SZXNwb25zZRJ9ChRTdWJtaXRBZGp1dGFudFJlcG9ydBIxLmhhZ2ljb2RlLmFkanV0YW50LnYxLlN1Ym1pdEFkanV0YW50UmVwb3J0UmVxdWVzdBoyLmhhZ2ljb2RlLmFkanV0YW50LnYxLlN1Ym1pdEFkanV0YW50UmVwb3J0UmVzcG9uc2USegoTTGlzdEFkanV0YW50UmVwb3J0cxIwLmhhZ2ljb2RlLmFkanV0YW50LnYxLkxpc3RBZGp1dGFudFJlcG9ydHNSZXF1ZXN0GjEuaGFnaWNvZGUuYWRqdXRhbnQudjEuTGlzdEFkanV0YW50UmVwb3J0c1Jlc3BvbnNlQiqqAidQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQWRqdXRhbnQuVjFiBnByb3RvMw", [file_google_protobuf_timestamp]);
 
 /**
  * The quota changes that wake the adjutant between two interval wakes.
@@ -573,6 +573,212 @@ export const ResolveAdjutantSuggestionResponseSchema: GenMessage<ResolveAdjutant
   messageDesc(file_hagicode_adjutant_v1_adjutant, 14);
 
 /**
+ * One platform's quota as the adjutant judged it.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantQuotaPace
+ */
+export type AdjutantQuotaPace = Message<"hagicode.adjutant.v1.AdjutantQuotaPace"> & {
+  /**
+   * @generated from field: string platform = 1;
+   */
+  platform: string;
+
+  /**
+   * @generated from field: double remaining_percent = 2;
+   */
+  remainingPercent: number;
+
+  /**
+   * @generated from field: hagicode.adjutant.v1.AdjutantPace pace = 3;
+   */
+  pace: AdjutantPace;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantQuotaPace.
+ * Use `create(AdjutantQuotaPaceSchema)` to create a new message.
+ */
+export const AdjutantQuotaPaceSchema: GenMessage<AdjutantQuotaPace> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 15);
+
+/**
+ * A write the server saw the adjutant make, or held as a suggestion. The adjutant does not report these itself.
+ *
+ * @generated from message hagicode.adjutant.v1.AdjutantReportAction
+ */
+export type AdjutantReportAction = Message<"hagicode.adjutant.v1.AdjutantReportAction"> & {
+  /**
+   * @generated from field: string duty_id = 1;
+   */
+  dutyId: string;
+
+  /**
+   * @generated from field: string summary = 2;
+   */
+  summary: string;
+
+  /**
+   * True when the call was recorded as a suggestion instead of running.
+   *
+   * @generated from field: bool suggested = 3;
+   */
+  suggested: boolean;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp at = 4;
+   */
+  at?: Timestamp | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantReportAction.
+ * Use `create(AdjutantReportActionSchema)` to create a new message.
+ */
+export const AdjutantReportActionSchema: GenMessage<AdjutantReportAction> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 16);
+
+/**
+ * @generated from message hagicode.adjutant.v1.AdjutantReport
+ */
+export type AdjutantReport = Message<"hagicode.adjutant.v1.AdjutantReport"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: google.protobuf.Timestamp created_at = 2;
+   */
+  createdAt?: Timestamp | undefined;
+
+  /**
+   * Decided by the server: there are actions, or what needs the user, a pace or what is in effect differs from the report before.
+   *
+   * @generated from field: bool changed = 3;
+   */
+  changed: boolean;
+
+  /**
+   * @generated from field: repeated string needs_user = 4;
+   */
+  needsUser: string[];
+
+  /**
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantQuotaPace quota = 5;
+   */
+  quota: AdjutantQuotaPace[];
+
+  /**
+   * @generated from field: repeated string still_in_effect = 6;
+   */
+  stillInEffect: string[];
+
+  /**
+   * @generated from field: optional string note = 7;
+   */
+  note?: string | undefined;
+
+  /**
+   * The writes since the report before.
+   *
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantReportAction actions = 8;
+   */
+  actions: AdjutantReportAction[];
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.AdjutantReport.
+ * Use `create(AdjutantReportSchema)` to create a new message.
+ */
+export const AdjutantReportSchema: GenMessage<AdjutantReport> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 17);
+
+/**
+ * @generated from message hagicode.adjutant.v1.SubmitAdjutantReportRequest
+ */
+export type SubmitAdjutantReportRequest = Message<"hagicode.adjutant.v1.SubmitAdjutantReportRequest"> & {
+  /**
+   * @generated from field: repeated string needs_user = 1;
+   */
+  needsUser: string[];
+
+  /**
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantQuotaPace quota = 2;
+   */
+  quota: AdjutantQuotaPace[];
+
+  /**
+   * @generated from field: repeated string still_in_effect = 3;
+   */
+  stillInEffect: string[];
+
+  /**
+   * @generated from field: optional string note = 4;
+   */
+  note?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.SubmitAdjutantReportRequest.
+ * Use `create(SubmitAdjutantReportRequestSchema)` to create a new message.
+ */
+export const SubmitAdjutantReportRequestSchema: GenMessage<SubmitAdjutantReportRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 18);
+
+/**
+ * @generated from message hagicode.adjutant.v1.SubmitAdjutantReportResponse
+ */
+export type SubmitAdjutantReportResponse = Message<"hagicode.adjutant.v1.SubmitAdjutantReportResponse"> & {
+  /**
+   * @generated from field: hagicode.adjutant.v1.AdjutantReport report = 1;
+   */
+  report?: AdjutantReport | undefined;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.SubmitAdjutantReportResponse.
+ * Use `create(SubmitAdjutantReportResponseSchema)` to create a new message.
+ */
+export const SubmitAdjutantReportResponseSchema: GenMessage<SubmitAdjutantReportResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 19);
+
+/**
+ * @generated from message hagicode.adjutant.v1.ListAdjutantReportsRequest
+ */
+export type ListAdjutantReportsRequest = Message<"hagicode.adjutant.v1.ListAdjutantReportsRequest"> & {
+  /**
+   * 0 takes the default of 20; at most 100.
+   *
+   * @generated from field: int32 limit = 1;
+   */
+  limit: number;
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.ListAdjutantReportsRequest.
+ * Use `create(ListAdjutantReportsRequestSchema)` to create a new message.
+ */
+export const ListAdjutantReportsRequestSchema: GenMessage<ListAdjutantReportsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 20);
+
+/**
+ * @generated from message hagicode.adjutant.v1.ListAdjutantReportsResponse
+ */
+export type ListAdjutantReportsResponse = Message<"hagicode.adjutant.v1.ListAdjutantReportsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.adjutant.v1.AdjutantReport reports = 1;
+   */
+  reports: AdjutantReport[];
+};
+
+/**
+ * Describes the message hagicode.adjutant.v1.ListAdjutantReportsResponse.
+ * Use `create(ListAdjutantReportsResponseSchema)` to create a new message.
+ */
+export const ListAdjutantReportsResponseSchema: GenMessage<ListAdjutantReportsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_adjutant_v1_adjutant, 21);
+
+/**
  * @generated from enum hagicode.adjutant.v1.AdjutantSkipReason
  */
 export enum AdjutantSkipReason {
@@ -718,6 +924,44 @@ export const AdjutantSuggestionStatusSchema: GenEnum<AdjutantSuggestionStatus> =
   enumDesc(file_hagicode_adjutant_v1_adjutant, 2);
 
 /**
+ * @generated from enum hagicode.adjutant.v1.AdjutantPace
+ */
+export enum AdjutantPace {
+  /**
+   * @generated from enum value: ADJUTANT_PACE_UNSPECIFIED = 0;
+   */
+  UNSPECIFIED = 0,
+
+  /**
+   * @generated from enum value: ADJUTANT_PACE_FAST = 1;
+   */
+  FAST = 1,
+
+  /**
+   * @generated from enum value: ADJUTANT_PACE_OK = 2;
+   */
+  OK = 2,
+
+  /**
+   * @generated from enum value: ADJUTANT_PACE_SLOW = 3;
+   */
+  SLOW = 3,
+
+  /**
+   * The quota reading is out of date.
+   *
+   * @generated from enum value: ADJUTANT_PACE_STALE = 4;
+   */
+  STALE = 4,
+}
+
+/**
+ * Describes the enum hagicode.adjutant.v1.AdjutantPace.
+ */
+export const AdjutantPaceSchema: GenEnum<AdjutantPace> = /*@__PURE__*/
+  enumDesc(file_hagicode_adjutant_v1_adjutant, 3);
+
+/**
  * The adjutant: one chat session the server wakes on an interval to keep quota use on pace.
  *
  * @generated from service hagicode.adjutant.v1.AdjutantService
@@ -760,6 +1004,26 @@ export const AdjutantService: GenService<{
     methodKind: "unary";
     input: typeof ResolveAdjutantSuggestionRequestSchema;
     output: typeof ResolveAdjutantSuggestionResponseSchema;
+  },
+  /**
+   * Stores the status of one wake. Only the adjutant's own session may call it.
+   *
+   * @generated from rpc hagicode.adjutant.v1.AdjutantService.SubmitAdjutantReport
+   */
+  submitAdjutantReport: {
+    methodKind: "unary";
+    input: typeof SubmitAdjutantReportRequestSchema;
+    output: typeof SubmitAdjutantReportResponseSchema;
+  },
+  /**
+   * The stored reports, newest first.
+   *
+   * @generated from rpc hagicode.adjutant.v1.AdjutantService.ListAdjutantReports
+   */
+  listAdjutantReports: {
+    methodKind: "unary";
+    input: typeof ListAdjutantReportsRequestSchema;
+    output: typeof ListAdjutantReportsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_adjutant_v1_adjutant, 0);
