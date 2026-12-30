@@ -871,6 +871,15 @@ hagi hero update --hero "Scout" --effort high
 hagi hero delete --hero "Reviewer" --yes
 ```
 
+## Adjutant Commands
+
+```bash
+hagi adjutant report --quota claude:61:fast --needs-user "Reply to session X" --still-in-effect "loop 1a2b workers=1 (was 2)" --note "Slowed one Loop"
+hagi adjutant reports --limit 10
+```
+
+`report` stores the status of one wake. Only the adjutant's own session may run it (`X-Hagi-Session`). The server adds the writes it saw the adjutant make and answers whether anything changed since the report before; a smaller remaining percent or a different note alone is no change. `reports` lists the stored reports, newest first (20 by default, at most 100).
+
 ## Activity Commands
 
 `hagi activity list` reads the backend's activity ledger: what the user did and what agents did, as two separate lists. A `hagi` call made inside a session (`HAGI_SESSION_ID` is set) counts as that agent's; the CLI sends the session ID in an `X-Hagi-Session` header. The command is read-only.
