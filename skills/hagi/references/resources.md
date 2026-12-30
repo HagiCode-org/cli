@@ -161,8 +161,11 @@ hagi agent resource release res-0123456789abcdef0123456789abcdef
   lease ends. Run it in the background and watch its output; do not start it in the foreground.
 - The queue wait ends after `--timeout` seconds (900 by default, at most 86400) with exit `31`; nothing is held then.
 - `--json` prints the lease and its guidance as JSON on stdout at grant. The stderr lines are unchanged.
-- `release <leaseId>` gives the lease back. The holder sees the release at its next renewal and exits `0`. A lease that is already gone
-  is not an error: `release` says so and exits `0`.
+- `release <leaseId>` gives the lease back. On the machine of the holder, `release` waits (at most 5 seconds) until the holder has
+  exited `0`, so the background command is over before your turn ends. A release from another machine reaches the holder at its next
+  renewal. A lease that is already gone is not an error: `release` says so and exits `0`.
+- Release before your final reply, and do not stop the holder yourself. A background command that ends after the reply starts
+  another turn.
 - A holder that is killed by a signal does not release its lease. The lease ends on its own when renewals stop, after about 90 seconds,
   and `release` gives it back at once. A queue entry left by a stopped holder expires on its own too.
 - If the lease is lost (the server revoked it or no longer knows it), the holder stops with exit `32` and says so. Stop using the

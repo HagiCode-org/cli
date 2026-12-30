@@ -1,3 +1,6 @@
+import { mkdtempSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { describe, expect, it, vi } from "vite-plus/test"
 import { currentWorkingDirectory } from "../../src/commands/agent/resource/shared"
 import { runCli } from "../../src/main"
@@ -33,7 +36,7 @@ const queued = (registered: boolean) => lease({ state: "Queued", position: 2, bl
 
 function setup(api: Parameters<typeof createDependencies>[0] = {}, sessionId = "session-1") {
   const made = createDependencies(api)
-  made.dependencies.env = { ...made.dependencies.env, HAGI_SESSION_ID: sessionId }
+  made.dependencies.env = { ...made.dependencies.env, HAGI_SESSION_ID: sessionId, XDG_STATE_HOME: mkdtempSync(join(tmpdir(), "hagi-holder-")) }
   const clock = fakeWaitClock()
   made.dependencies.now = clock.now
   made.dependencies.sleep = clock.sleep

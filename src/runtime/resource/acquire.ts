@@ -4,6 +4,7 @@ import { requireCallbackSession } from "../lockOwner"
 import { sleepUnlessAborted, type LockClock } from "../lockWait"
 import { estimateText, grantLines, formatSeconds } from "../../formatters/resource"
 import { assertResourceName, assertScope, directoryResourceKey, resourceProjectId, type ResourceScopeName } from "./definitions"
+import { HOLDER_CHECK_MS, registerHolder, releaseRequested, removeHolder } from "./holderMarker"
 import { endQueuedForCallback, heartbeatIntervalMs, RUN_POLL_SECONDS, RUN_QUEUE_ALIVE_SECONDS, DEFAULT_RUN_VARIANT } from "./run"
 
 /** The exit code of an acquire holder whose lease was lost (design D4; the same code as the lock lost rule). */
@@ -110,6 +111,7 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
       stderr(`hagi-resource: ${names.join(", ")} granted after ${formatSeconds(clock.now() - requestedAt)}.\n`)
     }
 
+    registerHolder(env, leaseId)
     for (const line of grantLines({ leaseId, guidance: view.guidance })) stderr(`${line}\n`)
     stderr(
       `hagi-resource: lease=${leaseId} held; renewed every ${formatSeconds(heartbeatIntervalMs(view))}. Give it back with: hagi agent resource release ${leaseId}\n`,
@@ -128,6 +130,7 @@ export async function acquireResource(options: AcquireOptions, environment: Acqu
     stderr(`hagi-resource: lease=${leaseId} released (${outcome.reason}).\n`)
     return { exitCode: 0 }
   } finally {
+    removeHolder(env, leaseId)
     removeInterrupt()
   }
 }
@@ -183,7 +186,8 @@ async function waitForAcquireGrant(
 type HoldOutcome = { kind: "released"; reason: string } | { kind: "lost"; message: string } | { kind: "interrupted" }
 
 /**
- * Renews the held lease at the server's interval until it ends. A renewal that says Released ends the hold with exit 0. Any other
+ * Renews the held lease at the server's interval until it ends. A release marker left by `resource release` on this machine ends the
+ * hold at once (see holderMarker). A renewal that says Released ends the hold with exit 0. Any other
  * non-held answer is checked with a read: a read that says Released means it was released elsewhere (exit 0), anything else is a
  * lost lease (exit 32). A transport error is retried at the next tick.
  */
@@ -192,11 +196,14 @@ async function holdLease(
   target: { leaseId: string; resourceKeys: string[]; initialIntervalMs: number; guidance: ResourceGuidanceDto | null },
   signal: AbortSignal,
 ): Promise<HoldOutcome> {
-  const { api, clock } = environment
+  const { api, clock, env } = environment
   let intervalMs = target.initialIntervalMs
   while (true) {
-    await sleepUnlessAborted(clock, intervalMs, signal)
-    if (signal.aborted) return { kind: "interrupted" }
+    for (let remaining = intervalMs; remaining > 0; remaining -= HOLDER_CHECK_MS) {
+      await sleepUnlessAborted(clock, Math.min(HOLDER_CHECK_MS, remaining), signal)
+      if (signal.aborted) return { kind: "interrupted" }
+      if (releaseRequested(env, target.leaseId)) return { kind: "released", reason: "released" }
+    }
 
     let renewed: Awaited<ReturnType<HagiApi["renewResourceLease"]>>
     try {

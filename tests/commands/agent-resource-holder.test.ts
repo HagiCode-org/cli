@@ -1,3 +1,7 @@
+import { spawn } from "node:child_process"
+import { existsSync, mkdtempSync, mkdirSync, writeFileSync } from "node:fs"
+import { tmpdir } from "node:os"
+import { join } from "node:path"
 import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
 import { EXIT_CODES } from "../../src/runtime/errors"
@@ -40,6 +44,8 @@ function lease(overrides: Partial<ResourceLeaseViewDto> = {}): ResourceLeaseView
 function setup(api: Parameters<typeof createDependencies>[0] = {}, options: { interruptOnSleep?: boolean } = {}) {
   const made = createDependencies(api)
   const clock = fakeWaitClock()
+  const stateHome = mkdtempSync(join(tmpdir(), "hagi-holder-"))
+  made.dependencies.env = { ...made.dependencies.env, XDG_STATE_HOME: stateHome }
   let interrupt: (() => void) | undefined
   made.dependencies.now = clock.now
   made.dependencies.onInterrupt = (handler) => {
@@ -52,7 +58,7 @@ function setup(api: Parameters<typeof createDependencies>[0] = {}, options: { in
     await clock.sleep(ms)
     if (options.interruptOnSleep) interrupt?.()
   })
-  return { ...made, clock, interrupt: () => interrupt?.() }
+  return { ...made, clock, holders: join(stateHome, "hagi", "resource-holders"), interrupt: () => interrupt?.() }
 }
 
 const acquire = (...args: string[]) => ["node", "hagi", "agent", "resource", "acquire", "domain-test", ...args]
@@ -81,8 +87,23 @@ describe("hagi agent resource acquire (task 5.2)", () => {
     })
 
     expect(await runCli(acquire(), dependencies)).toBe(0)
-    expect(clock.sleep).toHaveBeenCalledWith(20_000)
+    expect(clock.now()).toBe(40_000)
     expect(api.renewResourceLease).toHaveBeenCalledTimes(2)
+  })
+
+  it("ends without waiting for a renewal when release left its marker, and cleans up", async () => {
+    const { dependencies, api, clock, holders } = setup({
+      acquireResourceLease: vi.fn().mockResolvedValue({ ...lease(), priorRun: null }),
+      renewResourceLease: vi.fn(),
+    })
+    mkdirSync(holders, { recursive: true })
+    writeFileSync(join(holders, `${LEASE}.released`), "")
+
+    expect(await runCli(acquire(), dependencies)).toBe(0)
+    expect(clock.now()).toBe(500)
+    expect(api.renewResourceLease).not.toHaveBeenCalled()
+    expect(existsSync(join(holders, `${LEASE}.released`))).toBe(false)
+    expect(existsSync(join(holders, `${LEASE}.pid`))).toBe(false)
   })
 
   it("exits 0 when the renewal says Expired but a read says Released (released and forgotten)", async () => {
@@ -257,6 +278,29 @@ describe("hagi agent resource release (task 5.2)", () => {
     expect(await runCli(release(LEASE), dependencies)).toBe(0)
     expect(api.releaseResourceLease).toHaveBeenCalledWith({ leaseId: LEASE, resourceKeys: [KEY] })
     expect(stdout.join("")).toContain(`lease=${LEASE} released`)
+  })
+
+  it("waits for the holder process on this machine to end", async () => {
+    const child = spawn(process.execPath, ["-e", "setInterval(() => {}, 1000)"])
+    const ended = new Promise((resolve) => child.once("exit", resolve))
+    const { dependencies, holders } = setup({
+      getResourceSchedulerSnapshot: vi.fn().mockResolvedValue({ node: "n1", revision: 1, pools: [], leases: [{ leaseId: LEASE, resourceKeys: [KEY] }], queue: [], serverTime: null }),
+      releaseResourceLease: vi.fn().mockResolvedValue(lease({ state: "Released" })),
+    })
+    mkdirSync(holders, { recursive: true })
+    writeFileSync(join(holders, `${LEASE}.pid`), String(child.pid))
+    let sleeps = 0
+    dependencies.now = () => 0
+    dependencies.sleep = async () => {
+      // The holder sees the marker and ends.
+      if (existsSync(join(holders, `${LEASE}.released`))) child.kill()
+      sleeps += 1
+      await ended
+    }
+
+    expect(await runCli(release(LEASE), dependencies)).toBe(0)
+    expect(sleeps).toBeGreaterThan(0)
+    expect(child.exitCode !== null || child.signalCode !== null).toBe(true)
   })
 
   it("treats a lease that is already gone as nothing to release, not an error", async () => {
