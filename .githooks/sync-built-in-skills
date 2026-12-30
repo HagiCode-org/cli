@@ -13,9 +13,16 @@ if [ ! -f "$tool" ]; then
   exit 0
 fi
 
-if python3 "$tool" sync-hagi --cli "$top" --ref HEAD; then
+# The sync needs PyYAML. Without it in python3, let uv provide it for this one run.
+python="python3"
+if ! python3 -c 'import yaml' >/dev/null 2>&1 && command -v uv >/dev/null 2>&1; then
+  python="uv run --no-project --with pyyaml python"
+fi
+
+# $python is split into words on purpose.
+if $python "$tool" sync-hagi --cli "$top" --ref HEAD; then
   echo "built-in-skills: content/hagi updated in $target (not committed there; review and commit it)" >&2
 else
-  echo "built-in-skills sync FAILED; run it by hand: python3 $tool sync-hagi --cli $top" >&2
+  echo "built-in-skills sync FAILED; run it by hand: $python $tool sync-hagi --cli $top" >&2
 fi
 exit 0
