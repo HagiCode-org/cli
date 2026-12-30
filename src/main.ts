@@ -23,6 +23,7 @@ import { registerSystemCommands } from "./commands/system"
 import { registerHeroCommands } from "./commands/hero"
 import { registerUsageCommands } from "./commands/usage"
 import { registerVaultCommands } from "./commands/vault"
+import { endCommandSpan, startCommandSpan } from "./runtime/otel"
 import { createDefaultDependencies, addGlobalApiOptions, type AppDependencies } from "./runtime/commandContext"
 import { getActiveBaseUrl } from "./runtime/apiRuntime"
 import { CliCommandExitError, CliCommitIncompleteError, CliLockLostError, CliSagaRefusalError, EXIT_CODES, normalizeCliError, renderCliError } from "./runtime/errors"
@@ -105,7 +106,23 @@ function handleCommanderError(error: CommanderError, dependencies: AppDependenci
 export async function runCli(argv: readonly string[] = process.argv, dependencies: AppDependencies = createDefaultDependencies()): Promise<number> {
   const jsonMode = inferJsonMode(argv)
   const program = createCliApp(dependencies, jsonMode)
+  const span = startCommandSpan()
+  if (span) {
+    program.hook("preAction", (_program, actionCommand) => {
+      const names: string[] = []
+      for (let command: Command = actionCommand; command.parent; command = command.parent) {
+        names.unshift(command.name())
+      }
+      span.command = names.join(" ")
+    })
+  }
 
+  const exitCode = await runProgram(program, argv, dependencies, jsonMode)
+  await endCommandSpan(span, exitCode)
+  return exitCode
+}
+
+async function runProgram(program: Command, argv: readonly string[], dependencies: AppDependencies, jsonMode: boolean): Promise<number> {
   try {
     await program.parseAsync([...argv])
     return 0

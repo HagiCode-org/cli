@@ -4,6 +4,10 @@
 
 The HagiCode CLI provides the `hagi` command, built into the HagiCode server package and versioned with the server. It lets you drive a HagiCode backend from a terminal, scripts, or an AI agent without opening the app. Manage projects, proposals (generate, execute, archive, and send), local Sagas, vaults and their files, chat sessions, HagiTasks, and built-in and Self Evolution skills (local list, enable and disable). Every command supports a shared `--json` output for scripting, and an embedded Hagi skill under [`skills/`](skills/) guides agent workflows.
 
+## Telemetry
+
+Off by default. Set `HAGI_OTLP_ENDPOINT` to an OTLP/HTTP base URL (for OpenObserve, `http://<host>:5080/api/<org>`) and `HAGI_OTLP_HEADERS` (`name=value,name=value`) to send one span per command with the command path, exit code and duration. Arguments, output and error text are not sent. Backend calls then carry `traceparent`, so their server spans join the command's trace. An unreachable collector delays exit by at most 1.5 seconds.
+
 ## Requirements
 
 - Node.js 24 or newer. The minimum is one constant (`src/runtime/node-version.ts`) that also sets `engines.node` and the build target. On an older Node the CLI prints the detected and required versions and exits with code `37` before any command runs. The single-file check (`pnpm run verify:single`) passes on Node.js 24 and 26, the two majors checked here; older majors are not supported.

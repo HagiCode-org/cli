@@ -1,6 +1,7 @@
 import type { Interceptor, Transport } from "@connectrpc/connect"
 import { createGrpcWebTransport } from "@connectrpc/connect-node"
 import { getActiveRuntime } from "../apiRuntime"
+import { getTraceparent } from "../otel"
 import { CLI_CLIENT_MARKER } from "../version"
 
 /** The path prefix under which the backend maps its gRPC services. */
@@ -27,6 +28,11 @@ export const headerInterceptor: Interceptor = (next) => async (request) => {
   }
   if (lang) {
     request.header.set("Accept-Language", lang)
+  }
+
+  const traceparent = getTraceparent()
+  if (traceparent) {
+    request.header.set("traceparent", traceparent)
   }
 
   return next(request)
