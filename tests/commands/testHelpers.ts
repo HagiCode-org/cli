@@ -41,8 +41,11 @@ export function createApiError(status: number, body: unknown): ConnectError {
   const values: Record<string, unknown> = body && typeof body === "object" && !Array.isArray(body) ? { ...(body as Record<string, unknown>) } : {}
   const message = typeof values.error === "string" ? values.error : "Backend error"
   delete values.error
+  // The business code travels beside the data in the status details, not inside it.
+  const code = typeof values.code === "string" ? values.code : ""
+  delete values.code
 
-  return new ConnectError(message, CODE_BY_STATUS[status] ?? Code.Unknown, undefined, [{ desc: ErrorDetailSchema, value: { data: values as never } }])
+  return new ConnectError(message, CODE_BY_STATUS[status] ?? Code.Unknown, undefined, [{ desc: ErrorDetailSchema, value: { code, data: values as never } }])
 }
 
 export function createSession(sessionId: string, type: PCode_Models_SessionType = PCode_Models_SessionType.PROPOSAL) {
@@ -835,7 +838,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder")),
     createHero: vi.fn().mockResolvedValue(createHeroRecord("hero-2", "Scout")),
     batchCreateHeroes: vi.fn().mockResolvedValue([createHeroRecord("hero-3", "Hero One"), createHeroRecord("hero-4", "Hero Two")]),
-    updateHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder")),
+    patchHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder")),
     cloneHero: vi.fn().mockResolvedValue(createHeroRecord("hero-5", "Coder (copy)")),
     deleteHero: vi.fn().mockResolvedValue(undefined),
     listHeroEquipment: vi.fn().mockResolvedValue(createHeroEquipmentCatalog()),
@@ -1016,6 +1019,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
     setSkillKitLoadsForEveryHero: vi.fn().mockImplementation(async (kitId: string, loadsForEveryHero: boolean) =>
       createSkillKit({ id: kitId, name: "Team Skills", kind: "custom", loadsForEveryHero }),
     ),
+    changeSkillKitBaseSkills: vi.fn().mockResolvedValue(createSkillKit()),
     setSkillKitBaseSkills: vi.fn().mockImplementation(async (kitId: string, baseSkills) =>
       createSkillKit({
         id: kitId,

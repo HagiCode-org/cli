@@ -5,6 +5,7 @@ import { addJsonOption, createCommandContext, requireOptionValue, type AppDepend
 import { CliOperationFailedError, CliUsageError } from "../../runtime/errors"
 import type { UserSkillBaseDto, UserSkillRoutingRuleDto } from "../../runtime/hagiApi"
 import { loadStructuredJson } from "../../runtime/inputLoader"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "./batch"
 
 function collectValues(value: string, previous: string[] = []): string[] {
   return [...previous, value]
@@ -113,10 +114,22 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
     }
   })
 
-  addJsonOption(base.command("add").description("Register a folder as a User Skill Base."))
-    .requiredOption("--path <directory>", "Directory containing user skills.")
+  addJsonOption(addSkillBatchOption(base.command("add"), "{path, label?} or a directory").description("Register a folder as a User Skill Base, or many with --batch."))
+    .option("--path <directory>", "Directory containing user skills.")
     .option("--label <label>", "Optional display label for the base.")
-    .action(async function skillsBaseAddAction(this: Command, options: { path: string; label?: string }) {
+    .action(async function skillsBaseAddAction(this: Command, options: { path?: string; label?: string; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { path: "--path" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { path: "text", label: "text" },
+          idKey: "path",
+          defaults: { label: options.label },
+          build: (entry) => ({ path: requiredMember(entry, "path"), label: entry.label?.trim() || undefined }),
+          send: (api, items) => api.addUserSkillBases(items),
+          done: "Added",
+        })
+        return
+      }
       const folderPath = requireOptionValue(options.path, "--path")
       const label = options.label?.trim() || undefined
       const context = createCommandContext(this, dependencies)
@@ -135,9 +148,21 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
       }
     })
 
-  addJsonOption(base.command("remove").description("Remove a registered User Skill Base by id."))
-    .requiredOption("--base-id <id>", "User Skill Base id.")
-    .action(async function skillsBaseRemoveAction(this: Command, options: { baseId: string }) {
+  addJsonOption(addSkillBatchOption(base.command("remove"), "{baseId} or a base id").description("Remove a registered User Skill Base by id, or many with --batch."))
+    .option("--base-id <id>", "User Skill Base id.")
+    .action(async function skillsBaseRemoveAction(this: Command, options: { baseId?: string; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { baseId: "--base-id" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { baseId: "text" },
+          idKey: "baseId",
+          defaults: {},
+          build: (entry) => requiredMember(entry, "baseId"),
+          send: (api, ids) => api.removeUserSkillBases(ids),
+          done: "Removed",
+        })
+        return
+      }
       const baseId = requireOptionValue(options.baseId, "--base-id")
       const context = createCommandContext(this, dependencies)
       const result = await context.api.removeUserSkillBase(baseId)
@@ -153,9 +178,21 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
       }
     })
 
-  addJsonOption(base.command("rescan").description("Rescan a registered User Skill Base on disk."))
-    .requiredOption("--base-id <id>", "User Skill Base id.")
-    .action(async function skillsBaseRescanAction(this: Command, options: { baseId: string }) {
+  addJsonOption(addSkillBatchOption(base.command("rescan"), "{baseId} or a base id").description("Rescan a registered User Skill Base on disk, or many with --batch."))
+    .option("--base-id <id>", "User Skill Base id.")
+    .action(async function skillsBaseRescanAction(this: Command, options: { baseId?: string; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { baseId: "--base-id" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { baseId: "text" },
+          idKey: "baseId",
+          defaults: {},
+          build: (entry) => requiredMember(entry, "baseId"),
+          send: (api, ids) => api.rescanUserSkillBases(ids),
+          done: "Rescanned",
+        })
+        return
+      }
       const baseId = requireOptionValue(options.baseId, "--base-id")
       const context = createCommandContext(this, dependencies)
       const result = await context.api.rescanUserSkillBase(baseId)
@@ -173,10 +210,26 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
       }
     })
 
-  addJsonOption(base.command("exclude").description("Replace the excluded folder list for a User Skill Base."))
-    .requiredOption("--base-id <id>", "User Skill Base id.")
+  addJsonOption(
+    addSkillBatchOption(base.command("exclude"), "{baseId, folder?: []} or a base id; --folder is the default for the entries").description(
+      "Replace the excluded folder list for a User Skill Base, or for many with --batch.",
+    ),
+  )
+    .option("--base-id <id>", "User Skill Base id.")
     .option("--folder <name>", "Folder to exclude (repeatable; omit to clear).", collectValues, [])
-    .action(async function skillsBaseExcludeAction(this: Command, options: { baseId: string; folder: string[] }) {
+    .action(async function skillsBaseExcludeAction(this: Command, options: { baseId?: string; folder: string[]; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { baseId: "--base-id" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { baseId: "text", folder: "list" },
+          idKey: "baseId",
+          defaults: { folder: options.folder },
+          build: (entry) => ({ baseId: requiredMember(entry, "baseId"), folders: (entry.folder ?? []).map((item: string) => item.trim()).filter(Boolean) }),
+          send: (api, items) => api.setUserSkillBasesExcludedFolders(items),
+          done: "Updated",
+        })
+        return
+      }
       const baseId = requireOptionValue(options.baseId, "--base-id")
       const folders = options.folder.map((item) => item.trim()).filter((item) => item.length > 0)
       const context = createCommandContext(this, dependencies)
@@ -195,12 +248,28 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
       }
     })
 
-  addJsonOption(base.command("rules").description("Replace the Skill Kit routing rules for a User Skill Base."))
-    .requiredOption("--base-id <id>", "User Skill Base id.")
-    .requiredOption("--input <file|->", "JSON document with routing rules (array or { rules }). '-' reads stdin.")
-    .action(async function skillsBaseRulesAction(this: Command, options: { baseId: string; input: string }) {
+  addJsonOption(
+    addSkillBatchOption(base.command("rules"), "{baseId, rules: [{folder?, kitIds, exclusive?}]}").description(
+      "Replace the Skill Kit routing rules for a User Skill Base, or for many with --batch.",
+    ),
+  )
+    .option("--base-id <id>", "User Skill Base id.")
+    .option("--input <file|->", "JSON document with routing rules (array or { rules }). '-' reads stdin.")
+    .action(async function skillsBaseRulesAction(this: Command, options: { baseId?: string; input?: string; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { baseId: "--base-id", input: "--input" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { baseId: "text", rules: "documents" },
+          idKey: null,
+          defaults: {},
+          build: (entry) => ({ baseId: requiredMember(entry, "baseId"), rules: parseRoutingRulesInput(entry.rules) }),
+          send: (api, items) => api.setUserSkillBasesRoutingRules(items),
+          done: "Updated",
+        })
+        return
+      }
       const baseId = requireOptionValue(options.baseId, "--base-id")
-      const raw = await loadStructuredJson(options.input)
+      const raw = await loadStructuredJson(requireOptionValue(options.input, "--input"))
       const rules = parseRoutingRulesInput(raw)
       const context = createCommandContext(this, dependencies)
       const result = await context.api.setUserSkillBaseRoutingRules(baseId, rules)
@@ -220,10 +289,26 @@ export function registerSkillsBaseCommands(skills: Command, dependencies: AppDep
 
   for (const enabled of [true, false] as const) {
     const verb = enabled ? "enable" : "disable"
-    addJsonOption(base.command(verb).description(`${enabled ? "Enable" : "Disable"} one user skill inside a User Skill Base.`))
-      .requiredOption("--base-id <id>", "User Skill Base id.")
-      .requiredOption("--skill-slug <slug>", "User skill slug.")
-      .action(async function skillsBaseSkillToggleAction(this: Command, options: { baseId: string; skillSlug: string }) {
+    addJsonOption(
+      addSkillBatchOption(base.command(verb), "{baseId, skillSlug} or a skill slug; --base-id is the default for the entries").description(
+        `${enabled ? "Enable" : "Disable"} one user skill inside a User Skill Base, or many with --batch.`,
+      ),
+    )
+      .option("--base-id <id>", "User Skill Base id.")
+      .option("--skill-slug <slug>", "User skill slug.")
+      .action(async function skillsBaseSkillToggleAction(this: Command, options: { baseId?: string; skillSlug?: string; batch?: string }) {
+        if (options.batch !== undefined) {
+          refuseWithBatch(options, { skillSlug: "--skill-slug" })
+          await runSkillBatch(this, dependencies, options.batch, {
+            members: { baseId: "text", skillSlug: "text" },
+            idKey: "skillSlug",
+            defaults: { baseId: options.baseId },
+            build: (entry) => ({ baseId: requiredMember(entry, "baseId"), skillSlug: requiredMember(entry, "skillSlug"), enabled }),
+            send: (api, items) => api.setUserSkillsEnabled(items),
+            done: enabled ? "Enabled" : "Disabled",
+          })
+          return
+        }
         const baseId = requireOptionValue(options.baseId, "--base-id")
         const skillSlug = requireOptionValue(options.skillSlug, "--skill-slug")
         const context = createCommandContext(this, dependencies)

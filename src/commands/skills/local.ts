@@ -5,9 +5,11 @@ import { renderKeyValueTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliOperationFailedError } from "../../runtime/errors"
 import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "./batch"
 
 type SkillsLocalAvailabilityOptions = {
-  skillName: string
+  skillName?: string
+  batch?: string
   skillKit?: string
   json?: boolean
 }
@@ -26,10 +28,26 @@ async function resolveOptionalKitId(api: AppDependencies["api"], skillKit: strin
 function registerAvailabilityCommand(local: Command, dependencies: AppDependencies, enabled: boolean): void {
   const action = enabled ? "enable" : "disable"
 
-  addJsonOption(local.command(action).description(`${APPLIES_TO_NEXT_RUNS} ${enabled ? "Turn on" : "Turn off"} one skill by name, built-in or Self Evolution.`))
-    .requiredOption("--skill-name <name>", `Skill name to ${action}. A built-in skill with the same name is changed first.`)
+  addJsonOption(
+    addSkillBatchOption(local.command(action), "{skillName, skillKit?} or a skill name; --skill-kit is the default for the entries").description(
+      `${APPLIES_TO_NEXT_RUNS} ${enabled ? "Turn on" : "Turn off"} one skill by name, built-in or Self Evolution, or many with --batch.`,
+    ),
+  )
+    .option("--skill-name <name>", `Skill name to ${action}. A built-in skill with the same name is changed first.`)
     .option("--skill-kit <name-or-id>", "Custom Skill Kit (name or id) whose Self Evolution skill is switched.")
     .action(async function skillsLocalAvailabilityAction(this: Command, options: SkillsLocalAvailabilityOptions) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { skillName: "--skill-name" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { skillName: "text", skillKit: "text" },
+          idKey: "skillName",
+          defaults: { skillKit: options.skillKit },
+          build: (entry) => ({ slug: requiredMember(entry, "skillName"), enabled, skillKit: entry.skillKit?.trim() ?? "" }),
+          send: (api, items) => api.setSkillAvailabilities(items),
+          done: enabled ? "Enabled" : "Disabled",
+        })
+        return
+      }
       const slug = requireOptionValue(options.skillName, "--skill-name")
       if (options.skillKit !== undefined) {
         requireSkillKitReference(options.skillKit, "--skill-kit")
@@ -82,7 +100,7 @@ function registerAvailabilityCommand(local: Command, dependencies: AppDependenci
       }
 
       if (!result.succeeded) {
-        throw new CliOperationFailedError(result.userMessage ?? `The built-in skill availability was not changed for ${result.slug ?? options.skillName}.`)
+        throw new CliOperationFailedError(result.userMessage ?? `The built-in skill availability was not changed for ${result.slug ?? slug}.`)
       }
     })
 }

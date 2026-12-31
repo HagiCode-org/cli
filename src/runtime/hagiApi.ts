@@ -145,7 +145,7 @@ import {
   SetSelfEvolutionSkillAvailabilityRequestDtoSchema,
   SetSelfEvolutionSkillAvailabilityResponseSchema,
   SetSkillKitBaseSkillsRequestDtoSchema,
-  SetSkillKitBaseSkillsResponseSchema,
+  SetSkillAvailabilitiesResponseSchema, SetUserSkillsEnabledResponseSchema, AddUserSkillBasesResponseSchema, RemoveUserSkillBasesResponseSchema, RescanUserSkillBasesResponseSchema, SetUserSkillBasesExcludedFoldersResponseSchema, SetUserSkillBasesRoutingRulesResponseSchema, CreateSkillKitsResponseSchema, RenameSkillKitsResponseSchema, DeleteSkillKitsResponseSchema, SetSkillKitsBaseSkillsResponseSchema, SetSkillKitsLoadForEveryHeroResponseSchema, PutSkillKitFilesResponseSchema, DeleteSkillKitFilesResponseSchema, SetSkillKitBaseSkillsResponseSchema,
   SetEvolutionSettingsResponseSchema,
   SetUserSkillBaseExcludedFoldersRequestDtoSchema,
   SetUserSkillBaseExcludedFoldersResponseSchema,
@@ -561,7 +561,7 @@ import {
   ListSharedCustomAvatarsResponseSchema,
   ReorderSharedCustomAvatarsDtoSchema,
   ReorderSharedCustomAvatarsResponseSchema,
-  TrainHeroSkillsResponseSchema,
+  TrainHeroesSkillsResponseSchema, TrainHeroSkillsResponseSchema,
   UpdateHeroDtoSchema,
   UpdateHeroResponseSchema,
   DeleteHeroesResponseSchema,
@@ -2206,7 +2206,7 @@ export type HeroUpdateBatchInput = {
   removeEffort: boolean
 }
 
-/** One result of a Hero or Hero model batch. A Hero result has `heroId` and `name`; a model result has `modelId` and `agentCliId`. */
+/** One result of a Hero, Hero model or skill batch. A skill result has `id` and `name`. A Hero result has `heroId` and `name`; a model result has `modelId` and `agentCliId`. */
 export type HeroBatchResult = {
   success: boolean
   message: string
@@ -2216,8 +2216,11 @@ export type HeroBatchResult = {
   name?: string
   modelId?: string
   agentCliId?: string
+  id?: string
   syncImpact?: { affectedHeroCount?: number; syncToken?: string }
 }
+
+export type SkillKitBaseSkillsChange = { kit: string; mode: "set" | "add" | "remove"; baseSkills: SkillKitBaseSkillInputDto[] }
 
 export type SessionBatchResult = {
   sessionId: string
@@ -2304,7 +2307,8 @@ export interface HagiApi {
   /** Creates `count` Heroes from one AgentCLI and one model through `BatchCreateHeroes`. */
   batchCreateHeroes(body: BatchCreateHeroesInput): Promise<HeroRecordDto[]>
   /** Replaces the Hero's fields through `UpdateHero`. The caller sends every field it means to keep. */
-  updateHero(id: string, body: HeroWriteDto): Promise<HeroRecordDto>
+  /** Changes one Hero through `UpdateHero` with a patch; the server reads the Hero and applies only what the patch sets. */
+  patchHero(patch: HeroUpdateBatchInput): Promise<HeroRecordDto>
   /** Creates many Heroes through the `items` form of `BatchCreateHeroes`; results follow the order of the items. */
   createHeroes(items: HeroCreateBatchInput[]): Promise<HeroBatchResult[]>
   /** Changes many Heroes through `UpdateHeroes`; the server reads each Hero and applies only what its item sets. */
@@ -2326,6 +2330,27 @@ export interface HagiApi {
   /** Applies one patch of per-skill state changes to a Hero and returns its skill rows afterwards. Needs a backend with skill training. */
   trainHeroSkills(heroId: string, changes: HeroSkillChangeInput[]): Promise<HeroSkillRowDto[]>
   updateSession(sessionId: string, requestBody: PCode_Web_Controllers_UpdateSessionRequest): Promise<unknown>
+  /**
+   * The skill, User Skill Base, Skill Kit and Hero skill batches: one RPC each, a result for every item in item order. A `kit`
+   * is a Skill Kit name or id, resolved by the server.
+   */
+  trainHeroesSkills(items: { hero: string; changes: HeroSkillChangeInput[]; resetAll: boolean }[]): Promise<HeroBatchResult[]>
+  setSkillAvailabilities(items: { slug: string; enabled: boolean; skillKit: string }[]): Promise<HeroBatchResult[]>
+  setUserSkillsEnabled(items: { baseId: string; skillSlug: string; enabled: boolean }[]): Promise<HeroBatchResult[]>
+  addUserSkillBases(items: { path: string; label?: string }[]): Promise<HeroBatchResult[]>
+  removeUserSkillBases(baseIds: string[]): Promise<HeroBatchResult[]>
+  rescanUserSkillBases(baseIds: string[]): Promise<HeroBatchResult[]>
+  setUserSkillBasesExcludedFolders(items: { baseId: string; folders: string[] }[]): Promise<HeroBatchResult[]>
+  setUserSkillBasesRoutingRules(items: { baseId: string; rules: UserSkillRoutingRuleDto[] }[]): Promise<HeroBatchResult[]>
+  createSkillKits(items: { name: string }[]): Promise<HeroBatchResult[]>
+  renameSkillKits(items: { kit: string; name: string }[]): Promise<HeroBatchResult[]>
+  deleteSkillKits(items: { kit: string; confirmedBoundHeroCount?: number }[]): Promise<HeroBatchResult[]>
+  setSkillKitsBaseSkills(items: SkillKitBaseSkillsChange[]): Promise<HeroBatchResult[]>
+  setSkillKitsLoadForEveryHero(items: { kit: string; loadsForEveryHero: boolean }[]): Promise<HeroBatchResult[]>
+  putSkillKitFiles(items: { kit: string; name: string; content: Uint8Array }[]): Promise<HeroBatchResult[]>
+  deleteSkillKitFiles(items: { kit: string; name: string }[]): Promise<HeroBatchResult[]>
+  /** Adds to or removes from a kit's manual base skills through `SetSkillKitBaseSkills`; the server reads the stored list. */
+  changeSkillKitBaseSkills(kitId: string, mode: "add" | "remove", baseSkills: SkillKitBaseSkillInputDto[]): Promise<SkillKitDto>
   /**
    * Adds user metadata entries to an existing session through the `AddSessionUserMetadata` RPC. Stored entries never change:
    * a key stored with another value is refused (InvalidArgument), a key stored with the same value changes nothing.
@@ -3336,7 +3361,7 @@ export function createGrpcHagiApi(): HagiApi {
     getHero: async (id) => result(GetHeroResponseSchema, heroes().getHero({ id })),
     createHero: async (body) => result(CreateHeroResponseSchema, heroes().createHero({ body: dtoToProto(CreateHeroDtoSchema, body) })),
     batchCreateHeroes: async (body) => result(BatchCreateHeroesResponseSchema, heroes().batchCreateHeroes({ body: dtoToProto(BatchCreateHeroDtoSchema, body) })),
-    updateHero: async (id, body) => result(UpdateHeroResponseSchema, heroes().updateHero({ id, body: dtoToProto(UpdateHeroDtoSchema, body) })),
+    patchHero: async (patch) => result(UpdateHeroResponseSchema, heroes().updateHero({ patch })),
     createHeroes: async (items) => heroResults(BatchCreateHeroesResponseSchema, heroes().batchCreateHeroes({ items })),
     updateHeroes: async (items) => heroResults(UpdateHeroesResponseSchema, heroes().updateHeroes({ items })),
     deleteHeroes: async (refs) => heroResults(DeleteHeroesResponseSchema, heroes().deleteHeroes({ heroes: refs })),
@@ -3356,6 +3381,24 @@ export function createGrpcHagiApi(): HagiApi {
     listHeroSkills: async (heroId) => heroSkillCall(() => result(ListHeroSkillsResponseSchema, heroes().listHeroSkills({ id: heroId }))),
     trainHeroSkills: async (heroId, changes) =>
       heroSkillCall(() => result(TrainHeroSkillsResponseSchema, heroes().trainHeroSkills({ id: heroId, changes: changes.map((change) => ({ slug: change.slug, state: change.state })) }))),
+    trainHeroesSkills: async (items) => heroResults(TrainHeroesSkillsResponseSchema, heroes().trainHeroesSkills({ items })),
+    setSkillAvailabilities: async (items) => heroResults(SetSkillAvailabilitiesResponseSchema, skills().setSkillAvailabilities({ items })),
+    setUserSkillsEnabled: async (items) => heroResults(SetUserSkillsEnabledResponseSchema, skills().setUserSkillsEnabled({ items })),
+    addUserSkillBases: async (items) => heroResults(AddUserSkillBasesResponseSchema, skills().addUserSkillBases({ items })),
+    removeUserSkillBases: async (baseIds) => heroResults(RemoveUserSkillBasesResponseSchema, skills().removeUserSkillBases({ baseIds })),
+    rescanUserSkillBases: async (baseIds) => heroResults(RescanUserSkillBasesResponseSchema, skills().rescanUserSkillBases({ baseIds })),
+    setUserSkillBasesExcludedFolders: async (items) =>
+      heroResults(SetUserSkillBasesExcludedFoldersResponseSchema, skills().setUserSkillBasesExcludedFolders({ items })),
+    setUserSkillBasesRoutingRules: async (items) => heroResults(SetUserSkillBasesRoutingRulesResponseSchema, skills().setUserSkillBasesRoutingRules({ items: numbered(items, (item) => dtoToProto(SetUserSkillBaseRoutingRulesRequestDtoSchema, item)) })),
+    createSkillKits: async (items) => heroResults(CreateSkillKitsResponseSchema, skills().createSkillKits({ items })),
+    renameSkillKits: async (items) => heroResults(RenameSkillKitsResponseSchema, skills().renameSkillKits({ items })),
+    deleteSkillKits: async (items) => heroResults(DeleteSkillKitsResponseSchema, skills().deleteSkillKits({ items })),
+    setSkillKitsBaseSkills: async (items) => heroResults(SetSkillKitsBaseSkillsResponseSchema, skills().setSkillKitsBaseSkills({ items })),
+    setSkillKitsLoadForEveryHero: async (items) => heroResults(SetSkillKitsLoadForEveryHeroResponseSchema, skills().setSkillKitsLoadForEveryHero({ items })),
+    putSkillKitFiles: async (items) => heroResults(PutSkillKitFilesResponseSchema, skills().putSkillKitFiles({ items })),
+    deleteSkillKitFiles: async (items) => heroResults(DeleteSkillKitFilesResponseSchema, skills().deleteSkillKitFiles({ items })),
+    changeSkillKitBaseSkills: async (kitId, mode, baseSkills) =>
+      skillKitCall(() => result(SetSkillKitBaseSkillsResponseSchema, skills().setSkillKitBaseSkills({ kitId, change: { mode, baseSkills } }))),
     updateSession: async (sessionId, requestBody) => result(SaveSessionResponseSchema, sessions().saveSession({ sessionId, body: dtoToProto(UpdateSessionRequestSchema, requestBody) })),
     addSessionUserMetadata: async (sessionId, entries) => result(AddSessionUserMetadataResponseSchema, sessions().addSessionUserMetadata({ sessionId, entries })),
     deleteSessions: async (items) => resultList(DeleteSessionsResponseSchema, sessions().deleteSessions({ items })),

@@ -1,9 +1,7 @@
 import { toJson } from "@bufbuild/protobuf"
 import { describe, expect, it } from "vite-plus/test"
 import { BatchCreateHeroDtoSchema, CreateHeroDtoSchema, UpdateHeroDtoSchema } from "../../src/generated/grpc/hagicode/hero/v1/hero_pb"
-import { heroUpdateBodyFrom, heroWriteBodyFrom } from "../../src/commands/hero/update"
 import { dtoToProto } from "../../src/runtime/grpc/mappers"
-import { createHeroRecord } from "../commands/testHelpers"
 
 // The CLI sends these bodies through the protobuf JSON mapper. These tests pin that the bodies the commands build convert
 // to the proto messages the backend reads, with null and absent optional values accepted.
@@ -44,48 +42,6 @@ describe("hero request bodies on the wire", () => {
       modelId: "sonnet",
       avatarStrategy: "Random",
     })
-  })
-
-  it("converts the echoed update body with its skill map and nulls intact", () => {
-    const body = heroWriteBodyFrom(createHeroRecord("hero-1", "Coder"))
-    body.name = "Builder"
-
-    const message = toJson(UpdateHeroDtoSchema, dtoToProto(UpdateHeroDtoSchema, body))
-    expect(message).toMatchObject({
-      name: "Builder",
-      executorType: "ClaudeCodeCli",
-      cliEquipmentId: "claude-code",
-      modelEquipmentId: "sonnet",
-      isEnabled: true,
-      sortOrder: 3,
-      configuration: {
-        builtInSkills: { humanizer: "disabled", impeccable: "enabled" },
-      },
-    })
-  })
-
-  it("converts the update body with the skill map left out and builtInSkillsOmitted set", () => {
-    const body = heroUpdateBodyFrom(createHeroRecord("hero-1", "Coder"))
-    body.name = "Builder"
-
-    const message = toJson(UpdateHeroDtoSchema, dtoToProto(UpdateHeroDtoSchema, body))
-    expect(message).toMatchObject({
-      name: "Builder",
-      cliEquipmentId: "claude-code",
-      modelEquipmentId: "sonnet",
-      configuration: {
-        builtInSkillsOmitted: true,
-      },
-    })
-    expect(message.configuration).not.toHaveProperty("builtInSkills")
-  })
-
-  it("sends no configuration for an update of a Hero that has none, so the states are kept there too", () => {
-    const body = heroUpdateBodyFrom(createHeroRecord("hero-1", "Coder", { configuration: null }))
-
-    const message = toJson(UpdateHeroDtoSchema, dtoToProto(UpdateHeroDtoSchema, body))
-    expect(message).not.toHaveProperty("configuration")
-    expect(message).toMatchObject({ name: "Coder" })
   })
 
   it("converts a create body with the equipment configuration the backend requires", () => {

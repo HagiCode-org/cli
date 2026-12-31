@@ -59,7 +59,7 @@ function line(result: HeroBatchResult): string {
     : ""
   return [
     result.name || result.modelId || "-",
-    result.heroId || result.agentCliId || "-",
+    result.heroId || result.agentCliId || result.id || "-",
     result.success ? "ok" : `failed ${result.errorStatus ?? ""}`.trim(),
     `${result.message}${sync}`,
   ].join("\t")

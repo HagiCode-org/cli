@@ -4,11 +4,13 @@ import { formatHeroSkillChangesHuman, formatHeroSkillsHuman, type HeroSkillChang
 import { addJsonOption, createCommandContext, type AppDependencies, type CommandContext } from "../../runtime/commandContext"
 import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
 import type { HeroRecordDto, HeroSkillRowDto, HeroSkillState } from "../../runtime/hagiApi"
+import { addHeroBatchOption, heroBatchDefaults, readEntry, runHeroBatch, type BatchEntry, type BatchMember } from "./batch"
 import { loadHero } from "../../runtime/heroLookup"
 import { collectValues } from "./options"
 
 type SkillOptions = {
-  hero: string
+  hero?: string
+  batch?: string
   skill: string[]
   all?: boolean
   yes?: boolean
@@ -76,14 +78,55 @@ async function applyPatch(context: CommandContext, hero: HeroRecordDto, rows: He
   context.io.stdout(context.outputJson ? formatJson({ hero: summary, changes: views, skills: after }) : formatHeroSkillChangesHuman(summary, views))
 }
 
+/** `--batch` of the Hero skill writes: one server call, and the server reads and checks each Hero. */
+async function changeInBatch(
+  command: Command,
+  dependencies: AppDependencies,
+  options: SkillOptions & { batch: string },
+  state: "enabled" | "disabled" | "inherit",
+): Promise<void> {
+  if (options.hero !== undefined) {
+    throw new CliUsageError("--hero cannot be used with --batch: put the Heroes in the entries.")
+  }
+  const members: Record<string, BatchMember> = state === "inherit" ? { hero: "text", skill: "list", all: "flag" } : { hero: "text", skill: "list" }
+  const defaults = heroBatchDefaults(options, members)
+  await runHeroBatch(command, dependencies, options.batch, {
+    build: (raw) => {
+      const own = readEntry(raw, members, "hero")
+      const entry: BatchEntry = { ...defaults, ...own }
+      if (own.skill !== undefined) delete entry.all
+      if (own.all !== undefined) delete entry.skill
+      const slugs = [...new Set<string>((entry.skill ?? []).map((slug: string) => slug.trim()))]
+      if (!entry.hero?.trim()) {
+        throw new CliUsageError('"hero" is required.')
+      }
+      if (slugs.includes("")) {
+        throw new CliUsageError("A skill slug must not be blank.")
+      }
+      if (entry.all === true ? slugs.length > 0 : slugs.length === 0) {
+        throw new CliUsageError(state === "inherit" ? "Pass skill or all, exactly one." : "An entry needs skill.")
+      }
+      return { hero: entry.hero.trim(), changes: slugs.map((slug) => ({ slug, state })), resetAll: entry.all === true }
+    },
+    send: (api, items) => api.trainHeroesSkills(items),
+    done: "Changed",
+  })
+}
+
 function registerSkillChangeCommand(skills: Command, dependencies: AppDependencies, name: "train" | "untrain", state: "enabled" | "disabled", description: string): void {
   addJsonOption(
-    skills
-      .command(name)
+    addHeroBatchOption(skills.command(name), "{hero, skill?: []} or a Hero name or id; --skill is the default")
       .description(description)
-      .requiredOption("--hero <name-or-id>", "The Hero, by name or id.")
+      .option("--hero <name-or-id>", "The Hero, by name or id.")
       .option("--skill <slug>", "A skill slug. Repeat the option to change several skills in one call.", collectValues, []),
   ).action(async function heroSkillChangeAction(this: Command, options: SkillOptions) {
+    if (options.batch !== undefined) {
+      await changeInBatch(this, dependencies, { ...options, batch: options.batch }, state)
+      return
+    }
+    if (options.hero === undefined) {
+      throw new CliUsageError("Missing required option: --hero (or --batch).")
+    }
     if ((options.skill ?? []).length === 0) {
       throw new CliUsageError(`${name} needs --skill <slug> (repeatable).`)
     }
@@ -119,10 +162,9 @@ export function registerHeroSkillsCommands(hero: Command, dependencies: AppDepen
   registerSkillChangeCommand(skills, dependencies, "untrain", "disabled", "Unteach a skill from one Hero: set its state on that Hero to disabled. Repeat --skill for several.")
 
   addJsonOption(
-    skills
-      .command("reset")
-      .description("Return a skill of one Hero to inherit, so it follows the global state. --all resets every skill of the Hero.")
-      .requiredOption("--hero <name-or-id>", "The Hero, by name or id.")
+    addHeroBatchOption(skills.command("reset"), "{hero, skill?: [], all?} or a Hero name or id; --skill and --all are defaults")
+      .description("Return a skill of one Hero to inherit, so it follows the global state. --all resets every skill of the Hero. Many Heroes with --batch.")
+      .option("--hero <name-or-id>", "The Hero, by name or id.")
       .option("--skill <slug>", "A skill slug. Repeat the option for several.", collectValues, [])
       .option("--all", "Reset every skill the Hero has a state for. Needs --yes.")
       .option("--yes", "Confirm a reset of every skill with --all."),
@@ -131,11 +173,19 @@ export function registerHeroSkillsCommands(hero: Command, dependencies: AppDepen
     if (options.all === true && requestedSlugs.length > 0) {
       throw new CliUsageError("Pass --skill or --all, not both.")
     }
-    if (options.all !== true && requestedSlugs.length === 0) {
+    if (options.batch === undefined && options.all !== true && requestedSlugs.length === 0) {
       throw new CliUsageError("reset needs --skill <slug> (repeatable), or --all --yes.")
     }
     if (options.all === true && options.yes !== true) {
       throw new CliUsageError("reset --all changes every skill of the Hero and needs --yes. Nothing was changed.")
+    }
+
+    if (options.batch !== undefined) {
+      await changeInBatch(this, dependencies, { ...options, batch: options.batch }, "inherit")
+      return
+    }
+    if (options.hero === undefined) {
+      throw new CliUsageError("Missing required option: --hero (or --batch).")
     }
 
     const context = createCommandContext(this, dependencies)

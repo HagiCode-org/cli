@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { readFile, writeFile } from "node:fs/promises"
 import { Option, type Command } from "commander"
 import { formatJson } from "../../formatters/json"
@@ -9,11 +10,12 @@ import {
   formatSkillKitsHuman,
 } from "../../formatters/skills"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
-import { CliNotFoundError, CliUsageError } from "../../runtime/errors"
+import { CliUsageError } from "../../runtime/errors"
 import type { SkillKitBaseSkillInputDto, SkillKitDto, SkillKitEvolutionSettingsDto } from "../../runtime/hagiApi"
 import { loadStructuredJson } from "../../runtime/inputLoader"
 import { buildKitJson, KIT_FILE_NAMES, requireKitFileName, validateKitFile } from "../../runtime/skillKitFiles"
 import { GLOBAL_SKILL_KIT_ID, requireSkillKitReference, resolveSkillKit } from "../../runtime/skillKitLookup"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "./batch"
 
 const BUILT_IN_SOURCE = "builtIn"
 const INSTALLED_SOURCE = "installed"
@@ -136,17 +138,6 @@ function parseInputBaseSkills(raw: unknown): SkillKitBaseSkillInputDto[] {
   })
 }
 
-function manualBaseSkillsFromKit(kit: SkillKitDto): SkillKitBaseSkillInputDto[] {
-  // Rule-only members come from user skill base routing rules and must not be echoed as manual references.
-  return (kit.baseSkills ?? [])
-    .filter((item) => item.origin === "manual" || item.origin === "both")
-    .map((item) => ({
-      source: item.source,
-      key: item.key,
-      name: item.name,
-    }))
-}
-
 function ensureCustomKitForBaseSkills(kit: SkillKitDto): void {
   if (kit.id === GLOBAL_SKILL_KIT_ID) {
     throw new CliUsageError("The Global Skill Kit has fixed built-in skills and does not support custom base skills.")
@@ -167,6 +158,14 @@ async function requireGlobalEvolutionTarget(api: AppDependencies["api"], kitFlag
     throw new CliUsageError(`Self Evolution settings are one set for every Skill Kit; per-kit overrides were retired. Omit --kit or pass the Global Skill Kit (${GLOBAL_SKILL_KIT_ID}).`)
   }
 }
+
+function requireBatchYes(yes: boolean | undefined, what: string): void {
+  if (yes !== true) {
+    throw new CliUsageError(`Refusing to delete ${what} without --yes. Nothing was deleted.`)
+  }
+}
+
+const BASE_SKILL_MEMBERS = { kit: "text", builtIn: "list", installed: "list" } as const
 
 function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDependencies): void {
   const baseSkills = kitCommand
@@ -199,10 +198,9 @@ function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDepend
   })
 
   addJsonOption(
-    baseSkills
-      .command("set")
-      .description("Replace a custom Skill Kit's manual base skills from flags, --input JSON, or --clear.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+    addSkillBatchOption(baseSkills.command("set"), "{kit, builtIn?: [], installed?: [], exclusiveInstalled?: [], clear?, baseSkills?: []}")
+      .description("Replace a custom Skill Kit's manual base skills from flags, --input JSON, or --clear; many Kits with --batch.")
+      .option("--kit <name-or-id>", "Custom Skill Kit name or id.")
       .option("--input <path-or->", "JSON file (or - for stdin) holding an array or { baseSkills: [...] }.")
       .option("--built-in <slug>", "Built-in skill slug to include. Repeat for several.", collectValues, [])
       .option("--installed <baseId/slug>", "Installed skill reference to include. Repeat for several.", collectValues, [])
@@ -211,15 +209,36 @@ function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDepend
   ).action(async function baseSkillsSetAction(
     this: Command,
     options: {
-      kit: string
+      kit?: string
       input?: string
       builtIn?: string[]
       installed?: string[]
       exclusiveInstalled?: string[]
       clear?: boolean
+      batch?: string
     },
   ) {
-    requireSkillKitReference(options.kit)
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit", input: "--input" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { ...BASE_SKILL_MEMBERS, exclusiveInstalled: "list", clear: "flag", baseSkills: "documents" },
+        idKey: null,
+        exclusive: [["clear", "baseSkills", "builtIn"], ["clear", "baseSkills", "installed"], ["clear", "baseSkills", "exclusiveInstalled"]],
+        defaults: options,
+        build: (entry) => {
+          const refs = buildRequestedBaseSkills(entry)
+          if ([entry.clear === true, entry.baseSkills !== undefined, refs.length > 0].filter(Boolean).length !== 1) {
+            throw new CliUsageError("Pass exactly one of clear, baseSkills, or builtIn/installed/exclusiveInstalled.")
+          }
+          const baseSkills = entry.clear === true ? [] : entry.baseSkills !== undefined ? parseInputBaseSkills(entry.baseSkills) : refs
+          return { kit: requiredMember(entry, "kit"), mode: "set" as const, baseSkills }
+        },
+        send: (api, items) => api.setSkillKitsBaseSkills(items),
+        done: "Updated",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     const hasFlagRefs = (options.builtIn?.length ?? 0) > 0 || (options.installed?.length ?? 0) > 0 || (options.exclusiveInstalled?.length ?? 0) > 0
     if (options.clear && (options.input !== undefined || hasFlagRefs)) {
       throw new CliUsageError("Pass --clear by itself, not with --input or skill flags.")
@@ -241,7 +260,7 @@ function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDepend
     }
 
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     ensureCustomKitForBaseSkills(kit)
 
     const updated = await context.api.setSkillKitBaseSkills(kit.id, nextBaseSkills)
@@ -249,75 +268,84 @@ function registerBaseSkillsCommands(kitCommand: Command, dependencies: AppDepend
   })
 
   addJsonOption(
-    baseSkills
-      .command("add")
-      .description("Add manual base skills to a custom Skill Kit, keeping its existing manual members.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+    addSkillBatchOption(baseSkills.command("add"), "{kit, builtIn?: [], installed?: [], exclusiveInstalled?: []}; the options are defaults")
+      .description("Add manual base skills to a custom Skill Kit, keeping its existing manual members; many Kits with --batch.")
+      .option("--kit <name-or-id>", "Custom Skill Kit name or id.")
       .option("--built-in <slug>", "Built-in skill slug to add. Repeat for several.", collectValues, [])
       .option("--installed <baseId/slug>", "Installed skill reference to add. Repeat for several.", collectValues, [])
       .option("--exclusive-installed <baseId/slug>", "Installed skill reference to add as exclusive. Repeat for several.", collectValues, []),
   ).action(async function baseSkillsAddAction(
     this: Command,
-    options: { kit: string; builtIn?: string[]; installed?: string[]; exclusiveInstalled?: string[] },
+    options: { kit?: string; builtIn?: string[]; installed?: string[]; exclusiveInstalled?: string[]; batch?: string },
   ) {
-    requireSkillKitReference(options.kit)
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { ...BASE_SKILL_MEMBERS, exclusiveInstalled: "list" },
+        idKey: null,
+        defaults: options,
+        build: (entry) => {
+          const baseSkills = buildRequestedBaseSkills(entry)
+          if (baseSkills.length === 0) {
+            throw new CliUsageError("add needs builtIn, installed, or exclusiveInstalled.")
+          }
+          return { kit: requiredMember(entry, "kit"), mode: "add" as const, baseSkills }
+        },
+        send: (api, items) => api.setSkillKitsBaseSkills(items),
+        done: "Updated",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     const additions = buildRequestedBaseSkills(options)
     if (additions.length === 0) {
       throw new CliUsageError("add needs at least one --built-in, --installed, or --exclusive-installed.")
     }
 
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     ensureCustomKitForBaseSkills(kit)
 
-    const merged = manualBaseSkillsFromKit(kit)
-    const indexByIdentity = new Map(merged.map((entry, index) => [memberIdentity(entry.source, entry.key), index]))
-    for (const entry of additions) {
-      const id = memberIdentity(entry.source, entry.key)
-      const existingIndex = indexByIdentity.get(id)
-      if (existingIndex !== undefined) {
-        if (entry.exclusive !== undefined) {
-          merged[existingIndex] = { ...merged[existingIndex], exclusive: entry.exclusive }
-        }
-      } else {
-        indexByIdentity.set(id, merged.length)
-        merged.push(entry)
-      }
-    }
-
-    const updated = await context.api.setSkillKitBaseSkills(kit.id, merged)
+    const updated = await context.api.changeSkillKitBaseSkills(kit.id, "add", additions)
     context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
   })
 
   addJsonOption(
-    baseSkills
-      .command("remove")
-      .description("Remove manual base skills from a custom Skill Kit.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+    addSkillBatchOption(baseSkills.command("remove"), "{kit, builtIn?: [], installed?: []}; the options are defaults")
+      .description("Remove manual base skills from a custom Skill Kit, or from many with --batch.")
+      .option("--kit <name-or-id>", "Custom Skill Kit name or id.")
       .option("--built-in <slug>", "Built-in skill slug to remove. Repeat for several.", collectValues, [])
       .option("--installed <baseId/slug>", "Installed skill reference to remove. Repeat for several.", collectValues, []),
-  ).action(async function baseSkillsRemoveAction(this: Command, options: { kit: string; builtIn?: string[]; installed?: string[] }) {
-    requireSkillKitReference(options.kit)
+  ).action(async function baseSkillsRemoveAction(this: Command, options: { kit?: string; builtIn?: string[]; installed?: string[]; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { ...BASE_SKILL_MEMBERS },
+        idKey: null,
+        defaults: options,
+        build: (entry) => {
+          const baseSkills = buildRequestedBaseSkills({ builtIn: entry.builtIn, installed: entry.installed })
+          if (baseSkills.length === 0) {
+            throw new CliUsageError("remove needs builtIn or installed.")
+          }
+          return { kit: requiredMember(entry, "kit"), mode: "remove" as const, baseSkills }
+        },
+        send: (api, items) => api.setSkillKitsBaseSkills(items),
+        done: "Updated",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     const removals = buildRequestedBaseSkills({ builtIn: options.builtIn, installed: options.installed })
     if (removals.length === 0) {
       throw new CliUsageError("remove needs at least one --built-in or --installed.")
     }
 
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     ensureCustomKitForBaseSkills(kit)
 
-    const existing = manualBaseSkillsFromKit(kit)
-    const existingSet = new Set(existing.map((entry) => memberIdentity(entry.source, entry.key)))
-    const missing = removals.filter((entry) => !existingSet.has(memberIdentity(entry.source, entry.key))).map((entry) => entry.key)
-    if (missing.length > 0) {
-      throw new CliNotFoundError(`Skill Kit "${kit.name}" does not have manual base skill(s): ${missing.join(", ")}. Nothing was changed.`)
-    }
-
-    const removalSet = new Set(removals.map((entry) => memberIdentity(entry.source, entry.key)))
-    const remaining = existing.filter((entry) => !removalSet.has(memberIdentity(entry.source, entry.key)))
-
-    const updated = await context.api.setSkillKitBaseSkills(kit.id, remaining)
+    const updated = await context.api.changeSkillKitBaseSkills(kit.id, "remove", removals)
     context.io.stdout(context.outputJson ? formatJson({ kit: updated }) : formatSkillKitDetailHuman(updated))
   })
 }
@@ -379,16 +407,38 @@ function registerFilesCommands(kitCommand: Command, dependencies: AppDependencie
   })
 
   addJsonOption(
-    files
-      .command("set")
-      .description("Write one kit file of a scan Skill Kit after checking it locally (name, size, AVIF format, kit.json fields). Use --description to write kit.json.")
-      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id.")
-      .requiredOption("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
+    addSkillBatchOption(files.command("set"), "{kit, name, file or description}; --kit and --name are defaults")
+      .description("Write one kit file of a scan Skill Kit after checking it locally (name, size, AVIF format, kit.json fields). Use --description to write kit.json. Many files with --batch.")
+      .option("--kit <name-or-id>", "Scan Skill Kit name or id.")
+      .option("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
       .option("--file <path>", "Local file whose bytes are the new content.")
       .option("--description <text>", "Only for kit.json: write { schemaVersion: 1, description } (at most 500 characters)."),
-  ).action(async function filesSetAction(this: Command, options: { kit: string; name: string; file?: string; description?: string }) {
-    requireSkillKitReference(options.kit)
-    const name = requireKitFileName(options.name)
+  ).action(async function filesSetAction(this: Command, options: { kit?: string; name?: string; file?: string; description?: string; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { file: "--file", description: "--description" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { kit: "text", name: "text", file: "text", description: "text" },
+        idKey: null,
+        defaults: options,
+        build: (entry) => {
+          if ((entry.file === undefined) === (entry.description === undefined)) {
+            throw new CliUsageError("An entry needs exactly one of file or description.")
+          }
+          const name = requireKitFileName(requiredMember(entry, "name"))
+          if (entry.description !== undefined && name !== "kit.json") {
+            throw new CliUsageError("description only writes kit.json; use file for the other files.")
+          }
+          // A file is read here; the server checks each one, so a refused file fails its own entry only.
+          const content = entry.description !== undefined ? buildKitJson(entry.description) : new Uint8Array(readFileSync(requiredMember(entry, "file")))
+          return { kit: requiredMember(entry, "kit"), name, content }
+        },
+        send: (api, items) => api.putSkillKitFiles(items),
+        done: "Written",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
+    const name = requireKitFileName(options.name ?? "")
     if ((options.file === undefined) === (options.description === undefined)) {
       throw new CliUsageError("set needs exactly one of --file or --description.")
     }
@@ -400,7 +450,7 @@ function registerFilesCommands(kitCommand: Command, dependencies: AppDependencie
     validateKitFile(name, content)
 
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     ensureScanKit(kit)
     const updated = await context.api.putSkillKitFile(kit.id, name, content)
 
@@ -408,17 +458,28 @@ function registerFilesCommands(kitCommand: Command, dependencies: AppDependencie
   })
 
   addJsonOption(
-    files
-      .command("remove")
-      .description("Delete one kit file of a scan Skill Kit. Requires --yes.")
-      .requiredOption("--kit <name-or-id>", "Scan Skill Kit name or id.")
-      .requiredOption("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
+    addSkillBatchOption(files.command("remove"), "{kit, name}; --kit and --name are defaults")
+      .description("Delete one kit file of a scan Skill Kit, or many with --batch. Requires --yes.")
+      .option("--kit <name-or-id>", "Scan Skill Kit name or id.")
+      .option("--name <file>", `Kit file: ${KIT_FILE_NAMES.join(", ")}.`)
       .option("--yes", "Confirm deletion. Without it nothing is deleted."),
-  ).action(async function filesRemoveAction(this: Command, options: { kit: string; name: string; yes?: boolean }) {
-    requireSkillKitReference(options.kit)
-    const name = requireKitFileName(options.name)
+  ).action(async function filesRemoveAction(this: Command, options: { kit?: string; name?: string; yes?: boolean; batch?: string }) {
+    if (options.batch !== undefined) {
+      requireBatchYes(options.yes, "kit files")
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { kit: "text", name: "text" },
+        idKey: null,
+        defaults: options,
+        build: (entry) => ({ kit: requiredMember(entry, "kit"), name: requireKitFileName(requiredMember(entry, "name")) }),
+        send: (api, items) => api.deleteSkillKitFiles(items),
+        done: "Deleted",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
+    const name = requireKitFileName(options.name ?? "")
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     ensureScanKit(kit)
 
     if (options.yes !== true) {
@@ -541,20 +602,37 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
   })
 
   addJsonOption(
-    kitCommand
-      .command("loads-for-every-hero")
-      .description("Turn on or off loading a Skill Kit for every Hero, in addition to the Kits each Hero is bound to. The core kit always loads for every Hero.")
-      .requiredOption("--kit <name-or-id>", "Skill Kit name or id.")
+    addSkillBatchOption(kitCommand.command("loads-for-every-hero"), "{kit, enable? or disable?} or a kit; --enable or --disable is the default")
+      .description("Turn on or off loading a Skill Kit for every Hero, in addition to the Kits each Hero is bound to. The core kit always loads for every Hero. Many Kits with --batch.")
+      .option("--kit <name-or-id>", "Skill Kit name or id.")
       .addOption(new Option("--enable", "Load the kit for every Hero."))
       .addOption(new Option("--disable", "Stop loading the kit for every Hero; Heroes bound to it still load it.")),
-  ).action(async function kitLoadsForEveryHeroAction(this: Command, options: { kit: string; enable?: boolean; disable?: boolean }) {
-    requireSkillKitReference(options.kit)
+  ).action(async function kitLoadsForEveryHeroAction(this: Command, options: { kit?: string; enable?: boolean; disable?: boolean; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { kit: "text", enable: "flag", disable: "flag" },
+        idKey: "kit",
+        exclusive: [["enable", "disable"]],
+        defaults: options,
+        build: (entry) => {
+          if ((entry.enable === true) === (entry.disable === true)) {
+            throw new CliUsageError("Pass enable or disable, exactly one.")
+          }
+          return { kit: requiredMember(entry, "kit"), loadsForEveryHero: entry.enable === true }
+        },
+        send: (api, items) => api.setSkillKitsLoadForEveryHero(items),
+        done: "Updated",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     if (options.enable === options.disable) {
       throw new CliUsageError("Pass --enable or --disable, exactly one.")
     }
 
     const context = createCommandContext(this, dependencies)
-    const target = await resolveSkillKit(context.api, options.kit)
+    const target = await resolveSkillKit(context.api, options.kit ?? "")
     const kit = await context.api.setSkillKitLoadsForEveryHero(target.id, options.enable === true)
 
     context.io.stdout(
@@ -565,11 +643,22 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
   })
 
   addJsonOption(
-    kitCommand
-      .command("create")
-      .description("Create a custom Skill Kit.")
-      .requiredOption("--name <name>", "Name of the new Skill Kit."),
-  ).action(async function kitCreateAction(this: Command, options: { name: string }) {
+    addSkillBatchOption(kitCommand.command("create"), "{name} or a name")
+      .description("Create a custom Skill Kit, or many with --batch.")
+      .option("--name <name>", "Name of the new Skill Kit."),
+  ).action(async function kitCreateAction(this: Command, options: { name?: string; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { name: "--name" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { name: "text" },
+        idKey: "name",
+        defaults: {},
+        build: (entry) => ({ name: requiredMember(entry, "name") }),
+        send: (api, items) => api.createSkillKits(items),
+        done: "Created",
+      })
+      return
+    }
     const name = requireOptionValue(options.name, "--name")
     const context = createCommandContext(this, dependencies)
     const kit = await context.api.createSkillKit(name)
@@ -578,33 +667,56 @@ export function registerSkillsKitCommands(skills: Command, dependencies: AppDepe
   })
 
   addJsonOption(
-    kitCommand
-      .command("rename")
-      .description("Rename a custom Skill Kit, keeping its id.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
-      .requiredOption("--name <name>", "New Skill Kit name."),
-  ).action(async function kitRenameAction(this: Command, options: { kit: string; name: string }) {
-    requireSkillKitReference(options.kit)
+    addSkillBatchOption(kitCommand.command("rename"), "{kit, name}")
+      .description("Rename a custom Skill Kit, keeping its id, or many with --batch.")
+      .option("--kit <name-or-id>", "Custom Skill Kit name or id.")
+      .option("--name <name>", "New Skill Kit name."),
+  ).action(async function kitRenameAction(this: Command, options: { kit?: string; name?: string; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit", name: "--name" })
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { kit: "text", name: "text" },
+        idKey: null,
+        defaults: {},
+        build: (entry) => ({ kit: requiredMember(entry, "kit"), name: requiredMember(entry, "name") }),
+        send: (api, items) => api.renameSkillKits(items),
+        done: "Renamed",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     const name = requireOptionValue(options.name, "--name")
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
     const renamed = await context.api.renameSkillKit(kit.id, name)
 
     context.io.stdout(context.outputJson ? formatJson({ kit: renamed }) : formatSkillKitDetailHuman(renamed))
   })
 
   addJsonOption(
-    kitCommand
-      .command("delete")
-      .description("Delete a custom Skill Kit. Requires --yes; pass --confirmed-bound-heroes <n> when Heroes are bound to it.")
-      .requiredOption("--kit <name-or-id>", "Custom Skill Kit name or id.")
+    addSkillBatchOption(kitCommand.command("delete"), "{kit, confirmedBoundHeroes?} or a kit")
+      .description("Delete a custom Skill Kit, or many with --batch. Requires --yes; pass --confirmed-bound-heroes <n> when Heroes are bound to it.")
+      .option("--kit <name-or-id>", "Custom Skill Kit name or id.")
       .option("--confirmed-bound-heroes <n>", "Confirmed count of Heroes bound to this kit (required when any Hero is bound).")
       .option("--yes", "Confirm deletion. Without it nothing is deleted."),
-  ).action(async function kitDeleteAction(this: Command, options: { kit: string; confirmedBoundHeroes?: string; yes?: boolean }) {
-    requireSkillKitReference(options.kit)
+  ).action(async function kitDeleteAction(this: Command, options: { kit?: string; confirmedBoundHeroes?: string; yes?: boolean; batch?: string }) {
+    if (options.batch !== undefined) {
+      refuseWithBatch(options, { kit: "--kit", confirmedBoundHeroes: "--confirmed-bound-heroes" })
+      requireBatchYes(options.yes, "Skill Kits")
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: { kit: "text", confirmedBoundHeroes: "integer" },
+        idKey: "kit",
+        defaults: {},
+        build: (entry) => ({ kit: requiredMember(entry, "kit"), confirmedBoundHeroCount: entry.confirmedBoundHeroes }),
+        send: (api, items) => api.deleteSkillKits(items),
+        done: "Deleted",
+      })
+      return
+    }
+    requireSkillKitReference(options.kit ?? "")
     const confirmedBoundHeroCount = parseWholeNumberInRange(options.confirmedBoundHeroes, "--confirmed-bound-heroes", 0)
     const context = createCommandContext(this, dependencies)
-    const kit = await resolveSkillKit(context.api, options.kit)
+    const kit = await resolveSkillKit(context.api, options.kit ?? "")
 
     if (options.yes !== true) {
       throw new CliUsageError(`Refusing to delete Skill Kit ${kit.name} (${kit.id}) without --yes. Nothing was deleted.`)

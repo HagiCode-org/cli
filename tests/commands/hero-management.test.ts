@@ -86,34 +86,6 @@ describe("hero reference resolution", () => {
     expect(created.api.getHero).not.toHaveBeenCalled()
   })
 
-  it("refuses an ambiguous name and prints the id of each match, changing nothing", async () => {
-    const created = createDependencies({
-      listHeroes: vi.fn().mockResolvedValue([
-        {
-          id: "hero-1",
-          name: "Coder",
-          isEnabled: true,
-          isBuiltIn: false,
-          isReadOnly: false,
-          executorType: "ClaudeCodeCli",
-        },
-        {
-          id: "hero-9",
-          name: "coder",
-          isEnabled: true,
-          isBuiltIn: false,
-          isReadOnly: false,
-          executorType: "CodexCli",
-        },
-      ]),
-    })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", "Coder", "--name", "X"], created.dependencies)).toBe(2)
-    expect(created.stderr.join("")).toContain("hero-1")
-    expect(created.stderr.join("")).toContain("hero-9")
-    expect(created.api.updateHero).not.toHaveBeenCalled()
-  })
-
   it("reports a name that matches no hero as not found", async () => {
     const created = createDependencies({ listHeroes: vi.fn().mockResolvedValue(ALL_HEROES) })
 
@@ -333,207 +305,6 @@ describe("hero batch-create", () => {
   })
 })
 
-describe("hero update", () => {
-  it("changes only the passed fields and sends every other field back unchanged", async () => {
-    const created = createDependencies({
-      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder")),
-    })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "Builder"], created.dependencies)).toBe(0)
-    const [id, body] = created.api.updateHero.mock.calls[0]
-    expect(id).toBe("hero-1")
-    expect(body).toMatchObject({
-      name: "Builder",
-      executorType: "ClaudeCodeCli",
-      isEnabled: true,
-      sortOrder: 3,
-      description: "A test Hero",
-      cliEquipmentId: "claude-code",
-      modelEquipmentId: "sonnet",
-      agentCliFamily: "claude",
-      modelFamily: "sonnet",
-      removeCustomAvatar: false,
-    })
-    expect(body.configuration).toEqual({
-      cli: undefined,
-      model: undefined,
-      traits: [{ name: "Careful", prompt: "Check twice.", sortOrder: 1 }],
-      builtInSkillsOmitted: true,
-      skillKitIds: [],
-      skillKitIdsOmitted: false,
-    })
-    expect(body.configuration).not.toHaveProperty("builtInSkills")
-  })
-
-  it("never sends the skill map, so a rename keeps the skill states", async () => {
-    const created = createDependencies()
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "Builder"], created.dependencies)).toBe(0)
-    const [, body] = created.api.updateHero.mock.calls[0]
-    expect(body.name).toBe("Builder")
-    expect(body.configuration).not.toHaveProperty("builtInSkills")
-    expect(body.configuration.builtInSkillsOmitted).toBe(true)
-  })
-
-  it("keeps the other fields when only the description changes, and leaves the skill states out", async () => {
-    const created = createDependencies()
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--description", "Writes code"], created.dependencies)).toBe(0)
-    const [, body] = created.api.updateHero.mock.calls[0]
-    expect(body.description).toBe("Writes code")
-    expect(body.name).toBe("Coder")
-    expect(body.isEnabled).toBe(true)
-    expect(body.configuration.traits).toEqual([{ name: "Careful", prompt: "Check twice.", sortOrder: 1 }])
-    expect(body.configuration).not.toHaveProperty("builtInSkills")
-  })
-
-  it("fails with a usage error and calls nothing when no change is passed", async () => {
-    const created = createDependencies()
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID], created.dependencies)).toBe(2)
-    expect(created.stderr.join("")).toContain("hero update needs at least one change")
-    expect(created.api.getHero).not.toHaveBeenCalled()
-    expect(created.api.updateHero).not.toHaveBeenCalled()
-  })
-
-  it("refuses --enable together with --disable", async () => {
-    const created = createDependencies()
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--enable", "--disable"], created.dependencies)).toBe(2)
-    expect(created.api.updateHero).not.toHaveBeenCalled()
-  })
-
-  it("sets the executor type from a new AgentCLI and refuses an unknown one", async () => {
-    const created = createDependencies()
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--cli", "claude-code", "--model", "opus"], created.dependencies)).toBe(0)
-    expect(created.api.updateHero.mock.calls[0][1]).toMatchObject({
-      executorType: "ClaudeCodeCli",
-      modelEquipmentId: "opus",
-    })
-
-    const refused = createDependencies()
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--cli", "nope"], refused.dependencies)).toBe(2)
-    expect(refused.api.updateHero).not.toHaveBeenCalled()
-  })
-
-  it("drops the old model's runtime value and summary when --model switches the model", async () => {
-    const stored = createHeroRecord("hero-1", "Coder", {
-      model: "claude-sonnet-5-5",
-      agentCliModelSummary: "Claude Code / Sonnet 5.5",
-      configuration: {
-        agentCliModelSummary: "Claude Code / Sonnet 5.5",
-        cli: { equipmentId: "claude-code", name: "Claude Code" },
-        model: { equipmentId: "sonnet", name: "Sonnet", family: "sonnet", parameters: { model: "claude-sonnet-5-5", effort: "high" } },
-        additionalSettings: { "provider.model": "claude-sonnet-5-5", effort: "high" },
-        builtInSkills: { humanizer: "disabled" },
-      },
-    })
-    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--model", "opus"], created.dependencies)).toBe(0)
-    const body = created.api.updateHero.mock.calls[0][1]
-    expect(body).toMatchObject({ modelEquipmentId: "opus", model: null, agentCliModelSummary: null, cliEquipmentId: "claude-code" })
-    expect(body.configuration.agentCliModelSummary).toBeNull()
-    // The new id and name go in, the old runtime value goes out, and every other parameter stays.
-    expect(body.configuration.model).toEqual({ equipmentId: "opus", name: "Opus", family: "sonnet", parameters: { effort: "high" } })
-    expect(body.configuration.additionalSettings).toEqual({ effort: "high" })
-    expect(body.configuration.cli).toEqual({ equipmentId: "claude-code", name: "Claude Code" })
-    expect(body.configuration.builtInSkills).toBeUndefined()
-  })
-
-  it("keeps the stored model value when --model repeats the current model", async () => {
-    const stored = createHeroRecord("hero-1", "Coder", {
-      model: "claude-sonnet-5-5",
-      configuration: {
-        model: { equipmentId: "sonnet", name: "Sonnet", parameters: { model: "claude-sonnet-5-5" } },
-        additionalSettings: { "provider.model": "claude-sonnet-5-5" },
-      },
-    })
-    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--model", "sonnet"], created.dependencies)).toBe(0)
-    const body = created.api.updateHero.mock.calls[0][1]
-    expect(body).toMatchObject({ modelEquipmentId: "sonnet", model: "claude-sonnet-5-5" })
-    expect(body.configuration.model).toEqual({ equipmentId: "sonnet", name: "Sonnet", parameters: { model: "claude-sonnet-5-5" } })
-    expect(body.configuration.additionalSettings).toEqual({ "provider.model": "claude-sonnet-5-5" })
-    expect(created.api.listHeroEquipment).not.toHaveBeenCalled()
-  })
-
-  it("names an unlisted model by its id and points the AgentCLI at a new one", async () => {
-    const stored = createHeroRecord("hero-1", "Coder", {
-      agentCliModelSummary: "Claude Code / Sonnet",
-      configuration: { agentCliModelSummary: "Claude Code / Sonnet", cli: { equipmentId: "claude-code", name: "Claude Code" }, model: { equipmentId: "sonnet", name: "Sonnet" } },
-    })
-    const created = createDependencies({ getHero: vi.fn().mockResolvedValue(stored) })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--cli", "codex", "--model", "custom-model"], created.dependencies)).toBe(0)
-    const body = created.api.updateHero.mock.calls[0][1]
-    expect(body).toMatchObject({ executorType: "CodexCli", cliEquipmentId: "codex", modelEquipmentId: "custom-model", agentCliModelSummary: null })
-    expect(body.configuration.cli).toEqual({ equipmentId: "codex", name: "Codex" })
-    expect(body.configuration.model).toEqual({ equipmentId: "custom-model", name: "custom-model", parameters: {} })
-    expect(created.api.listHeroEquipment).toHaveBeenCalledTimes(1)
-  })
-
-  it("binds and clears a Skill Kit on update, refusing both flags together", async () => {
-    const bound = createDependencies()
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "Backend Team"], bound.dependencies)).toBe(0)
-    expect(bound.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
-      builtInSkillsOmitted: true,
-      skillKitId: "kit-1",
-      skillKitIds: ["kit-1"],
-      skillKitIdsOmitted: false,
-    })
-
-    const cleared = createDependencies({
-      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-1" } })),
-    })
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--clear-skill-kit"], cleared.dependencies)).toBe(0)
-    expect(cleared.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
-      builtInSkillsOmitted: true,
-      skillKitId: "",
-      skillKitIds: [],
-      skillKitIdsOmitted: false,
-    })
-
-    const conflict = createDependencies()
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "kit-1", "--clear-skill-kit"], conflict.dependencies)).toBe(2)
-    expect(conflict.api.updateHero).not.toHaveBeenCalled()
-  })
-
-  it("replaces the kit list with the repeated --skill-kit values", async () => {
-    const created = createDependencies({
-      listSkillKits: vi.fn().mockResolvedValue([
-        createSkillKit({ id: "default", name: "Global Skill Kit", baseSkills: [] }),
-        createSkillKit(),
-        createSkillKit({ id: "kit-2", name: "Frontend Team" }),
-      ]),
-    })
-    expect(
-      await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "Frontend Team", "--skill-kit", "Backend Team"], created.dependencies),
-    ).toBe(0)
-    expect(created.api.updateHero.mock.calls[0][1].configuration).toMatchObject({ skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"], skillKitIdsOmitted: false })
-  })
-
-  it("sends a multi-kit binding back unchanged when only the name changes", async () => {
-    const created = createDependencies({
-      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-2", skillKitIds: ["kit-2", "kit-1"] } })),
-    })
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "Renamed"], created.dependencies)).toBe(0)
-    expect(created.api.updateHero.mock.calls[0][1].configuration).toMatchObject({ skillKitIds: ["kit-2", "kit-1"], skillKitIdsOmitted: false })
-  })
-
-  it("shows the backend refusal for a built-in hero", async () => {
-    const created = createDependencies({
-      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-3", "Builtin", { isBuiltIn: true })),
-      updateHero: vi.fn().mockRejectedValue(createApiError(409, { error: "Built-in Heroes cannot be edited." })),
-    })
-
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "X"], created.dependencies)).toBe(29)
-    expect(created.stderr.join("")).toContain("Built-in Heroes cannot be edited.")
-  })
-})
-
 describe("hero delete", () => {
   it("deletes nothing without --yes and names the hero it refused", async () => {
     const created = createDependencies({ listHeroes: vi.fn().mockResolvedValue(ALL_HEROES) })
@@ -549,28 +320,6 @@ describe("hero delete", () => {
     expect(await runCli(["node", "hagi", "hero", "delete", "--hero", "Coder", "--yes"], created.dependencies)).toBe(0)
     expect(created.api.deleteHero).toHaveBeenCalledWith("hero-1")
     expect(created.stdout.join("")).toBe("Deleted Hero Coder (hero-1).\n")
-  })
-
-  it("binds and clears a Skill Kit on update, refusing both flags together", async () => {
-    const bound = createDependencies()
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "Backend Team"], bound.dependencies)).toBe(0)
-    expect(bound.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
-      builtInSkillsOmitted: true,
-      skillKitId: "kit-1",
-    })
-
-    const cleared = createDependencies({
-      getHero: vi.fn().mockResolvedValue(createHeroRecord("hero-1", "Coder", { configuration: { skillKitId: "kit-1" } })),
-    })
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--clear-skill-kit"], cleared.dependencies)).toBe(0)
-    expect(cleared.api.updateHero.mock.calls[0][1].configuration).toMatchObject({
-      builtInSkillsOmitted: true,
-      skillKitId: "",
-    })
-
-    const conflict = createDependencies()
-    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--skill-kit", "kit-1", "--clear-skill-kit"], conflict.dependencies)).toBe(2)
-    expect(conflict.api.updateHero).not.toHaveBeenCalled()
   })
 
   it("shows the backend refusal for a built-in hero", async () => {
@@ -598,5 +347,58 @@ describe("hero clone", () => {
     })
 
     expect(await runCli(["node", "hagi", "hero", "clone", "--hero", GUID], created.dependencies)).toBe(60)
+  })
+})
+
+describe("hero update sends one patch", () => {
+  const untouched = { skillKits: [], clearSkillKits: false, removeEffort: false }
+
+  it("sends only the passed changes and reads nothing first", async () => {
+    const created = createDependencies()
+
+    expect(
+      await runCli(["node", "hagi", "hero", "update", "--hero", "Coder", "--name", " Builder ", "--disable", "--cli", "codex", "--model", "opus"], created.dependencies),
+    ).toBe(0)
+    expect(created.api.patchHero).toHaveBeenCalledExactlyOnceWith({
+      ...untouched,
+      hero: "Coder",
+      name: "Builder",
+      isEnabled: false,
+      cliEquipmentId: "codex",
+      modelEquipmentId: "opus",
+    })
+    expect(created.api.getHero).not.toHaveBeenCalled()
+    expect(created.api.listHeroes).not.toHaveBeenCalled()
+    expect(created.api.listHeroEquipment).not.toHaveBeenCalled()
+  })
+
+  it("sends Skill Kit names in order and the clear and effort flags", async () => {
+    const created = createDependencies()
+    const update = (...args: string[]) => runCli(["node", "hagi", "hero", "update", "--hero", GUID, ...args], created.dependencies)
+
+    expect(await update("--skill-kit", "Frontend Team", "--skill-kit", "Backend Team")).toBe(0)
+    expect(await update("--clear-skill-kit", "--effort", " high ")).toBe(0)
+    expect(await update("--clear-effort")).toBe(0)
+    expect(await update("--skill-kit", "kit-1", "--clear-skill-kit")).toBe(2)
+    expect(await update("--effort", "   ")).toBe(2)
+
+    expect(created.api.patchHero.mock.calls.map(([patch]) => patch)).toEqual([
+      { ...untouched, hero: GUID, skillKits: ["Frontend Team", "Backend Team"] },
+      { ...untouched, hero: GUID, clearSkillKits: true, effort: "high" },
+      { ...untouched, hero: GUID, removeEffort: true },
+    ])
+    expect(created.api.listSkillKits).not.toHaveBeenCalled()
+  })
+
+  it.each([
+    [400, { error: "Unknown AgentCLI id 'nope'.", code: "PCode.Hero.PatchRefused" }, 2, "hagi hero equipment list"],
+    [400, { error: "Effort applies to Antigravity Heroes only; this Hero runs CodexCli.", code: "PCode.Hero.PatchRefused" }, 2, "--effort applies"],
+    [404, { error: 'No Hero is named "Nobody".' }, 24, "hagi hero list --all"],
+    [409, { error: "Built-in Heroes cannot be edited." }, 29, "Built-in Heroes cannot be edited."],
+  ])("maps a %s refusal to its exit code", async (status, body, code, text) => {
+    const created = createDependencies({ patchHero: vi.fn().mockRejectedValue(createApiError(status, body)) })
+
+    expect(await runCli(["node", "hagi", "hero", "update", "--hero", GUID, "--name", "X"], created.dependencies)).toBe(code)
+    expect(created.stderr.join("")).toContain(text)
   })
 })

@@ -318,7 +318,7 @@ describe("hagi skills kit base-skills", () => {
     expect(created.api.setSkillKitBaseSkills).not.toHaveBeenCalled()
   })
 
-  it("adds manual base skills while keeping existing manual members and skipping rule-only members", async () => {
+  it("sends an add to the server, which keeps the existing manual members", async () => {
     const created = createDependencies()
     expect(
       await runCli(
@@ -327,26 +327,19 @@ describe("hagi skills kit base-skills", () => {
       ),
     ).toBe(0)
 
-    expect(created.api.setSkillKitBaseSkills).toHaveBeenCalledWith("kit-1", [
-      { source: "builtIn", key: "hagi", name: "Hagi" },
+    expect(created.api.changeSkillKitBaseSkills).toHaveBeenCalledWith("kit-1", "add", [
       { source: "installed", key: "base-1/deploy", name: "base-1/deploy", exclusive: true },
     ])
   })
 
-  it("removes manual base skills and reports missing removals without calling set", async () => {
+  it("sends a remove to the server and refuses the Global Skill Kit", async () => {
     const created = createDependencies()
     expect(await runCli(["node", "hagi", "skills", "kit", "base-skills", "remove", "--kit", "kit-1", "--built-in", "hagi"], created.dependencies)).toBe(0)
-    expect(created.api.setSkillKitBaseSkills).toHaveBeenCalledWith("kit-1", [])
-
-    const missing = createDependencies()
-    expect(await runCli(["node", "hagi", "skills", "kit", "base-skills", "remove", "--kit", "kit-1", "--built-in", "nope"], missing.dependencies)).toBe(
-      EXIT_CODES.HTTP_NOT_FOUND,
-    )
-    expect(missing.api.setSkillKitBaseSkills).not.toHaveBeenCalled()
+    expect(created.api.changeSkillKitBaseSkills).toHaveBeenCalledWith("kit-1", "remove", [{ source: "builtIn", key: "hagi", name: "hagi" }])
 
     const defaultKit = createDependencies()
     expect(await runCli(["node", "hagi", "skills", "kit", "base-skills", "add", "--kit", "default", "--built-in", "hagi"], defaultKit.dependencies)).toBe(EXIT_CODES.USAGE)
-    expect(defaultKit.api.setSkillKitBaseSkills).not.toHaveBeenCalled()
+    expect(defaultKit.api.changeSkillKitBaseSkills).not.toHaveBeenCalled()
   })
 })
 
