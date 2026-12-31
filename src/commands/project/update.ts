@@ -1,11 +1,14 @@
+import { addHeroBatchOption } from "../hero/batch"
+import { refuseWithBatch, requiredMember, runSkillBatch } from "../skills/batch"
 import type { Command } from "commander"
 import { formatJson } from "../../formatters/json"
-import { formatProjectSummaryHuman, formatProjectListPayload, toProjectView } from "../../formatters/project"
-import { addJsonOption, createCommandContext, normalizeOptionalString, type AppDependencies } from "../../runtime/commandContext"
-import { CliHttpError, CliUsageError } from "../../runtime/errors"
+import { formatProjectSummaryHuman, toProjectView } from "../../formatters/project"
+import { addJsonOption, createCommandContext, requireOptionValue, normalizeOptionalString, type AppDependencies } from "../../runtime/commandContext"
+import { CliUsageError } from "../../runtime/errors"
 
 export type ProjectUpdateOptions = {
-  id: string
+  id?: string
+  batch?: string
   name?: string
   path?: string
   description?: string
@@ -14,36 +17,34 @@ export type ProjectUpdateOptions = {
 }
 
 export function registerProjectUpdateCommand(parent: Command, dependencies: AppDependencies): void {
-  addJsonOption(parent.command("update").description("Update a project by merging provided fields into the aggregation snapshot."))
-    .requiredOption("--id <id>", "Project id to update.")
+  addJsonOption(
+    addHeroBatchOption(
+      parent.command("update").description("Change some fields of one project, or of many with --batch. The server keeps the fields you do not pass."),
+      "{id, name?, path?, description?, clearDescription?}",
+    ),
+  )
+    .option("--id <id>", "Project id to update.")
     .option("--name <name>", "Updated project name.")
     .option("--path <path>", "Updated project path.")
     .option("--description <text>", "Updated project description.")
     .option("--clear-description", "Clear the stored description.")
     .action(async function projectUpdateAction(this: Command, options: ProjectUpdateOptions) {
-      if (!options.name && !options.path && !options.description && !options.clearDescription) {
-        throw new CliUsageError("Provide at least one field to update: --name, --path, --description, or --clear-description.")
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { id: "--id", name: "--name", path: "--path", description: "--description", clearDescription: "--clear-description" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { id: "text", name: "text", path: "text", description: "text", clearDescription: "flag" },
+          idKey: null,
+          defaults: {},
+          build: (entry) => patch(requiredMember(entry, "id"), entry as ProjectUpdateOptions),
+          send: (api, items) => api.updateProjects(items),
+          done: "Updated",
+        })
+        return
       }
 
-      if (options.description && options.clearDescription) {
-        throw new CliUsageError("Use either --description or --clear-description, not both.")
-      }
-
+      const change = patch(requireOptionValue(options.id, "--id"), options)
       const context = createCommandContext(this, dependencies)
-      const projectId = options.id.trim()
-      const aggregation = await context.api.listProjects()
-      const current = formatProjectListPayload(aggregation.projects).projects.find((project) => project.id === projectId)
-      if (!current) {
-        throw new CliHttpError(404, `Project ${projectId} was not found in the aggregation snapshot.`)
-      }
-
-      const updated = await context.api.updateProject(projectId, {
-        name: normalizeOptionalString(options.name) ?? current.name,
-        path: normalizeOptionalString(options.path) ?? current.path,
-        description: options.clearDescription ? null : (normalizeOptionalString(options.description) ?? current.description ?? null),
-      })
-
-      const view = toProjectView(updated)
+      const view = toProjectView(await context.api.patchProject(change))
       if (context.outputJson) {
         context.io.stdout(formatJson({ project: view }))
         return
@@ -51,4 +52,23 @@ export function registerProjectUpdateCommand(parent: Command, dependencies: AppD
 
       context.io.stdout(`Project updated\n${formatProjectSummaryHuman(view)}`)
     })
+}
+
+/** The fields to change, as `UpdateProject` takes them; a blank one is not a change. */
+function patch(id: string, fields: { name?: string; path?: string; description?: string; clearDescription?: boolean }) {
+  if (!fields.name && !fields.path && !fields.description && !fields.clearDescription) {
+    throw new CliUsageError("Provide at least one field to update: --name, --path, --description, or --clear-description.")
+  }
+
+  if (fields.description && fields.clearDescription) {
+    throw new CliUsageError("Use either --description or --clear-description, not both.")
+  }
+
+  return {
+    id,
+    name: normalizeOptionalString(fields.name) ?? undefined,
+    path: normalizeOptionalString(fields.path) ?? undefined,
+    description: normalizeOptionalString(fields.description) ?? undefined,
+    removeDescription: fields.clearDescription === true,
+  }
 }

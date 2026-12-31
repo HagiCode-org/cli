@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
-import { EXIT_CODES } from "../../src/runtime/errors"
+import { CliHttpError, EXIT_CODES } from "../../src/runtime/errors"
 import { createApiError, createDependencies, createProjectWithRepositories } from "./testHelpers"
 
 describe("project commands", () => {
@@ -139,19 +139,16 @@ describe("project commands", () => {
     expect(output).toContain("project-2")
   })
 
-  it("keeps omitted update fields at their current values", async () => {
+  it("sends only the changed fields and reads nothing", async () => {
     const { dependencies, api } = createDependencies()
 
     const exitCode = await runCli(["node", "hagi", "project", "update", "--id", "project-1", "--name", "Renamed", "--json"], dependencies)
 
     expect(exitCode).toBe(0)
-    expect(api.listProjects).toHaveBeenCalled()
-    expect(api.updateProject).toHaveBeenCalledWith("project-1", {
-      name: "Renamed",
-      path: "/tmp/project",
-      description: "desc",
-    })
+    expect(api.listProjects).not.toHaveBeenCalled()
+    expect(api.patchProject).toHaveBeenCalledWith({ id: "project-1", name: "Renamed", removeDescription: false })
   })
+
 
   it("prints a human-readable confirmation when a project is deleted", async () => {
     const { dependencies, api, stdout } = createDependencies()
@@ -173,7 +170,7 @@ describe("project commands", () => {
     expect(stdout.join("")).toContain('"id": "project-1"')
   })
 
-  it("creates and updates projects with merged current values", async () => {
+  it("creates a project and patches it", async () => {
     const { dependencies, api, stdout } = createDependencies()
 
     expect(await runCli(["node", "hagi", "project", "create", "--name", "My Project", "--path", "/tmp/project", "--json"], dependencies)).toBe(0)
@@ -184,25 +181,21 @@ describe("project commands", () => {
     })
 
     expect(await runCli(["node", "hagi", "project", "update", "--id", "project-1", "--description", "updated", "--json"], dependencies)).toBe(0)
-    expect(api.updateProject).toHaveBeenCalledWith("project-1", {
-      name: "Project",
-      path: "/tmp/project",
-      description: "updated",
-    })
+    expect(api.patchProject).toHaveBeenCalledWith({ id: "project-1", description: "updated", removeDescription: false })
     expect(stdout.join("")).toContain('"project"')
   })
 
-  it("returns a deterministic not-found style error when update cannot resolve the project", async () => {
-    const { dependencies, api, stderr } = createDependencies({
-      listProjects: vi.fn().mockResolvedValue({ projects: [] }),
+  it("keeps the not-found exit code when the server cannot find the project", async () => {
+    const { dependencies, stderr } = createDependencies({
+      patchProject: vi.fn().mockRejectedValue(new CliHttpError(404, "Project missing was not found.")),
     })
 
     const exitCode = await runCli(["node", "hagi", "project", "update", "--id", "missing", "--name", "Renamed", "--json"], dependencies)
 
     expect(exitCode).toBe(EXIT_CODES.HTTP_NOT_FOUND)
-    expect(api.updateProject).not.toHaveBeenCalled()
     expect(stderr.join("")).toContain('"status": 404')
   })
+
 
   it("deletes a project with deterministic success output", async () => {
     const { dependencies, api, stdout } = createDependencies()

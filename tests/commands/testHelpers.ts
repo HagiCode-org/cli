@@ -967,6 +967,7 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
       items: [createVault("vault-1")],
     }),
     createVault: vi.fn().mockResolvedValue(createVault("vault-2")),
+    patchProject: vi.fn().mockResolvedValue({ id: "project-1", name: "Updated Project", path: "/p" }),
     patchVault: vi.fn().mockResolvedValue({ ...createVault("vault-1"), name: "Updated Vault" }),
     updateVault: vi.fn().mockResolvedValue({ ...createVault("vault-1"), name: "Updated Vault" }),
     deleteVault: vi.fn().mockResolvedValue({

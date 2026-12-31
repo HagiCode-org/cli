@@ -77,6 +77,9 @@ import {
   CreateDemoProjectResponseSchema,
   CreateProjectDtoSchema,
   CreateProjectResponseSchema,
+  CreateProjectsResponseSchema,
+  UpdateProjectsResponseSchema,
+  DeleteProjectsResponseSchema,
   GetMonoSpecsManagementResponseSchema,
   GetProjectRepositoryResponseSchema,
   GetProjectGitWatchStatusResponseSchema,
@@ -2763,6 +2766,10 @@ export interface HagiApi {
   getPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   saveProjectPrompt(projectId: string, fileName: string, body: { frontMatter: string; body: string; expectedHash?: string }): Promise<Record<string, unknown>>
   deleteProjectPrompt(projectId: string, fileName: string, expectedHash?: string): Promise<Record<string, unknown>>
+  createProjects(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
+  patchProject(patch: ProjectPatchInput): Promise<Record<string, unknown>>
+  updateProjects(items: ProjectPatchInput[]): Promise<HeroBatchResult[]>
+  deleteProjects(ids: string[]): Promise<HeroBatchResult[]>
   createVaults(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
   patchVault(patch: VaultPatchInput): Promise<Record<string, unknown>>
   updateVaults(items: VaultPatchInput[]): Promise<HeroBatchResult[]>
@@ -3147,6 +3154,8 @@ async function heroResults(schema: GenMessage<Message>, response: Promise<Messag
   return protoToDto<{ results?: HeroBatchResult[] }>(schema, await response).results ?? []
 }
 
+export type ProjectPatchInput = { id: string; name?: string; path?: string; description?: string; removeDescription?: boolean }
+
 export type VaultPatchInput = { id: string; name?: string; type?: string; physicalPath?: string; gitUrl?: string }
 
 /** A prompt batch result in the shape the batch runner prints: the file as its name, the new hash as its id. */
@@ -3505,6 +3514,11 @@ export function createGrpcHagiApi(): HagiApi {
       ),
     listProjects: async () => result(GetAggregatedDataResponseSchema, statistics().getAggregatedData({ forceRefresh: false })),
     getTokenMonitorUsage: async () => result(GetTokenMonitorUsageResponseSchema, statistics().getTokenMonitorUsage({})),
+    createProjects: async (items) =>
+      heroResults(CreateProjectsResponseSchema, projects().createProjects({ items: numbered(items, (item) => dtoToProto(CreateProjectDtoSchema, item)) })),
+    patchProject: async (patch) => result(UpdateProjectResponseSchema, projects().updateProject({ patch })),
+    updateProjects: async (items) => heroResults(UpdateProjectsResponseSchema, projects().updateProjects({ items })),
+    deleteProjects: async (ids) => heroResults(DeleteProjectsResponseSchema, projects().deleteProjects({ ids })),
     createProject: async (requestBody) => result(CreateProjectResponseSchema, projects().createProject({ body: dtoToProto(CreateProjectDtoSchema, requestBody) })),
     updateProject: async (id, requestBody) => result(UpdateProjectResponseSchema, projects().updateProject({ id, body: dtoToProto(UpdateProjectDtoSchema, requestBody) })),
     deleteProject: async (id) => {
