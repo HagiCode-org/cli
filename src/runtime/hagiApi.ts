@@ -167,6 +167,8 @@ import {
   SaveProjectPromptRequestDtoSchema,
   SavePromptCollectionsResponseSchema,
   SavePromptResponseSchema,
+  SavePromptsResponseSchema,
+  DeletePromptsResponseSchema,
   SyncPromptLibraryResponseSchema,
 } from "../generated/grpc/hagicode/project/v1/project_prompt_pb"
 import {
@@ -2755,6 +2757,8 @@ export interface HagiApi {
   getPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   saveProjectPrompt(projectId: string, fileName: string, body: { frontMatter: string; body: string; expectedHash?: string }): Promise<Record<string, unknown>>
   deleteProjectPrompt(projectId: string, fileName: string, expectedHash?: string): Promise<Record<string, unknown>>
+  saveProjectPrompts(projectId: string, items: { fileName: string; frontMatter: string; body: string; expectedHash?: string }[]): Promise<HeroBatchResult[]>
+  deleteProjectPrompts(projectId: string, items: { fileName: string; expectedHash: string }[]): Promise<HeroBatchResult[]>
   saveProjectPromptCollections(projectId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
   syncProjectPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   listGlobalPrompts(tag?: string): Promise<unknown[]>
@@ -3128,6 +3132,14 @@ async function resultList<T>(schema: GenMessage<Message>, response: Promise<Mess
 /** The `results` of a Hero batch response, in input order. */
 async function heroResults(schema: GenMessage<Message>, response: Promise<Message>): Promise<HeroBatchResult[]> {
   return protoToDto<{ results?: HeroBatchResult[] }>(schema, await response).results ?? []
+}
+
+/** A prompt batch result in the shape the batch runner prints: the file as its name, the new hash as its id. */
+async function promptResults(schema: GenMessage<Message>, response: Promise<Message>): Promise<HeroBatchResult[]> {
+  return (await heroResults(schema, response)).map((row) => {
+    const { fileName, hash } = row as HeroBatchResult & { fileName?: string; hash?: string }
+    return { ...row, name: fileName ?? "", id: hash ?? "" }
+  })
 }
 
 /** Builds the entries of a batch request and names the one whose document does not fit the message. */
@@ -4315,6 +4327,12 @@ export function createGrpcHagiApi(): HagiApi {
       result(SavePromptResponseSchema, projectPrompts().savePrompt({ projectId, fileName, body: dtoToProto(SaveProjectPromptRequestDtoSchema, body) })),
     deleteProjectPrompt: async (projectId, fileName, expectedHash) =>
       result(DeletePromptResponseSchema, projectPrompts().deletePrompt({ projectId, fileName, ...(expectedHash ? { expectedHash } : {}) })),
+    saveProjectPrompts: async (projectId, items) =>
+      promptResults(
+        SavePromptsResponseSchema,
+        projectPrompts().savePrompts({ projectId, items: numbered(items, ({ fileName, ...body }) => ({ fileName, body: dtoToProto(SaveProjectPromptRequestDtoSchema, body) })) }),
+      ),
+    deleteProjectPrompts: async (projectId, items) => promptResults(DeletePromptsResponseSchema, projectPrompts().deletePrompts({ projectId, items })),
     saveProjectPromptCollections: async (projectId, body) =>
       result(
         SavePromptCollectionsResponseSchema,

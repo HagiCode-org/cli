@@ -12,7 +12,175 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/project/v1/project_prompt.proto.
  */
 export const file_hagicode_project_v1_project_prompt: GenFile = /*@__PURE__*/
-  fileDesc("CihoYWdpY29kZS9wcm9qZWN0L3YxL3Byb2plY3RfcHJvbXB0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIkwKGkdldFByb2plY3RUZXh0RmlsZXNSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSEQoEcGF0aBgCIAEoCUgAiAEBQgcKBV9wYXRoIloKG0dldFByb2plY3RUZXh0RmlsZXNSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RUZXh0RmlsZUxpc3REdG8iLQoXR2V0UHJvbXB0TGlicmFyeVJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCSJYChhHZXRQcm9tcHRMaWJyYXJ5UmVzcG9uc2USPAoGcmVzdWx0GAEgASgLMiwuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0TGlicmFyeUR0byJ6ChFTYXZlUHJvbXB0UmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEhEKCWZpbGVfbmFtZRgCIAEoCRI+CgRib2R5GAMgASgLMjAuaGFnaWNvZGUucHJvamVjdC52MS5TYXZlUHJvamVjdFByb21wdFJlcXVlc3REdG8iUgoSU2F2ZVByb21wdFJlc3BvbnNlEjwKBnJlc3VsdBgBIAEoCzIsLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdExpYnJhcnlEdG8iagoTRGVsZXRlUHJvbXB0UmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEhEKCWZpbGVfbmFtZRgCIAEoCRIaCg1leHBlY3RlZF9oYXNoGAMgASgJSACIAQFCEAoOX2V4cGVjdGVkX2hhc2giVAoURGVsZXRlUHJvbXB0UmVzcG9uc2USPAoGcmVzdWx0GAEgASgLMiwuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0TGlicmFyeUR0byKAAQocU2F2ZVByb21wdENvbGxlY3Rpb25zUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEkwKBGJvZHkYAiABKAsyPi5oYWdpY29kZS5wcm9qZWN0LnYxLlJlcGxhY2VQcm9qZWN0UHJvbXB0Q29sbGVjdGlvbnNSZXF1ZXN0RHRvIl0KHVNhdmVQcm9tcHRDb2xsZWN0aW9uc1Jlc3BvbnNlEjwKBnJlc3VsdBgBIAEoCzIsLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdExpYnJhcnlEdG8iLgoYU3luY1Byb21wdExpYnJhcnlSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkiWQoZU3luY1Byb21wdExpYnJhcnlSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RQcm9tcHRMaWJyYXJ5RHRvIpkBChdQcm9qZWN0VGV4dEZpbGVFbnRyeUR0bxIMCgRuYW1lGAEgASgJEhUKDXJlbGF0aXZlX3BhdGgYAiABKAkSDAoEa2luZBgDIAEoCRIRCgRzaXplGAQgASgDSACIAQESLwoLbW9kaWZpZWRfYXQYBSABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wQgcKBV9zaXplImUKFlByb2plY3RUZXh0RmlsZUxpc3REdG8SDAoEcGF0aBgBIAEoCRI9CgdlbnRyaWVzGAIgAygLMiwuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0VGV4dEZpbGVFbnRyeUR0byJyChpQcm9qZWN0UHJvbXB0Q29sbGVjdGlvbkR0bxIKCgJpZBgBIAEoCRINCgV0aXRsZRgCIAEoCRIYCgtkZXNjcmlwdGlvbhgDIAEoCUgAiAEBEg8KB3Byb21wdHMYBCADKAlCDgoMX2Rlc2NyaXB0aW9uIuYDChBQcm9qZWN0UHJvbXB0RHRvEhUKDXJlbGF0aXZlX3BhdGgYASABKAkSEQoJZmlsZV9uYW1lGAIgASgJEg0KBXRpdGxlGAMgASgJEhgKC2Rlc2NyaXB0aW9uGAQgASgJSACIAQESFAoHdmVyc2lvbhgFIAEoCUgBiAEBEkUKCG1ldGFkYXRhGAYgAygLMjMuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0RHRvLk1ldGFkYXRhRW50cnkSFAoMZnJvbnRfbWF0dGVyGAcgASgJEgwKBGJvZHkYCCABKAkSFgoOYm9keV90cnVuY2F0ZWQYCSABKAgSHwoSZnJvbnRfbWF0dGVyX2Vycm9yGAogASgJSAKIAQESFAoMaW5kZXhfc3RhdHVzGAsgASgJEgwKBGhhc2gYDCABKAkSDAoEc2l6ZRgNIAEoAxIvCgttb2RpZmllZF9hdBgOIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXAaLwoNTWV0YWRhdGFFbnRyeRILCgNrZXkYASABKAkSDQoFdmFsdWUYAiABKAk6AjgBQg4KDF9kZXNjcmlwdGlvbkIKCghfdmVyc2lvbkIVChNfZnJvbnRfbWF0dGVyX2Vycm9yIrgCChdQcm9qZWN0UHJvbXB0TGlicmFyeUR0bxIOCgZmb2xkZXIYASABKAkSDgoGZXhpc3RzGAIgASgIEhEKCXRydW5jYXRlZBgDIAEoCBITCgtpbmRleF9zdGF0ZRgEIAEoCRIYCgtpbmRleF9lcnJvchgFIAEoCUgAiAEBEhIKCmluZGV4X2hhc2gYBiABKAkSRAoLY29sbGVjdGlvbnMYByADKAsyLy5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RQcm9tcHRDb2xsZWN0aW9uRHRvEhkKEW1pc3NpbmdfZnJvbV9kaXNrGAggAygJEjYKB3Byb21wdHMYCSADKAsyJS5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RQcm9tcHREdG9CDgoMX2luZGV4X2Vycm9yIm8KG1NhdmVQcm9qZWN0UHJvbXB0UmVxdWVzdER0bxIUCgxmcm9udF9tYXR0ZXIYASABKAkSDAoEYm9keRgCIAEoCRIaCg1leHBlY3RlZF9oYXNoGAMgASgJSACIAQFCEAoOX2V4cGVjdGVkX2hhc2giqwEKKVJlcGxhY2VQcm9qZWN0UHJvbXB0Q29sbGVjdGlvbnNSZXF1ZXN0RHRvEkQKC2NvbGxlY3Rpb25zGAEgAygLMi8uaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0Q29sbGVjdGlvbkR0bxIgChNleHBlY3RlZF9pbmRleF9oYXNoGAIgASgJSACIAQFCFgoUX2V4cGVjdGVkX2luZGV4X2hhc2gyuQUKFFByb2plY3RQcm9tcHRTZXJ2aWNlEngKE0dldFByb2plY3RUZXh0RmlsZXMSLy5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFByb2plY3RUZXh0RmlsZXNSZXF1ZXN0GjAuaGFnaWNvZGUucHJvamVjdC52MS5HZXRQcm9qZWN0VGV4dEZpbGVzUmVzcG9uc2USbwoQR2V0UHJvbXB0TGlicmFyeRIsLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0UHJvbXB0TGlicmFyeVJlcXVlc3QaLS5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFByb21wdExpYnJhcnlSZXNwb25zZRJdCgpTYXZlUHJvbXB0EiYuaGFnaWNvZGUucHJvamVjdC52MS5TYXZlUHJvbXB0UmVxdWVzdBonLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdFJlc3BvbnNlEmMKDERlbGV0ZVByb21wdBIoLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlUHJvbXB0UmVxdWVzdBopLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlUHJvbXB0UmVzcG9uc2USfgoVU2F2ZVByb21wdENvbGxlY3Rpb25zEjEuaGFnaWNvZGUucHJvamVjdC52MS5TYXZlUHJvbXB0Q29sbGVjdGlvbnNSZXF1ZXN0GjIuaGFnaWNvZGUucHJvamVjdC52MS5TYXZlUHJvbXB0Q29sbGVjdGlvbnNSZXNwb25zZRJyChFTeW5jUHJvbXB0TGlicmFyeRItLmhhZ2ljb2RlLnByb2plY3QudjEuU3luY1Byb21wdExpYnJhcnlSZXF1ZXN0Gi4uaGFnaWNvZGUucHJvamVjdC52MS5TeW5jUHJvbXB0TGlicmFyeVJlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z", [file_google_protobuf_timestamp]);
+  fileDesc("CihoYWdpY29kZS9wcm9qZWN0L3YxL3Byb2plY3RfcHJvbXB0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxImsKFlNhdmVQcm9tcHRCYXRjaEl0ZW1EdG8SEQoJZmlsZV9uYW1lGAEgASgJEj4KBGJvZHkYAiABKAsyMC5oYWdpY29kZS5wcm9qZWN0LnYxLlNhdmVQcm9qZWN0UHJvbXB0UmVxdWVzdER0byJkChJTYXZlUHJvbXB0c1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRI6CgVpdGVtcxgCIAMoCzIrLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdEJhdGNoSXRlbUR0byJRChNTYXZlUHJvbXB0c1Jlc3BvbnNlEjoKB3Jlc3VsdHMYASADKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLlByb21wdEJhdGNoUmVzdWx0RHRvIlsKGERlbGV0ZVByb21wdEJhdGNoSXRlbUR0bxIRCglmaWxlX25hbWUYASABKAkSGgoNZXhwZWN0ZWRfaGFzaBgCIAEoCUgAiAEBQhAKDl9leHBlY3RlZF9oYXNoImgKFERlbGV0ZVByb21wdHNSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSPAoFaXRlbXMYAiADKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVByb21wdEJhdGNoSXRlbUR0byJTChVEZWxldGVQcm9tcHRzUmVzcG9uc2USOgoHcmVzdWx0cxgBIAMoCzIpLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvbXB0QmF0Y2hSZXN1bHREdG8igwEKFFByb21wdEJhdGNoUmVzdWx0RHRvEg8KB3N1Y2Nlc3MYASABKAgSDwoHbWVzc2FnZRgCIAEoCRIUCgxlcnJvcl9zdGF0dXMYAyABKAkSEgoKZXJyb3JfY29kZRgEIAEoCRIRCglmaWxlX25hbWUYBSABKAkSDAoEaGFzaBgGIAEoCSJMChpHZXRQcm9qZWN0VGV4dEZpbGVzUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEhEKBHBhdGgYAiABKAlIAIgBAUIHCgVfcGF0aCJaChtHZXRQcm9qZWN0VGV4dEZpbGVzUmVzcG9uc2USOwoGcmVzdWx0GAEgASgLMisuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0VGV4dEZpbGVMaXN0RHRvIi0KF0dldFByb21wdExpYnJhcnlSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkiWAoYR2V0UHJvbXB0TGlicmFyeVJlc3BvbnNlEjwKBnJlc3VsdBgBIAEoCzIsLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdExpYnJhcnlEdG8iegoRU2F2ZVByb21wdFJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIRCglmaWxlX25hbWUYAiABKAkSPgoEYm9keRgDIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb2plY3RQcm9tcHRSZXF1ZXN0RHRvIlIKElNhdmVQcm9tcHRSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RQcm9tcHRMaWJyYXJ5RHRvImoKE0RlbGV0ZVByb21wdFJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIRCglmaWxlX25hbWUYAiABKAkSGgoNZXhwZWN0ZWRfaGFzaBgDIAEoCUgAiAEBQhAKDl9leHBlY3RlZF9oYXNoIlQKFERlbGV0ZVByb21wdFJlc3BvbnNlEjwKBnJlc3VsdBgBIAEoCzIsLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdExpYnJhcnlEdG8igAEKHFNhdmVQcm9tcHRDb2xsZWN0aW9uc1JlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRJMCgRib2R5GAIgASgLMj4uaGFnaWNvZGUucHJvamVjdC52MS5SZXBsYWNlUHJvamVjdFByb21wdENvbGxlY3Rpb25zUmVxdWVzdER0byJdCh1TYXZlUHJvbXB0Q29sbGVjdGlvbnNSZXNwb25zZRI8CgZyZXN1bHQYASABKAsyLC5oYWdpY29kZS5wcm9qZWN0LnYxLlByb2plY3RQcm9tcHRMaWJyYXJ5RHRvIi4KGFN5bmNQcm9tcHRMaWJyYXJ5UmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJIlkKGVN5bmNQcm9tcHRMaWJyYXJ5UmVzcG9uc2USPAoGcmVzdWx0GAEgASgLMiwuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0TGlicmFyeUR0byKZAQoXUHJvamVjdFRleHRGaWxlRW50cnlEdG8SDAoEbmFtZRgBIAEoCRIVCg1yZWxhdGl2ZV9wYXRoGAIgASgJEgwKBGtpbmQYAyABKAkSEQoEc2l6ZRgEIAEoA0gAiAEBEi8KC21vZGlmaWVkX2F0GAUgASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcEIHCgVfc2l6ZSJlChZQcm9qZWN0VGV4dEZpbGVMaXN0RHRvEgwKBHBhdGgYASABKAkSPQoHZW50cmllcxgCIAMoCzIsLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFRleHRGaWxlRW50cnlEdG8icgoaUHJvamVjdFByb21wdENvbGxlY3Rpb25EdG8SCgoCaWQYASABKAkSDQoFdGl0bGUYAiABKAkSGAoLZGVzY3JpcHRpb24YAyABKAlIAIgBARIPCgdwcm9tcHRzGAQgAygJQg4KDF9kZXNjcmlwdGlvbiLmAwoQUHJvamVjdFByb21wdER0bxIVCg1yZWxhdGl2ZV9wYXRoGAEgASgJEhEKCWZpbGVfbmFtZRgCIAEoCRINCgV0aXRsZRgDIAEoCRIYCgtkZXNjcmlwdGlvbhgEIAEoCUgAiAEBEhQKB3ZlcnNpb24YBSABKAlIAYgBARJFCghtZXRhZGF0YRgGIAMoCzIzLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdER0by5NZXRhZGF0YUVudHJ5EhQKDGZyb250X21hdHRlchgHIAEoCRIMCgRib2R5GAggASgJEhYKDmJvZHlfdHJ1bmNhdGVkGAkgASgIEh8KEmZyb250X21hdHRlcl9lcnJvchgKIAEoCUgCiAEBEhQKDGluZGV4X3N0YXR1cxgLIAEoCRIMCgRoYXNoGAwgASgJEgwKBHNpemUYDSABKAMSLwoLbW9kaWZpZWRfYXQYDiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wGi8KDU1ldGFkYXRhRW50cnkSCwoDa2V5GAEgASgJEg0KBXZhbHVlGAIgASgJOgI4AUIOCgxfZGVzY3JpcHRpb25CCgoIX3ZlcnNpb25CFQoTX2Zyb250X21hdHRlcl9lcnJvciK4AgoXUHJvamVjdFByb21wdExpYnJhcnlEdG8SDgoGZm9sZGVyGAEgASgJEg4KBmV4aXN0cxgCIAEoCBIRCgl0cnVuY2F0ZWQYAyABKAgSEwoLaW5kZXhfc3RhdGUYBCABKAkSGAoLaW5kZXhfZXJyb3IYBSABKAlIAIgBARISCgppbmRleF9oYXNoGAYgASgJEkQKC2NvbGxlY3Rpb25zGAcgAygLMi8uaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0Q29sbGVjdGlvbkR0bxIZChFtaXNzaW5nX2Zyb21fZGlzaxgIIAMoCRI2Cgdwcm9tcHRzGAkgAygLMiUuaGFnaWNvZGUucHJvamVjdC52MS5Qcm9qZWN0UHJvbXB0RHRvQg4KDF9pbmRleF9lcnJvciJvChtTYXZlUHJvamVjdFByb21wdFJlcXVlc3REdG8SFAoMZnJvbnRfbWF0dGVyGAEgASgJEgwKBGJvZHkYAiABKAkSGgoNZXhwZWN0ZWRfaGFzaBgDIAEoCUgAiAEBQhAKDl9leHBlY3RlZF9oYXNoIqsBCilSZXBsYWNlUHJvamVjdFByb21wdENvbGxlY3Rpb25zUmVxdWVzdER0bxJECgtjb2xsZWN0aW9ucxgBIAMoCzIvLmhhZ2ljb2RlLnByb2plY3QudjEuUHJvamVjdFByb21wdENvbGxlY3Rpb25EdG8SIAoTZXhwZWN0ZWRfaW5kZXhfaGFzaBgCIAEoCUgAiAEBQhYKFF9leHBlY3RlZF9pbmRleF9oYXNoMoMHChRQcm9qZWN0UHJvbXB0U2VydmljZRJ4ChNHZXRQcm9qZWN0VGV4dEZpbGVzEi8uaGFnaWNvZGUucHJvamVjdC52MS5HZXRQcm9qZWN0VGV4dEZpbGVzUmVxdWVzdBowLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0UHJvamVjdFRleHRGaWxlc1Jlc3BvbnNlEm8KEEdldFByb21wdExpYnJhcnkSLC5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFByb21wdExpYnJhcnlSZXF1ZXN0Gi0uaGFnaWNvZGUucHJvamVjdC52MS5HZXRQcm9tcHRMaWJyYXJ5UmVzcG9uc2USXQoKU2F2ZVByb21wdBImLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdFJlcXVlc3QaJy5oYWdpY29kZS5wcm9qZWN0LnYxLlNhdmVQcm9tcHRSZXNwb25zZRJjCgxEZWxldGVQcm9tcHQSKC5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVByb21wdFJlcXVlc3QaKS5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVByb21wdFJlc3BvbnNlEn4KFVNhdmVQcm9tcHRDb2xsZWN0aW9ucxIxLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdENvbGxlY3Rpb25zUmVxdWVzdBoyLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdENvbGxlY3Rpb25zUmVzcG9uc2UScgoRU3luY1Byb21wdExpYnJhcnkSLS5oYWdpY29kZS5wcm9qZWN0LnYxLlN5bmNQcm9tcHRMaWJyYXJ5UmVxdWVzdBouLmhhZ2ljb2RlLnByb2plY3QudjEuU3luY1Byb21wdExpYnJhcnlSZXNwb25zZRJgCgtTYXZlUHJvbXB0cxInLmhhZ2ljb2RlLnByb2plY3QudjEuU2F2ZVByb21wdHNSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5TYXZlUHJvbXB0c1Jlc3BvbnNlEmYKDURlbGV0ZVByb21wdHMSKS5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVByb21wdHNSZXF1ZXN0GiouaGFnaWNvZGUucHJvamVjdC52MS5EZWxldGVQcm9tcHRzUmVzcG9uc2VCKaoCJlBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Qcm9qZWN0LlYxYgZwcm90bzM", [file_google_protobuf_timestamp]);
+
+/**
+ * @generated from message hagicode.project.v1.SavePromptBatchItemDto
+ */
+export type SavePromptBatchItemDto = Message<"hagicode.project.v1.SavePromptBatchItemDto"> & {
+  /**
+   * @generated from field: string file_name = 1;
+   */
+  fileName: string;
+
+  /**
+   * @generated from field: hagicode.project.v1.SaveProjectPromptRequestDto body = 2;
+   */
+  body?: SaveProjectPromptRequestDto | undefined;
+};
+
+/**
+ * Describes the message hagicode.project.v1.SavePromptBatchItemDto.
+ * Use `create(SavePromptBatchItemDtoSchema)` to create a new message.
+ */
+export const SavePromptBatchItemDtoSchema: GenMessage<SavePromptBatchItemDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 0);
+
+/**
+ * @generated from message hagicode.project.v1.SavePromptsRequest
+ */
+export type SavePromptsRequest = Message<"hagicode.project.v1.SavePromptsRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: repeated hagicode.project.v1.SavePromptBatchItemDto items = 2;
+   */
+  items: SavePromptBatchItemDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.SavePromptsRequest.
+ * Use `create(SavePromptsRequestSchema)` to create a new message.
+ */
+export const SavePromptsRequestSchema: GenMessage<SavePromptsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 1);
+
+/**
+ * @generated from message hagicode.project.v1.SavePromptsResponse
+ */
+export type SavePromptsResponse = Message<"hagicode.project.v1.SavePromptsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.PromptBatchResultDto results = 1;
+   */
+  results: PromptBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.SavePromptsResponse.
+ * Use `create(SavePromptsResponseSchema)` to create a new message.
+ */
+export const SavePromptsResponseSchema: GenMessage<SavePromptsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 2);
+
+/**
+ * @generated from message hagicode.project.v1.DeletePromptBatchItemDto
+ */
+export type DeletePromptBatchItemDto = Message<"hagicode.project.v1.DeletePromptBatchItemDto"> & {
+  /**
+   * @generated from field: string file_name = 1;
+   */
+  fileName: string;
+
+  /**
+   * @generated from field: optional string expected_hash = 2;
+   */
+  expectedHash?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.project.v1.DeletePromptBatchItemDto.
+ * Use `create(DeletePromptBatchItemDtoSchema)` to create a new message.
+ */
+export const DeletePromptBatchItemDtoSchema: GenMessage<DeletePromptBatchItemDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 3);
+
+/**
+ * @generated from message hagicode.project.v1.DeletePromptsRequest
+ */
+export type DeletePromptsRequest = Message<"hagicode.project.v1.DeletePromptsRequest"> & {
+  /**
+   * @generated from field: string project_id = 1;
+   */
+  projectId: string;
+
+  /**
+   * @generated from field: repeated hagicode.project.v1.DeletePromptBatchItemDto items = 2;
+   */
+  items: DeletePromptBatchItemDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.DeletePromptsRequest.
+ * Use `create(DeletePromptsRequestSchema)` to create a new message.
+ */
+export const DeletePromptsRequestSchema: GenMessage<DeletePromptsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 4);
+
+/**
+ * @generated from message hagicode.project.v1.DeletePromptsResponse
+ */
+export type DeletePromptsResponse = Message<"hagicode.project.v1.DeletePromptsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.PromptBatchResultDto results = 1;
+   */
+  results: PromptBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.DeletePromptsResponse.
+ * Use `create(DeletePromptsResponseSchema)` to create a new message.
+ */
+export const DeletePromptsResponseSchema: GenMessage<DeletePromptsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 5);
+
+/**
+ * @generated from message hagicode.project.v1.PromptBatchResultDto
+ */
+export type PromptBatchResultDto = Message<"hagicode.project.v1.PromptBatchResultDto"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * gRPC status name of a failed item, for example NotFound; empty on success.
+   *
+   * @generated from field: string error_status = 3;
+   */
+  errorStatus: string;
+
+  /**
+   * @generated from field: string error_code = 4;
+   */
+  errorCode: string;
+
+  /**
+   * @generated from field: string file_name = 5;
+   */
+  fileName: string;
+
+  /**
+   * The content hash after a save; empty for a delete or a failed item.
+   *
+   * @generated from field: string hash = 6;
+   */
+  hash: string;
+};
+
+/**
+ * Describes the message hagicode.project.v1.PromptBatchResultDto.
+ * Use `create(PromptBatchResultDtoSchema)` to create a new message.
+ */
+export const PromptBatchResultDtoSchema: GenMessage<PromptBatchResultDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_project_prompt, 6);
 
 /**
  * @generated from message hagicode.project.v1.GetProjectTextFilesRequest
@@ -34,7 +202,7 @@ export type GetProjectTextFilesRequest = Message<"hagicode.project.v1.GetProject
  * Use `create(GetProjectTextFilesRequestSchema)` to create a new message.
  */
 export const GetProjectTextFilesRequestSchema: GenMessage<GetProjectTextFilesRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 0);
+  messageDesc(file_hagicode_project_v1_project_prompt, 7);
 
 /**
  * @generated from message hagicode.project.v1.GetProjectTextFilesResponse
@@ -51,7 +219,7 @@ export type GetProjectTextFilesResponse = Message<"hagicode.project.v1.GetProjec
  * Use `create(GetProjectTextFilesResponseSchema)` to create a new message.
  */
 export const GetProjectTextFilesResponseSchema: GenMessage<GetProjectTextFilesResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 1);
+  messageDesc(file_hagicode_project_v1_project_prompt, 8);
 
 /**
  * @generated from message hagicode.project.v1.GetPromptLibraryRequest
@@ -68,7 +236,7 @@ export type GetPromptLibraryRequest = Message<"hagicode.project.v1.GetPromptLibr
  * Use `create(GetPromptLibraryRequestSchema)` to create a new message.
  */
 export const GetPromptLibraryRequestSchema: GenMessage<GetPromptLibraryRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 2);
+  messageDesc(file_hagicode_project_v1_project_prompt, 9);
 
 /**
  * @generated from message hagicode.project.v1.GetPromptLibraryResponse
@@ -85,7 +253,7 @@ export type GetPromptLibraryResponse = Message<"hagicode.project.v1.GetPromptLib
  * Use `create(GetPromptLibraryResponseSchema)` to create a new message.
  */
 export const GetPromptLibraryResponseSchema: GenMessage<GetPromptLibraryResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 3);
+  messageDesc(file_hagicode_project_v1_project_prompt, 10);
 
 /**
  * @generated from message hagicode.project.v1.SavePromptRequest
@@ -112,7 +280,7 @@ export type SavePromptRequest = Message<"hagicode.project.v1.SavePromptRequest">
  * Use `create(SavePromptRequestSchema)` to create a new message.
  */
 export const SavePromptRequestSchema: GenMessage<SavePromptRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 4);
+  messageDesc(file_hagicode_project_v1_project_prompt, 11);
 
 /**
  * @generated from message hagicode.project.v1.SavePromptResponse
@@ -129,7 +297,7 @@ export type SavePromptResponse = Message<"hagicode.project.v1.SavePromptResponse
  * Use `create(SavePromptResponseSchema)` to create a new message.
  */
 export const SavePromptResponseSchema: GenMessage<SavePromptResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 5);
+  messageDesc(file_hagicode_project_v1_project_prompt, 12);
 
 /**
  * @generated from message hagicode.project.v1.DeletePromptRequest
@@ -156,7 +324,7 @@ export type DeletePromptRequest = Message<"hagicode.project.v1.DeletePromptReque
  * Use `create(DeletePromptRequestSchema)` to create a new message.
  */
 export const DeletePromptRequestSchema: GenMessage<DeletePromptRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 6);
+  messageDesc(file_hagicode_project_v1_project_prompt, 13);
 
 /**
  * @generated from message hagicode.project.v1.DeletePromptResponse
@@ -173,7 +341,7 @@ export type DeletePromptResponse = Message<"hagicode.project.v1.DeletePromptResp
  * Use `create(DeletePromptResponseSchema)` to create a new message.
  */
 export const DeletePromptResponseSchema: GenMessage<DeletePromptResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 7);
+  messageDesc(file_hagicode_project_v1_project_prompt, 14);
 
 /**
  * @generated from message hagicode.project.v1.SavePromptCollectionsRequest
@@ -195,7 +363,7 @@ export type SavePromptCollectionsRequest = Message<"hagicode.project.v1.SaveProm
  * Use `create(SavePromptCollectionsRequestSchema)` to create a new message.
  */
 export const SavePromptCollectionsRequestSchema: GenMessage<SavePromptCollectionsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 8);
+  messageDesc(file_hagicode_project_v1_project_prompt, 15);
 
 /**
  * @generated from message hagicode.project.v1.SavePromptCollectionsResponse
@@ -212,7 +380,7 @@ export type SavePromptCollectionsResponse = Message<"hagicode.project.v1.SavePro
  * Use `create(SavePromptCollectionsResponseSchema)` to create a new message.
  */
 export const SavePromptCollectionsResponseSchema: GenMessage<SavePromptCollectionsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 9);
+  messageDesc(file_hagicode_project_v1_project_prompt, 16);
 
 /**
  * @generated from message hagicode.project.v1.SyncPromptLibraryRequest
@@ -229,7 +397,7 @@ export type SyncPromptLibraryRequest = Message<"hagicode.project.v1.SyncPromptLi
  * Use `create(SyncPromptLibraryRequestSchema)` to create a new message.
  */
 export const SyncPromptLibraryRequestSchema: GenMessage<SyncPromptLibraryRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 10);
+  messageDesc(file_hagicode_project_v1_project_prompt, 17);
 
 /**
  * @generated from message hagicode.project.v1.SyncPromptLibraryResponse
@@ -246,7 +414,7 @@ export type SyncPromptLibraryResponse = Message<"hagicode.project.v1.SyncPromptL
  * Use `create(SyncPromptLibraryResponseSchema)` to create a new message.
  */
 export const SyncPromptLibraryResponseSchema: GenMessage<SyncPromptLibraryResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 11);
+  messageDesc(file_hagicode_project_v1_project_prompt, 18);
 
 /**
  * @generated from message hagicode.project.v1.ProjectTextFileEntryDto
@@ -283,7 +451,7 @@ export type ProjectTextFileEntryDto = Message<"hagicode.project.v1.ProjectTextFi
  * Use `create(ProjectTextFileEntryDtoSchema)` to create a new message.
  */
 export const ProjectTextFileEntryDtoSchema: GenMessage<ProjectTextFileEntryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 12);
+  messageDesc(file_hagicode_project_v1_project_prompt, 19);
 
 /**
  * @generated from message hagicode.project.v1.ProjectTextFileListDto
@@ -305,7 +473,7 @@ export type ProjectTextFileListDto = Message<"hagicode.project.v1.ProjectTextFil
  * Use `create(ProjectTextFileListDtoSchema)` to create a new message.
  */
 export const ProjectTextFileListDtoSchema: GenMessage<ProjectTextFileListDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 13);
+  messageDesc(file_hagicode_project_v1_project_prompt, 20);
 
 /**
  * @generated from message hagicode.project.v1.ProjectPromptCollectionDto
@@ -337,7 +505,7 @@ export type ProjectPromptCollectionDto = Message<"hagicode.project.v1.ProjectPro
  * Use `create(ProjectPromptCollectionDtoSchema)` to create a new message.
  */
 export const ProjectPromptCollectionDtoSchema: GenMessage<ProjectPromptCollectionDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 14);
+  messageDesc(file_hagicode_project_v1_project_prompt, 21);
 
 /**
  * @generated from message hagicode.project.v1.ProjectPromptDto
@@ -419,7 +587,7 @@ export type ProjectPromptDto = Message<"hagicode.project.v1.ProjectPromptDto"> &
  * Use `create(ProjectPromptDtoSchema)` to create a new message.
  */
 export const ProjectPromptDtoSchema: GenMessage<ProjectPromptDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 15);
+  messageDesc(file_hagicode_project_v1_project_prompt, 22);
 
 /**
  * @generated from message hagicode.project.v1.ProjectPromptLibraryDto
@@ -476,7 +644,7 @@ export type ProjectPromptLibraryDto = Message<"hagicode.project.v1.ProjectPrompt
  * Use `create(ProjectPromptLibraryDtoSchema)` to create a new message.
  */
 export const ProjectPromptLibraryDtoSchema: GenMessage<ProjectPromptLibraryDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 16);
+  messageDesc(file_hagicode_project_v1_project_prompt, 23);
 
 /**
  * @generated from message hagicode.project.v1.SaveProjectPromptRequestDto
@@ -503,7 +671,7 @@ export type SaveProjectPromptRequestDto = Message<"hagicode.project.v1.SaveProje
  * Use `create(SaveProjectPromptRequestDtoSchema)` to create a new message.
  */
 export const SaveProjectPromptRequestDtoSchema: GenMessage<SaveProjectPromptRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 17);
+  messageDesc(file_hagicode_project_v1_project_prompt, 24);
 
 /**
  * @generated from message hagicode.project.v1.ReplaceProjectPromptCollectionsRequestDto
@@ -525,7 +693,7 @@ export type ReplaceProjectPromptCollectionsRequestDto = Message<"hagicode.projec
  * Use `create(ReplaceProjectPromptCollectionsRequestDtoSchema)` to create a new message.
  */
 export const ReplaceProjectPromptCollectionsRequestDtoSchema: GenMessage<ReplaceProjectPromptCollectionsRequestDto> = /*@__PURE__*/
-  messageDesc(file_hagicode_project_v1_project_prompt, 18);
+  messageDesc(file_hagicode_project_v1_project_prompt, 25);
 
 /**
  * @generated from service hagicode.project.v1.ProjectPromptService
@@ -578,6 +746,24 @@ export const ProjectPromptService: GenService<{
     methodKind: "unary";
     input: typeof SyncPromptLibraryRequestSchema;
     output: typeof SyncPromptLibraryResponseSchema;
+  },
+  /**
+   * Batch forms of SavePrompt and DeletePrompt: 1 to 1000 items, run in order, one result each, no rollback.
+   *
+   * @generated from rpc hagicode.project.v1.ProjectPromptService.SavePrompts
+   */
+  savePrompts: {
+    methodKind: "unary";
+    input: typeof SavePromptsRequestSchema;
+    output: typeof SavePromptsResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.project.v1.ProjectPromptService.DeletePrompts
+   */
+  deletePrompts: {
+    methodKind: "unary";
+    input: typeof DeletePromptsRequestSchema;
+    output: typeof DeletePromptsResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_project_v1_project_prompt, 0);

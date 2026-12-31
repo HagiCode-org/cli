@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs"
 import { readFile } from "node:fs/promises"
 import type { Command } from "commander"
 import { formatJson } from "../../formatters/json"
@@ -5,6 +6,7 @@ import { emitRecord } from "../../formatters/object"
 import { renderTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { loadStructuredJson } from "../../runtime/inputLoader"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "../skills/batch"
 
 export function registerProjectPromptsAndWordsCommands(project: Command, dependencies: AppDependencies): void {
   addJsonOption(project.command("paths").description("List path reference candidates across projects and vaults.")).action(async function projectPathsAction(
@@ -85,18 +87,40 @@ export function registerProjectPromptsAndWordsCommands(project: Command, depende
       emitRecord(context, await context.api.getPromptLibrary(projectId))
     })
 
-  addJsonOption(prompt.command("save").description("Save a prompt file into the project prompt library."))
+  addJsonOption(
+    addSkillBatchOption(
+      prompt.command("save").description("Save a prompt file into the project prompt library, or many with --batch."),
+      "{file, frontMatter?, body? or bodyFile?, expectedHash?}; --front-matter is the default for the entries",
+    ),
+  )
     .requiredOption("--project-id <id>", "Project id.")
-    .requiredOption("--file <name>", "Prompt file name.")
-    .option("--front-matter <text>", "Front matter text (optional).", "")
+    .option("--file <name>", "Prompt file name.")
+    .option("--front-matter <text>", "Front matter text (optional).")
     .option("--body <text>", "Prompt markdown body text.")
     .option("--body-file <path>", "Read prompt markdown body from a file.")
     .option("--expected-hash <hash>", "Optional expected content hash.")
     .action(async function projectPromptSaveAction(
       this: Command,
-      raw: { projectId: string; file: string; frontMatter?: string; body?: string; bodyFile?: string; expectedHash?: string },
+      raw: { projectId: string; file?: string; batch?: string; frontMatter?: string; body?: string; bodyFile?: string; expectedHash?: string },
     ) {
       const projectId = requireOptionValue(raw.projectId, "--project-id")
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { file: "--file", body: "--body", bodyFile: "--body-file", expectedHash: "--expected-hash" })
+        await runSkillBatch(this, dependencies, raw.batch, {
+          members: { file: "text", frontMatter: "text", body: "text", bodyFile: "text", expectedHash: "text" },
+          idKey: null,
+          defaults: { frontMatter: raw.frontMatter },
+          build: (entry) => ({
+            fileName: requiredMember(entry, "file"),
+            frontMatter: (entry.frontMatter as string | undefined) ?? "",
+            body: entry.bodyFile !== undefined ? readFileSync(requiredMember(entry, "bodyFile"), "utf8") : ((entry.body as string | undefined) ?? ""),
+            expectedHash: (entry.expectedHash as string | undefined)?.trim() || undefined,
+          }),
+          send: (api, items) => api.saveProjectPrompts(projectId, items),
+          done: "Saved",
+        })
+        return
+      }
       const fileName = requireOptionValue(raw.file, "--file")
       const bodyText = raw.bodyFile ? await readFile(requireOptionValue(raw.bodyFile, "--body-file"), "utf8") : (raw.body ?? "")
       const context = createCommandContext(this, dependencies)
@@ -110,12 +134,26 @@ export function registerProjectPromptsAndWordsCommands(project: Command, depende
       )
     })
 
-  addJsonOption(prompt.command("delete").description("Delete a prompt file from the project prompt library."))
+  addJsonOption(
+    addSkillBatchOption(prompt.command("delete").description("Delete a prompt file from the project prompt library, or many with --batch."), "{file, expectedHash}"),
+  )
     .requiredOption("--project-id <id>", "Project id.")
-    .requiredOption("--file <name>", "Prompt file name.")
+    .option("--file <name>", "Prompt file name.")
     .option("--expected-hash <hash>", "Optional expected content hash.")
-    .action(async function projectPromptDeleteAction(this: Command, raw: { projectId: string; file: string; expectedHash?: string }) {
+    .action(async function projectPromptDeleteAction(this: Command, raw: { projectId: string; file?: string; batch?: string; expectedHash?: string }) {
       const projectId = requireOptionValue(raw.projectId, "--project-id")
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { file: "--file", expectedHash: "--expected-hash" })
+        await runSkillBatch(this, dependencies, raw.batch, {
+          members: { file: "text", expectedHash: "text" },
+          idKey: null,
+          defaults: {},
+          build: (entry) => ({ fileName: requiredMember(entry, "file"), expectedHash: requiredMember(entry, "expectedHash") }),
+          send: (api, items) => api.deleteProjectPrompts(projectId, items),
+          done: "Deleted",
+        })
+        return
+      }
       const fileName = requireOptionValue(raw.file, "--file")
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.deleteProjectPrompt(projectId, fileName, raw.expectedHash?.trim() || undefined))
