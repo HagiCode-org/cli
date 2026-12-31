@@ -2,9 +2,14 @@ import type { Command } from "commander"
 import { formatCadenceTaskHuman, formatCadenceTaskListHuman, formatCadenceTaskRunHuman, formatCadenceTaskSaveHuman } from "../../formatters/cadence"
 import { formatJson } from "../../formatters/json"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
+import { addCadenceBatchOption, documentEntry, memberEntry, refuseWithBatch, replacementEntry, requireMember, runCadenceBatch } from "./batch"
 import { addProjectIdOption, loadDocumentObject, requireProjectId, type ProjectOption } from "./shared"
 
-type IdOptions = ProjectOption & { id: string }
+type IdOptions = ProjectOption & { id: string; batch?: string }
+
+function saveLine({ definition, warnings }: { definition: { id: string; name: string }; warnings?: { field: string; message: string }[] }): string {
+  return [`${definition.id}\t${definition.name}`, ...(warnings ?? []).map((warning) => `  warning ${warning.field}: ${warning.message}`)].join("\n")
+}
 
 export function registerCadenceTaskCommands(cadence: Command, dependencies: AppDependencies): void {
   const task = cadence
@@ -27,7 +32,7 @@ export function registerCadenceTaskCommands(cadence: Command, dependencies: AppD
       context.io.stdout(context.outputJson ? formatJson({ task: found }) : formatCadenceTaskHuman(found))
     })
 
-  addProjectIdOption(
+  addCadenceBatchOption(addProjectIdOption(
     addJsonOption(
       task
         .command("create")
@@ -35,26 +40,62 @@ export function registerCadenceTaskCommands(cadence: Command, dependencies: AppD
           "Create a HagiTask definition from a JSON document: { id?, name, description?, presetTaskId | promptId + scriptKey?, presetTaskInput, scope, agent: { heroId }, preflight?, eventSubscriptions?: [{ type, params: [{ name, values }] }] }. An empty id is derived from the name.",
         ),
     ),
-  )
-    .requiredOption("--input <file|->", "Definition JSON file path, or - to read from stdin.")
-    .action(async function cadenceTaskCreateAction(this: Command, options: ProjectOption & { input: string }) {
+  ), "a definition document")
+    .option("--input <file|->", "Definition JSON file path, or - to read from stdin. Required without --batch.")
+    .action(async function cadenceTaskCreateAction(this: Command, options: ProjectOption & { input?: string; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { input: "--input" })
+        await runCadenceBatch(this, dependencies, options, {
+          build: documentEntry,
+          send: (api, projectId, bodies) => api.createCadenceTasks(projectId, bodies),
+          done: "Created",
+          line: saveLine,
+        })
+        return
+      }
       const context = createCommandContext(this, dependencies)
-      const saved = await context.api.createCadenceTask(requireProjectId(options), await loadDocumentObject(options.input))
+      const saved = await context.api.createCadenceTask(requireProjectId(options), await loadDocumentObject(requireOptionValue(options.input, "--input")))
       context.io.stdout(context.outputJson ? formatJson(saved) : formatCadenceTaskSaveHuman("HagiTask definition created", saved))
     })
 
-  addProjectIdOption(addJsonOption(task.command("update").description("Replace a HagiTask definition from a JSON document. The id cannot change.")))
-    .requiredOption("--id <id>", "Definition id.")
-    .requiredOption("--input <file|->", "Definition JSON file path, or - to read from stdin. It replaces the stored definition.")
-    .action(async function cadenceTaskUpdateAction(this: Command, options: IdOptions & { input: string }) {
+  addCadenceBatchOption(
+    addProjectIdOption(addJsonOption(task.command("update").description("Replace a HagiTask definition from a JSON document. The id cannot change."))),
+    "a definition document with the id of the definition it replaces",
+  )
+    .option("--id <id>", "Definition id. Required without --batch.")
+    .option("--input <file|->", "Definition JSON file path, or - to read from stdin. It replaces the stored definition. Required without --batch.")
+    .action(async function cadenceTaskUpdateAction(this: Command, options: IdOptions & { input?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { id: "--id", input: "--input" })
+        await runCadenceBatch(this, dependencies, options, {
+          build: replacementEntry,
+          send: (api, projectId, entries) => api.updateCadenceTasks(projectId, entries),
+          done: "Updated",
+          line: saveLine,
+        })
+        return
+      }
       const context = createCommandContext(this, dependencies)
-      const saved = await context.api.updateCadenceTask(requireProjectId(options), requireOptionValue(options.id, "--id"), await loadDocumentObject(options.input))
+      const saved = await context.api.updateCadenceTask(requireProjectId(options), requireOptionValue(options.id, "--id"), await loadDocumentObject(requireOptionValue(options.input, "--input")))
       context.io.stdout(context.outputJson ? formatJson(saved) : formatCadenceTaskSaveHuman("HagiTask definition updated", saved))
     })
 
-  addProjectIdOption(addJsonOption(task.command("delete").description("Delete a HagiTask definition. Sessions already created from it, and the triggers that bind it, are not changed.")))
-    .requiredOption("--id <id>", "Definition id.")
+  addCadenceBatchOption(
+    addProjectIdOption(addJsonOption(task.command("delete").description("Delete a HagiTask definition. Sessions already created from it, and the triggers that bind it, are not changed."))),
+    'an id string or {"id"}',
+  )
+    .option("--id <id>", "Definition id. Required without --batch.")
     .action(async function cadenceTaskDeleteAction(this: Command, options: IdOptions) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { id: "--id" })
+        await runCadenceBatch(this, dependencies, options, {
+          build: (raw) => requireMember(memberEntry(raw, {}), "id"),
+          send: (api, projectId, ids) => api.deleteCadenceTasks(projectId, ids),
+          done: "Deleted",
+          line: (id) => id,
+        })
+        return
+      }
       const context = createCommandContext(this, dependencies)
       const taskId = requireOptionValue(options.id, "--id")
       await context.api.deleteCadenceTask(requireProjectId(options), taskId)

@@ -47,7 +47,7 @@ hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id
 
 ## Batches
 
-`hagi data` writes and key lookups and the `hagi backlog` item and milestone writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing.
+`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing.
 
 ```bash
 printf '%s\n' '{"title":"First"}' '{"title":"Second"}' | hagi backlog item create --type task --batch -
@@ -733,6 +733,8 @@ hagi cadence trigger create --project-id "$PROJECT_ID" --input code-sweep-trigge
 hagi cadence trigger bind --project-id "$PROJECT_ID" --id trg-code-sweep --task-id ht-code-sweep
 hagi cadence trigger disable --project-id "$PROJECT_ID" --id trg-code-sweep
 ```
+
+Every write above also takes `--batch <file|->` to change many objects in one backend call, all or nothing; the entry shapes are in the [Cadence reference](skills/hagi/references/cadence.md).
 
 `trigger bind` and `trigger unbind` change only the binding list, so two writers do not overwrite each other; `trigger update` replaces the bindings too. `trigger bindings` marks a binding `missing` when its definition was deleted.
 

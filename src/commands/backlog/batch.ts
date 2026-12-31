@@ -72,7 +72,7 @@ export async function runBacklogBatch<Input>(command: Command, dependencies: App
 }
 
 /** One entry with its members checked, so a misspelled name is not silently dropped. A bare string is the ID. */
-function readEntry(raw: unknown, members: Record<string, BatchMember>, idKey: string | null): BatchEntry {
+export function readEntry(raw: unknown, members: Record<string, BatchMember>, idKey: string | null): BatchEntry {
   const value = idKey !== null && typeof raw === "string" ? { [idKey]: raw } : raw
   if (!value || typeof value !== "object" || Array.isArray(value)) {
     throw new CliUsageError(`must be a JSON object${idKey === null ? "" : " or an ID string"}.`)

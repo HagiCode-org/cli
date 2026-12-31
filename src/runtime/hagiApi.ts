@@ -625,6 +625,8 @@ import {
 } from "../generated/grpc/hagicode/cadence/v1/firing_pb"
 import {
   CreateHagiTaskDefinitionResponseSchema,
+  CreateHagiTaskDefinitionsResponseSchema,
+  UpdateHagiTaskDefinitionsResponseSchema,
   GetHagiTaskDefinitionResponseSchema,
   HagiTaskDefinitionSchema,
   HagiTaskDefinitionService,
@@ -635,6 +637,11 @@ import {
 import {
   BindHagiTaskResponseSchema,
   CreateTriggerResponseSchema,
+  CreateTriggersResponseSchema,
+  UpdateTriggersResponseSchema,
+  SetTriggersEnabledResponseSchema,
+  BindHagiTasksResponseSchema,
+  UnbindHagiTasksResponseSchema,
   FireTriggerResponseSchema,
   GetTriggerResponseSchema,
   ListBindingsResponseSchema,
@@ -712,6 +719,7 @@ import { AdjutantPace, AdjutantService, type AdjutantReport as ProtoAdjutantRepo
 import { ADJUTANT_PACES, type AdjutantPaceName, type AdjutantReportInput, type AdjutantReportView } from "./adjutantTypes"
 import type { PCode_Application_Contracts_Dto_HeroDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroDto"
 import type { PCode_Application_Contracts_Dto_HeroConfigurationDto } from "../generated/api/models/PCode_Application_Contracts_Dto_HeroConfigurationDto"
+import { CliUsageError } from "./errors"
 import { dtoToProto, protoToDto, resultOf } from "./grpc/mappers"
 import { getGrpcTransport } from "./grpc/transport"
 import type { PCode_Application_Contracts_Dto_AnnotationSubmissionDto } from "../generated/api/models/PCode_Application_Contracts_Dto_AnnotationSubmissionDto"
@@ -2343,6 +2351,16 @@ export interface HagiApi {
   listCadenceBindings(projectId: string, id: string): Promise<CadenceBindingView[]>
   /** Fires the trigger now, outside its schedule. */
   fireCadenceTrigger(projectId: string, id: string): Promise<CadenceTriggerFireResult>
+  /**
+   * The batch writes of triggers: one call, all or nothing, results in input order. The server refuses the whole batch at the first
+   * entry it refuses and names it.
+   */
+  createCadenceTriggers(projectId: string, bodies: unknown[]): Promise<CadenceTrigger[]>
+  updateCadenceTriggers(projectId: string, entries: { id: string; body: unknown }[]): Promise<CadenceTrigger[]>
+  deleteCadenceTriggers(projectId: string, ids: string[]): Promise<string[]>
+  setCadenceTriggersEnabled(projectId: string, ids: string[], enabled: boolean): Promise<CadenceTrigger[]>
+  bindCadenceTasks(projectId: string, entries: { id: string; hagiTaskId: string; enabled?: boolean }[]): Promise<CadenceTrigger[]>
+  unbindCadenceTasks(projectId: string, entries: { id: string; hagiTaskId: string }[]): Promise<CadenceTrigger[]>
   /** Reads the firing log, newest first. */
   listCadenceFirings(input: ListCadenceFiringsInput): Promise<CadenceFiringPage>
   /** Confirms a firing that waits for manual confirmation. A refusal (not waiting, expired, a gate no longer passes) is an error and the firing stays waiting. */
@@ -2354,6 +2372,10 @@ export interface HagiApi {
   createCadenceTask(projectId: string, body: unknown): Promise<CadenceTaskDefinitionSaveResult>
   updateCadenceTask(projectId: string, id: string, body: unknown): Promise<CadenceTaskDefinitionSaveResult>
   deleteCadenceTask(projectId: string, id: string): Promise<void>
+  /** The batch writes of HagiTask definitions, with the rules of the trigger batches. */
+  createCadenceTasks(projectId: string, bodies: unknown[]): Promise<CadenceTaskDefinitionSaveResult[]>
+  updateCadenceTasks(projectId: string, entries: { id: string; body: unknown }[]): Promise<CadenceTaskDefinitionSaveResult[]>
+  deleteCadenceTasks(projectId: string, ids: string[]): Promise<string[]>
   /** Creates one HagiTask session from the definition by hand. The definition is not changed. */
   runCadenceTask(projectId: string, id: string): Promise<CadenceTaskDefinitionRunResult>
   /** The call a decider session makes to fire a bound HagiTask definition of its own trigger. A refusal is a normal result. */
@@ -2989,6 +3011,22 @@ async function result<T>(schema: GenMessage<Message>, response: Promise<Message>
   return resultOf<T>(schema, await response)
 }
 
+/** The results of a batch response, in input order. */
+async function resultList<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T[]> {
+  return protoToDto<{ result?: T[] }>(schema, await response).result ?? []
+}
+
+/** Builds the entries of a batch request and names the one whose document does not fit the message. */
+function numbered<T, R>(entries: T[], build: (entry: T) => R): R[] {
+  return entries.map((entry, position) => {
+    try {
+      return build(entry)
+    } catch (error) {
+      throw new CliUsageError(`Item ${position + 1}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  })
+}
+
 /** Confirm and cancel answer with the firing's records directly, not under `result`. */
 async function firingActionResult(firingId: string, schema: GenMessage<Message>, response: Promise<Message>): Promise<CadenceFiringActionResult> {
   const { records } = protoToDto<{ records?: CadenceFiringActionResult["records"] }>(schema, await response)
@@ -3402,6 +3440,23 @@ export function createGrpcHagiApi(): HagiApi {
       result(UnbindHagiTaskResponseSchema, cadenceTriggers().unbindHagiTask({ projectId, id, hagiTaskId })),
     listCadenceBindings: async (projectId, id) => result(ListBindingsResponseSchema, cadenceTriggers().listBindings({ projectId, id })),
     fireCadenceTrigger: async (projectId, id) => result(FireTriggerResponseSchema, cadenceTriggers().fireTrigger({ projectId, id })),
+    createCadenceTriggers: async (projectId, bodies) =>
+      resultList(
+        CreateTriggersResponseSchema,
+        cadenceTriggers().createTriggers({ items: numbered(bodies, (body) => ({ projectId, body: dtoToProto(TriggerSchema, body) })) }),
+      ),
+    updateCadenceTriggers: async (projectId, entries) =>
+      resultList(
+        UpdateTriggersResponseSchema,
+        cadenceTriggers().updateTriggers({ items: numbered(entries, ({ id, body }) => ({ projectId, id, body: dtoToProto(TriggerSchema, body) })) }),
+      ),
+    deleteCadenceTriggers: async (projectId, ids) => (await cadenceTriggers().deleteTriggers({ items: ids.map((id) => ({ projectId, id })) })).ids,
+    setCadenceTriggersEnabled: async (projectId, ids, enabled) =>
+      resultList(SetTriggersEnabledResponseSchema, cadenceTriggers().setTriggersEnabled({ items: ids.map((id) => ({ projectId, id, enabled })) })),
+    bindCadenceTasks: async (projectId, entries) =>
+      resultList(BindHagiTasksResponseSchema, cadenceTriggers().bindHagiTasks({ items: entries.map((entry) => ({ projectId, ...entry })) })),
+    unbindCadenceTasks: async (projectId, entries) =>
+      resultList(UnbindHagiTasksResponseSchema, cadenceTriggers().unbindHagiTasks({ items: entries.map((entry) => ({ projectId, ...entry })) })),
     listCadenceFirings: async (input) =>
       result(
         ListFiringsResponseSchema,
@@ -3428,6 +3483,17 @@ export function createGrpcHagiApi(): HagiApi {
     deleteCadenceTask: async (projectId, id) => {
       await cadenceTasks().deleteHagiTaskDefinition({ projectId, id })
     },
+    createCadenceTasks: async (projectId, bodies) =>
+      resultList(
+        CreateHagiTaskDefinitionsResponseSchema,
+        cadenceTasks().createHagiTaskDefinitions({ items: numbered(bodies, (body) => ({ projectId, body: dtoToProto(HagiTaskDefinitionSchema, body) })) }),
+      ),
+    updateCadenceTasks: async (projectId, entries) =>
+      resultList(
+        UpdateHagiTaskDefinitionsResponseSchema,
+        cadenceTasks().updateHagiTaskDefinitions({ items: numbered(entries, ({ id, body }) => ({ projectId, id, body: dtoToProto(HagiTaskDefinitionSchema, body) })) }),
+      ),
+    deleteCadenceTasks: async (projectId, ids) => (await cadenceTasks().deleteHagiTaskDefinitions({ items: ids.map((id) => ({ projectId, id })) })).ids,
     runCadenceTask: async (projectId, id) =>
       result(RunHagiTaskDefinitionOnceResponseSchema, cadenceTasks().runHagiTaskDefinitionOnce({ projectId, id })),
     cadenceDeciderFire: async (input) =>
