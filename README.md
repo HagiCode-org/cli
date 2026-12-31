@@ -45,6 +45,14 @@ hagi hagitask list
 hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id auto-compose-commit.en-US
 ```
 
+## Batches
+
+`hagi batch <file>` (`-` reads stdin) runs up to 1000 hagi commands in one process, one JSON array of arguments per line. It is not a transaction. `--stop-on-error` stops at the first failure, `--json` reports each command, and the exit code is `30` when any command failed. `hagi data` writes and key lookups also take `--batch <file>`, which is one backend call under one lock.
+
+```bash
+printf '%s\n' '["backlog","item","create","--type","task","--title","A"]' '["backlog","item","create","--type","task","--title","B"]' | hagi batch -
+```
+
 ## Embedded Skills
 
 If you are integrating Hagi CLI into an agent workflow, start from the embedded skill package in this repository:
@@ -449,6 +457,10 @@ Read-only repositories:
 
 Final, already optimized proposal text" --title "Tighten settings page copy" --skip-optimization --proposal-name "tighten-settings-copy" --json
 ```
+
+## Data Commands
+
+`hagi data` covers the ledgers, run states and tables of a `data` vault: `list`, `append`, `has`, `count`, `query`, `state get|set|history` and `table upsert|get|delete|query|history`. See the [data vault guide](skills/hagi/references/data-vault.md) for usage, common options and exit codes (`38` not found, `39` duplicate).
 
 ## Vault Commands
 
@@ -1161,6 +1173,8 @@ Stable non-zero exits used by the CLI. The HTTP numbers are the equivalents of t
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, either by its own checks (unknown option, too many values, custom answer not allowed, too long) or by the backend (`invalid`, with its reason). Nothing was changed |
 | `36` | Question already answered or no longer open: `proposal answer` or `hagitask answer` found the question answered or cancelled. Nothing was changed by this call |
 | `37` | Node.js older than the minimum (24): the CLI stops before any command runs, prints the detected and required versions on standard error, and sends no request |
+| `38` | `data has`, `data state get` or `data table get` found nothing |
+| `39` | `data append --fail-on-duplicate` found the key already recorded; nothing was written |
 | `40` | Other HTTP 4xx |
 | `50` | HTTP 5xx |
 | `60` | Transport or connection failure |

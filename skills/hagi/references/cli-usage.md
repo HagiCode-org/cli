@@ -147,6 +147,37 @@ chat session and records it in `runtime/sessions.md`. See [`saga.md`](saga.md#wo
 
 For offline use, the built-in `hagi` needs no download; the local `--path` operation itself does not need backend access.
 
+## Batches
+
+Do several writes or lookups in one call, not one tool call each.
+
+```bash
+hagi batch <file|-> [--stop-on-error] [--json]
+```
+
+Each line is a JSON array of the arguments of one command, without `hagi` (`["backlog","item","set-status","<id>","--status","ready"]`); a JSON array of such arrays works too. At most 1000. `--base-url`, `--token` and `--lang` of the batch apply to every line. All lines are read and checked before the first runs; then they run in order, all of them unless `--stop-on-error`. It is not a transaction: finished commands stay done. Exit `0` when all succeeded, else `30`; `--json` gives each command's `exitCode`, `stdout` and `stderr`. A batch cannot run a batch, and a line that reads stdin gets nothing when the batch itself came from stdin.
+
+Where a command has `--batch <file>` (the `hagi data` ones below), prefer it: it is one backend call under one lock, and all or nothing.
+
+## Data vault commands
+
+`hagi data` reads and writes the ledgers, run states and tables of a `data` vault (the built-in one unless `--vault <id>` is given). The project is `--shared` or `--project <id|name>`, else `HAGI_PROJECT_ID`. Every command takes `--json`; writes take `--writer <name>`.
+
+```bash
+hagi data list
+hagi data append <ledger> --task <task> --key <key> [--field a=b] [--data <json>] [--ts <time>] [--correct] [--fail-on-duplicate]
+hagi data has <ledger> --key <key>
+hagi data count <ledger> [--since 24h] [--until <time>] [--where a=b]
+hagi data query <ledger> [--since] [--until] [--where] [--limit] [--offset] [--all-revisions]
+hagi data state get|set|history <task> [--data <json>] [--expect-revision <n>]
+hagi data table upsert|get|delete|history <table> --key <key> [--task <task>] [--data <json>] [--merge] [--expect-revision <n>]
+hagi data table query <table> [--where a=b] [--limit] [--offset]
+hagi data append|has <ledger> --batch <file|->
+hagi data table upsert|get|delete <table> --batch <file|->
+```
+
+`append` reports `appended` or `duplicate` and exits `0` for both; `--fail-on-duplicate` exits `39` on a duplicate. `has`, `state get` and `table get` exit `38` when nothing is found. A revision mismatch exits `29`. When to use which form, and how to design keys, is in [`data-vault.md`](data-vault.md).
+
 ## Project repositories
 
 `project repositories --id <project-id>` is read-only. It reads the same aggregation snapshot as `project list` and prints one project's repositories: name, path relative to the project root (for example `repos/cli`), display name, type and branch, with the project's MonoSpecs flag. The `path` values are the ones a proposal's `Repository scope` names.
@@ -580,6 +611,8 @@ Stable non-zero exits used by the CLI. The CLI talks gRPC-Web only; the HTTP num
 | `35` | Answer refused: `proposal answer` or `hagitask answer` found the answer invalid, by its own checks or by the backend (`invalid`, with its reason). Nothing was changed |
 | `36` | Question already answered or no longer open: `proposal answer` or `hagitask answer` found it answered or cancelled. Nothing was changed by this call |
 | `37` | Node.js older than the minimum (24): the CLI stops before any command runs, prints the detected and required versions on standard error, and sends no request |
+| `38` | Not found: `data has`, `data state get` or `data table get` found nothing |
+| `39` | Duplicate: `data append --fail-on-duplicate` found the key already recorded. Nothing was written |
 | `40` | Other HTTP 4xx |
 | `50` | HTTP 5xx |
 | `60` | Transport or connection failure |

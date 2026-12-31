@@ -770,6 +770,19 @@ export function createDependencies(apiOverrides: Partial<HagiApi> = {}) {
   }
 
   const api: HagiApi = {
+    listDataSets: vi.fn(),
+    appendDataRecord: vi.fn(),
+    hasDataRecord: vi.fn(),
+    countDataRecords: vi.fn(),
+    queryDataRecords: vi.fn(),
+    getDataState: vi.fn(),
+    setDataState: vi.fn(),
+    listDataStateHistory: vi.fn(),
+    upsertDataRow: vi.fn(),
+    getDataRow: vi.fn(),
+    deleteDataRow: vi.fn(),
+    queryDataRows: vi.fn(),
+    listDataRowHistory: vi.fn(),
     listLoops: vi.fn().mockResolvedValue([createLoopSummary()]),
     getLoop: vi.fn().mockResolvedValue(createLoopDetail()),
     createLoop: vi.fn().mockResolvedValue(createLoopDetail()),

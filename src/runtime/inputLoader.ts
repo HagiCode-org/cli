@@ -35,3 +35,37 @@ export async function loadStructuredJson<T>(source: string): Promise<T> {
     throw new CliUsageError(`Invalid JSON input from ${normalizedSource}: ${message}`)
   }
 }
+
+/** The items of a batch: a JSON array, or one JSON value per line (JSON Lines), from a file or `-` for stdin. */
+export async function readBatchItems(source: string, max: number): Promise<unknown[]> {
+  const raw = (source === "-" ? await readStdin() : await readFile(source, "utf8")).trim()
+  const parse = (text: string, where: string): unknown => {
+    try {
+      return JSON.parse(text)
+    } catch (error) {
+      throw new CliUsageError(`Invalid JSON ${where}: ${error instanceof Error ? error.message : String(error)}`)
+    }
+  }
+
+  let items: unknown[] | undefined
+  if (raw.startsWith("[")) {
+    // A whole JSON array, unless the file is JSON Lines whose lines are themselves arrays.
+    try {
+      items = JSON.parse(raw) as unknown[]
+    } catch {
+      items = undefined
+    }
+  }
+
+  items ??= raw
+    .split("\n")
+    .map((line, index) => [line.trim(), index + 1] as const)
+    .filter(([line]) => line !== "")
+    .map(([line, number]) => parse(line, `on line ${number} of ${source}`))
+
+  if (items.length === 0 || items.length > max) {
+    throw new CliUsageError(`A batch takes 1 to ${max} items; ${source} has ${items.length}.`)
+  }
+
+  return items
+}

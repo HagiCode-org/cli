@@ -27,6 +27,10 @@ export const EXIT_CODES = {
   QUESTION_ALREADY_ANSWERED: 36,
   /** The Node.js running the CLI is older than the minimum. Printed by the entry guard before any command runs. */
   NODE_VERSION_UNSUPPORTED: NODE_VERSION_EXIT_CODE,
+  /** `data has`, `data table get` or `data state get` found nothing. */
+  DATA_NOT_FOUND: 38,
+  /** `data append --fail-on-duplicate` found the key already recorded. Nothing was written. */
+  DATA_DUPLICATE: 39,
   HTTP_CLIENT_ERROR: 40,
   HTTP_SERVER_ERROR: 50,
   TRANSPORT: 60,

@@ -13,7 +13,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/cadence/v1/hagitask_definition.proto.
  */
 export const file_hagicode_cadence_v1_hagitask_definition: GenFile = /*@__PURE__*/
-  fileDesc("Ci1oYWdpY29kZS9jYWRlbmNlL3YxL2hhZ2l0YXNrX2RlZmluaXRpb24ucHJvdG8SE2hhZ2ljb2RlLmNhZGVuY2UudjEioAQKEkhhZ2lUYXNrRGVmaW5pdGlvbhIKCgJpZBgBIAEoCRIWCg5zY2hlbWFfdmVyc2lvbhgCIAEoCRIMCgRuYW1lGAMgASgJEhgKC2Rlc2NyaXB0aW9uGAQgASgJSACIAQESEgoKcHJvamVjdF9pZBgFIAEoCRIWCg5wcmVzZXRfdGFza19pZBgGIAEoCRIyChFwcmVzZXRfdGFza19pbnB1dBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QSMQoFc2NvcGUYCCABKAsyIi5oYWdpY29kZS5zZXNzaW9uLnYxLkhhZ2lUYXNrU2NvcGUSOwoFYWdlbnQYCSABKAsyLC5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbkFnZW50EkMKCXByZWZsaWdodBgKIAEoCzIwLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uUHJlZmxpZ2h0EhYKCXByb21wdF9pZBgLIAEoCUgBiAEBEhcKCnNjcmlwdF9rZXkYDCABKAlIAogBARJLChNldmVudF9zdWJzY3JpcHRpb25zGA0gAygLMi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5IYWdpVGFza0V2ZW50U3Vic2NyaXB0aW9uQg4KDF9kZXNjcmlwdGlvbkIMCgpfcHJvbXB0X2lkQg0KC19zY3JpcHRfa2V5IioKF0hhZ2lUYXNrRGVmaW5pdGlvbkFnZW50Eg8KB2hlcm9faWQYASABKAkibgobSGFnaVRhc2tEZWZpbml0aW9uUHJlZmxpZ2h0Eg8KB3J1bnRpbWUYASABKAkSDAoEZmlsZRgCIAEoCRIcCg90aW1lb3V0X3NlY29uZHMYAyABKAVIAIgBAUISChBfdGltZW91dF9zZWNvbmRzIkAKHkhhZ2lUYXNrRGVmaW5pdGlvbkZpZWxkTWVzc2FnZRINCgVmaWVsZBgBIAEoCRIPCgdtZXNzYWdlGAIgASgJIj8KGUhhZ2lUYXNrRGVmaW5pdGlvblByb2JsZW0SEQoJZmlsZV9wYXRoGAEgASgJEg8KB21lc3NhZ2UYAiABKAkingEKHEhhZ2lUYXNrRGVmaW5pdGlvbkxpc3RSZXN1bHQSPAoLZGVmaW5pdGlvbnMYASADKAsyJy5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbhJACghwcm9ibGVtcxgCIAMoCzIuLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uUHJvYmxlbSKiAQocSGFnaVRhc2tEZWZpbml0aW9uU2F2ZVJlc3VsdBI7CgpkZWZpbml0aW9uGAEgASgLMicuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb24SRQoId2FybmluZ3MYAiADKAsyMy5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbkZpZWxkTWVzc2FnZSJvChtIYWdpVGFza0RlZmluaXRpb25SdW5SZXN1bHQSEgoKc2Vzc2lvbl9pZBgBIAEoCRISCgpkaXNwYXRjaGVkGAIgASgIEhgKC3NraXBfcmVhc29uGAMgASgJSACIAQFCDgoMX3NraXBfcmVhc29uIjQKHkxpc3RIYWdpVGFza0RlZmluaXRpb25zUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJImQKH0xpc3RIYWdpVGFza0RlZmluaXRpb25zUmVzcG9uc2USQQoGcmVzdWx0GAEgASgLMjEuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb25MaXN0UmVzdWx0Ij4KHEdldEhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSJYCh1HZXRIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZRI3CgZyZXN1bHQYASABKAsyJy5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbiJsCh9DcmVhdGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSNQoEYm9keRgCIAEoCzInLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uImUKIENyZWF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uU2F2ZVJlc3VsdCJ4Ch9VcGRhdGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkSNQoEYm9keRgDIAEoCzInLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uImUKIFVwZGF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEkEKBnJlc3VsdBgBIAEoCzIxLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uU2F2ZVJlc3VsdCJBCh9EZWxldGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkSCgoCaWQYAiABKAkiIgogRGVsZXRlSGFnaVRhc2tEZWZpbml0aW9uUmVzcG9uc2UiQgogUnVuSGFnaVRhc2tEZWZpbml0aW9uT25jZVJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSJlCiFSdW5IYWdpVGFza0RlZmluaXRpb25PbmNlUmVzcG9uc2USQAoGcmVzdWx0GAEgASgLMjAuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb25SdW5SZXN1bHQyzQYKGUhhZ2lUYXNrRGVmaW5pdGlvblNlcnZpY2UShAEKF0xpc3RIYWdpVGFza0RlZmluaXRpb25zEjMuaGFnaWNvZGUuY2FkZW5jZS52MS5MaXN0SGFnaVRhc2tEZWZpbml0aW9uc1JlcXVlc3QaNC5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RIYWdpVGFza0RlZmluaXRpb25zUmVzcG9uc2USfgoVR2V0SGFnaVRhc2tEZWZpbml0aW9uEjEuaGFnaWNvZGUuY2FkZW5jZS52MS5HZXRIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0GjIuaGFnaWNvZGUuY2FkZW5jZS52MS5HZXRIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZRKHAQoYQ3JlYXRlSGFnaVRhc2tEZWZpbml0aW9uEjQuaGFnaWNvZGUuY2FkZW5jZS52MS5DcmVhdGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0GjUuaGFnaWNvZGUuY2FkZW5jZS52MS5DcmVhdGVIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZRKHAQoYVXBkYXRlSGFnaVRhc2tEZWZpbml0aW9uEjQuaGFnaWNvZGUuY2FkZW5jZS52MS5VcGRhdGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0GjUuaGFnaWNvZGUuY2FkZW5jZS52MS5VcGRhdGVIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZRKHAQoYRGVsZXRlSGFnaVRhc2tEZWZpbml0aW9uEjQuaGFnaWNvZGUuY2FkZW5jZS52MS5EZWxldGVIYWdpVGFza0RlZmluaXRpb25SZXF1ZXN0GjUuaGFnaWNvZGUuY2FkZW5jZS52MS5EZWxldGVIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZRKKAQoZUnVuSGFnaVRhc2tEZWZpbml0aW9uT25jZRI1LmhhZ2ljb2RlLmNhZGVuY2UudjEuUnVuSGFnaVRhc2tEZWZpbml0aW9uT25jZVJlcXVlc3QaNi5oYWdpY29kZS5jYWRlbmNlLnYxLlJ1bkhhZ2lUYXNrRGVmaW5pdGlvbk9uY2VSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNhZGVuY2UuVjFiBnByb3RvMw", [file_google_protobuf_struct, file_hagicode_session_v1_sessions]);
+  fileDesc("Ci1oYWdpY29kZS9jYWRlbmNlL3YxL2hhZ2l0YXNrX2RlZmluaXRpb24ucHJvdG8SE2hhZ2ljb2RlLmNhZGVuY2UudjEi2AQKEkhhZ2lUYXNrRGVmaW5pdGlvbhIKCgJpZBgBIAEoCRIWCg5zY2hlbWFfdmVyc2lvbhgCIAEoCRIMCgRuYW1lGAMgASgJEhgKC2Rlc2NyaXB0aW9uGAQgASgJSACIAQESEgoKcHJvamVjdF9pZBgFIAEoCRIWCg5wcmVzZXRfdGFza19pZBgGIAEoCRIyChFwcmVzZXRfdGFza19pbnB1dBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3QSMQoFc2NvcGUYCCABKAsyIi5oYWdpY29kZS5zZXNzaW9uLnYxLkhhZ2lUYXNrU2NvcGUSOwoFYWdlbnQYCSABKAsyLC5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbkFnZW50EkMKCXByZWZsaWdodBgKIAEoCzIwLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uUHJlZmxpZ2h0EhYKCXByb21wdF9pZBgLIAEoCUgBiAEBEhcKCnNjcmlwdF9rZXkYDCABKAlIAogBARJLChNldmVudF9zdWJzY3JpcHRpb25zGA0gAygLMi4uaGFnaWNvZGUuc2Vzc2lvbi52MS5IYWdpVGFza0V2ZW50U3Vic2NyaXB0aW9uEjYKCGRhdGFzZXRzGA4gAygLMiQuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RhdGFzZXRCDgoMX2Rlc2NyaXB0aW9uQgwKCl9wcm9tcHRfaWRCDQoLX3NjcmlwdF9rZXkiPQoPSGFnaVRhc2tEYXRhc2V0EgwKBGtpbmQYASABKAkSDAoEbmFtZRgCIAEoCRIOCgZzaGFyZWQYAyABKAgiKgoXSGFnaVRhc2tEZWZpbml0aW9uQWdlbnQSDwoHaGVyb19pZBgBIAEoCSJuChtIYWdpVGFza0RlZmluaXRpb25QcmVmbGlnaHQSDwoHcnVudGltZRgBIAEoCRIMCgRmaWxlGAIgASgJEhwKD3RpbWVvdXRfc2Vjb25kcxgDIAEoBUgAiAEBQhIKEF90aW1lb3V0X3NlY29uZHMiQAoeSGFnaVRhc2tEZWZpbml0aW9uRmllbGRNZXNzYWdlEg0KBWZpZWxkGAEgASgJEg8KB21lc3NhZ2UYAiABKAkiPwoZSGFnaVRhc2tEZWZpbml0aW9uUHJvYmxlbRIRCglmaWxlX3BhdGgYASABKAkSDwoHbWVzc2FnZRgCIAEoCSKeAQocSGFnaVRhc2tEZWZpbml0aW9uTGlzdFJlc3VsdBI8CgtkZWZpbml0aW9ucxgBIAMoCzInLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uEkAKCHByb2JsZW1zGAIgAygLMi4uaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb25Qcm9ibGVtIqIBChxIYWdpVGFza0RlZmluaXRpb25TYXZlUmVzdWx0EjsKCmRlZmluaXRpb24YASABKAsyJy5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbhJFCgh3YXJuaW5ncxgCIAMoCzIzLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uRmllbGRNZXNzYWdlIm8KG0hhZ2lUYXNrRGVmaW5pdGlvblJ1blJlc3VsdBISCgpzZXNzaW9uX2lkGAEgASgJEhIKCmRpc3BhdGNoZWQYAiABKAgSGAoLc2tpcF9yZWFzb24YAyABKAlIAIgBAUIOCgxfc2tpcF9yZWFzb24iNAoeTGlzdEhhZ2lUYXNrRGVmaW5pdGlvbnNSZXF1ZXN0EhIKCnByb2plY3RfaWQYASABKAkiZAofTGlzdEhhZ2lUYXNrRGVmaW5pdGlvbnNSZXNwb25zZRJBCgZyZXN1bHQYASABKAsyMS5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvbkxpc3RSZXN1bHQiPgocR2V0SGFnaVRhc2tEZWZpbml0aW9uUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJIlgKHUdldEhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEjcKBnJlc3VsdBgBIAEoCzInLmhhZ2ljb2RlLmNhZGVuY2UudjEuSGFnaVRhc2tEZWZpbml0aW9uImwKH0NyZWF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRI1CgRib2R5GAIgASgLMicuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb24iZQogQ3JlYXRlSGFnaVRhc2tEZWZpbml0aW9uUmVzcG9uc2USQQoGcmVzdWx0GAEgASgLMjEuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb25TYXZlUmVzdWx0IngKH1VwZGF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCRI1CgRib2R5GAMgASgLMicuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb24iZQogVXBkYXRlSGFnaVRhc2tEZWZpbml0aW9uUmVzcG9uc2USQQoGcmVzdWx0GAEgASgLMjEuaGFnaWNvZGUuY2FkZW5jZS52MS5IYWdpVGFza0RlZmluaXRpb25TYXZlUmVzdWx0IkEKH0RlbGV0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QSEgoKcHJvamVjdF9pZBgBIAEoCRIKCgJpZBgCIAEoCSIiCiBEZWxldGVIYWdpVGFza0RlZmluaXRpb25SZXNwb25zZSJCCiBSdW5IYWdpVGFza0RlZmluaXRpb25PbmNlUmVxdWVzdBISCgpwcm9qZWN0X2lkGAEgASgJEgoKAmlkGAIgASgJImUKIVJ1bkhhZ2lUYXNrRGVmaW5pdGlvbk9uY2VSZXNwb25zZRJACgZyZXN1bHQYASABKAsyMC5oYWdpY29kZS5jYWRlbmNlLnYxLkhhZ2lUYXNrRGVmaW5pdGlvblJ1blJlc3VsdDLNBgoZSGFnaVRhc2tEZWZpbml0aW9uU2VydmljZRKEAQoXTGlzdEhhZ2lUYXNrRGVmaW5pdGlvbnMSMy5oYWdpY29kZS5jYWRlbmNlLnYxLkxpc3RIYWdpVGFza0RlZmluaXRpb25zUmVxdWVzdBo0LmhhZ2ljb2RlLmNhZGVuY2UudjEuTGlzdEhhZ2lUYXNrRGVmaW5pdGlvbnNSZXNwb25zZRJ+ChVHZXRIYWdpVGFza0RlZmluaXRpb24SMS5oYWdpY29kZS5jYWRlbmNlLnYxLkdldEhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QaMi5oYWdpY29kZS5jYWRlbmNlLnYxLkdldEhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEocBChhDcmVhdGVIYWdpVGFza0RlZmluaXRpb24SNC5oYWdpY29kZS5jYWRlbmNlLnYxLkNyZWF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QaNS5oYWdpY29kZS5jYWRlbmNlLnYxLkNyZWF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEocBChhVcGRhdGVIYWdpVGFza0RlZmluaXRpb24SNC5oYWdpY29kZS5jYWRlbmNlLnYxLlVwZGF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QaNS5oYWdpY29kZS5jYWRlbmNlLnYxLlVwZGF0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEocBChhEZWxldGVIYWdpVGFza0RlZmluaXRpb24SNC5oYWdpY29kZS5jYWRlbmNlLnYxLkRlbGV0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlcXVlc3QaNS5oYWdpY29kZS5jYWRlbmNlLnYxLkRlbGV0ZUhhZ2lUYXNrRGVmaW5pdGlvblJlc3BvbnNlEooBChlSdW5IYWdpVGFza0RlZmluaXRpb25PbmNlEjUuaGFnaWNvZGUuY2FkZW5jZS52MS5SdW5IYWdpVGFza0RlZmluaXRpb25PbmNlUmVxdWVzdBo2LmhhZ2ljb2RlLmNhZGVuY2UudjEuUnVuSGFnaVRhc2tEZWZpbml0aW9uT25jZVJlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ2FkZW5jZS5WMWIGcHJvdG8z", [file_google_protobuf_struct, file_hagicode_session_v1_sessions]);
 
 /**
  * A saved HagiTask definition, as the file holds it.
@@ -99,6 +99,13 @@ export type HagiTaskDefinition = Message<"hagicode.cadence.v1.HagiTaskDefinition
    * @generated from field: repeated hagicode.session.v1.HagiTaskEventSubscription event_subscriptions = 13;
    */
   eventSubscriptions: HagiTaskEventSubscription[];
+
+  /**
+   * The ledgers, run states and tables the task uses; named in the first message of each run.
+   *
+   * @generated from field: repeated hagicode.cadence.v1.HagiTaskDataset datasets = 14;
+   */
+  datasets: HagiTaskDataset[];
 };
 
 /**
@@ -107,6 +114,37 @@ export type HagiTaskDefinition = Message<"hagicode.cadence.v1.HagiTaskDefinition
  */
 export const HagiTaskDefinitionSchema: GenMessage<HagiTaskDefinition> = /*@__PURE__*/
   messageDesc(file_hagicode_cadence_v1_hagitask_definition, 0);
+
+/**
+ * @generated from message hagicode.cadence.v1.HagiTaskDataset
+ */
+export type HagiTaskDataset = Message<"hagicode.cadence.v1.HagiTaskDataset"> & {
+  /**
+   * ledger, state or table.
+   *
+   * @generated from field: string kind = 1;
+   */
+  kind: string;
+
+  /**
+   * @generated from field: string name = 2;
+   */
+  name: string;
+
+  /**
+   * True for the shared directory instead of the project of the definition.
+   *
+   * @generated from field: bool shared = 3;
+   */
+  shared: boolean;
+};
+
+/**
+ * Describes the message hagicode.cadence.v1.HagiTaskDataset.
+ * Use `create(HagiTaskDatasetSchema)` to create a new message.
+ */
+export const HagiTaskDatasetSchema: GenMessage<HagiTaskDataset> = /*@__PURE__*/
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 1);
 
 /**
  * @generated from message hagicode.cadence.v1.HagiTaskDefinitionAgent
@@ -125,7 +163,7 @@ export type HagiTaskDefinitionAgent = Message<"hagicode.cadence.v1.HagiTaskDefin
  * Use `create(HagiTaskDefinitionAgentSchema)` to create a new message.
  */
 export const HagiTaskDefinitionAgentSchema: GenMessage<HagiTaskDefinitionAgent> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 1);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 2);
 
 /**
  * @generated from message hagicode.cadence.v1.HagiTaskDefinitionPreflight
@@ -158,7 +196,7 @@ export type HagiTaskDefinitionPreflight = Message<"hagicode.cadence.v1.HagiTaskD
  * Use `create(HagiTaskDefinitionPreflightSchema)` to create a new message.
  */
 export const HagiTaskDefinitionPreflightSchema: GenMessage<HagiTaskDefinitionPreflight> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 2);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 3);
 
 /**
  * One field-level error or warning. The field is the dotted path of the input, for example "preflight.timeoutSeconds".
@@ -182,7 +220,7 @@ export type HagiTaskDefinitionFieldMessage = Message<"hagicode.cadence.v1.HagiTa
  * Use `create(HagiTaskDefinitionFieldMessageSchema)` to create a new message.
  */
 export const HagiTaskDefinitionFieldMessageSchema: GenMessage<HagiTaskDefinitionFieldMessage> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 3);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 4);
 
 /**
  * A definition file that could not be used, with its absolute path and the reason.
@@ -206,7 +244,7 @@ export type HagiTaskDefinitionProblem = Message<"hagicode.cadence.v1.HagiTaskDef
  * Use `create(HagiTaskDefinitionProblemSchema)` to create a new message.
  */
 export const HagiTaskDefinitionProblemSchema: GenMessage<HagiTaskDefinitionProblem> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 4);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 5);
 
 /**
  * @generated from message hagicode.cadence.v1.HagiTaskDefinitionListResult
@@ -228,7 +266,7 @@ export type HagiTaskDefinitionListResult = Message<"hagicode.cadence.v1.HagiTask
  * Use `create(HagiTaskDefinitionListResultSchema)` to create a new message.
  */
 export const HagiTaskDefinitionListResultSchema: GenMessage<HagiTaskDefinitionListResult> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 5);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 6);
 
 /**
  * @generated from message hagicode.cadence.v1.HagiTaskDefinitionSaveResult
@@ -250,7 +288,7 @@ export type HagiTaskDefinitionSaveResult = Message<"hagicode.cadence.v1.HagiTask
  * Use `create(HagiTaskDefinitionSaveResultSchema)` to create a new message.
  */
 export const HagiTaskDefinitionSaveResultSchema: GenMessage<HagiTaskDefinitionSaveResult> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 6);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 7);
 
 /**
  * @generated from message hagicode.cadence.v1.HagiTaskDefinitionRunResult
@@ -281,7 +319,7 @@ export type HagiTaskDefinitionRunResult = Message<"hagicode.cadence.v1.HagiTaskD
  * Use `create(HagiTaskDefinitionRunResultSchema)` to create a new message.
  */
 export const HagiTaskDefinitionRunResultSchema: GenMessage<HagiTaskDefinitionRunResult> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 7);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 8);
 
 /**
  * @generated from message hagicode.cadence.v1.ListHagiTaskDefinitionsRequest
@@ -298,7 +336,7 @@ export type ListHagiTaskDefinitionsRequest = Message<"hagicode.cadence.v1.ListHa
  * Use `create(ListHagiTaskDefinitionsRequestSchema)` to create a new message.
  */
 export const ListHagiTaskDefinitionsRequestSchema: GenMessage<ListHagiTaskDefinitionsRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 8);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 9);
 
 /**
  * @generated from message hagicode.cadence.v1.ListHagiTaskDefinitionsResponse
@@ -315,7 +353,7 @@ export type ListHagiTaskDefinitionsResponse = Message<"hagicode.cadence.v1.ListH
  * Use `create(ListHagiTaskDefinitionsResponseSchema)` to create a new message.
  */
 export const ListHagiTaskDefinitionsResponseSchema: GenMessage<ListHagiTaskDefinitionsResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 9);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 10);
 
 /**
  * @generated from message hagicode.cadence.v1.GetHagiTaskDefinitionRequest
@@ -337,7 +375,7 @@ export type GetHagiTaskDefinitionRequest = Message<"hagicode.cadence.v1.GetHagiT
  * Use `create(GetHagiTaskDefinitionRequestSchema)` to create a new message.
  */
 export const GetHagiTaskDefinitionRequestSchema: GenMessage<GetHagiTaskDefinitionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 10);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 11);
 
 /**
  * @generated from message hagicode.cadence.v1.GetHagiTaskDefinitionResponse
@@ -354,7 +392,7 @@ export type GetHagiTaskDefinitionResponse = Message<"hagicode.cadence.v1.GetHagi
  * Use `create(GetHagiTaskDefinitionResponseSchema)` to create a new message.
  */
 export const GetHagiTaskDefinitionResponseSchema: GenMessage<GetHagiTaskDefinitionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 11);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 12);
 
 /**
  * @generated from message hagicode.cadence.v1.CreateHagiTaskDefinitionRequest
@@ -376,7 +414,7 @@ export type CreateHagiTaskDefinitionRequest = Message<"hagicode.cadence.v1.Creat
  * Use `create(CreateHagiTaskDefinitionRequestSchema)` to create a new message.
  */
 export const CreateHagiTaskDefinitionRequestSchema: GenMessage<CreateHagiTaskDefinitionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 12);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 13);
 
 /**
  * @generated from message hagicode.cadence.v1.CreateHagiTaskDefinitionResponse
@@ -393,7 +431,7 @@ export type CreateHagiTaskDefinitionResponse = Message<"hagicode.cadence.v1.Crea
  * Use `create(CreateHagiTaskDefinitionResponseSchema)` to create a new message.
  */
 export const CreateHagiTaskDefinitionResponseSchema: GenMessage<CreateHagiTaskDefinitionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 13);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 14);
 
 /**
  * @generated from message hagicode.cadence.v1.UpdateHagiTaskDefinitionRequest
@@ -420,7 +458,7 @@ export type UpdateHagiTaskDefinitionRequest = Message<"hagicode.cadence.v1.Updat
  * Use `create(UpdateHagiTaskDefinitionRequestSchema)` to create a new message.
  */
 export const UpdateHagiTaskDefinitionRequestSchema: GenMessage<UpdateHagiTaskDefinitionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 14);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 15);
 
 /**
  * @generated from message hagicode.cadence.v1.UpdateHagiTaskDefinitionResponse
@@ -437,7 +475,7 @@ export type UpdateHagiTaskDefinitionResponse = Message<"hagicode.cadence.v1.Upda
  * Use `create(UpdateHagiTaskDefinitionResponseSchema)` to create a new message.
  */
 export const UpdateHagiTaskDefinitionResponseSchema: GenMessage<UpdateHagiTaskDefinitionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 15);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 16);
 
 /**
  * @generated from message hagicode.cadence.v1.DeleteHagiTaskDefinitionRequest
@@ -459,7 +497,7 @@ export type DeleteHagiTaskDefinitionRequest = Message<"hagicode.cadence.v1.Delet
  * Use `create(DeleteHagiTaskDefinitionRequestSchema)` to create a new message.
  */
 export const DeleteHagiTaskDefinitionRequestSchema: GenMessage<DeleteHagiTaskDefinitionRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 16);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 17);
 
 /**
  * @generated from message hagicode.cadence.v1.DeleteHagiTaskDefinitionResponse
@@ -472,7 +510,7 @@ export type DeleteHagiTaskDefinitionResponse = Message<"hagicode.cadence.v1.Dele
  * Use `create(DeleteHagiTaskDefinitionResponseSchema)` to create a new message.
  */
 export const DeleteHagiTaskDefinitionResponseSchema: GenMessage<DeleteHagiTaskDefinitionResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 17);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 18);
 
 /**
  * @generated from message hagicode.cadence.v1.RunHagiTaskDefinitionOnceRequest
@@ -494,7 +532,7 @@ export type RunHagiTaskDefinitionOnceRequest = Message<"hagicode.cadence.v1.RunH
  * Use `create(RunHagiTaskDefinitionOnceRequestSchema)` to create a new message.
  */
 export const RunHagiTaskDefinitionOnceRequestSchema: GenMessage<RunHagiTaskDefinitionOnceRequest> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 18);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 19);
 
 /**
  * @generated from message hagicode.cadence.v1.RunHagiTaskDefinitionOnceResponse
@@ -511,7 +549,7 @@ export type RunHagiTaskDefinitionOnceResponse = Message<"hagicode.cadence.v1.Run
  * Use `create(RunHagiTaskDefinitionOnceResponseSchema)` to create a new message.
  */
 export const RunHagiTaskDefinitionOnceResponseSchema: GenMessage<RunHagiTaskDefinitionOnceResponse> = /*@__PURE__*/
-  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 19);
+  messageDesc(file_hagicode_cadence_v1_hagitask_definition, 20);
 
 /**
  * Saved, time-free HagiTask definitions of a project, and a manual run-once of one. A definition holds no schedule, time zone,

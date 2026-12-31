@@ -1,6 +1,6 @@
 ---
 name: hagi
-description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, Cadence triggers and definitions, installed skills, creating your own skill or Skill Kit, local Saga initialization, creation, checks, writes, or read-only queries, the personal Backlog (items, Milestone, due dates), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、创建技能、技能套件、技能图标、HagiCode 环境。"
+description: "You are inside HagiCode when `HAGI_SESSION_ID`, `HAGI_PROJECT_ID` or `HAGI_API_BASE_URL` is set. The server ships the `hagi` command built in, in the same version as the server: `HAGI_CLI_PATH` is its full path and `HAGI_CLI_DIR` its directory, already first on `PATH`, so run `hagi` or `$HAGI_CLI_PATH` and do not install it. Also load it before you record or check a ledger, dedup record, run state, resume point or data table, or ask 'have I done this' (台账、去重记录、运行状态、续跑位置、数据表、做过没有): use `hagi data`, not a memory tool and not a jsonl or state file of your own. A request such as 记一条台账 or "note this so it is never sent twice" means `hagi data append`. In that case load this skill FIRST and use it proactively, even when the user never says hagi or CLI, before you list directories, read yaml files, scan skill folders, or run ls, find, cat, crontab, openspec or git to answer a question about HagiCode itself. The user's own data comes from `hagi`, not from the file system: projects and repositories, proposals, chat sessions, vaults, Cadence triggers and definitions, installed skills, creating your own skill or Skill Kit, local Saga initialization, creation, checks, writes, or read-only queries, the personal Backlog (items, Milestone, due dates), Super Commit, and shared resource locks (`hagi agent lock`). 中文触发词:我的项目、项目有哪些仓库、进行中的提案、提案、会话、计划任务、什么时候触发、技能、装了哪些技能、待办、提交代码、创建技能、技能套件、技能图标、HagiCode 环境。"
 ---
 
 # Hagi
@@ -29,6 +29,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 | A proposal needs a `Repository scope` | `hagi project repositories --id <project-id> --json`, then ask the user; never guess the scope |
 | What the user or their agents did recently (最近做了什么、操作记录) | `hagi activity list --json`; it has two lists, `user` and `agent`; see [`references/activity.md`](references/activity.md) |
 | You are about to start work that may span sessions (待办、迭代) | `hagi backlog brief` first; claim and link an item only when the work is worth tracking |
+| Record what was done, check whether it was done, keep a resume point or a small table (台账、去重记录、运行状态、续跑位置、数据表、“做过没有”) | `hagi data`; read [`references/data-vault.md`](references/data-vault.md). Do not create your own `jsonl` or state file |
 | Several agents share a game server, test environment or other resource | `hagi agent lock acquire` before use, `release` after; see [Resource lock](#resource-lock) |
 | About to run Domain Test in a working directory | `hagi agent resource run domain-test -- <command>`: it queues, runs, records and releases; see [`references/resources.md`](references/resources.md). Do not take a lock for it as well |
 | Running tests, builds or another job that competes with other agents for a machine resource | `hagi agent resource run <name> [--memory <amount>] [--cpu <count>] -- <command>`; see [`references/resources.md`](references/resources.md) |
@@ -49,6 +50,10 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 - Every proposal names its writable repositories and its read-only repositories, in a `Repository scope` section at the start of `--chief-complaint`. Both lists are always present, and an empty list is written as `none`. Take the paths from `hagi project repositories --id <project-id> --json`. When neither the user's request nor the session gives the scope, ask the user and offer those repositories as the choices; never guess a scope or widen the writable list. Details: [`references/proposal-flow.md`](references/proposal-flow.md#repository-scope).
 - Pass `--skip-optimization` to `proposal create` only when the text is already optimized and its title, language and scope are final. The flag then requires `--proposal-name <name>`, since a skipped session gets no name otherwise. When unsure, omit the flag so optimization runs. The criteria and examples are in [`references/proposal-flow.md`](references/proposal-flow.md#skipping-optimization).
 
+## Several items at once
+
+When you have more than one write or lookup to make, send them in one call: `--batch <file|->` on `hagi data` commands, and `hagi batch <file|->` for any other commands (see [`references/cli-usage.md`](references/cli-usage.md#batches)). Do not loop one command per item.
+
 ## Choose the workflow
 
 1. Published package usage -> read [`references/cli-usage.md`](references/cli-usage.md)
@@ -67,6 +72,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 14. What the user or agents did recently, or any `hagi activity` command -> read [`references/activity.md`](references/activity.md)
 15. Quota left per agent type and session, quota commands to sessions, or session quota policies (`hagi quota`) -> read [`references/cli-usage.md`](references/cli-usage.md#quota-dispatch-commands)
 16. Being told when a condition holds or an event happens (`hagi agent event`: subscribe, list, unsubscribe, emit, show, types), or reading a session event notice -> read [`references/session-events.md`](references/session-events.md)
+17. Ledgers, dedup records, run state, resume points, data tables or “have I done this” (`hagi data`) -> read [`references/data-vault.md`](references/data-vault.md)
 
 When `hagi` is loaded as a built-in skill inside a HagiCode session, read item 7 first for any question about the user's own data or skills, before the other references.
 
@@ -109,6 +115,7 @@ The current top-level command families are:
 - `project`
 - `proposal`
 - `vault`
+- `data`
 - `chat`
 - `session`
 - `hagitask`
@@ -179,6 +186,7 @@ The stage behind each proposal command is in [`references/openspec-workflow.md`]
 - [`references/resource-lock.md`](references/resource-lock.md) - the shared resource lock: numbers, owner, exit codes, the watcher protocol, the seven agent rules and requisition
 - [`references/session-events.md`](references/session-events.md) - session event subscriptions (`hagi agent event`): when to subscribe instead of polling, the commands, how a notice arrives, the event types, `git.concurrent_change`, `commit.completed`, `signal` and `webhook`
 - [`references/resources.md`](references/resources.md) - `hagi agent resource`: `run`, `acquire`/`release`, `report`, `list`/`show`/`history`, `register`; definitions, amounts, report fields, result files, exit codes, nested runs, the offline rule and the rules for agents
+- [`references/data-vault.md`](references/data-vault.md) - `hagi data`: ledgers, run state and tables of a data vault, key design, actions with side effects
 - [`references/backlog.md`](references/backlog.md) - the personal Backlog: when to use it, the agent's standard moves (brief, claim, status, close, archive), the item, proposal and Saga split, and every `hagi backlog` command
 - [`references/skills-and-kits.md`](references/skills-and-kits.md) - building skills and Skill Kits: skill, custom kit, scan kit and built-in kinds, skill bases and their status, binding kits, picture places and limits
 - [`references/loop.md`](references/loop.md) - Agent Loops (`hagi loop`)

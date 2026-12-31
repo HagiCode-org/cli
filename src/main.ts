@@ -1,9 +1,11 @@
 import { Command, CommanderError } from "commander"
 import { registerActivityCommands } from "./commands/activity"
 import { registerAgentCommands } from "./commands/agent"
+import { registerBatchCommand } from "./commands/batch"
 import { registerChatCommands } from "./commands/chat"
 import { registerCommitCommands } from "./commands/commit"
 import { registerSessionCommands } from "./commands/session"
+import { registerDataCommands } from "./commands/data"
 import { registerConfigCommands } from "./commands/config"
 import { registerGitCommands } from "./commands/git"
 import { registerHagiTaskCommands } from "./commands/hagitask"
@@ -62,6 +64,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerProjectFileCommands(program, dependencies)
   registerProposalCommands(program, dependencies)
   registerVaultCommands(program, dependencies)
+  registerDataCommands(program, dependencies)
   registerChatCommands(program, dependencies)
   registerSessionCommands(program, dependencies)
   registerHagiTaskCommands(program, dependencies)
@@ -81,6 +84,7 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerMagpieCommands(program, dependencies)
   registerConfigCommands(program, dependencies)
   registerSystemCommands(program, dependencies)
+  registerBatchCommand(program, dependencies, (argv, inner, json) => runProgram(createCliApp(inner, json), argv, inner, json))
 
   return program
 }

@@ -46,6 +46,28 @@ import type {
   SubscribeSessionEventBody,
 } from "./sessionEventTypes"
 import type { ReleaseNotes, RepositorySelectionEntry } from "./systemTypes"
+import type * as Data from "./dataTypes"
+import {
+  AppendRecordResponseSchema,
+  AppendRecordsResponseSchema,
+  DeleteRowsResponseSchema,
+  GetRowsResponseSchema,
+  HasRecordsResponseSchema,
+  UpsertRowsResponseSchema,
+  CountRecordsResponseSchema,
+  DataVaultService,
+  DeleteRowResponseSchema,
+  GetRowResponseSchema,
+  GetStateResponseSchema,
+  HasRecordResponseSchema,
+  ListDatasetsResponseSchema,
+  ListRowHistoryResponseSchema,
+  ListStateHistoryResponseSchema,
+  QueryRecordsResponseSchema,
+  QueryRowsResponseSchema,
+  SetStateResponseSchema,
+  UpsertRowResponseSchema,
+} from "../generated/grpc/hagicode/project/v1/data_vault_pb"
 import type { Message } from "@bufbuild/protobuf"
 import { ActivityLedgerService, ListActivitiesResponseSchema } from "../generated/grpc/hagicode/platform/v1/activity_pb"
 import { timestampDate, timestampFromDate, type Timestamp } from "@bufbuild/protobuf/wkt"
@@ -2590,6 +2612,24 @@ export interface HagiApi {
   syncProjectPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   listGlobalPrompts(tag?: string): Promise<unknown[]>
   refreshPromptImages(body: Record<string, unknown>): Promise<Record<string, unknown>>
+  listDataSets(scope: Data.DataScope): Promise<Data.DataSetList>
+  appendDataRecord(body: Data.AppendRecordBody): Promise<Data.AppendRecordResult>
+  hasDataRecord(scope: Data.DataScope, name: string, key: string): Promise<{ found: boolean; record?: Data.DataRecord }>
+  countDataRecords(body: Data.CountRecordsBody): Promise<{ count: number; skippedLines: number }>
+  queryDataRecords(body: Data.QueryRecordsBody): Promise<Data.QueryRecordsResult>
+  getDataState(scope: Data.DataScope, task: string): Promise<{ found: boolean; state?: Data.DataState }>
+  setDataState(body: Data.SetStateBody): Promise<Data.DataState>
+  listDataStateHistory(body: Data.ListStateHistoryBody): Promise<Data.StateHistory>
+  upsertDataRow(body: Data.UpsertRowBody): Promise<{ created: boolean; row: Data.DataRow }>
+  getDataRow(scope: Data.DataScope, table: string, key: string): Promise<{ found: boolean; row?: Data.DataRow }>
+  deleteDataRow(body: Data.DeleteRowBody): Promise<{ deleted: boolean; row?: Data.DataRow }>
+  queryDataRows(body: Data.QueryRowsBody): Promise<Data.QueryRowsResult>
+  listDataRowHistory(body: Data.ListRowHistoryBody): Promise<Data.RowHistory>
+  appendDataRecords(body: Data.AppendRecordsBody): Promise<{ items: Data.AppendRecordResult[] }>
+  hasDataRecords(scope: Data.DataScope, name: string, keys: string[]): Promise<{ items: { found: boolean; record?: Data.DataRecord }[] }>
+  upsertDataRows(body: Data.UpsertRowsBody): Promise<{ items: { created: boolean; row: Data.DataRow }[] }>
+  getDataRows(scope: Data.DataScope, table: string, keys: string[]): Promise<{ items: { found: boolean; row?: Data.DataRow }[] }>
+  deleteDataRows(body: Data.DeleteRowsBody): Promise<{ items: { deleted: boolean; row?: Data.DataRow }[] }>
   listRemoteSagas(projectId?: string): Promise<Record<string, unknown>>
   getRemoteSagaSummary(projectId: string, sagaId: string): Promise<Record<string, unknown>>
   getRemoteSagaFile(projectId: string, sagaId: string, kind: "goal" | "research" | "acceptance" | "progress"): Promise<Record<string, unknown>>
@@ -2725,6 +2765,7 @@ const projects = () => createClient(ProjectService, getGrpcTransport())
 const projectPrompts = () => createClient(ProjectPromptService, getGrpcTransport())
 const prompts = () => createClient(PromptsService, getGrpcTransport())
 const pathReferences = () => createClient(PathReferenceService, getGrpcTransport())
+const dataVault = () => createClient(DataVaultService, getGrpcTransport())
 const sagas = () => createClient(SagaService, getGrpcTransport())
 const sagaOverview = () => createClient(SagaOverviewService, getGrpcTransport())
 const hagiTaskSources = () => createClient(HagiTaskSourcesService, getGrpcTransport())
@@ -4011,6 +4052,24 @@ export function createGrpcHagiApi(): HagiApi {
     listGlobalPrompts: async (tag) => result(ListPromptsResponseSchema, prompts().listPrompts(tag ? { tag } : {})),
     refreshPromptImages: async (body) =>
       result(RefreshPromptImagesResponseSchema, prompts().refreshPromptImages({ body: dtoToProto(PromptImageRefreshRequestSchema, body) })),
+    listDataSets: async (scope) => result(ListDatasetsResponseSchema, dataVault().listDatasets({ scope })),
+    appendDataRecords: async (body) => result(AppendRecordsResponseSchema, dataVault().appendRecords(body)),
+    hasDataRecords: async (scope, name, keys) => result(HasRecordsResponseSchema, dataVault().hasRecords({ scope, name, keys })),
+    upsertDataRows: async (body) => result(UpsertRowsResponseSchema, dataVault().upsertRows(body)),
+    getDataRows: async (scope, table, keys) => result(GetRowsResponseSchema, dataVault().getRows({ scope, table, keys })),
+    deleteDataRows: async (body) => result(DeleteRowsResponseSchema, dataVault().deleteRows(body)),
+    appendDataRecord: async (body) => result(AppendRecordResponseSchema, dataVault().appendRecord(body)),
+    hasDataRecord: async (scope, name, key) => result(HasRecordResponseSchema, dataVault().hasRecord({ scope, name, key })),
+    countDataRecords: async (body) => result(CountRecordsResponseSchema, dataVault().countRecords(body)),
+    queryDataRecords: async (body) => result(QueryRecordsResponseSchema, dataVault().queryRecords(body)),
+    getDataState: async (scope, task) => result(GetStateResponseSchema, dataVault().getState({ scope, task })),
+    setDataState: async (body) => result(SetStateResponseSchema, dataVault().setState(body)),
+    listDataStateHistory: async (body) => result(ListStateHistoryResponseSchema, dataVault().listStateHistory(body)),
+    upsertDataRow: async (body) => result(UpsertRowResponseSchema, dataVault().upsertRow(body)),
+    getDataRow: async (scope, table, key) => result(GetRowResponseSchema, dataVault().getRow({ scope, table, key })),
+    deleteDataRow: async (body) => result(DeleteRowResponseSchema, dataVault().deleteRow(body)),
+    queryDataRows: async (body) => result(QueryRowsResponseSchema, dataVault().queryRows(body)),
+    listDataRowHistory: async (body) => result(ListRowHistoryResponseSchema, dataVault().listRowHistory(body)),
     listRemoteSagas: async (projectId) =>
       protoToDto<Record<string, unknown>>(ListSagasResponseSchema, await sagaOverview().listSagas(projectId ? { projectId } : {})),
     getRemoteSagaSummary: async (projectId, sagaId) => result(GetSagaSummaryResponseSchema, sagas().getSagaSummary({ projectId, sagaId })),
