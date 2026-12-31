@@ -129,3 +129,7 @@ Read that repository's `AGENTS.md` and `README.md` ("Skill Kits", "Skill icons",
 ## Finish
 
 State what you created and where, the status the scan reports for it, which kit lists it, and what is still open (a picture the user has not supplied, a Hero not yet bound). Do not claim a skill works until `hagi skills local list` shows it `ready`.
+
+## Several changes at once
+
+The skill, skill base, Skill Kit, Hero skill and community preset (`skills preset enable|disable|uninstall`) writes take `--batch <file|->`: one server call, 1 to 1000 entries, a result for each. Do not loop one command per item. See [`cli-usage.md`](cli-usage.md#batches) for the entry shapes.

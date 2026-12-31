@@ -110,6 +110,23 @@ Use `milestone list` to find a milestone's ID, then pass it to `--milestone`.
 
 Writes to an existing object also take `--revision <n>` (`item claim` does not): the revision you read with `item show` or `milestone list`. Without it the CLI reads the current revision just before writing. A write refused because the object changed exits `30`; read it again and retry.
 
+### Several writes at once: `--batch`
+
+Every item and milestone write below except `item adopt` and `item hand-to-agent` takes `--batch <file|->`: a JSON array or one JSON per line, 1 to 1000 entries, sent as one backend call. Use it instead of a loop.
+
+```bash
+printf '%s\n' '{"title":"First"}' '{"title":"Second","type":"bug","severity":"minor"}' | hagi backlog item create --type task --batch -
+printf '%s\n' '"<item-id>"' '"<item-id>"' | hagi backlog item close --outcome done --batch -
+```
+
+- An entry uses the option names in camelCase (`sourceReference`, `clearDue`, `targetDate`); `repo` and `acceptance` are arrays. The object is `itemId` or `milestoneId`, and an entry that is only that ID may be a bare string.
+- Options on the command line (`--outcome`, `--status`, `--type`, `--reason`, ...) are defaults for entries that leave them out. A positional ID and `--revision` are refused: put them in the entries.
+- All or nothing: the first refused entry fails the whole call with `Item N: ...` (counted from 1) and nothing is written. A claim someone else holds counts as refused.
+- Entries apply in order, so a later one sees an earlier one. The backend reads the revisions; give `"revision"` in an entry only to refuse the write when the object changed since you read it.
+- Results come back in input order. There is no holder note in batch mode, and a revision conflict exits `29`.
+- The all-or-nothing guarantee covers refusals and write errors, not a backend process that dies in the middle of writing.
+- The adjutant may not use `--batch`: its duties act on one item per call.
+
 ### Settings
 
 | Command | Use |

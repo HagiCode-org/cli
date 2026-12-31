@@ -32,6 +32,29 @@ hagi cadence firing list --project-id "$PROJECT_ID" --trigger-id trg-code-sweep 
 
 `list` also prints the files the backend could not use (`problems`). `firing list` pages newest first; pass the printed `--continuation-token` to read the next page. Filters: `--trigger-id`, `--task-id`, `--outcome` (`queued`, `pending`, `created`, `failed`, `skipped`, `waiting`), `--state` (`waiting_for_confirmation`, `confirmed`, `canceled`, `timed_out`), `--from`, `--to` (RFC 3339), `--page-size` (1 to 500). The confirmation columns (state, expiry, reason code) appear only when a printed record carries them.
 
+## Several writes at once: `--batch`
+
+`task create|update|delete` and `trigger create|update|delete|enable|disable|bind|unbind` take `--batch <file|->` (`-` reads stdin): a JSON array or one JSON per line, 1 to 1000 entries, sent as one backend call. `--project-id` is still given on the command line and covers every entry.
+
+| Command | Entry |
+| --- | --- |
+| `task create`, `trigger create` | the document that `--input` takes |
+| `task update`, `trigger update` | the same document with the `id` of the object it replaces |
+| `task delete`, `trigger delete|enable|disable` | an ID string, or `{"id"}` |
+| `trigger bind` | `{"id", "taskId", "disabled"?}`; `--id`, `--task-id` and `--disabled` are defaults for the entries |
+| `trigger unbind` | `{"id", "taskId"}`; `--id` and `--task-id` are defaults for the entries |
+
+```bash
+printf '%s\n' '"trg-code-sweep"' '"trg-report"' | hagi cadence trigger disable --project-id "$PROJECT_ID" --batch -
+printf '%s\n' '{"taskId":"ht-code-sweep"}' '{"taskId":"ht-report"}' | hagi cadence trigger bind --project-id "$PROJECT_ID" --id trg-code-sweep --batch -
+```
+
+- All or nothing: the first refused entry fails the whole call with `Item N: ...` (counted from 1) and nothing is written. The exit code is the one the single command would give.
+- Entries apply in order, so a later one sees an earlier one. Results come back in input order; `--json` prints `{results, count}`.
+- Nothing runs: there is no batch form of `trigger run`, `task run`, `cadence fire` or `firing confirm|cancel`.
+- The all-or-nothing guarantee covers refusals and write errors, not a backend process that dies in the middle of writing.
+- The adjutant may not use `--batch`: its duties act on one object per call.
+
 ## Writing a definition or a trigger
 
 `create` and `update` take a JSON document with `--input <file|->` (a file, `-` for stdin, or inline JSON). The backend writes `schemaVersion` and `projectId` itself, and derives an empty `id` from the name. `update` replaces the whole object and cannot change the id.

@@ -23,6 +23,28 @@ context, sends it the ledger, lets it work (itself or through **worker** session
 
 Every command that is not a read needs an explicit request from the user. Only the user changes a Loop's goal and criteria.
 
+### Many at once
+
+`create`, `enable`, `disable`, `wake`, `sleep`, `run`, `archive` and `resolve-decision` take `--batch <file|->`: 1 to 1000
+entries (a JSON array or one JSON per line) in one call. Use it instead of one command per Loop.
+
+```bash
+hagi loop enable|disable|run|sleep|archive --batch <file|->   # "<loop-id>" or {"id"}
+hagi loop wake --batch <file|-> [--note <text>]               # "<loop-id>" or {"id","note"?}
+hagi loop resolve-decision --batch <file|->                   # {"id","decisionId","answer"} or {"id","decisionId","ignore":true}
+hagi loop create --batch <file|-> [--project-id <id>] [--hero-id <id>]  # {"projectId","heroId","goal","acceptance","name"?,"repository"?:[],"showInSessionList"?,"allowPush"?,"maxRoundsPerDay"?,"maxCostUsdPerDay"?,"timeZone"?}
+```
+
+- Each entry succeeds or fails on its own, with the checks of its single command; nothing is rolled back. Results keep the
+  entry order (`--json`: `{ results: [{ id, name, success, message, errorStatus?, errorCode?, decisionId?, loop? }], count, succeeded, failed }`).
+  Exit `30` when any entry failed: report which ones, and do not rerun the ones that succeeded.
+- A malformed entry (unknown member, both or neither of `answer` and `ignore`, a missing required value) refuses the whole
+  command before anything is sent.
+- For `create`, options on the command line are the defaults of the entries. `create`, `run` and `wake` start model work for
+  every entry that succeeds.
+- `stop`, `note`, `convert`, `ledger set`, `settings` and `pause-all` have no batch form.
+- The adjutant's split-duty mode refuses the batch calls; it uses the single commands.
+
 - Sessions of a hidden Loop appear in `chat list` and `proposal list` only with `--include-loop-sessions`.
 - Read the messages of one round with `chat messages --session-id <controller> --from-message-id <header> --before-message-id <next header>`.
 - Inside a round, create a worker with the `hagi hagitask create` command the round message gives (`--repository` and the `loop.id`,

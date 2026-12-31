@@ -52,7 +52,7 @@ Inside a HagiCode session this skill is the first stop for anything about HagiCo
 
 ## Several items at once
 
-When you have more than one write or lookup to make, send them in one call: `--batch <file|->` on `hagi data` commands, and `hagi batch <file|->` for any other commands (see [`references/cli-usage.md`](references/cli-usage.md#batches)). Do not loop one command per item.
+When you have more than one write or lookup to make, send them in one call: `--batch <file|->` on `hagi data` commands, `hagi backlog` item and milestone writes, `hagi cadence` task and trigger writes, the Loop switches and `loop create|resolve-decision` (see [`references/loop.md`](references/loop.md#many-at-once)) and the session cleanup commands (`chat delete|archive`, `hagitask delete`, `session read|portrait`, `queue cancel-pending|cancel-scheduled`) the Hero writes (`hero create|update|delete`, `hero model create|update|delete`) and the skill writes (`skills local|base|kit …`, `hero skills train|untrain|reset`); each entry of those three groups succeeds or fails on its own (see [`references/cli-usage.md`](references/cli-usage.md#batches)). Do not loop one command per item.
 
 ## Choose the workflow
 
@@ -149,7 +149,7 @@ HagiTask sessions (`hagi hagitask`) run a preset task with a structured input. R
 
 `chat get`, `proposal get`, and `hagitask get` read one session by ID; only proposal and HagiTask `get` support `--wait`, and there is no `chat answer`. All three families share `messages`, which pages with `--page`, `--page-size`, `--order` or `--last <n>`. See [`references/cli-usage.md`](references/cli-usage.md#chat-reads-and-message-paging).
 
-`session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries a session's outcome into a new target, with its edit and reference scopes; `session telemetry get|list|export` reads the aggregated statistics of any session (dynamic Skill Kit selection included), without message bodies or file contents. Both are read-only. `session unread` lists unread sessions; `session read --session-id <id>` (mark read) and `session portrait --session-id <id> --visibility show|hide|auto` change state, so run them only when the user asks. See [`references/session-data.md`](references/session-data.md#session-continuation-and-telemetry).
+`session continuation --session-id <id> --target-kind <proposal|session|hagitask>` returns the text that carries a session's outcome into a new target, with its edit and reference scopes; `session telemetry get|list|export` reads the aggregated statistics of any session (dynamic Skill Kit selection included), without message bodies or file contents. Both are read-only. `session unread` lists unread sessions; `session read --session-id <id>` (mark read) and `session portrait --session-id <id> --visibility show|hide|auto` change state, so run them only when the user asks. To clean up several sessions or queued messages, use `--batch` as above. See [`references/session-data.md`](references/session-data.md#session-continuation-and-telemetry).
 
 To recover context in a fresh provider thread, use the explicit HagiCode session ID, read `chat get` and `chat messages` (`proposal` for proposals), and never guess context, credentials or a backend address. Do not create another session, self-send, answer, or trigger a lifecycle action to resume. See [`references/session-data.md`](references/session-data.md#recovering-context-in-a-fresh-provider-thread).
 

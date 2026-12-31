@@ -149,15 +149,64 @@ For offline use, the built-in `hagi` needs no download; the local `--path` opera
 
 ## Batches
 
-Do several writes or lookups in one call, not one tool call each.
+Where a command has `--batch <file|->` (the `hagi data` ones below and the Backlog writes in [`backlog.md`](backlog.md), and the Cadence writes in [`cadence.md`](cadence.md)), send several writes or lookups in one call: it is one backend call, and all or nothing. The session cleanup commands, the Hero writes the skill writes, the community preset and HagiTask source writes and the [Loop writes](loop.md#many-at-once) are the exceptions to all or nothing (below). A command without `--batch` takes one object per call.
 
 ```bash
-hagi batch <file|-> [--stop-on-error] [--json]
+hagi chat delete|archive --batch <file|->                  # "<session-id>" or {"sessionId"}
+hagi hagitask delete --batch <file|-> [--delete-files]     # "<session-id>" or {"sessionId","deleteFiles"?}
+hagi session read --batch <file|->                         # "<session-id>" or {"sessionId"}
+hagi session portrait --batch <file|-> [--visibility <c>]  # "<session-id>" or {"sessionId","visibility"?}
+hagi chat|proposal|hagitask queue cancel-pending --batch <file|-> [--session-id <id>]    # {"sessionId"?,"index"}
+hagi chat|proposal|hagitask queue cancel-scheduled --batch <file|-> [--session-id <id>]  # "<message-id>" or {"sessionId"?,"messageId"}
 ```
 
-Each line is a JSON array of the arguments of one command, without `hagi` (`["backlog","item","set-status","<id>","--status","ready"]`); a JSON array of such arrays works too. At most 1000. `--base-url`, `--token` and `--lang` of the batch apply to every line. All lines are read and checked before the first runs; then they run in order, all of them unless `--stop-on-error`. It is not a transaction: finished commands stay done. Exit `0` when all succeeded, else `30`; `--json` gives each command's `exitCode`, `stdout` and `stderr`. A batch cannot run a batch, and a line that reads stdin gets nothing when the batch itself came from stdin.
+Each entry of these succeeds or fails on its own; 1 to 1000 entries, one call, no read before it. Output keeps the entry order, one result per entry (`--json`: `{ results: [{ sessionId, success, message, errorStatus?, errorCode?, ... }], count, succeeded, failed }`). Exit `30` when any entry failed: report which ones, and do not rerun the ones that succeeded. Every `index` of `cancel-pending` is a position in the queue as `queue status` showed it before the call, so do not adjust the later ones for the earlier ones.
 
-Where a command has `--batch <file>` (the `hagi data` ones below), prefer it: it is one backend call under one lock, and all or nothing.
+The Hero and Hero model writes take `--batch` the same way:
+
+```bash
+hagi hero create --batch <file|-> [--cli <id>] [--model <id>]  # "<name>" or {"name","cli","model","description"?,"disabled"?,"sortOrder"?,"soulCatalogId"?,"skillKit"?:[]}
+hagi hero update --batch <file|->                              # "<name-or-id>" or {"hero","name"?,"description"?,"enable"?,"disable"?,"sortOrder"?,"cli"?,"model"?,"skillKit"?:[],"clearSkillKit"?,"effort"?,"clearEffort"?}
+hagi hero delete --batch <file|-> --yes                        # "<name-or-id>" or {"hero"}
+hagi hero model create --batch <file|->                        # the same object as --from
+hagi hero model update --batch <file|->                        # {"id", plus the same fields as --from}
+hagi hero model delete --batch <file|-> [--agent-cli-id <id>]  # "<model-id>" or {"id","agentCliId"?}
+```
+
+1 to 1000 entries, one call, and the CLI reads nothing first: the server reads each Hero, the equipment and the Skill Kits, and `update` changes only what the entry names. Other options of the command are defaults for the entries. Each entry succeeds or fails on its own; results keep the entry order (`--json`: `{ results: [{ success, message, errorStatus?, errorCode?, heroId?, name?, modelId?, agentCliId?, syncImpact? }], count, succeeded, failed }`). Exit `30` when any entry failed: report which ones, and do not rerun the ones that succeeded. A model update result carries `syncImpact` (affected Heroes and the `hero model sync` token). `hero create --batch` is not `hero batch-create`, which makes up to 10 Heroes of one AgentCLI and model, all or none.
+
+The skill writes take `--batch` too (skill and Skill Kit commands, and the Hero skill states):
+
+```bash
+hagi hero skills train|untrain --batch <file|-> [--skill <slug>...]    # "<hero>" or {"hero","skill"?:[]}
+hagi hero skills reset --batch <file|-> [--all --yes]                  # "<hero>" or {"hero","skill"?:[],"all"?}
+hagi skills local enable|disable --batch <file|->                      # "<skill-name>" or {"skillName","skillKit"?}
+hagi skills base enable|disable --batch <file|-> [--base-id <id>]      # "<slug>" or {"baseId","skillSlug"}
+hagi skills base add --batch <file|->                                  # "<directory>" or {"path","label"?}
+hagi skills base remove|rescan --batch <file|->                        # "<base-id>" or {"baseId"}
+hagi skills base exclude --batch <file|->                              # "<base-id>" or {"baseId","folder"?:[]}
+hagi skills base rules --batch <file|->                                # {"baseId","rules":[{"folder"?,"kitIds":[],"exclusive"?}]}
+hagi skills kit create --batch <file|->                                # "<name>" or {"name"}
+hagi skills kit rename --batch <file|->                                # {"kit","name"}
+hagi skills kit delete --batch <file|-> --yes                          # "<kit>" or {"kit","confirmedBoundHeroes"?}
+hagi skills kit base-skills set --batch <file|->                       # {"kit", and one of "builtIn"/"installed"/"exclusiveInstalled", "baseSkills" or "clear"}
+hagi skills kit base-skills add|remove --batch <file|->                # {"kit","builtIn"?:[],"installed"?:[],"exclusiveInstalled"?:[] (add only)}
+hagi skills kit loads-for-every-hero --batch <file|-> [--enable|--disable]  # "<kit>" or {"kit","enable"?,"disable"?}
+hagi skills kit files set --batch <file|->                             # {"kit","name","file" or "description"}
+hagi skills kit files remove --batch <file|-> --yes                    # {"kit","name"}
+```
+
+A `kit` is a Skill Kit name or id and a `hero` a Hero name or id; the server resolves them and reads the stored base skills and Hero skill states, so the CLI reads nothing first. Entries run in order, so a later entry sees what an earlier one changed. Results are `{ results: [{ success, message, errorStatus?, errorCode?, id?, name?, heroId? }], count, succeeded, failed }`, in entry order, and the command exits `30` when any entry failed. A malformed entry (unknown member, missing value, unreadable `file`) refuses the whole batch with exit `2` before anything is sent. `skills kit files set --batch` sends the files in one request, so keep it to small files. There is no batch for skill installs or the Self Evolution settings.
+
+The community preset and HagiTask source writes take `--batch` the same way:
+
+```bash
+hagi skills preset enable|disable|uninstall --batch <file|->           # "<preset-id>" or {"id"}
+hagi hagitask source add --batch <file|->                              # {"path","name"?}
+hagi hagitask source enable|disable|remove --batch <file|->            # "<source-id>" or {"id"}
+```
+
+1 to 1000 entries, one call, nothing read first. Each entry succeeds or fails on its own; results are `{ results: [{ success, message, errorStatus?, errorCode?, id?, name? }], count, succeeded, failed }`, in entry order, and the command exits `30` when any entry failed. `--id`, `--path` and `--name` cannot be used with `--batch`. A source `path` is an absolute directory as the server sees it, and removing a source leaves its files on disk. There is no batch for preset installs or refresh, or for `hagitask source reorder`, which already takes the whole order in one call.
 
 ## Data vault commands
 
@@ -405,7 +454,7 @@ For unattended session-to-session messages, set `HAGI_SEND_STEER=1` in the orche
 
 ## Cadence commands
 
-`hagi cadence` (节律) manages saved, time-free HagiTask definitions and the triggers that fire them. All commands except `fire` take `--project-id <id>`; `create` and `update` take `--input <file|->`. The command reference, the document shapes and the decider call are in [`cadence.md`](cadence.md).
+`hagi cadence` (节律) manages saved, time-free HagiTask definitions and the triggers that fire them. All commands except `fire` take `--project-id <id>`; `create` and `update` take `--input <file|->`, and the write commands take `--batch <file|->` for many objects in one call. The command reference, the document shapes and the decider call are in [`cadence.md`](cadence.md).
 
 ```bash
 hagi cadence trigger list --project-id "$PROJECT_ID"
@@ -617,3 +666,37 @@ Stable non-zero exits used by the CLI. The CLI talks gRPC-Web only; the HTTP num
 | `50` | HTTP 5xx |
 | `60` | Transport or connection failure |
 | `70` | Unknown error |
+
+## Project prompt batches
+
+`hagi project prompt save --project-id <id> --batch <file|->` and `hagi project prompt delete --project-id <id> --batch <file|->` take 1 to 1000 entries (a JSON array or one JSON per line) and send one call.
+
+- save: `{file, frontMatter?, body? | bodyFile?, expectedHash?}`. Without `expectedHash` the entry only creates; with it, it updates that version.
+- delete: `{file, expectedHash}`. `hagi project prompt library` returns every hash in one call.
+- Each entry succeeds or fails on its own, results follow the entry order, and the exit code is 30 when one failed.
+- `project prompt collections` replaces the whole collection list in one call, so it has no `--batch`.
+
+## Favorite batches
+
+`hagi config favorite create|update|delete --batch <file|->` takes 1 to 1000 entries and sends one call; entries succeed or fail on their own and the exit code is 30 when one failed.
+
+- create: `{catalogId, sessionId?, name, payload}`.
+- update: `{id, catalogId, sessionId?, name?, payload?}`.
+- delete: `{id, catalogId, sessionId?}` or an id string.
+- `--catalog-id` and `--session-id` are defaults for update and delete entries.
+
+## Vault batches
+
+`hagi vault create|update|delete --batch <file|->` takes 1 to 1000 entries and sends one call; entries succeed or fail on their own and the exit code is 30 when one failed.
+
+- create: `{name, type, physicalPath, gitUrl?}`.
+- update: `{id, name?, type?, physicalPath?, gitUrl?}`; the server keeps what you leave out, so nothing needs to be read first.
+- delete: `{id, deleteLocalFiles?}` or an id string.
+
+## Project batches
+
+`hagi project create|update|delete --batch <file|->` takes 1 to 1000 entries and sends one call; entries succeed or fail on their own and the exit code is 30 when one failed.
+
+- create: `{name, path, description?}`.
+- update: `{id, name?, path?, description?, clearDescription?}`; the server keeps what you leave out, so nothing needs to be read first.
+- delete: a project id string or `{id}`.
