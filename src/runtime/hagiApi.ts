@@ -106,6 +106,9 @@ import {
 import {
   CreateVaultRequestDtoSchema,
   CreateVaultResponseSchema,
+  CreateVaultsResponseSchema,
+  UpdateVaultsResponseSchema,
+  DeleteVaultsResponseSchema,
   DeleteVaultResponseSchema,
   GetVaultFilePreviewResponseSchema,
   GetVaultFilesResponseSchema,
@@ -2760,6 +2763,10 @@ export interface HagiApi {
   getPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   saveProjectPrompt(projectId: string, fileName: string, body: { frontMatter: string; body: string; expectedHash?: string }): Promise<Record<string, unknown>>
   deleteProjectPrompt(projectId: string, fileName: string, expectedHash?: string): Promise<Record<string, unknown>>
+  createVaults(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
+  patchVault(patch: VaultPatchInput): Promise<Record<string, unknown>>
+  updateVaults(items: VaultPatchInput[]): Promise<HeroBatchResult[]>
+  deleteVaults(items: { id: string; deleteLocalFiles: boolean }[]): Promise<HeroBatchResult[]>
   createFavorites(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
   updateFavorites(items: { id: string; catalogId: string; sessionId?: string; body: Record<string, unknown> }[]): Promise<HeroBatchResult[]>
   deleteFavorites(items: { id: string; catalogId: string; sessionId?: string }[]): Promise<HeroBatchResult[]>
@@ -3139,6 +3146,8 @@ async function resultList<T>(schema: GenMessage<Message>, response: Promise<Mess
 async function heroResults(schema: GenMessage<Message>, response: Promise<Message>): Promise<HeroBatchResult[]> {
   return protoToDto<{ results?: HeroBatchResult[] }>(schema, await response).results ?? []
 }
+
+export type VaultPatchInput = { id: string; name?: string; type?: string; physicalPath?: string; gitUrl?: string }
 
 /** A prompt batch result in the shape the batch runner prints: the file as its name, the new hash as its id. */
 async function promptResults(schema: GenMessage<Message>, response: Promise<Message>): Promise<HeroBatchResult[]> {
@@ -3669,6 +3678,11 @@ export function createGrpcHagiApi(): HagiApi {
     createVault: async (requestBody) => result(CreateVaultResponseSchema, vaults().createVault({ body: dtoToProto(CreateVaultRequestDtoSchema, requestBody) })),
     updateVault: async (id, requestBody) => result(UpdateVaultResponseSchema, vaults().updateVault({ id, body: dtoToProto(UpdateVaultRequestDtoSchema, requestBody) })),
     deleteVault: async (id, deleteLocalFiles) => result(DeleteVaultResponseSchema, vaults().deleteVault({ id, deleteLocalFiles: deleteLocalFiles ?? false })),
+    createVaults: async (items) =>
+      heroResults(CreateVaultsResponseSchema, vaults().createVaults({ items: numbered(items, (item) => dtoToProto(CreateVaultRequestDtoSchema, item)) })),
+    patchVault: async (patch) => result(UpdateVaultResponseSchema, vaults().updateVault({ patch })),
+    updateVaults: async (items) => heroResults(UpdateVaultsResponseSchema, vaults().updateVaults({ items })),
+    deleteVaults: async (items) => heroResults(DeleteVaultsResponseSchema, vaults().deleteVaults({ items })),
     listVaultFiles: async (id, path) => result(GetVaultFilesResponseSchema, vaults().getVaultFiles({ id, path })),
     previewVaultFile: async (id, path) => result(GetVaultFilePreviewResponseSchema, vaults().getVaultFilePreview({ id, path })),
     archiveChat: async (sessionId) => result(ArchiveChatSessionResponseSchema, sessions().archiveChatSession({ sessionId })),

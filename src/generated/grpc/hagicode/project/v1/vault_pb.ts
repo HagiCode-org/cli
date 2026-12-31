@@ -14,7 +14,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/project/v1/vault.proto.
  */
 export const file_hagicode_project_v1_vault: GenFile = /*@__PURE__*/
-  fileDesc("Ch9oYWdpY29kZS9wcm9qZWN0L3YxL3ZhdWx0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIhMKEUxpc3RWYXVsdHNSZXF1ZXN0Ik8KEkxpc3RWYXVsdHNSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0TGlzdFJlc3BvbnNlRHRvIk4KEkNyZWF0ZVZhdWx0UmVxdWVzdBI4CgRib2R5GAEgASgLMiouaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3REdG8iSAoTQ3JlYXRlVmF1bHRSZXNwb25zZRIxCgZyZXN1bHQYASABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0SXRlbUR0byJaChJVcGRhdGVWYXVsdFJlcXVlc3QSCgoCaWQYASABKAkSOAoEYm9keRgCIAEoCzIqLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXF1ZXN0RHRvIkgKE1VwZGF0ZVZhdWx0UmVzcG9uc2USMQoGcmVzdWx0GAEgASgLMiEuaGFnaWNvZGUucHJvamVjdC52MS5WYXVsdEl0ZW1EdG8iPAoSRGVsZXRlVmF1bHRSZXF1ZXN0EgoKAmlkGAEgASgJEhoKEmRlbGV0ZV9sb2NhbF9maWxlcxgCIAEoCCJSChNEZWxldGVWYXVsdFJlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXNwb25zZUR0byI+ChRHZXRWYXVsdEZpbGVzUmVxdWVzdBIKCgJpZBgBIAEoCRIRCgRwYXRoGAIgASgJSACIAQFCBwoFX3BhdGgiVgoVR2V0VmF1bHRGaWxlc1Jlc3BvbnNlEj0KBnJlc3VsdBgBIAEoCzItLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlTGlzdFJlc3BvbnNlRHRvIjYKGkdldFZhdWx0RmlsZVByZXZpZXdSZXF1ZXN0EgoKAmlkGAEgASgJEgwKBHBhdGgYAiABKAkiXwobR2V0VmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlEkAKBnJlc3VsdBgBIAEoCzIwLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlRHRvImwKFUNyZWF0ZVZhdWx0UmVxdWVzdER0bxIMCgRuYW1lGAEgASgJEgwKBHR5cGUYAiABKAkSFQoNcGh5c2ljYWxfcGF0aBgDIAEoCRIUCgdnaXRfdXJsGAQgASgJSACIAQFCCgoIX2dpdF91cmwibAoVVXBkYXRlVmF1bHRSZXF1ZXN0RHRvEgwKBG5hbWUYASABKAkSDAoEdHlwZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhQKB2dpdF91cmwYBCABKAlIAIgBAUIKCghfZ2l0X3VybCKdAQoWRGVsZXRlVmF1bHRSZXNwb25zZUR0bxIKCgJpZBgBIAEoCRIPCgdkZWxldGVkGAIgASgIEiQKHGRlbGV0ZV9sb2NhbF9maWxlc19yZXF1ZXN0ZWQYAyABKAgSIwobbG9jYWxfZmlsZXNfZGVsZXRpb25fc3RhdHVzGAQgASgJEhsKE2xvY2FsX2ZpbGVzX2RlbGV0ZWQYBSABKAgizAEKEVZhdWx0RmlsZUVudHJ5RHRvEhUKDXJlbGF0aXZlX3BhdGgYASABKAkSEQoJZmlsZV9uYW1lGAIgASgJEhQKDGlzX2RpcmVjdG9yeRgDIAEoCBIRCglleHRlbnNpb24YBCABKAkSEgoKc2l6ZV9ieXRlcxgFIAEoAxI1ChFsYXN0X21vZGlmaWVkX3V0YxgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASGQoRcHJldmlld19zdXBwb3J0ZWQYByABKAgimAIKGFZhdWx0RmlsZUxpc3RSZXNwb25zZUR0bxIQCgh2YXVsdF9pZBgBIAEoCRISCgp2YXVsdF9uYW1lGAIgASgJEhUKDXBoeXNpY2FsX3BhdGgYAyABKAkSDgoGc3RhdHVzGAQgASgJEhcKCmVycm9yX2NvZGUYBSABKAlIAIgBARIUCgdtZXNzYWdlGAYgASgJSAGIAQESFAoMaXNfdHJ1bmNhdGVkGAcgASgIEhgKEHRvdGFsX2ZpbGVfY291bnQYCCABKAUSNQoFaXRlbXMYCSADKAsyJi5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0RmlsZUVudHJ5RHRvQg0KC19lcnJvcl9jb2RlQgoKCF9tZXNzYWdlIpQDChtWYXVsdEZpbGVQcmV2aWV3UmVzcG9uc2VEdG8SEAoIdmF1bHRfaWQYASABKAkSEgoKdmF1bHRfbmFtZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEhUKDXJlbGF0aXZlX3BhdGgYBCABKAkSEQoJZmlsZV9uYW1lGAUgASgJEhEKCWV4dGVuc2lvbhgGIAEoCRISCgpzaXplX2J5dGVzGAcgASgDEjUKEWxhc3RfbW9kaWZpZWRfdXRjGAggASgLMhouZ29vZ2xlLnByb3RvYnVmLlRpbWVzdGFtcBIOCgZzdGF0dXMYCSABKAkSFwoKZXJyb3JfY29kZRgKIAEoCUgAiAEBEhQKB21lc3NhZ2UYCyABKAlIAYgBARIZChFwcmV2aWV3X3N1cHBvcnRlZBgMIAEoCBIZChFjb250ZW50X3RydW5jYXRlZBgNIAEoCBIUCgdjb250ZW50GA4gASgJSAKIAQFCDQoLX2Vycm9yX2NvZGVCCgoIX21lc3NhZ2VCCgoIX2NvbnRlbnQy9QQKDFZhdWx0U2VydmljZRJdCgpMaXN0VmF1bHRzEiYuaGFnaWNvZGUucHJvamVjdC52MS5MaXN0VmF1bHRzUmVxdWVzdBonLmhhZ2ljb2RlLnByb2plY3QudjEuTGlzdFZhdWx0c1Jlc3BvbnNlEmAKC0NyZWF0ZVZhdWx0EicuaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3QaKC5oYWdpY29kZS5wcm9qZWN0LnYxLkNyZWF0ZVZhdWx0UmVzcG9uc2USYAoLVXBkYXRlVmF1bHQSJy5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0UmVxdWVzdBooLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXNwb25zZRJgCgtEZWxldGVWYXVsdBInLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5EZWxldGVWYXVsdFJlc3BvbnNlEmYKDUdldFZhdWx0RmlsZXMSKS5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZXNSZXF1ZXN0GiouaGFnaWNvZGUucHJvamVjdC52MS5HZXRWYXVsdEZpbGVzUmVzcG9uc2USeAoTR2V0VmF1bHRGaWxlUHJldmlldxIvLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0VmF1bHRGaWxlUHJldmlld1JlcXVlc3QaMC5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZVByZXZpZXdSZXNwb25zZUIpqgImUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLlByb2plY3QuVjFiBnByb3RvMw", [file_google_protobuf_timestamp, file_hagicode_project_v1_project]);
+  fileDesc("Ch9oYWdpY29kZS9wcm9qZWN0L3YxL3ZhdWx0LnByb3RvEhNoYWdpY29kZS5wcm9qZWN0LnYxIhMKEUxpc3RWYXVsdHNSZXF1ZXN0Ik8KEkxpc3RWYXVsdHNSZXNwb25zZRI5CgZyZXN1bHQYASABKAsyKS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0TGlzdFJlc3BvbnNlRHRvIk4KEkNyZWF0ZVZhdWx0UmVxdWVzdBI4CgRib2R5GAEgASgLMiouaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3REdG8iSAoTQ3JlYXRlVmF1bHRSZXNwb25zZRIxCgZyZXN1bHQYASABKAsyIS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0SXRlbUR0byKNAQoSVXBkYXRlVmF1bHRSZXF1ZXN0EgoKAmlkGAEgASgJEjgKBGJvZHkYAiABKAsyKi5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0UmVxdWVzdER0bxIxCgVwYXRjaBgDIAEoCzIiLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRQYXRjaER0byJIChNVcGRhdGVWYXVsdFJlc3BvbnNlEjEKBnJlc3VsdBgBIAEoCzIhLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRJdGVtRHRvIjwKEkRlbGV0ZVZhdWx0UmVxdWVzdBIKCgJpZBgBIAEoCRIaChJkZWxldGVfbG9jYWxfZmlsZXMYAiABKAgiUgoTRGVsZXRlVmF1bHRSZXNwb25zZRI7CgZyZXN1bHQYASABKAsyKy5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVZhdWx0UmVzcG9uc2VEdG8iPgoUR2V0VmF1bHRGaWxlc1JlcXVlc3QSCgoCaWQYASABKAkSEQoEcGF0aBgCIAEoCUgAiAEBQgcKBV9wYXRoIlYKFUdldFZhdWx0RmlsZXNSZXNwb25zZRI9CgZyZXN1bHQYASABKAsyLS5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0RmlsZUxpc3RSZXNwb25zZUR0byI2ChpHZXRWYXVsdEZpbGVQcmV2aWV3UmVxdWVzdBIKCgJpZBgBIAEoCRIMCgRwYXRoGAIgASgJIl8KG0dldFZhdWx0RmlsZVByZXZpZXdSZXNwb25zZRJACgZyZXN1bHQYASABKAsyMC5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0RmlsZVByZXZpZXdSZXNwb25zZUR0byJsChVDcmVhdGVWYXVsdFJlcXVlc3REdG8SDAoEbmFtZRgBIAEoCRIMCgR0eXBlGAIgASgJEhUKDXBoeXNpY2FsX3BhdGgYAyABKAkSFAoHZ2l0X3VybBgEIAEoCUgAiAEBQgoKCF9naXRfdXJsImwKFVVwZGF0ZVZhdWx0UmVxdWVzdER0bxIMCgRuYW1lGAEgASgJEgwKBHR5cGUYAiABKAkSFQoNcGh5c2ljYWxfcGF0aBgDIAEoCRIUCgdnaXRfdXJsGAQgASgJSACIAQFCCgoIX2dpdF91cmwinQEKFkRlbGV0ZVZhdWx0UmVzcG9uc2VEdG8SCgoCaWQYASABKAkSDwoHZGVsZXRlZBgCIAEoCBIkChxkZWxldGVfbG9jYWxfZmlsZXNfcmVxdWVzdGVkGAMgASgIEiMKG2xvY2FsX2ZpbGVzX2RlbGV0aW9uX3N0YXR1cxgEIAEoCRIbChNsb2NhbF9maWxlc19kZWxldGVkGAUgASgIIswBChFWYXVsdEZpbGVFbnRyeUR0bxIVCg1yZWxhdGl2ZV9wYXRoGAEgASgJEhEKCWZpbGVfbmFtZRgCIAEoCRIUCgxpc19kaXJlY3RvcnkYAyABKAgSEQoJZXh0ZW5zaW9uGAQgASgJEhIKCnNpemVfYnl0ZXMYBSABKAMSNQoRbGFzdF9tb2RpZmllZF91dGMYBiABKAsyGi5nb29nbGUucHJvdG9idWYuVGltZXN0YW1wEhkKEXByZXZpZXdfc3VwcG9ydGVkGAcgASgIIpgCChhWYXVsdEZpbGVMaXN0UmVzcG9uc2VEdG8SEAoIdmF1bHRfaWQYASABKAkSEgoKdmF1bHRfbmFtZRgCIAEoCRIVCg1waHlzaWNhbF9wYXRoGAMgASgJEg4KBnN0YXR1cxgEIAEoCRIXCgplcnJvcl9jb2RlGAUgASgJSACIAQESFAoHbWVzc2FnZRgGIAEoCUgBiAEBEhQKDGlzX3RydW5jYXRlZBgHIAEoCBIYChB0b3RhbF9maWxlX2NvdW50GAggASgFEjUKBWl0ZW1zGAkgAygLMiYuaGFnaWNvZGUucHJvamVjdC52MS5WYXVsdEZpbGVFbnRyeUR0b0INCgtfZXJyb3JfY29kZUIKCghfbWVzc2FnZSKUAwobVmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlRHRvEhAKCHZhdWx0X2lkGAEgASgJEhIKCnZhdWx0X25hbWUYAiABKAkSFQoNcGh5c2ljYWxfcGF0aBgDIAEoCRIVCg1yZWxhdGl2ZV9wYXRoGAQgASgJEhEKCWZpbGVfbmFtZRgFIAEoCRIRCglleHRlbnNpb24YBiABKAkSEgoKc2l6ZV9ieXRlcxgHIAEoAxI1ChFsYXN0X21vZGlmaWVkX3V0YxgIIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASDgoGc3RhdHVzGAkgASgJEhcKCmVycm9yX2NvZGUYCiABKAlIAIgBARIUCgdtZXNzYWdlGAsgASgJSAGIAQESGQoRcHJldmlld19zdXBwb3J0ZWQYDCABKAgSGQoRY29udGVudF90cnVuY2F0ZWQYDSABKAgSFAoHY29udGVudBgOIAEoCUgCiAEBQg0KC19lcnJvcl9jb2RlQgoKCF9tZXNzYWdlQgoKCF9jb250ZW50IqMBCg1WYXVsdFBhdGNoRHRvEgoKAmlkGAEgASgJEhEKBG5hbWUYAiABKAlIAIgBARIRCgR0eXBlGAMgASgJSAGIAQESGgoNcGh5c2ljYWxfcGF0aBgEIAEoCUgCiAEBEhQKB2dpdF91cmwYBSABKAlIA4gBAUIHCgVfbmFtZUIHCgVfdHlwZUIQCg5fcGh5c2ljYWxfcGF0aEIKCghfZ2l0X3VybCJQChNDcmVhdGVWYXVsdHNSZXF1ZXN0EjkKBWl0ZW1zGAEgAygLMiouaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdFJlcXVlc3REdG8iUQoUQ3JlYXRlVmF1bHRzUmVzcG9uc2USOQoHcmVzdWx0cxgBIAMoCzIoLmhhZ2ljb2RlLnByb2plY3QudjEuVmF1bHRCYXRjaFJlc3VsdER0byJIChNVcGRhdGVWYXVsdHNSZXF1ZXN0EjEKBWl0ZW1zGAEgAygLMiIuaGFnaWNvZGUucHJvamVjdC52MS5WYXVsdFBhdGNoRHRvIlEKFFVwZGF0ZVZhdWx0c1Jlc3BvbnNlEjkKB3Jlc3VsdHMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0QmF0Y2hSZXN1bHREdG8iTQoTRGVsZXRlVmF1bHRzUmVxdWVzdBI2CgVpdGVtcxgBIAMoCzInLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRSZXF1ZXN0IlEKFERlbGV0ZVZhdWx0c1Jlc3BvbnNlEjkKB3Jlc3VsdHMYASADKAsyKC5oYWdpY29kZS5wcm9qZWN0LnYxLlZhdWx0QmF0Y2hSZXN1bHREdG8iewoTVmF1bHRCYXRjaFJlc3VsdER0bxIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkSFAoMZXJyb3Jfc3RhdHVzGAMgASgJEhIKCmVycm9yX2NvZGUYBCABKAkSCgoCaWQYBSABKAkSDAoEbmFtZRgGIAEoCTKkBwoMVmF1bHRTZXJ2aWNlEl0KCkxpc3RWYXVsdHMSJi5oYWdpY29kZS5wcm9qZWN0LnYxLkxpc3RWYXVsdHNSZXF1ZXN0GicuaGFnaWNvZGUucHJvamVjdC52MS5MaXN0VmF1bHRzUmVzcG9uc2USYAoLQ3JlYXRlVmF1bHQSJy5oYWdpY29kZS5wcm9qZWN0LnYxLkNyZWF0ZVZhdWx0UmVxdWVzdBooLmhhZ2ljb2RlLnByb2plY3QudjEuQ3JlYXRlVmF1bHRSZXNwb25zZRJgCgtVcGRhdGVWYXVsdBInLmhhZ2ljb2RlLnByb2plY3QudjEuVXBkYXRlVmF1bHRSZXF1ZXN0GiguaGFnaWNvZGUucHJvamVjdC52MS5VcGRhdGVWYXVsdFJlc3BvbnNlEmAKC0RlbGV0ZVZhdWx0EicuaGFnaWNvZGUucHJvamVjdC52MS5EZWxldGVWYXVsdFJlcXVlc3QaKC5oYWdpY29kZS5wcm9qZWN0LnYxLkRlbGV0ZVZhdWx0UmVzcG9uc2USYwoMQ3JlYXRlVmF1bHRzEiguaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdHNSZXF1ZXN0GikuaGFnaWNvZGUucHJvamVjdC52MS5DcmVhdGVWYXVsdHNSZXNwb25zZRJjCgxVcGRhdGVWYXVsdHMSKC5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0c1JlcXVlc3QaKS5oYWdpY29kZS5wcm9qZWN0LnYxLlVwZGF0ZVZhdWx0c1Jlc3BvbnNlEmMKDERlbGV0ZVZhdWx0cxIoLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRzUmVxdWVzdBopLmhhZ2ljb2RlLnByb2plY3QudjEuRGVsZXRlVmF1bHRzUmVzcG9uc2USZgoNR2V0VmF1bHRGaWxlcxIpLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0VmF1bHRGaWxlc1JlcXVlc3QaKi5oYWdpY29kZS5wcm9qZWN0LnYxLkdldFZhdWx0RmlsZXNSZXNwb25zZRJ4ChNHZXRWYXVsdEZpbGVQcmV2aWV3Ei8uaGFnaWNvZGUucHJvamVjdC52MS5HZXRWYXVsdEZpbGVQcmV2aWV3UmVxdWVzdBowLmhhZ2ljb2RlLnByb2plY3QudjEuR2V0VmF1bHRGaWxlUHJldmlld1Jlc3BvbnNlQimqAiZQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuUHJvamVjdC5WMWIGcHJvdG8z", [file_google_protobuf_timestamp, file_hagicode_project_v1_project]);
 
 /**
  * @generated from message hagicode.project.v1.ListVaultsRequest
@@ -93,6 +93,13 @@ export type UpdateVaultRequest = Message<"hagicode.project.v1.UpdateVaultRequest
    * @generated from field: hagicode.project.v1.UpdateVaultRequestDto body = 2;
    */
   body?: UpdateVaultRequestDto | undefined;
+
+  /**
+   * Instead of id and body: the server reads the vault and applies the patch.
+   *
+   * @generated from field: hagicode.project.v1.VaultPatchDto patch = 3;
+   */
+  patch?: VaultPatchDto | undefined;
 };
 
 /**
@@ -524,6 +531,195 @@ export const VaultFilePreviewResponseDtoSchema: GenMessage<VaultFilePreviewRespo
   messageDesc(file_hagicode_project_v1_vault, 17);
 
 /**
+ * An absent or blank member keeps the stored value.
+ *
+ * @generated from message hagicode.project.v1.VaultPatchDto
+ */
+export type VaultPatchDto = Message<"hagicode.project.v1.VaultPatchDto"> & {
+  /**
+   * @generated from field: string id = 1;
+   */
+  id: string;
+
+  /**
+   * @generated from field: optional string name = 2;
+   */
+  name?: string | undefined;
+
+  /**
+   * @generated from field: optional string type = 3;
+   */
+  type?: string | undefined;
+
+  /**
+   * @generated from field: optional string physical_path = 4;
+   */
+  physicalPath?: string | undefined;
+
+  /**
+   * @generated from field: optional string git_url = 5;
+   */
+  gitUrl?: string | undefined;
+};
+
+/**
+ * Describes the message hagicode.project.v1.VaultPatchDto.
+ * Use `create(VaultPatchDtoSchema)` to create a new message.
+ */
+export const VaultPatchDtoSchema: GenMessage<VaultPatchDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 18);
+
+/**
+ * @generated from message hagicode.project.v1.CreateVaultsRequest
+ */
+export type CreateVaultsRequest = Message<"hagicode.project.v1.CreateVaultsRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.CreateVaultRequestDto items = 1;
+   */
+  items: CreateVaultRequestDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.CreateVaultsRequest.
+ * Use `create(CreateVaultsRequestSchema)` to create a new message.
+ */
+export const CreateVaultsRequestSchema: GenMessage<CreateVaultsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 19);
+
+/**
+ * @generated from message hagicode.project.v1.CreateVaultsResponse
+ */
+export type CreateVaultsResponse = Message<"hagicode.project.v1.CreateVaultsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.VaultBatchResultDto results = 1;
+   */
+  results: VaultBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.CreateVaultsResponse.
+ * Use `create(CreateVaultsResponseSchema)` to create a new message.
+ */
+export const CreateVaultsResponseSchema: GenMessage<CreateVaultsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 20);
+
+/**
+ * @generated from message hagicode.project.v1.UpdateVaultsRequest
+ */
+export type UpdateVaultsRequest = Message<"hagicode.project.v1.UpdateVaultsRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.VaultPatchDto items = 1;
+   */
+  items: VaultPatchDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.UpdateVaultsRequest.
+ * Use `create(UpdateVaultsRequestSchema)` to create a new message.
+ */
+export const UpdateVaultsRequestSchema: GenMessage<UpdateVaultsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 21);
+
+/**
+ * @generated from message hagicode.project.v1.UpdateVaultsResponse
+ */
+export type UpdateVaultsResponse = Message<"hagicode.project.v1.UpdateVaultsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.VaultBatchResultDto results = 1;
+   */
+  results: VaultBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.UpdateVaultsResponse.
+ * Use `create(UpdateVaultsResponseSchema)` to create a new message.
+ */
+export const UpdateVaultsResponseSchema: GenMessage<UpdateVaultsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 22);
+
+/**
+ * @generated from message hagicode.project.v1.DeleteVaultsRequest
+ */
+export type DeleteVaultsRequest = Message<"hagicode.project.v1.DeleteVaultsRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.DeleteVaultRequest items = 1;
+   */
+  items: DeleteVaultRequest[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.DeleteVaultsRequest.
+ * Use `create(DeleteVaultsRequestSchema)` to create a new message.
+ */
+export const DeleteVaultsRequestSchema: GenMessage<DeleteVaultsRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 23);
+
+/**
+ * @generated from message hagicode.project.v1.DeleteVaultsResponse
+ */
+export type DeleteVaultsResponse = Message<"hagicode.project.v1.DeleteVaultsResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.project.v1.VaultBatchResultDto results = 1;
+   */
+  results: VaultBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.project.v1.DeleteVaultsResponse.
+ * Use `create(DeleteVaultsResponseSchema)` to create a new message.
+ */
+export const DeleteVaultsResponseSchema: GenMessage<DeleteVaultsResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 24);
+
+/**
+ * @generated from message hagicode.project.v1.VaultBatchResultDto
+ */
+export type VaultBatchResultDto = Message<"hagicode.project.v1.VaultBatchResultDto"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * gRPC status name of a failed item, for example NotFound; empty on success.
+   *
+   * @generated from field: string error_status = 3;
+   */
+  errorStatus: string;
+
+  /**
+   * @generated from field: string error_code = 4;
+   */
+  errorCode: string;
+
+  /**
+   * Empty when a create failed.
+   *
+   * @generated from field: string id = 5;
+   */
+  id: string;
+
+  /**
+   * Empty for a delete; what the item sent when it failed.
+   *
+   * @generated from field: string name = 6;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message hagicode.project.v1.VaultBatchResultDto.
+ * Use `create(VaultBatchResultDtoSchema)` to create a new message.
+ */
+export const VaultBatchResultDtoSchema: GenMessage<VaultBatchResultDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_project_v1_vault, 25);
+
+/**
  * @generated from service hagicode.project.v1.VaultService
  */
 export const VaultService: GenService<{
@@ -558,6 +754,32 @@ export const VaultService: GenService<{
     methodKind: "unary";
     input: typeof DeleteVaultRequestSchema;
     output: typeof DeleteVaultResponseSchema;
+  },
+  /**
+   * Batch forms of the three writes: 1 to 1000 items, run in order, one result each, no rollback.
+   *
+   * @generated from rpc hagicode.project.v1.VaultService.CreateVaults
+   */
+  createVaults: {
+    methodKind: "unary";
+    input: typeof CreateVaultsRequestSchema;
+    output: typeof CreateVaultsResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.project.v1.VaultService.UpdateVaults
+   */
+  updateVaults: {
+    methodKind: "unary";
+    input: typeof UpdateVaultsRequestSchema;
+    output: typeof UpdateVaultsResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.project.v1.VaultService.DeleteVaults
+   */
+  deleteVaults: {
+    methodKind: "unary";
+    input: typeof DeleteVaultsRequestSchema;
+    output: typeof DeleteVaultsResponseSchema;
   },
   /**
    * @generated from rpc hagicode.project.v1.VaultService.GetVaultFiles

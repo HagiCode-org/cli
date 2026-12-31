@@ -1,11 +1,14 @@
+import { addHeroBatchOption } from "../hero/batch"
+import { refuseWithBatch, requiredMember, runSkillBatch } from "../skills/batch"
 import type { Command } from "commander"
 import { formatJson } from "../../formatters/json"
-import { formatVaultListPayload, formatVaultSummaryHuman, toVaultView } from "../../formatters/vault"
+import { formatVaultSummaryHuman, toVaultView } from "../../formatters/vault"
 import { addJsonOption, createCommandContext, normalizeOptionalString, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
-import { CliHttpError, CliUsageError } from "../../runtime/errors"
+import { CliUsageError } from "../../runtime/errors"
 
 export type VaultUpdateOptions = {
-  id: string
+  id?: string
+  batch?: string
   name?: string
   type?: string
   physicalPath?: string
@@ -14,37 +17,34 @@ export type VaultUpdateOptions = {
 }
 
 export function registerVaultUpdateCommand(parent: Command, dependencies: AppDependencies): void {
-  addJsonOption(parent.command("update").description("Update a vault by merging provided fields into the current vault snapshot."))
-    .requiredOption("--id <id>", "Vault id to update.")
+  addJsonOption(
+    addHeroBatchOption(
+      parent.command("update").description("Change some fields of one vault, or of many with --batch. The server keeps the fields you do not pass."),
+      "{id, name?, type?, physicalPath?, gitUrl?}",
+    ),
+  )
+    .option("--id <id>", "Vault id to update.")
     .option("--name <name>", "Updated vault display name.")
     .option("--type <type>", "Updated vault type.")
     .option("--physical-path <path>", "Updated vault physical path.")
     .option("--git-url <url>", "Updated git remote URL.")
     .action(async function vaultUpdateAction(this: Command, options: VaultUpdateOptions) {
-      const nextName = normalizeOptionalString(options.name)
-      const nextType = normalizeOptionalString(options.type)
-      const nextPhysicalPath = normalizeOptionalString(options.physicalPath)
-      const nextGitUrl = normalizeOptionalString(options.gitUrl)
-
-      if (!nextName && !nextType && !nextPhysicalPath && !nextGitUrl) {
-        throw new CliUsageError("Provide at least one field to update: --name, --type, --physical-path, or --git-url.")
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { id: "--id" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { id: "text", name: "text", type: "text", physicalPath: "text", gitUrl: "text" },
+          idKey: null,
+          defaults: { name: options.name, type: options.type, physicalPath: options.physicalPath, gitUrl: options.gitUrl },
+          build: (entry) => patch(requiredMember(entry, "id"), entry as Record<string, string | undefined>),
+          send: (api, items) => api.updateVaults(items),
+          done: "Updated",
+        })
+        return
       }
 
+      const change = patch(requireOptionValue(options.id, "--id"), options)
       const context = createCommandContext(this, dependencies)
-      const vaultId = requireOptionValue(options.id, "--id")
-      const current = formatVaultListPayload(await context.api.listVaults()).vaults.find((vault) => vault.id === vaultId)
-      if (!current) {
-        throw new CliHttpError(404, `Vault ${vaultId} was not found in the latest vault snapshot.`)
-      }
-
-      const updated = await context.api.updateVault(vaultId, {
-        name: nextName ?? current.name,
-        type: nextType ?? current.type,
-        physicalPath: nextPhysicalPath ?? current.physicalPath,
-        gitUrl: nextGitUrl ?? current.gitUrl ?? null,
-      })
-
-      const view = toVaultView(updated)
+      const view = toVaultView(await context.api.patchVault(change))
       if (context.outputJson) {
         context.io.stdout(formatJson({ vault: view }))
         return
@@ -52,4 +52,19 @@ export function registerVaultUpdateCommand(parent: Command, dependencies: AppDep
 
       context.io.stdout(`Vault updated\n${formatVaultSummaryHuman(view)}`)
     })
+}
+
+/** The fields to change, as `UpdateVault` takes them; a blank one is not a change. */
+function patch(id: string, fields: { name?: string; type?: string; physicalPath?: string; gitUrl?: string }) {
+  const change = {
+    id,
+    name: normalizeOptionalString(fields.name) ?? undefined,
+    type: normalizeOptionalString(fields.type) ?? undefined,
+    physicalPath: normalizeOptionalString(fields.physicalPath) ?? undefined,
+    gitUrl: normalizeOptionalString(fields.gitUrl) ?? undefined,
+  }
+  if (!change.name && !change.type && !change.physicalPath && !change.gitUrl) {
+    throw new CliUsageError("Provide at least one field to update: --name, --type, --physical-path, or --git-url.")
+  }
+  return change
 }

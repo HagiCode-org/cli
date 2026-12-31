@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vite-plus/test"
 import { runCli } from "../../src/main"
-import { EXIT_CODES } from "../../src/runtime/errors"
+import { CliHttpError, EXIT_CODES } from "../../src/runtime/errors"
 import { createDependencies, createVault, createVaultFileEntry, createVaultFileListResponse, createVaultFilePreview } from "./testHelpers"
 
 describe("vault commands", () => {
@@ -46,50 +46,27 @@ describe("vault commands", () => {
     expect(stdout.join("")).toContain('"bootstrapDiagnostics"')
   })
 
-  it("resolves partial vault updates from the current vault snapshot", async () => {
+  it("sends a partial vault update as a patch and reads nothing", async () => {
     const { dependencies, api, stdout } = createDependencies({
-      listVaults: vi.fn().mockResolvedValue({
-        generatedAtUtc: "2026-04-05T00:00:00Z",
-        items: [
-          createVault("vault-1", {
-            name: "Current Vault",
-            type: "obsidian",
-            physicalPath: "/vaults/current",
-            gitUrl: "https://github.com/acme/current.git",
-          }),
-        ],
-      }),
-      updateVault: vi.fn().mockResolvedValue(
-        createVault("vault-1", {
-          name: "Renamed Vault",
-          type: "obsidian",
-          physicalPath: "/vaults/current",
-          gitUrl: "https://github.com/acme/current.git",
-        }),
-      ),
+      patchVault: vi.fn().mockResolvedValue(createVault("vault-1", { name: "Renamed Vault" })),
     })
 
     const exitCode = await runCli(["node", "hagi", "vault", "update", "--id", "vault-1", "--name", "Renamed Vault", "--json"], dependencies)
 
     expect(exitCode).toBe(0)
-    expect(api.updateVault).toHaveBeenCalledWith("vault-1", {
-      name: "Renamed Vault",
-      type: "obsidian",
-      physicalPath: "/vaults/current",
-      gitUrl: "https://github.com/acme/current.git",
-    })
+    expect(api.patchVault).toHaveBeenCalledWith({ id: "vault-1", name: "Renamed Vault" })
+    expect(api.listVaults).not.toHaveBeenCalled()
     expect(stdout.join("")).toContain('"name": "Renamed Vault"')
   })
 
-  it("returns a deterministic not-found style error when update cannot resolve the vault", async () => {
-    const { dependencies, api, stderr } = createDependencies({
-      listVaults: vi.fn().mockResolvedValue({ generatedAtUtc: "2026-04-05T00:00:00Z", items: [] }),
+  it("keeps the not-found exit code when the server cannot find the vault", async () => {
+    const { dependencies, stderr } = createDependencies({
+      patchVault: vi.fn().mockRejectedValue(new CliHttpError(404, "Vault missing was not found.")),
     })
 
     const exitCode = await runCli(["node", "hagi", "vault", "update", "--id", "missing", "--type", "obsidian", "--json"], dependencies)
 
     expect(exitCode).toBe(EXIT_CODES.HTTP_NOT_FOUND)
-    expect(api.updateVault).not.toHaveBeenCalled()
     expect(stderr.join("")).toContain('"status": 404')
   })
 
