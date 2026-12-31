@@ -3,6 +3,7 @@ import { formatJson } from "../../formatters/json"
 import { renderKeyValueTable, renderTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliNotFoundError, CliOperationFailedError, CliUsageError } from "../../runtime/errors"
+import { addSessionBatchOption, refuseSessionOptions, requireText, runSessionBatch } from "./batch"
 
 export type SessionControlCommandOptions = {
   label: string
@@ -130,10 +131,28 @@ export function registerSessionControlCommands(
       context.io.stdout(`${summary}${queuedTable}${scheduledTable}\n`)
     })
 
-  addJsonOption(queue.command("cancel-pending").description("Cancel one queued pending message by queue index."))
-    .requiredOption("--session-id <id>", "Session id.")
-    .requiredOption("--index <n>", "0-based queue index to cancel.")
-    .action(async function queueCancelPendingAction(this: Command, raw: { sessionId: string; index: string }) {
+  addSessionBatchOption(
+    addJsonOption(queue.command("cancel-pending").description("Cancel queued pending messages by queue index.")),
+    '{"sessionId"?, "index"}; --session-id applies to entries without it. Every index is a position in the queue as it is now',
+  )
+    .option("--session-id <id>", "Session id (required without --batch).")
+    .option("--index <n>", "0-based queue index to cancel (required without --batch).")
+    .action(async function queueCancelPendingAction(this: Command, raw: { sessionId?: string; index?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseSessionOptions(raw, { index: "--index" })
+        await runSessionBatch(this, dependencies, raw.batch, {
+          idKey: "index",
+          members: { sessionId: "text", index: "revision" },
+          defaults: { sessionId: raw.sessionId },
+          build: (entry) => ({
+            sessionId: requireText(entry, "sessionId"),
+            queueIndex: parseNonNegativeWholeNumber(requireText(entry, "index"), '"index"'),
+          }),
+          send: (api, entries) => api.cancelPendingMessages(entries),
+          done: "Cancelled",
+        })
+        return
+      }
       const sessionId = requireOptionValue(raw.sessionId, "--session-id")
       const index = parseNonNegativeWholeNumber(requireOptionValue(raw.index, "--index"), "--index")
       const context = createCommandContext(this, dependencies)
@@ -158,10 +177,25 @@ export function registerSessionControlCommands(
       }
     })
 
-  addJsonOption(queue.command("cancel-scheduled").description("Cancel one scheduled message by id."))
-    .requiredOption("--session-id <id>", "Session id.")
-    .requiredOption("--message-id <id>", "Scheduled message id to cancel.")
-    .action(async function queueCancelScheduledAction(this: Command, raw: { sessionId: string; messageId: string }) {
+  addSessionBatchOption(
+    addJsonOption(queue.command("cancel-scheduled").description("Cancel scheduled messages by id.")),
+    'a message id string or {"sessionId"?, "messageId"}; --session-id applies to entries without it',
+  )
+    .option("--session-id <id>", "Session id (required without --batch).")
+    .option("--message-id <id>", "Scheduled message id to cancel (required without --batch).")
+    .action(async function queueCancelScheduledAction(this: Command, raw: { sessionId?: string; messageId?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseSessionOptions(raw, { messageId: "--message-id" })
+        await runSessionBatch(this, dependencies, raw.batch, {
+          idKey: "messageId",
+          members: { sessionId: "text", messageId: "text" },
+          defaults: { sessionId: raw.sessionId },
+          build: (entry) => ({ sessionId: requireText(entry, "sessionId"), scheduledMessageId: requireText(entry, "messageId") }),
+          send: (api, entries) => api.cancelScheduledMessages(entries),
+          done: "Cancelled",
+        })
+        return
+      }
       const sessionId = requireOptionValue(raw.sessionId, "--session-id")
       const messageId = requireOptionValue(raw.messageId, "--message-id")
       const context = createCommandContext(this, dependencies)

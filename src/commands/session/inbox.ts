@@ -4,9 +4,19 @@ import { formatSessionSummaryHuman, toSessionView } from "../../formatters/sessi
 import { renderTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliUsageError } from "../../runtime/errors"
+import { addSessionBatchOption, refuseSessionOptions, requireText, runSessionBatch } from "./batch"
 
 /** `show` and `hide` set the session's own choice; `auto` clears it. */
 const PORTRAIT_CHOICES = ["show", "hide", "auto"]
+
+/** The stored choice for what was typed: absent for `auto`. */
+function portraitChoice(raw: string, name: string): string | undefined {
+  const choice = raw.toLowerCase()
+  if (!PORTRAIT_CHOICES.includes(choice)) {
+    throw new CliUsageError(`${name} must be one of: ${PORTRAIT_CHOICES.join(", ")}.`)
+  }
+  return choice === "auto" ? undefined : choice
+}
 
 /** Registers `session unread`, `session read` and `session portrait`: the per-session state the session list shows. */
 export function registerSessionInboxCommands(session: Command, dependencies: AppDependencies): void {
@@ -33,26 +43,55 @@ export function registerSessionInboxCommands(session: Command, dependencies: App
     )
   })
 
-  addJsonOption(session.command("read").description("Mark a session read. A session that is read already, or does not exist, changes nothing."))
-    .requiredOption("--session-id <id>", "Session id.")
-    .action(async function sessionReadAction(this: Command, raw: { sessionId: string }) {
+  addSessionBatchOption(
+    addJsonOption(session.command("read").description("Mark a session read. A session that is read already, or does not exist, changes nothing.")),
+    'a session id string or {"sessionId"}',
+  )
+    .option("--session-id <id>", "Session id (required without --batch).")
+    .action(async function sessionReadAction(this: Command, raw: { sessionId?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseSessionOptions(raw, { sessionId: "--session-id" })
+        await runSessionBatch(this, dependencies, raw.batch, {
+          idKey: "sessionId",
+          members: { sessionId: "text" },
+          build: (entry) => requireText(entry, "sessionId"),
+          send: (api, ids) => api.markSessionsRead(ids),
+          done: "Marked read",
+        })
+        return
+      }
       const sessionId = requireOptionValue(raw.sessionId, "--session-id")
       const context = createCommandContext(this, dependencies)
       await context.api.markSessionRead(sessionId)
       context.io.stdout(context.outputJson ? formatJson({ sessionId, read: true }) : `Session ${sessionId} marked read.\n`)
     })
 
-  addJsonOption(session.command("portrait").description("Show or hide the Agent portrait of one session, or clear the session's own choice."))
-    .requiredOption("--session-id <id>", "Session id.")
-    .requiredOption("--visibility <choice>", "show, hide, or auto to clear the choice.")
-    .action(async function sessionPortraitAction(this: Command, raw: { sessionId: string; visibility: string }) {
-      const sessionId = requireOptionValue(raw.sessionId, "--session-id")
-      const visibility = requireOptionValue(raw.visibility, "--visibility").toLowerCase()
-      if (!PORTRAIT_CHOICES.includes(visibility)) {
-        throw new CliUsageError(`--visibility must be one of: ${PORTRAIT_CHOICES.join(", ")}.`)
+  addSessionBatchOption(
+    addJsonOption(session.command("portrait").description("Show or hide the Agent portrait of a session, or clear the session's own choice.")),
+    'a session id string or {"sessionId", "visibility"?}; --visibility applies to entries without it',
+  )
+    .option("--session-id <id>", "Session id (required without --batch).")
+    .option("--visibility <choice>", "show, hide, or auto to clear the choice (required).")
+    .action(async function sessionPortraitAction(this: Command, raw: { sessionId?: string; visibility?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseSessionOptions(raw, { sessionId: "--session-id" })
+        await runSessionBatch(this, dependencies, raw.batch, {
+          idKey: "sessionId",
+          members: { sessionId: "text", visibility: "text" },
+          defaults: { visibility: raw.visibility },
+          build: (entry) => ({
+            sessionId: requireText(entry, "sessionId"),
+            visibility: portraitChoice(requireText(entry, "visibility"), '"visibility"'),
+          }),
+          send: (api, entries) => api.setSessionPortraitVisibilities(entries),
+          done: "Portrait set for",
+        })
+        return
       }
+      const sessionId = requireOptionValue(raw.sessionId, "--session-id")
+      const visibility = portraitChoice(requireOptionValue(raw.visibility, "--visibility"), "--visibility")
       const context = createCommandContext(this, dependencies)
-      const updated = await context.api.setSessionPortraitVisibility(sessionId, visibility === "auto" ? undefined : visibility)
+      const updated = await context.api.setSessionPortraitVisibility(sessionId, visibility)
       const view = toSessionView(updated)
       context.io.stdout(
         context.outputJson

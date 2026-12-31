@@ -47,7 +47,7 @@ hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id
 
 ## Batches
 
-`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing.
+`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing. The session cleanup commands take `--batch` too, with a result for each entry (see [Session Commands](#session-commands)).
 
 ```bash
 printf '%s\n' '{"title":"First"}' '{"title":"Second"}' | hagi backlog item create --type task --batch -
@@ -587,6 +587,8 @@ hagi session telemetry export --from 2026-12-01T00:00:00Z --to 2026-12-08T00:00:
 Exit codes: `2` for a missing or invalid flag (a bad time, `--from` not before `--to`, an unknown target or end status) before any backend call.
 
 `session unread` lists the unread sessions (session id, `waiting` or `completed`, time). `session read --session-id <id>` marks one read; a session that is read already, or does not exist, changes nothing. `session portrait --session-id <id> --visibility <show|hide|auto>` sets whether the session shows its Agent portrait; `auto` clears the session's own choice. `read` and `portrait` change state.
+
+The cleanup commands take `--batch <file|->` to handle 1 to 1000 entries in one server call: `chat delete`, `chat archive`, `hagitask delete`, `session read`, `session portrait`, `queue cancel-pending` and `queue cancel-scheduled`. The file is a JSON array or one JSON value per line. Unlike the Backlog and Cadence batches, each entry succeeds or fails on its own: every result is printed in entry order, and the command exits `30` when any entry failed. A `cancel-pending` index is a position in the queue as it was before the call.
 
 ```bash
 hagi session unread --json

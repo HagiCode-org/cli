@@ -325,6 +325,8 @@ import {
   AnswerSessionQuestionsResponseSchema,
   CancelPendingMessageResponseSchema,
   CancelScheduledMessageResponseSchema,
+  CancelPendingMessagesResponseSchema,
+  CancelScheduledMessagesResponseSchema,
   CancelSessionResponseSchema,
   PauseSessionResponseSchema,
   GetSessionContinuationResponseSchema,
@@ -384,6 +386,10 @@ import {
 import {
   AddSessionUserMetadataResponseSchema,
   ArchiveChatSessionResponseSchema,
+  ArchiveChatSessionsResponseSchema,
+  DeleteSessionsResponseSchema,
+  MarkSessionsReadResponseSchema,
+  SetSessionPortraitVisibilitiesResponseSchema,
   CreateChatSessionRequestSchema,
   CreateHagiTaskSessionRequestSchema,
   CreateSessionRequestSchema,
@@ -2164,6 +2170,18 @@ export type SessionTelemetryListInput = SessionTelemetryRangeInput & {
   continuationToken?: string
 }
 
+/** What one entry of a session batch did. A failure carries the gRPC status and business code of the single call. */
+export type SessionBatchResult = {
+  sessionId: string
+  success: boolean
+  message: string
+  errorStatus?: string
+  errorCode?: string
+  queueIndex?: number
+  scheduledMessageId?: string
+  remainingCount?: number
+}
+
 export interface HagiApi {
   /** Lists Agent Loops through `ListLoops`. */
   listLoops(input: { projectId?: string; includeArchived?: boolean }): Promise<LoopSummary[]>
@@ -2196,6 +2214,13 @@ export interface HagiApi {
   listUnreadSessions(): Promise<UnreadSession[]>
   /** Marks a session read. A session that is read already, or does not exist, changes nothing. */
   markSessionRead(sessionId: string): Promise<void>
+  // The session cleanup batches: 1 to 1000 entries in one call, each succeeding or failing on its own, results in entry order.
+  deleteSessions(entries: { sessionId: string; deleteFiles: boolean }[]): Promise<SessionBatchResult[]>
+  archiveChats(sessionIds: string[]): Promise<SessionBatchResult[]>
+  markSessionsRead(sessionIds: string[]): Promise<SessionBatchResult[]>
+  setSessionPortraitVisibilities(entries: { sessionId: string; visibility?: string }[]): Promise<SessionBatchResult[]>
+  cancelPendingMessages(entries: { sessionId: string; queueIndex: number }[]): Promise<SessionBatchResult[]>
+  cancelScheduledMessages(entries: { sessionId: string; scheduledMessageId: string }[]): Promise<SessionBatchResult[]>
   /** Sets the session's portrait choice (`show` or `hide`); an absent value clears it. */
   setSessionPortraitVisibility(sessionId: string, visibility?: string): Promise<PCode_Models_SessionResponseDto>
   listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
@@ -3258,6 +3283,12 @@ export function createGrpcHagiApi(): HagiApi {
       heroSkillCall(() => result(TrainHeroSkillsResponseSchema, heroes().trainHeroSkills({ id: heroId, changes: changes.map((change) => ({ slug: change.slug, state: change.state })) }))),
     updateSession: async (sessionId, requestBody) => result(SaveSessionResponseSchema, sessions().saveSession({ sessionId, body: dtoToProto(UpdateSessionRequestSchema, requestBody) })),
     addSessionUserMetadata: async (sessionId, entries) => result(AddSessionUserMetadataResponseSchema, sessions().addSessionUserMetadata({ sessionId, entries })),
+    deleteSessions: async (items) => resultList(DeleteSessionsResponseSchema, sessions().deleteSessions({ items })),
+    archiveChats: async (ids) => resultList(ArchiveChatSessionsResponseSchema, sessions().archiveChatSessions({ items: ids.map((sessionId) => ({ sessionId })) })),
+    markSessionsRead: async (ids) => resultList(MarkSessionsReadResponseSchema, sessions().markSessionsRead({ items: ids.map((sessionId) => ({ sessionId })) })),
+    setSessionPortraitVisibilities: async (items) => resultList(SetSessionPortraitVisibilitiesResponseSchema, sessions().setSessionPortraitVisibilities({ items })),
+    cancelPendingMessages: async (items) => resultList(CancelPendingMessagesResponseSchema, sessionMessaging().cancelPendingMessages({ items })),
+    cancelScheduledMessages: async (items) => resultList(CancelScheduledMessagesResponseSchema, sessionMessaging().cancelScheduledMessages({ items })),
     deleteSession: async (sessionId, deleteFiles) => result(DeleteSessionResponseSchema, sessions().deleteSession({ sessionId, deleteFiles: deleteFiles ?? false })),
     sendMessage: async (sessionId, requestBody) =>
       result(PostSessionMessageResponseSchema, sessionMessaging().postSessionMessage({ sessionId, body: dtoToProto(PostMessageRequestSchema, requestBody) })),
