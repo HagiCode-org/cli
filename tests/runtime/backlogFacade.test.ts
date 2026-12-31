@@ -138,7 +138,7 @@ describe("Backlog facade coverage", () => {
     const api = createGrpcHagiApi() as unknown as Record<string, unknown>
     const rpcs = BacklogService.methods.map((method) => method.localName)
 
-    expect(rpcs.length).toBe(28)
+    expect(rpcs.length).toBe(45)
     expect(rpcs.filter((name) => typeof api[name] !== "function")).toEqual([])
   })
 
@@ -146,7 +146,7 @@ describe("Backlog facade coverage", () => {
     const api = createGrpcHagiApi() as unknown as Record<string, unknown>
     const backlogNames = Object.keys(api).filter((name) => name.includes("Backlog"))
 
-    expect(backlogNames.length).toBe(28)
+    expect(backlogNames.length).toBe(45)
     expect(backlogNames.filter((name) => /delete|remove/i.test(name))).toEqual([])
   })
 })

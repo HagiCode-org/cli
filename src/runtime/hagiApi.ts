@@ -2501,24 +2501,41 @@ export interface HagiApi {
   checkBacklog(): Promise<BacklogCheckReportDto>
 
   createBacklogMilestone(input: CreateBacklogMilestoneInput): Promise<BacklogMilestoneWriteDto>
+  createBacklogMilestones(inputs: CreateBacklogMilestoneInput[]): Promise<BacklogMilestoneWriteDto[]>
   updateBacklogMilestone(input: UpdateBacklogMilestoneInput): Promise<BacklogMilestoneWriteDto>
+  updateBacklogMilestones(inputs: UpdateBacklogMilestoneInput[]): Promise<BacklogMilestoneWriteDto[]>
   setBacklogMilestoneStatus(input: SetBacklogMilestoneStatusInput): Promise<BacklogMilestoneWriteDto>
+  setBacklogMilestoneStatuses(inputs: SetBacklogMilestoneStatusInput[]): Promise<BacklogMilestoneWriteDto[]>
   archiveBacklogMilestone(input: BacklogMilestoneArchiveInput): Promise<BacklogMilestoneWriteDto>
+  archiveBacklogMilestones(inputs: BacklogMilestoneArchiveInput[]): Promise<BacklogMilestoneWriteDto[]>
   unarchiveBacklogMilestone(input: BacklogMilestoneArchiveInput): Promise<BacklogMilestoneWriteDto>
+  unarchiveBacklogMilestones(inputs: BacklogMilestoneArchiveInput[]): Promise<BacklogMilestoneWriteDto[]>
 
   createBacklogItem(input: CreateBacklogItemInput): Promise<BacklogItemWriteDto>
+  createBacklogItems(inputs: CreateBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   updateBacklogItem(input: UpdateBacklogItemInput): Promise<BacklogItemWriteDto>
+  updateBacklogItems(inputs: UpdateBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   rankBacklogItem(input: RankBacklogItemInput): Promise<BacklogItemWriteDto>
+  rankBacklogItems(inputs: RankBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   setBacklogItemStatus(input: SetBacklogItemStatusInput): Promise<BacklogItemWriteDto>
+  setBacklogItemStatuses(inputs: SetBacklogItemStatusInput[]): Promise<BacklogItemWriteDto[]>
   assignBacklogItem(input: AssignBacklogItemInput): Promise<BacklogItemWriteDto>
+  assignBacklogItems(inputs: AssignBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   /** Takes the item for the caller. A refused claim (archived, closed or owned) is a result with `succeeded` false. */
   claimBacklogItem(input: ClaimBacklogItemInput): Promise<BacklogClaimDto>
+  claimBacklogItems(inputs: ClaimBacklogItemInput[]): Promise<BacklogClaimDto[]>
   closeBacklogItem(input: CloseBacklogItemInput): Promise<BacklogItemWriteDto>
+  closeBacklogItems(inputs: CloseBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   reopenBacklogItem(input: ReopenBacklogItemInput): Promise<BacklogItemWriteDto>
+  reopenBacklogItems(inputs: ReopenBacklogItemInput[]): Promise<BacklogItemWriteDto[]>
   archiveBacklogItem(input: BacklogItemArchiveInput): Promise<BacklogItemWriteDto>
+  archiveBacklogItems(inputs: BacklogItemArchiveInput[]): Promise<BacklogItemWriteDto[]>
   unarchiveBacklogItem(input: BacklogItemArchiveInput): Promise<BacklogItemWriteDto>
+  unarchiveBacklogItems(inputs: BacklogItemArchiveInput[]): Promise<BacklogItemWriteDto[]>
   linkBacklogItem(input: BacklogItemLinkInput): Promise<BacklogItemWriteDto>
+  linkBacklogItems(inputs: BacklogItemLinkInput[]): Promise<BacklogItemWriteDto[]>
   unlinkBacklogItem(input: BacklogItemLinkInput): Promise<BacklogItemWriteDto>
+  unlinkBacklogItems(inputs: BacklogItemLinkInput[]): Promise<BacklogItemWriteDto[]>
   /** Adopts a proposal that is not in the item system yet, and returns the new item. */
   adoptBacklogProposal(input: AdoptBacklogProposalInput): Promise<BacklogItemDto>
   /** Creates a proposal or a session for the item and links it as the responsible party. */
@@ -2824,6 +2841,147 @@ const magpie = () => createClient(MagpieService, getGrpcTransport())
 const planningDirections = () => createClient(PlanningDirectionDefaultsService, getGrpcTransport())
 const agentCliMetadata = () => createClient(AgentCliMetadataService, getGrpcTransport())
 const backlog = () => createClient(BacklogService, getGrpcTransport())
+
+// The request of each Backlog write, shared by its single call and its batch call.
+const backlogRequests = {
+  createBacklogMilestone: (input: CreateBacklogMilestoneInput) => ({
+    actor: backlogActorToProto(input.actor),
+    title: input.title,
+    goal: input.goal,
+    scopeNote: input.scopeNote,
+    acceptance: input.acceptance,
+    priority: input.priority,
+    targetDate: input.targetDate ?? undefined,
+    reason: input.reason ?? undefined,
+  }),
+  updateBacklogMilestone: (input: UpdateBacklogMilestoneInput) => ({
+    actor: backlogActorToProto(input.actor),
+    milestoneId: input.milestoneId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    title: input.title,
+    goal: input.goal,
+    scopeNote: input.scopeNote,
+    acceptance: input.acceptance,
+    priority: input.priority,
+    ...backlogTargetDateToProto(input.targetDate),
+    reason: input.reason ?? undefined,
+  }),
+  setBacklogMilestoneStatus: (input: SetBacklogMilestoneStatusInput) => ({
+    actor: backlogActorToProto(input.actor),
+    milestoneId: input.milestoneId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    status: input.status,
+    reason: input.reason ?? undefined,
+  }),
+  archiveBacklogMilestone: (input: BacklogMilestoneArchiveInput) => ({
+    actor: backlogActorToProto(input.actor),
+    milestoneId: input.milestoneId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    reason: input.reason ?? undefined,
+  }),
+  unarchiveBacklogMilestone: (input: BacklogMilestoneArchiveInput) => ({
+    actor: backlogActorToProto(input.actor),
+    milestoneId: input.milestoneId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    reason: input.reason ?? undefined,
+  }),
+  createBacklogItem: (input: CreateBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    type: input.type,
+    title: input.title,
+    description: input.description,
+    milestoneId: input.milestoneId ?? undefined,
+    dueDate: input.dueDate ?? undefined,
+    status: input.status ?? undefined,
+    repos: input.repos,
+    acceptance: input.acceptance,
+    severity: input.severity ?? undefined,
+    sourceKind: input.sourceKind ?? undefined,
+    sourceReference: input.sourceReference ?? undefined,
+    foundIn: backlogRefInputToProto(input.foundIn),
+    reason: input.reason ?? undefined,
+  }),
+  updateBacklogItem: (input: UpdateBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    title: input.title,
+    description: input.description,
+    ...backlogItemAcceptanceToProto(input.acceptance),
+    ...backlogItemReposToProto(input.repos),
+    ...backlogSeverityToProto(input.severity),
+    milestoneId: input.milestoneId,
+    unsetMilestone: input.unsetMilestone ?? false,
+    ...backlogDueDateToProto(input.dueDate),
+    reason: input.reason ?? undefined,
+  }),
+  rankBacklogItem: (input: RankBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    top: input.top,
+    beforeItemId: input.beforeItemId ?? undefined,
+    reason: input.reason ?? undefined,
+  }),
+  setBacklogItemStatus: (input: SetBacklogItemStatusInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    status: input.status,
+    reason: input.reason ?? undefined,
+  }),
+  assignBacklogItem: (input: AssignBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    responsible: input.responsible ? backlogResponsibleToProto(input.responsible) : undefined,
+    reason: input.reason ?? undefined,
+  }),
+  claimBacklogItem: (input: ClaimBacklogItemInput) => ({ actor: backlogActorToProto(input.actor), itemId: input.itemId }),
+  closeBacklogItem: (input: CloseBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    outcome: input.outcome,
+    note: input.note ?? "",
+    reason: input.reason ?? undefined,
+  }),
+  reopenBacklogItem: (input: ReopenBacklogItemInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    targetStatus: input.targetStatus ?? undefined,
+    reason: input.reason ?? undefined,
+  }),
+  archiveBacklogItem: (input: BacklogItemArchiveInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    reason: input.reason ?? undefined,
+  }),
+  unarchiveBacklogItem: (input: BacklogItemArchiveInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    reason: input.reason ?? undefined,
+  }),
+  linkBacklogItem: (input: BacklogItemLinkInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    kind: input.kind,
+    id: input.id,
+    reason: input.reason ?? undefined,
+  }),
+  unlinkBacklogItem: (input: BacklogItemLinkInput) => ({
+    actor: backlogActorToProto(input.actor),
+    itemId: input.itemId,
+    expectedRevision: backlogRevisionToProto(input.expectedRevision),
+    kind: input.kind,
+    id: input.id,
+    reason: input.reason ?? undefined,
+  }),
+}
 const activityLedger = () => createClient(ActivityLedgerService, getGrpcTransport())
 
 /** Every RPC answers `{ result }`; this returns that result as the DTO the facade promises. */
@@ -3599,206 +3757,105 @@ export function createGrpcHagiApi(): HagiApi {
 
     createBacklogMilestone: async (input) =>
       backlogResult(
-        backlog().createBacklogMilestone({
-          actor: backlogActorToProto(input.actor),
-          title: input.title,
-          goal: input.goal,
-          scopeNote: input.scopeNote,
-          acceptance: input.acceptance,
-          priority: input.priority,
-          targetDate: input.targetDate ?? undefined,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().createBacklogMilestone(backlogRequests.createBacklogMilestone(input)),
         mapBacklogMilestoneWrite,
       ),
     updateBacklogMilestone: async (input) =>
       backlogResult(
-        backlog().updateBacklogMilestone({
-          actor: backlogActorToProto(input.actor),
-          milestoneId: input.milestoneId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          title: input.title,
-          goal: input.goal,
-          scopeNote: input.scopeNote,
-          acceptance: input.acceptance,
-          priority: input.priority,
-          ...backlogTargetDateToProto(input.targetDate),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().updateBacklogMilestone(backlogRequests.updateBacklogMilestone(input)),
         mapBacklogMilestoneWrite,
       ),
     setBacklogMilestoneStatus: async (input) =>
       backlogResult(
-        backlog().setBacklogMilestoneStatus({
-          actor: backlogActorToProto(input.actor),
-          milestoneId: input.milestoneId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          status: input.status,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().setBacklogMilestoneStatus(backlogRequests.setBacklogMilestoneStatus(input)),
         mapBacklogMilestoneWrite,
       ),
     archiveBacklogMilestone: async (input) =>
       backlogResult(
-        backlog().archiveBacklogMilestone({
-          actor: backlogActorToProto(input.actor),
-          milestoneId: input.milestoneId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().archiveBacklogMilestone(backlogRequests.archiveBacklogMilestone(input)),
         mapBacklogMilestoneWrite,
       ),
     unarchiveBacklogMilestone: async (input) =>
       backlogResult(
-        backlog().unarchiveBacklogMilestone({
-          actor: backlogActorToProto(input.actor),
-          milestoneId: input.milestoneId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().unarchiveBacklogMilestone(backlogRequests.unarchiveBacklogMilestone(input)),
         mapBacklogMilestoneWrite,
       ),
 
     createBacklogItem: async (input) =>
       backlogResult(
-        backlog().createBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          type: input.type,
-          title: input.title,
-          description: input.description,
-          milestoneId: input.milestoneId ?? undefined,
-          dueDate: input.dueDate ?? undefined,
-          status: input.status ?? undefined,
-          repos: input.repos,
-          acceptance: input.acceptance,
-          severity: input.severity ?? undefined,
-          sourceKind: input.sourceKind ?? undefined,
-          sourceReference: input.sourceReference ?? undefined,
-          foundIn: backlogRefInputToProto(input.foundIn),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().createBacklogItem(backlogRequests.createBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     updateBacklogItem: async (input) =>
       backlogResult(
-        backlog().updateBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          title: input.title,
-          description: input.description,
-          ...backlogItemAcceptanceToProto(input.acceptance),
-          ...backlogItemReposToProto(input.repos),
-          ...backlogSeverityToProto(input.severity),
-          milestoneId: input.milestoneId,
-          unsetMilestone: input.unsetMilestone ?? false,
-          ...backlogDueDateToProto(input.dueDate),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().updateBacklogItem(backlogRequests.updateBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     rankBacklogItem: async (input) =>
       backlogResult(
-        backlog().rankBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          top: input.top,
-          beforeItemId: input.beforeItemId ?? undefined,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().rankBacklogItem(backlogRequests.rankBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     setBacklogItemStatus: async (input) =>
       backlogResult(
-        backlog().setBacklogItemStatus({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          status: input.status,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().setBacklogItemStatus(backlogRequests.setBacklogItemStatus(input)),
         mapBacklogItemWrite,
       ),
     assignBacklogItem: async (input) =>
       backlogResult(
-        backlog().assignBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          responsible: input.responsible ? backlogResponsibleToProto(input.responsible) : undefined,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().assignBacklogItem(backlogRequests.assignBacklogItem(input)),
         mapBacklogItemWrite,
       ),
-    claimBacklogItem: async (input) => backlogResult(backlog().claimBacklogItem({ actor: backlogActorToProto(input.actor), itemId: input.itemId }), mapBacklogClaim),
+    claimBacklogItem: async (input) => backlogResult(backlog().claimBacklogItem(backlogRequests.claimBacklogItem(input)), mapBacklogClaim),
     closeBacklogItem: async (input) =>
       backlogResult(
-        backlog().closeBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          outcome: input.outcome,
-          note: input.note ?? "",
-          reason: input.reason ?? undefined,
-        }),
+        backlog().closeBacklogItem(backlogRequests.closeBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     reopenBacklogItem: async (input) =>
       backlogResult(
-        backlog().reopenBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          targetStatus: input.targetStatus ?? undefined,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().reopenBacklogItem(backlogRequests.reopenBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     archiveBacklogItem: async (input) =>
       backlogResult(
-        backlog().archiveBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().archiveBacklogItem(backlogRequests.archiveBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     unarchiveBacklogItem: async (input) =>
       backlogResult(
-        backlog().unarchiveBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          reason: input.reason ?? undefined,
-        }),
+        backlog().unarchiveBacklogItem(backlogRequests.unarchiveBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     linkBacklogItem: async (input) =>
       backlogResult(
-        backlog().linkBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          kind: input.kind,
-          id: input.id,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().linkBacklogItem(backlogRequests.linkBacklogItem(input)),
         mapBacklogItemWrite,
       ),
     unlinkBacklogItem: async (input) =>
       backlogResult(
-        backlog().unlinkBacklogItem({
-          actor: backlogActorToProto(input.actor),
-          itemId: input.itemId,
-          expectedRevision: backlogRevisionToProto(input.expectedRevision),
-          kind: input.kind,
-          id: input.id,
-          reason: input.reason ?? undefined,
-        }),
+        backlog().unlinkBacklogItem(backlogRequests.unlinkBacklogItem(input)),
         mapBacklogItemWrite,
       ),
+    // Batch writes: one call, all or nothing; results come back in input order.
+    createBacklogMilestones: async (inputs) => (await backlog().createBacklogMilestones({ items: inputs.map(backlogRequests.createBacklogMilestone) })).result.map(mapBacklogMilestoneWrite),
+    updateBacklogMilestones: async (inputs) => (await backlog().updateBacklogMilestones({ items: inputs.map(backlogRequests.updateBacklogMilestone) })).result.map(mapBacklogMilestoneWrite),
+    setBacklogMilestoneStatuses: async (inputs) => (await backlog().setBacklogMilestoneStatuses({ items: inputs.map(backlogRequests.setBacklogMilestoneStatus) })).result.map(mapBacklogMilestoneWrite),
+    archiveBacklogMilestones: async (inputs) => (await backlog().archiveBacklogMilestones({ items: inputs.map(backlogRequests.archiveBacklogMilestone) })).result.map(mapBacklogMilestoneWrite),
+    unarchiveBacklogMilestones: async (inputs) => (await backlog().unarchiveBacklogMilestones({ items: inputs.map(backlogRequests.unarchiveBacklogMilestone) })).result.map(mapBacklogMilestoneWrite),
+    createBacklogItems: async (inputs) => (await backlog().createBacklogItems({ items: inputs.map(backlogRequests.createBacklogItem) })).result.map(mapBacklogItemWrite),
+    updateBacklogItems: async (inputs) => (await backlog().updateBacklogItems({ items: inputs.map(backlogRequests.updateBacklogItem) })).result.map(mapBacklogItemWrite),
+    rankBacklogItems: async (inputs) => (await backlog().rankBacklogItems({ items: inputs.map(backlogRequests.rankBacklogItem) })).result.map(mapBacklogItemWrite),
+    setBacklogItemStatuses: async (inputs) => (await backlog().setBacklogItemStatuses({ items: inputs.map(backlogRequests.setBacklogItemStatus) })).result.map(mapBacklogItemWrite),
+    assignBacklogItems: async (inputs) => (await backlog().assignBacklogItems({ items: inputs.map(backlogRequests.assignBacklogItem) })).result.map(mapBacklogItemWrite),
+    claimBacklogItems: async (inputs) => (await backlog().claimBacklogItems({ items: inputs.map(backlogRequests.claimBacklogItem) })).result.map(mapBacklogClaim),
+    closeBacklogItems: async (inputs) => (await backlog().closeBacklogItems({ items: inputs.map(backlogRequests.closeBacklogItem) })).result.map(mapBacklogItemWrite),
+    reopenBacklogItems: async (inputs) => (await backlog().reopenBacklogItems({ items: inputs.map(backlogRequests.reopenBacklogItem) })).result.map(mapBacklogItemWrite),
+    archiveBacklogItems: async (inputs) => (await backlog().archiveBacklogItems({ items: inputs.map(backlogRequests.archiveBacklogItem) })).result.map(mapBacklogItemWrite),
+    unarchiveBacklogItems: async (inputs) => (await backlog().unarchiveBacklogItems({ items: inputs.map(backlogRequests.unarchiveBacklogItem) })).result.map(mapBacklogItemWrite),
+    linkBacklogItems: async (inputs) => (await backlog().linkBacklogItems({ items: inputs.map(backlogRequests.linkBacklogItem) })).result.map(mapBacklogItemWrite),
+    unlinkBacklogItems: async (inputs) => (await backlog().unlinkBacklogItems({ items: inputs.map(backlogRequests.unlinkBacklogItem) })).result.map(mapBacklogItemWrite),
+
     adoptBacklogProposal: async (input) =>
       backlogResult(
         backlog().adoptBacklogProposal({
