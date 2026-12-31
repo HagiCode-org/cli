@@ -1,3 +1,6 @@
+import { CliUsageError } from "../runtime/errors"
+import { addHeroBatchOption, runHeroBatch } from "./hero/batch"
+import { refuseWithBatch } from "./skills/batch"
 import type { Command } from "commander"
 import { formatJson } from "../formatters/json"
 import { emitRecord } from "../formatters/object"
@@ -5,6 +8,27 @@ import { renderTable } from "../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../runtime/commandContext"
 import { loadStructuredJson } from "../runtime/inputLoader"
 import { registerRepositorySelectionCommands } from "./config/repositorySelection"
+
+function favoriteEntry(entry: unknown): Record<string, unknown> {
+  if (!entry || typeof entry !== "object" || Array.isArray(entry)) {
+    throw new CliUsageError("must be a JSON object.")
+  }
+  return entry as Record<string, unknown>
+}
+
+function favoriteDefaults(options: { catalogId?: string; sessionId?: string }): Record<string, unknown> {
+  return {
+    ...(options.catalogId?.trim() ? { catalogId: options.catalogId.trim() } : {}),
+    ...(options.sessionId?.trim() ? { sessionId: options.sessionId.trim() } : {}),
+  }
+}
+
+function requiredText(value: unknown, name: string): string {
+  if (typeof value !== "string" || !value.trim()) {
+    throw new CliUsageError(`"${name}" is required.`)
+  }
+  return value.trim()
+}
 
 export function registerConfigCommands(program: Command, dependencies: AppDependencies): void {
   const config = program.command("config").description("Manage HagiCode frontend settings, standard phrases, favorites, and quick actions.")
@@ -90,38 +114,81 @@ export function registerConfigCommands(program: Command, dependencies: AppDepend
       )
     })
 
-  addJsonOption(favorite.command("create").description("Create a favorite item from structured JSON input."))
-    .requiredOption("--from <json-or-file>", "JSON CreateFavoriteRequestDto payload.")
-    .action(async function favoriteCreateAction(this: Command, raw: { from: string }) {
+  addJsonOption(
+    addHeroBatchOption(favorite.command("create").description("Create a favorite item from structured JSON input, or many with --batch."), "a CreateFavoriteRequestDto object"),
+  )
+    .option("--from <json-or-file>", "JSON CreateFavoriteRequestDto payload.")
+    .action(async function favoriteCreateAction(this: Command, raw: { from?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { from: "--from" })
+        await runHeroBatch(this, dependencies, raw.batch, {
+          build: (entry) => favoriteEntry(entry),
+          send: (api, items) => api.createFavorites(items),
+          done: "Created",
+        })
+        return
+      }
       const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.createFavorite(body))
     })
 
-  addJsonOption(favorite.command("update").description("Update a favorite item from structured JSON input."))
-    .requiredOption("--id <id>", "Favorite id.")
-    .requiredOption("--catalog-id <id>", "Catalog id.")
+  addJsonOption(
+    addHeroBatchOption(
+      favorite.command("update").description("Update a favorite item from structured JSON input, or many with --batch."),
+      "{id, catalogId, sessionId?, name?, payload?}; --catalog-id and --session-id are defaults for the entries",
+    ),
+  )
+    .option("--id <id>", "Favorite id.")
+    .option("--catalog-id <id>", "Catalog id.")
     .option("--session-id <id>", "Optional session id.")
-    .requiredOption("--from <json-or-file>", "JSON UpdateFavoriteRequestDto payload.")
-    .action(async function favoriteUpdateAction(this: Command, raw: { id: string; catalogId: string; sessionId?: string; from: string }) {
+    .option("--from <json-or-file>", "JSON UpdateFavoriteRequestDto payload.")
+    .action(async function favoriteUpdateAction(this: Command, raw: { id?: string; catalogId?: string; sessionId?: string; from?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id", from: "--from" })
+        await runHeroBatch(this, dependencies, raw.batch, {
+          build: (entry) => {
+            const { id, catalogId, sessionId, ...body } = { ...favoriteDefaults(raw), ...favoriteEntry(entry) }
+            return { id: requiredText(id, "id"), catalogId: requiredText(catalogId, "catalogId"), sessionId: sessionId as string | undefined, body }
+          },
+          send: (api, items) => api.updateFavorites(items),
+          done: "Updated",
+        })
+        return
+      }
+      const id = requireOptionValue(raw.id, "--id")
+      const catalogId = requireOptionValue(raw.catalogId, "--catalog-id")
       const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
       const context = createCommandContext(this, dependencies)
-      emitRecord(
-        context,
-        await context.api.updateFavorite(
-          requireOptionValue(raw.id, "--id"),
-          requireOptionValue(raw.catalogId, "--catalog-id"),
-          raw.sessionId?.trim() || undefined,
-          body,
-        ),
-      )
+      emitRecord(context, await context.api.updateFavorite(id, catalogId, raw.sessionId?.trim() || undefined, body))
     })
 
-  addJsonOption(favorite.command("delete").description("Delete a favorite item."))
-    .requiredOption("--id <id>", "Favorite id.")
-    .requiredOption("--catalog-id <id>", "Catalog id.")
+  addJsonOption(
+    addHeroBatchOption(
+      favorite.command("delete").description("Delete a favorite item, or many with --batch."),
+      "{id, catalogId, sessionId?} or a favorite id; --catalog-id and --session-id are defaults for the entries",
+    ),
+  )
+    .option("--id <id>", "Favorite id.")
+    .option("--catalog-id <id>", "Catalog id.")
     .option("--session-id <id>", "Optional session id.")
-    .action(async function favoriteDeleteAction(this: Command, raw: { id: string; catalogId: string; sessionId?: string }) {
+    .action(async function favoriteDeleteAction(this: Command, raw: { id?: string; catalogId?: string; sessionId?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id" })
+        await runHeroBatch(this, dependencies, raw.batch, {
+          build: (entry) => {
+            const value = { ...favoriteDefaults(raw), ...(typeof entry === "string" ? { id: entry } : favoriteEntry(entry)) } as Record<string, unknown>
+            return {
+              id: requiredText(value.id, "id"),
+              catalogId: requiredText(value.catalogId, "catalogId"),
+              sessionId: value.sessionId as string | undefined,
+            }
+          },
+          send: (api, items) => api.deleteFavorites(items),
+          done: "Deleted",
+        })
+        return
+      }
       const context = createCommandContext(this, dependencies)
       emitRecord(
         context,

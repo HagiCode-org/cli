@@ -219,6 +219,9 @@ import {
 import {
   CreateFavoriteRequestDtoSchema,
   CreateFavoriteResponseSchema,
+  CreateFavoritesResponseSchema,
+  UpdateFavoritesResponseSchema,
+  DeleteFavoritesResponseSchema,
   FavoritesService,
   GetFavoriteResponseSchema,
   ListFavoritesResponseSchema,
@@ -2757,6 +2760,9 @@ export interface HagiApi {
   getPromptLibrary(projectId: string): Promise<Record<string, unknown>>
   saveProjectPrompt(projectId: string, fileName: string, body: { frontMatter: string; body: string; expectedHash?: string }): Promise<Record<string, unknown>>
   deleteProjectPrompt(projectId: string, fileName: string, expectedHash?: string): Promise<Record<string, unknown>>
+  createFavorites(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
+  updateFavorites(items: { id: string; catalogId: string; sessionId?: string; body: Record<string, unknown> }[]): Promise<HeroBatchResult[]>
+  deleteFavorites(items: { id: string; catalogId: string; sessionId?: string }[]): Promise<HeroBatchResult[]>
   saveProjectPrompts(projectId: string, items: { fileName: string; frontMatter: string; body: string; expectedHash?: string }[]): Promise<HeroBatchResult[]>
   deleteProjectPrompts(projectId: string, items: { fileName: string; expectedHash: string }[]): Promise<HeroBatchResult[]>
   saveProjectPromptCollections(projectId: string, body: Record<string, unknown>): Promise<Record<string, unknown>>
@@ -4470,6 +4476,14 @@ export function createGrpcHagiApi(): HagiApi {
       await favorites().deleteFavorite({ id, catalogId, ...(sessionId ? { sessionId } : {}) })
       return { deleted: true, id }
     },
+    createFavorites: async (items) =>
+      heroResults(CreateFavoritesResponseSchema, favorites().createFavorites({ items: numbered(items, (item) => dtoToProto(CreateFavoriteRequestDtoSchema, item)) })),
+    updateFavorites: async (items) =>
+      heroResults(
+        UpdateFavoritesResponseSchema,
+        favorites().updateFavorites({ items: numbered(items, ({ body, ...item }) => ({ ...item, body: dtoToProto(UpdateFavoriteRequestDtoSchema, body) })) }),
+      ),
+    deleteFavorites: async (items) => heroResults(DeleteFavoritesResponseSchema, favorites().deleteFavorites({ items })),
     getQuickActionConfigs: async () => result(GetQuickActionConfigsResponseSchema, quickActions().getQuickActionConfigs({})),
     executeQuickAction: async (body) =>
       result(ExecuteQuickActionResponseSchema, quickActions().executeQuickAction({ body: dtoToProto(QuickActionCommandDtoSchema, body) })),

@@ -12,7 +12,7 @@ import type { JsonObject, Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/config/v1/favorites.proto.
  */
 export const file_hagicode_config_v1_favorites: GenFile = /*@__PURE__*/
-  fileDesc("CiJoYWdpY29kZS9jb25maWcvdjEvZmF2b3JpdGVzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiUgoUTGlzdEZhdm9yaXRlc1JlcXVlc3QSEgoKY2F0YWxvZ19pZBgBIAEoCRIXCgpzZXNzaW9uX2lkGAIgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiVAoVTGlzdEZhdm9yaXRlc1Jlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLmNvbmZpZy52MS5GYXZvcml0ZUxpc3RSZXNwb25zZUR0byJcChJHZXRGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiRgoTR2V0RmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iUwoVQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0EjoKBGJvZHkYASABKAsyLC5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0RHRvIkkKFkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUuY29uZmlnLnYxLkZhdm9yaXRlRHRvIpsBChVVcGRhdGVGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQESOgoEYm9keRgEIAEoCzIsLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZVJlcXVlc3REdG9CDQoLX3Nlc3Npb25faWQiSQoWVXBkYXRlRmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iXwoVRGVsZXRlRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhIKCmNhdGFsb2dfaWQYAiABKAkSFwoKc2Vzc2lvbl9pZBgDIAEoCUgAiAEBQg0KC19zZXNzaW9uX2lkIhgKFkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2Ui7QEKC0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEgoKY2F0YWxvZ19pZBgDIAEoCRIXCgpzZXNzaW9uX2lkGAQgASgJSACIAQESLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKAoHcGF5bG9hZBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCDQoLX3Nlc3Npb25faWQiSQoXRmF2b3JpdGVMaXN0UmVzcG9uc2VEdG8SLgoFaXRlbXMYASADKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8ijgEKGENyZWF0ZUZhdm9yaXRlUmVxdWVzdER0bxISCgpjYXRhbG9nX2lkGAEgASgJEhcKCnNlc3Npb25faWQYAiABKAlIAIgBARIMCgRuYW1lGAMgASgJEigKB3BheWxvYWQYBCABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0Qg0KC19zZXNzaW9uX2lkImAKGFVwZGF0ZUZhdm9yaXRlUmVxdWVzdER0bxIRCgRuYW1lGAEgASgJSACIAQESKAoHcGF5bG9hZBgCIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCBwoFX25hbWUykwQKEEZhdm9yaXRlc1NlcnZpY2USZAoNTGlzdEZhdm9yaXRlcxIoLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVxdWVzdBopLmhhZ2ljb2RlLmNvbmZpZy52MS5MaXN0RmF2b3JpdGVzUmVzcG9uc2USXgoLR2V0RmF2b3JpdGUSJi5oYWdpY29kZS5jb25maWcudjEuR2V0RmF2b3JpdGVSZXF1ZXN0GicuaGFnaWNvZGUuY29uZmlnLnYxLkdldEZhdm9yaXRlUmVzcG9uc2USZwoOQ3JlYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USZwoOVXBkYXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLlVwZGF0ZUZhdm9yaXRlUmVzcG9uc2USZwoORGVsZXRlRmF2b3JpdGUSKS5oYWdpY29kZS5jb25maWcudjEuRGVsZXRlRmF2b3JpdGVSZXF1ZXN0GiouaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2VCKKoCJVBDb2RlLkh0dHBBcGkuR3JwY0NvbnRyYWN0cy5Db25maWcuVjFiBnByb3RvMw", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
+  fileDesc("CiJoYWdpY29kZS9jb25maWcvdjEvZmF2b3JpdGVzLnByb3RvEhJoYWdpY29kZS5jb25maWcudjEiUgoUTGlzdEZhdm9yaXRlc1JlcXVlc3QSEgoKY2F0YWxvZ19pZBgBIAEoCRIXCgpzZXNzaW9uX2lkGAIgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiVAoVTGlzdEZhdm9yaXRlc1Jlc3BvbnNlEjsKBnJlc3VsdBgBIAEoCzIrLmhhZ2ljb2RlLmNvbmZpZy52MS5GYXZvcml0ZUxpc3RSZXNwb25zZUR0byJcChJHZXRGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQFCDQoLX3Nlc3Npb25faWQiRgoTR2V0RmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iUwoVQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0EjoKBGJvZHkYASABKAsyLC5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXF1ZXN0RHRvIkkKFkNyZWF0ZUZhdm9yaXRlUmVzcG9uc2USLwoGcmVzdWx0GAEgASgLMh8uaGFnaWNvZGUuY29uZmlnLnYxLkZhdm9yaXRlRHRvIpsBChVVcGRhdGVGYXZvcml0ZVJlcXVlc3QSCgoCaWQYASABKAkSEgoKY2F0YWxvZ19pZBgCIAEoCRIXCgpzZXNzaW9uX2lkGAMgASgJSACIAQESOgoEYm9keRgEIAEoCzIsLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZVJlcXVlc3REdG9CDQoLX3Nlc3Npb25faWQiSQoWVXBkYXRlRmF2b3JpdGVSZXNwb25zZRIvCgZyZXN1bHQYASABKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8iXwoVRGVsZXRlRmF2b3JpdGVSZXF1ZXN0EgoKAmlkGAEgASgJEhIKCmNhdGFsb2dfaWQYAiABKAkSFwoKc2Vzc2lvbl9pZBgDIAEoCUgAiAEBQg0KC19zZXNzaW9uX2lkIhgKFkRlbGV0ZUZhdm9yaXRlUmVzcG9uc2Ui7QEKC0Zhdm9yaXRlRHRvEgoKAmlkGAEgASgJEgwKBG5hbWUYAiABKAkSEgoKY2F0YWxvZ19pZBgDIAEoCRIXCgpzZXNzaW9uX2lkGAQgASgJSACIAQESLgoKY3JlYXRlZF9hdBgFIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASLgoKdXBkYXRlZF9hdBgGIAEoCzIaLmdvb2dsZS5wcm90b2J1Zi5UaW1lc3RhbXASKAoHcGF5bG9hZBgHIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCDQoLX3Nlc3Npb25faWQiSQoXRmF2b3JpdGVMaXN0UmVzcG9uc2VEdG8SLgoFaXRlbXMYASADKAsyHy5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVEdG8ijgEKGENyZWF0ZUZhdm9yaXRlUmVxdWVzdER0bxISCgpjYXRhbG9nX2lkGAEgASgJEhcKCnNlc3Npb25faWQYAiABKAlIAIgBARIMCgRuYW1lGAMgASgJEigKB3BheWxvYWQYBCABKAsyFy5nb29nbGUucHJvdG9idWYuU3RydWN0Qg0KC19zZXNzaW9uX2lkImAKGFVwZGF0ZUZhdm9yaXRlUmVxdWVzdER0bxIRCgRuYW1lGAEgASgJSACIAQESKAoHcGF5bG9hZBgCIAEoCzIXLmdvb2dsZS5wcm90b2J1Zi5TdHJ1Y3RCBwoFX25hbWUiVQoWQ3JlYXRlRmF2b3JpdGVzUmVxdWVzdBI7CgVpdGVtcxgBIAMoCzIsLmhhZ2ljb2RlLmNvbmZpZy52MS5DcmVhdGVGYXZvcml0ZVJlcXVlc3REdG8iVgoXQ3JlYXRlRmF2b3JpdGVzUmVzcG9uc2USOwoHcmVzdWx0cxgBIAMoCzIqLmhhZ2ljb2RlLmNvbmZpZy52MS5GYXZvcml0ZUJhdGNoUmVzdWx0RHRvIlIKFlVwZGF0ZUZhdm9yaXRlc1JlcXVlc3QSOAoFaXRlbXMYASADKAsyKS5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVSZXF1ZXN0IlYKF1VwZGF0ZUZhdm9yaXRlc1Jlc3BvbnNlEjsKB3Jlc3VsdHMYASADKAsyKi5oYWdpY29kZS5jb25maWcudjEuRmF2b3JpdGVCYXRjaFJlc3VsdER0byJSChZEZWxldGVGYXZvcml0ZXNSZXF1ZXN0EjgKBWl0ZW1zGAEgAygLMikuaGFnaWNvZGUuY29uZmlnLnYxLkRlbGV0ZUZhdm9yaXRlUmVxdWVzdCJWChdEZWxldGVGYXZvcml0ZXNSZXNwb25zZRI7CgdyZXN1bHRzGAEgAygLMiouaGFnaWNvZGUuY29uZmlnLnYxLkZhdm9yaXRlQmF0Y2hSZXN1bHREdG8ifgoWRmF2b3JpdGVCYXRjaFJlc3VsdER0bxIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkSFAoMZXJyb3Jfc3RhdHVzGAMgASgJEhIKCmVycm9yX2NvZGUYBCABKAkSCgoCaWQYBSABKAkSDAoEbmFtZRgGIAEoCTLXBgoQRmF2b3JpdGVzU2VydmljZRJkCg1MaXN0RmF2b3JpdGVzEiguaGFnaWNvZGUuY29uZmlnLnYxLkxpc3RGYXZvcml0ZXNSZXF1ZXN0GikuaGFnaWNvZGUuY29uZmlnLnYxLkxpc3RGYXZvcml0ZXNSZXNwb25zZRJeCgtHZXRGYXZvcml0ZRImLmhhZ2ljb2RlLmNvbmZpZy52MS5HZXRGYXZvcml0ZVJlcXVlc3QaJy5oYWdpY29kZS5jb25maWcudjEuR2V0RmF2b3JpdGVSZXNwb25zZRJnCg5DcmVhdGVGYXZvcml0ZRIpLmhhZ2ljb2RlLmNvbmZpZy52MS5DcmVhdGVGYXZvcml0ZVJlcXVlc3QaKi5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVSZXNwb25zZRJnCg5VcGRhdGVGYXZvcml0ZRIpLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZVJlcXVlc3QaKi5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVSZXNwb25zZRJnCg5EZWxldGVGYXZvcml0ZRIpLmhhZ2ljb2RlLmNvbmZpZy52MS5EZWxldGVGYXZvcml0ZVJlcXVlc3QaKi5oYWdpY29kZS5jb25maWcudjEuRGVsZXRlRmF2b3JpdGVSZXNwb25zZRJqCg9DcmVhdGVGYXZvcml0ZXMSKi5oYWdpY29kZS5jb25maWcudjEuQ3JlYXRlRmF2b3JpdGVzUmVxdWVzdBorLmhhZ2ljb2RlLmNvbmZpZy52MS5DcmVhdGVGYXZvcml0ZXNSZXNwb25zZRJqCg9VcGRhdGVGYXZvcml0ZXMSKi5oYWdpY29kZS5jb25maWcudjEuVXBkYXRlRmF2b3JpdGVzUmVxdWVzdBorLmhhZ2ljb2RlLmNvbmZpZy52MS5VcGRhdGVGYXZvcml0ZXNSZXNwb25zZRJqCg9EZWxldGVGYXZvcml0ZXMSKi5oYWdpY29kZS5jb25maWcudjEuRGVsZXRlRmF2b3JpdGVzUmVxdWVzdBorLmhhZ2ljb2RlLmNvbmZpZy52MS5EZWxldGVGYXZvcml0ZXNSZXNwb25zZUIoqgIlUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbmZpZy5WMWIGcHJvdG8z", [file_google_protobuf_struct, file_google_protobuf_timestamp]);
 
 /**
  * @generated from message hagicode.config.v1.ListFavoritesRequest
@@ -339,6 +339,156 @@ export const UpdateFavoriteRequestDtoSchema: GenMessage<UpdateFavoriteRequestDto
   messageDesc(file_hagicode_config_v1_favorites, 13);
 
 /**
+ * @generated from message hagicode.config.v1.CreateFavoritesRequest
+ */
+export type CreateFavoritesRequest = Message<"hagicode.config.v1.CreateFavoritesRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.CreateFavoriteRequestDto items = 1;
+   */
+  items: CreateFavoriteRequestDto[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.CreateFavoritesRequest.
+ * Use `create(CreateFavoritesRequestSchema)` to create a new message.
+ */
+export const CreateFavoritesRequestSchema: GenMessage<CreateFavoritesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 14);
+
+/**
+ * @generated from message hagicode.config.v1.CreateFavoritesResponse
+ */
+export type CreateFavoritesResponse = Message<"hagicode.config.v1.CreateFavoritesResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.FavoriteBatchResultDto results = 1;
+   */
+  results: FavoriteBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.CreateFavoritesResponse.
+ * Use `create(CreateFavoritesResponseSchema)` to create a new message.
+ */
+export const CreateFavoritesResponseSchema: GenMessage<CreateFavoritesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 15);
+
+/**
+ * @generated from message hagicode.config.v1.UpdateFavoritesRequest
+ */
+export type UpdateFavoritesRequest = Message<"hagicode.config.v1.UpdateFavoritesRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.UpdateFavoriteRequest items = 1;
+   */
+  items: UpdateFavoriteRequest[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.UpdateFavoritesRequest.
+ * Use `create(UpdateFavoritesRequestSchema)` to create a new message.
+ */
+export const UpdateFavoritesRequestSchema: GenMessage<UpdateFavoritesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 16);
+
+/**
+ * @generated from message hagicode.config.v1.UpdateFavoritesResponse
+ */
+export type UpdateFavoritesResponse = Message<"hagicode.config.v1.UpdateFavoritesResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.FavoriteBatchResultDto results = 1;
+   */
+  results: FavoriteBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.UpdateFavoritesResponse.
+ * Use `create(UpdateFavoritesResponseSchema)` to create a new message.
+ */
+export const UpdateFavoritesResponseSchema: GenMessage<UpdateFavoritesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 17);
+
+/**
+ * @generated from message hagicode.config.v1.DeleteFavoritesRequest
+ */
+export type DeleteFavoritesRequest = Message<"hagicode.config.v1.DeleteFavoritesRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.DeleteFavoriteRequest items = 1;
+   */
+  items: DeleteFavoriteRequest[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.DeleteFavoritesRequest.
+ * Use `create(DeleteFavoritesRequestSchema)` to create a new message.
+ */
+export const DeleteFavoritesRequestSchema: GenMessage<DeleteFavoritesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 18);
+
+/**
+ * @generated from message hagicode.config.v1.DeleteFavoritesResponse
+ */
+export type DeleteFavoritesResponse = Message<"hagicode.config.v1.DeleteFavoritesResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.config.v1.FavoriteBatchResultDto results = 1;
+   */
+  results: FavoriteBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.config.v1.DeleteFavoritesResponse.
+ * Use `create(DeleteFavoritesResponseSchema)` to create a new message.
+ */
+export const DeleteFavoritesResponseSchema: GenMessage<DeleteFavoritesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 19);
+
+/**
+ * @generated from message hagicode.config.v1.FavoriteBatchResultDto
+ */
+export type FavoriteBatchResultDto = Message<"hagicode.config.v1.FavoriteBatchResultDto"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * gRPC status name of a failed item, for example NotFound; empty on success.
+   *
+   * @generated from field: string error_status = 3;
+   */
+  errorStatus: string;
+
+  /**
+   * @generated from field: string error_code = 4;
+   */
+  errorCode: string;
+
+  /**
+   * Empty when a create failed.
+   *
+   * @generated from field: string id = 5;
+   */
+  id: string;
+
+  /**
+   * The stored name; what the item sent when it failed, which may be empty.
+   *
+   * @generated from field: string name = 6;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message hagicode.config.v1.FavoriteBatchResultDto.
+ * Use `create(FavoriteBatchResultDtoSchema)` to create a new message.
+ */
+export const FavoriteBatchResultDtoSchema: GenMessage<FavoriteBatchResultDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_config_v1_favorites, 20);
+
+/**
  * @generated from service hagicode.config.v1.FavoritesService
  */
 export const FavoritesService: GenService<{
@@ -391,6 +541,32 @@ export const FavoritesService: GenService<{
     methodKind: "unary";
     input: typeof DeleteFavoriteRequestSchema;
     output: typeof DeleteFavoriteResponseSchema;
+  },
+  /**
+   * Batch forms of the three writes: 1 to 1000 items, run in order, one result each, no rollback.
+   *
+   * @generated from rpc hagicode.config.v1.FavoritesService.CreateFavorites
+   */
+  createFavorites: {
+    methodKind: "unary";
+    input: typeof CreateFavoritesRequestSchema;
+    output: typeof CreateFavoritesResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.config.v1.FavoritesService.UpdateFavorites
+   */
+  updateFavorites: {
+    methodKind: "unary";
+    input: typeof UpdateFavoritesRequestSchema;
+    output: typeof UpdateFavoritesResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.config.v1.FavoritesService.DeleteFavorites
+   */
+  deleteFavorites: {
+    methodKind: "unary";
+    input: typeof DeleteFavoritesRequestSchema;
+    output: typeof DeleteFavoritesResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_config_v1_favorites, 0);
