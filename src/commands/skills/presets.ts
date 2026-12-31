@@ -1,4 +1,5 @@
 import type { Command } from "commander"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "./batch"
 import { formatJson } from "../../formatters/json"
 import { emitRecord } from "../../formatters/object"
 import { renderTable } from "../../formatters/table"
@@ -45,18 +46,49 @@ export function registerSkillsPresetCommands(skills: Command, dependencies: AppD
     ["enable", true],
     ["disable", false],
   ] as const) {
-    addJsonOption(preset.command(sub).description(`${enabled ? "Enable" : "Disable"} an installed community preset.`))
-      .requiredOption("--id <preset-id>", "Preset id.")
-      .action(async function presetToggleAction(this: Command, raw: { id: string }) {
+    addJsonOption(
+      addSkillBatchOption(
+        preset.command(sub).description(`${enabled ? "Enable" : "Disable"} an installed community preset, or many with --batch.`),
+        "a preset id or {id}",
+      ),
+    )
+      .option("--id <preset-id>", "Preset id.")
+      .action(async function presetToggleAction(this: Command, raw: { id?: string; batch?: string }) {
+        if (raw.batch !== undefined) {
+          refuseWithBatch(raw, { id: "--id" })
+          await runSkillBatch(this, dependencies, raw.batch, {
+            members: { id: "text" },
+            idKey: "id",
+            defaults: {},
+            build: (entry) => ({ presetId: requiredMember(entry, "id"), enabled }),
+            send: (api, items) => api.setCommunityPresetsEnabled(items),
+            done: enabled ? "Enabled" : "Disabled",
+          })
+          return
+        }
         const presetId = requireOptionValue(raw.id, "--id")
         const context = createCommandContext(this, dependencies)
         emitRecord(context, await context.api.setCommunityPresetEnabled(presetId, enabled), { checkSucceeded: true })
       })
   }
 
-  addJsonOption(preset.command("uninstall").description("Uninstall an installed community preset."))
-    .requiredOption("--id <preset-id>", "Preset id.")
-    .action(async function presetUninstallAction(this: Command, raw: { id: string }) {
+  addJsonOption(
+    addSkillBatchOption(preset.command("uninstall").description("Uninstall an installed community preset, or many with --batch."), "a preset id or {id}"),
+  )
+    .option("--id <preset-id>", "Preset id.")
+    .action(async function presetUninstallAction(this: Command, raw: { id?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id" })
+        await runSkillBatch(this, dependencies, raw.batch, {
+          members: { id: "text" },
+          idKey: "id",
+          defaults: {},
+          build: (entry) => requiredMember(entry, "id"),
+          send: (api, ids) => api.uninstallCommunityPresets(ids),
+          done: "Uninstalled",
+        })
+        return
+      }
       const presetId = requireOptionValue(raw.id, "--id")
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.uninstallCommunityPreset(presetId), { checkSucceeded: true })

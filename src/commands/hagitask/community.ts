@@ -1,4 +1,5 @@
 import type { Command } from "commander"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "../skills/batch"
 import { formatJson } from "../../formatters/json"
 import { collectRepeatable, emitRecord } from "../../formatters/object"
 import { renderTable } from "../../formatters/table"
@@ -34,10 +35,27 @@ export function registerHagiTaskCommunityCommands(hagitask: Command, dependencie
     )
   })
 
-  addJsonOption(source.command("add").description("Add a local HagiTask source directory."))
-    .requiredOption("--path <dir>", "Local directory path.")
+  addJsonOption(
+    addSkillBatchOption(source.command("add").description("Add a local HagiTask source directory, or many with --batch."), "{path, name?}"),
+  )
+    .option("--path <dir>", "Local directory path.")
     .option("--name <display-name>", "Optional display name.")
-    .action(async function sourceAddAction(this: Command, raw: { path: string; name?: string }) {
+    .action(async function sourceAddAction(this: Command, raw: { path?: string; name?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { path: "--path", name: "--name" })
+        await runSkillBatch(this, dependencies, raw.batch, {
+          members: { path: "text", name: "text" },
+          idKey: null,
+          defaults: {},
+          build: (entry) => ({
+            path: requiredMember(entry, "path"),
+            displayName: (entry.name as string | undefined)?.trim() || undefined,
+          }),
+          send: (api, items) => api.addHagiTaskSources(items),
+          done: "Added",
+        })
+        return
+      }
       const path = requireOptionValue(raw.path, "--path")
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.addHagiTaskSource(path, raw.name?.trim() || undefined), { checkSucceeded: true })
@@ -47,18 +65,44 @@ export function registerHagiTaskCommunityCommands(hagitask: Command, dependencie
     ["enable", true],
     ["disable", false],
   ] as const) {
-    addJsonOption(source.command(sub).description(`${enabled ? "Enable" : "Disable"} a HagiTask source.`))
-      .requiredOption("--id <source-id>", "Source id.")
-      .action(async function sourceToggleAction(this: Command, raw: { id: string }) {
+    addJsonOption(
+      addSkillBatchOption(source.command(sub).description(`${enabled ? "Enable" : "Disable"} a HagiTask source, or many with --batch.`), "a source id or {id}"),
+    )
+      .option("--id <source-id>", "Source id.")
+      .action(async function sourceToggleAction(this: Command, raw: { id?: string; batch?: string }) {
+        if (raw.batch !== undefined) {
+          refuseWithBatch(raw, { id: "--id" })
+          await runSkillBatch(this, dependencies, raw.batch, {
+            members: { id: "text" },
+            idKey: "id",
+            defaults: {},
+            build: (entry) => ({ sourceId: requiredMember(entry, "id"), enabled }),
+            send: (api, items) => api.setHagiTaskSourcesEnabled(items),
+            done: enabled ? "Enabled" : "Disabled",
+          })
+          return
+        }
         const sourceId = requireOptionValue(raw.id, "--id")
         const context = createCommandContext(this, dependencies)
         emitRecord(context, await context.api.setHagiTaskSourceEnabled(sourceId, enabled), { checkSucceeded: true })
       })
   }
 
-  addJsonOption(source.command("remove").description("Remove a HagiTask source."))
-    .requiredOption("--id <source-id>", "Source id.")
-    .action(async function sourceRemoveAction(this: Command, raw: { id: string }) {
+  addJsonOption(addSkillBatchOption(source.command("remove").description("Remove a HagiTask source, or many with --batch."), "a source id or {id}"))
+    .option("--id <source-id>", "Source id.")
+    .action(async function sourceRemoveAction(this: Command, raw: { id?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id" })
+        await runSkillBatch(this, dependencies, raw.batch, {
+          members: { id: "text" },
+          idKey: "id",
+          defaults: {},
+          build: (entry) => requiredMember(entry, "id"),
+          send: (api, ids) => api.removeHagiTaskSources(ids),
+          done: "Removed",
+        })
+        return
+      }
       const sourceId = requireOptionValue(raw.id, "--id")
       const context = createCommandContext(this, dependencies)
       emitRecord(context, await context.api.removeHagiTaskSource(sourceId), { checkSucceeded: true })

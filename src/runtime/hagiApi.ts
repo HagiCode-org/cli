@@ -194,10 +194,15 @@ import {
   ListCommunityPresetsResponseSchema,
   SetCommunityPresetEnabledResponseSchema,
   UninstallCommunityPresetResponseSchema,
+  SetCommunityPresetsEnabledResponseSchema,
+  UninstallCommunityPresetsResponseSchema,
 } from "../generated/grpc/hagicode/community/v1/community_presets_pb"
 import {
   AddHagiTaskSourceRequestDtoSchema,
   AddHagiTaskSourceResponseSchema,
+  AddHagiTaskSourcesResponseSchema,
+  SetHagiTaskSourcesEnabledResponseSchema,
+  RemoveHagiTaskSourcesResponseSchema,
   HagiTaskSourceEnabledRequestDtoSchema,
   HagiTaskSourceOrderRequestDtoSchema,
   HagiTaskSourcesService,
@@ -2810,6 +2815,9 @@ export interface HagiApi {
   removeHagiTaskSource(sourceId: string): Promise<Record<string, unknown>>
   refreshHagiTaskSources(): Promise<Record<string, unknown>>
   updateHagiTaskSourceOrder(sourceIds: string[]): Promise<Record<string, unknown>>
+  addHagiTaskSources(items: { path: string; displayName?: string }[]): Promise<HeroBatchResult[]>
+  setHagiTaskSourcesEnabled(items: { sourceId: string; enabled: boolean }[]): Promise<HeroBatchResult[]>
+  removeHagiTaskSources(sourceIds: string[]): Promise<HeroBatchResult[]>
   getCommunityGalleryIndex(refresh?: boolean): Promise<Record<string, unknown>>
   getCommunityGalleryDetail(taskId: string): Promise<Record<string, unknown>>
   installCommunityGalleryTask(taskId: string): Promise<Record<string, unknown>>
@@ -2818,6 +2826,8 @@ export interface HagiApi {
   installCommunityPreset(body: Record<string, unknown>): Promise<Record<string, unknown>>
   setCommunityPresetEnabled(presetId: string, enabled: boolean): Promise<Record<string, unknown>>
   uninstallCommunityPreset(presetId: string): Promise<Record<string, unknown>>
+  setCommunityPresetsEnabled(items: { presetId: string; enabled: boolean }[]): Promise<HeroBatchResult[]>
+  uninstallCommunityPresets(presetIds: string[]): Promise<HeroBatchResult[]>
   refreshCommunityPresets(): Promise<{ refreshed: true }>
   correctProposalName(sessionId: string, newProposalName: string, correctionMethod?: string): Promise<Record<string, unknown>>
   updateSessionCessionId(sessionId: string): Promise<Record<string, unknown>>
@@ -4427,6 +4437,12 @@ export function createGrpcHagiApi(): HagiApi {
       result(InstallCommunityGalleryTaskResponseSchema, hagiTaskGallery().installCommunityGalleryTask({ taskId })),
     upgradeCommunityGalleryTask: async (taskId) =>
       result(UpgradeCommunityGalleryTaskResponseSchema, hagiTaskGallery().upgradeCommunityGalleryTask({ taskId })),
+    addHagiTaskSources: async (items) =>
+      heroResults(AddHagiTaskSourcesResponseSchema, hagiTaskSources().addHagiTaskSources({ items: numbered(items, (item) => dtoToProto(AddHagiTaskSourceRequestDtoSchema, item)) })),
+    setHagiTaskSourcesEnabled: async (items) => heroResults(SetHagiTaskSourcesEnabledResponseSchema, hagiTaskSources().setHagiTaskSourcesEnabled({ items })),
+    removeHagiTaskSources: async (sourceIds) => heroResults(RemoveHagiTaskSourcesResponseSchema, hagiTaskSources().removeHagiTaskSources({ sourceIds })),
+    setCommunityPresetsEnabled: async (items) => heroResults(SetCommunityPresetsEnabledResponseSchema, communityPresets().setCommunityPresetsEnabled({ items })),
+    uninstallCommunityPresets: async (presetIds) => heroResults(UninstallCommunityPresetsResponseSchema, communityPresets().uninstallCommunityPresets({ presetIds })),
     listCommunityPresets: async () => result(ListCommunityPresetsResponseSchema, communityPresets().listCommunityPresets({})),
     installCommunityPreset: async (body) =>
       result(InstallCommunityPresetResponseSchema, communityPresets().installCommunityPreset({ body: dtoToProto(CommunityPresetInstallRequestDtoSchema, body) })),

@@ -10,7 +10,7 @@ import type { Message } from "@bufbuild/protobuf";
  * Describes the file hagicode/community/v1/hagitask_sources.proto.
  */
 export const file_hagicode_community_v1_hagitask_sources: GenFile = /*@__PURE__*/
-  fileDesc("CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfc291cmNlcy5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIhwKGkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0ImMKG0xpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VMaXN0UmVzcG9uc2VEdG8iXAoYQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0EkAKBGJvZHkYASABKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0RHRvImYKGUFkZEhhZ2lUYXNrU291cmNlUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlT3BlcmF0aW9uUmVzcG9uc2VEdG8iegofU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkSRAoEYm9keRgCIAEoCzI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvIm0KIFNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9wZXJhdGlvblJlc3BvbnNlRHRvIjAKG1JlbW92ZUhhZ2lUYXNrU291cmNlUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkiaQocUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXNwb25zZRJJCgZyZXN1bHQYASABKAsyOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0byIfCh1SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVxdWVzdCJpCh5SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVzcG9uc2USRwoGcmVzdWx0GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvImYKIFVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0EkIKBGJvZHkYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8iagohVXBkYXRlSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlEkUKBnJlc3VsdBgBIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9yZGVyUmVzcG9uc2VEdG8iaQobSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSFAoHbWVzc2FnZRgCIAEoCUgAiAEBEhEKBHBhdGgYAyABKAlIAYgBAUIKCghfbWVzc2FnZUIHCgVfcGF0aCKJAgoRSGFnaVRhc2tTb3VyY2VEdG8SCgoCaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhEKBHBhdGgYAyABKAlIAIgBARITCgtzb3VyY2Vfa2luZBgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhEKCXJlbW92YWJsZRgGIAEoCBIOCgZzdGF0dXMYByABKAkSEgoKdGFza19jb3VudBgIIAEoBRIQCghwb3NpdGlvbhgJIAEoBRJHCgtkaWFnbm9zdGljcxgKIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZURpYWdub3N0aWNEdG9CBwoFX3BhdGgioQEKHUhhZ2lUYXNrU291cmNlTGlzdFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byL+AQoiSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoJc291cmNlX2lkGAIgASgJSACIAQESOAoGc291cmNlGAMgASgLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEhIKBWVycm9yGAQgASgJSAGIAQESRwoLZGlhZ25vc3RpY3MYBSADKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvQgwKCl9zb3VyY2VfaWRCCAoGX2Vycm9yImUKG0FkZEhhZ2lUYXNrU291cmNlUmVxdWVzdER0bxIRCgRwYXRoGAEgASgJSACIAQESGQoMZGlzcGxheV9uYW1lGAIgASgJSAGIAQFCBwoFX3BhdGhCDwoNX2Rpc3BsYXlfbmFtZSIyCh9IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvEg8KB2VuYWJsZWQYASABKAgipAEKIEhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byLTAQoeSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEjcKBWl0ZW1zGAMgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAQgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0b0IICgZfZXJyb3IiMwodSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8SEgoKc291cmNlX2lkcxgBIAMoCTK2BgoWSGFnaVRhc2tTb3VyY2VzU2VydmljZRJ8ChNMaXN0SGFnaVRhc2tTb3VyY2VzEjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0GjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJ2ChFBZGRIYWdpVGFza1NvdXJjZRIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRIYWdpVGFza1NvdXJjZVJlcXVlc3QaMC5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXNwb25zZRKLAQoYU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkEjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVzcG9uc2USfwoUUmVtb3ZlSGFnaVRhc2tTb3VyY2USMi5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlbW92ZUhhZ2lUYXNrU291cmNlUmVzcG9uc2UShQEKFlJlZnJlc2hIYWdpVGFza1NvdXJjZXMSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1JlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlEo4BChlVcGRhdGVIYWdpVGFza1NvdXJjZU9yZGVyEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXNwb25zZUIrqgIoUENvZGUuSHR0cEFwaS5HcnBjQ29udHJhY3RzLkNvbW11bml0eS5WMWIGcHJvdG8z");
+  fileDesc("CixoYWdpY29kZS9jb21tdW5pdHkvdjEvaGFnaXRhc2tfc291cmNlcy5wcm90bxIVaGFnaWNvZGUuY29tbXVuaXR5LnYxIhwKGkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0ImMKG0xpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJECgZyZXN1bHQYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VMaXN0UmVzcG9uc2VEdG8iXAoYQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0EkAKBGJvZHkYASABKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXF1ZXN0RHRvImYKGUFkZEhhZ2lUYXNrU291cmNlUmVzcG9uc2USSQoGcmVzdWx0GAEgASgLMjkuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlT3BlcmF0aW9uUmVzcG9uc2VEdG8iegofU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkSRAoEYm9keRgCIAEoCzI2LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvIm0KIFNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlc3BvbnNlEkkKBnJlc3VsdBgBIAEoCzI5LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9wZXJhdGlvblJlc3BvbnNlRHRvIjAKG1JlbW92ZUhhZ2lUYXNrU291cmNlUmVxdWVzdBIRCglzb3VyY2VfaWQYASABKAkiaQocUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXNwb25zZRJJCgZyZXN1bHQYASABKAsyOS5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0byIfCh1SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVxdWVzdCJpCh5SZWZyZXNoSGFnaVRhc2tTb3VyY2VzUmVzcG9uc2USRwoGcmVzdWx0GAEgASgLMjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvImYKIFVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0EkIKBGJvZHkYASABKAsyNC5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8iagohVXBkYXRlSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlEkUKBnJlc3VsdBgBIAEoCzI1LmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZU9yZGVyUmVzcG9uc2VEdG8iaQobSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvEgwKBGNvZGUYASABKAkSFAoHbWVzc2FnZRgCIAEoCUgAiAEBEhEKBHBhdGgYAyABKAlIAYgBAUIKCghfbWVzc2FnZUIHCgVfcGF0aCKJAgoRSGFnaVRhc2tTb3VyY2VEdG8SCgoCaWQYASABKAkSFAoMZGlzcGxheV9uYW1lGAIgASgJEhEKBHBhdGgYAyABKAlIAIgBARITCgtzb3VyY2Vfa2luZBgEIAEoCRIPCgdlbmFibGVkGAUgASgIEhEKCXJlbW92YWJsZRgGIAEoCBIOCgZzdGF0dXMYByABKAkSEgoKdGFza19jb3VudBgIIAEoBRIQCghwb3NpdGlvbhgJIAEoBRJHCgtkaWFnbm9zdGljcxgKIAMoCzIyLmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZURpYWdub3N0aWNEdG9CBwoFX3BhdGgioQEKHUhhZ2lUYXNrU291cmNlTGlzdFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byL+AQoiSGFnaVRhc2tTb3VyY2VPcGVyYXRpb25SZXNwb25zZUR0bxIRCglzdWNjZWVkZWQYASABKAgSFgoJc291cmNlX2lkGAIgASgJSACIAQESOAoGc291cmNlGAMgASgLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEhIKBWVycm9yGAQgASgJSAGIAQESRwoLZGlhZ25vc3RpY3MYBSADKAsyMi5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VEaWFnbm9zdGljRHRvQgwKCl9zb3VyY2VfaWRCCAoGX2Vycm9yImUKG0FkZEhhZ2lUYXNrU291cmNlUmVxdWVzdER0bxIRCgRwYXRoGAEgASgJSACIAQESGQoMZGlzcGxheV9uYW1lGAIgASgJSAGIAQFCBwoFX3BhdGhCDwoNX2Rpc3BsYXlfbmFtZSIyCh9IYWdpVGFza1NvdXJjZUVuYWJsZWRSZXF1ZXN0RHRvEg8KB2VuYWJsZWQYASABKAgipAEKIEhhZ2lUYXNrU291cmNlUmVmcmVzaFJlc3BvbnNlRHRvEjcKBWl0ZW1zGAEgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAIgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0byLTAQoeSGFnaVRhc2tTb3VyY2VPcmRlclJlc3BvbnNlRHRvEhEKCXN1Y2NlZWRlZBgBIAEoCBISCgVlcnJvchgCIAEoCUgAiAEBEjcKBWl0ZW1zGAMgAygLMiguaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRHRvEkcKC2RpYWdub3N0aWNzGAQgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlRGlhZ25vc3RpY0R0b0IICgZfZXJyb3IiMwodSGFnaVRhc2tTb3VyY2VPcmRlclJlcXVlc3REdG8SEgoKc291cmNlX2lkcxgBIAMoCSJeChlBZGRIYWdpVGFza1NvdXJjZXNSZXF1ZXN0EkEKBWl0ZW1zGAEgAygLMjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkFkZEhhZ2lUYXNrU291cmNlUmVxdWVzdER0byJiChpBZGRIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJECgdyZXN1bHRzGAEgAygLMjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlQmF0Y2hSZXN1bHREdG8iQgocSGFnaVRhc2tTb3VyY2VFbmFibGVkSXRlbUR0bxIRCglzb3VyY2VfaWQYASABKAkSDwoHZW5hYmxlZBgCIAEoCCJmCiBTZXRIYWdpVGFza1NvdXJjZXNFbmFibGVkUmVxdWVzdBJCCgVpdGVtcxgBIAMoCzIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5IYWdpVGFza1NvdXJjZUVuYWJsZWRJdGVtRHRvImkKIVNldEhhZ2lUYXNrU291cmNlc0VuYWJsZWRSZXNwb25zZRJECgdyZXN1bHRzGAEgAygLMjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkhhZ2lUYXNrU291cmNlQmF0Y2hSZXN1bHREdG8iMgocUmVtb3ZlSGFnaVRhc2tTb3VyY2VzUmVxdWVzdBISCgpzb3VyY2VfaWRzGAEgAygJImUKHVJlbW92ZUhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlEkQKB3Jlc3VsdHMYASADKAsyMy5oYWdpY29kZS5jb21tdW5pdHkudjEuSGFnaVRhc2tTb3VyY2VCYXRjaFJlc3VsdER0byKEAQocSGFnaVRhc2tTb3VyY2VCYXRjaFJlc3VsdER0bxIPCgdzdWNjZXNzGAEgASgIEg8KB21lc3NhZ2UYAiABKAkSFAoMZXJyb3Jfc3RhdHVzGAMgASgJEhIKCmVycm9yX2NvZGUYBCABKAkSCgoCaWQYBSABKAkSDAoEbmFtZRgGIAEoCTLHCQoWSGFnaVRhc2tTb3VyY2VzU2VydmljZRJ8ChNMaXN0SGFnaVRhc2tTb3VyY2VzEjEuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXF1ZXN0GjIuaGFnaWNvZGUuY29tbXVuaXR5LnYxLkxpc3RIYWdpVGFza1NvdXJjZXNSZXNwb25zZRJ2ChFBZGRIYWdpVGFza1NvdXJjZRIvLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRIYWdpVGFza1NvdXJjZVJlcXVlc3QaMC5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VSZXNwb25zZRKLAQoYU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkEjYuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlNldEhhZ2lUYXNrU291cmNlRW5hYmxlZFJlcXVlc3QaNy5oYWdpY29kZS5jb21tdW5pdHkudjEuU2V0SGFnaVRhc2tTb3VyY2VFbmFibGVkUmVzcG9uc2USfwoUUmVtb3ZlSGFnaVRhc2tTb3VyY2USMi5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVtb3ZlSGFnaVRhc2tTb3VyY2VSZXF1ZXN0GjMuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlbW92ZUhhZ2lUYXNrU291cmNlUmVzcG9uc2UShQEKFlJlZnJlc2hIYWdpVGFza1NvdXJjZXMSNC5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1JlcXVlc3QaNS5oYWdpY29kZS5jb21tdW5pdHkudjEuUmVmcmVzaEhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlEo4BChlVcGRhdGVIYWdpVGFza1NvdXJjZU9yZGVyEjcuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXF1ZXN0GjguaGFnaWNvZGUuY29tbXVuaXR5LnYxLlVwZGF0ZUhhZ2lUYXNrU291cmNlT3JkZXJSZXNwb25zZRJ5ChJBZGRIYWdpVGFza1NvdXJjZXMSMC5oYWdpY29kZS5jb21tdW5pdHkudjEuQWRkSGFnaVRhc2tTb3VyY2VzUmVxdWVzdBoxLmhhZ2ljb2RlLmNvbW11bml0eS52MS5BZGRIYWdpVGFza1NvdXJjZXNSZXNwb25zZRKOAQoZU2V0SGFnaVRhc2tTb3VyY2VzRW5hYmxlZBI3LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRIYWdpVGFza1NvdXJjZXNFbmFibGVkUmVxdWVzdBo4LmhhZ2ljb2RlLmNvbW11bml0eS52MS5TZXRIYWdpVGFza1NvdXJjZXNFbmFibGVkUmVzcG9uc2USggEKFVJlbW92ZUhhZ2lUYXNrU291cmNlcxIzLmhhZ2ljb2RlLmNvbW11bml0eS52MS5SZW1vdmVIYWdpVGFza1NvdXJjZXNSZXF1ZXN0GjQuaGFnaWNvZGUuY29tbXVuaXR5LnYxLlJlbW92ZUhhZ2lUYXNrU291cmNlc1Jlc3BvbnNlQiuqAihQQ29kZS5IdHRwQXBpLkdycGNDb250cmFjdHMuQ29tbXVuaXR5LlYxYgZwcm90bzM");
 
 /**
  * @generated from message hagicode.community.v1.ListHagiTaskSourcesRequest
@@ -472,6 +472,178 @@ export const HagiTaskSourceOrderRequestDtoSchema: GenMessage<HagiTaskSourceOrder
   messageDesc(file_hagicode_community_v1_hagitask_sources, 20);
 
 /**
+ * @generated from message hagicode.community.v1.AddHagiTaskSourcesRequest
+ */
+export type AddHagiTaskSourcesRequest = Message<"hagicode.community.v1.AddHagiTaskSourcesRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.community.v1.AddHagiTaskSourceRequestDto items = 1;
+   */
+  items: AddHagiTaskSourceRequestDto[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.AddHagiTaskSourcesRequest.
+ * Use `create(AddHagiTaskSourcesRequestSchema)` to create a new message.
+ */
+export const AddHagiTaskSourcesRequestSchema: GenMessage<AddHagiTaskSourcesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 21);
+
+/**
+ * @generated from message hagicode.community.v1.AddHagiTaskSourcesResponse
+ */
+export type AddHagiTaskSourcesResponse = Message<"hagicode.community.v1.AddHagiTaskSourcesResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.community.v1.HagiTaskSourceBatchResultDto results = 1;
+   */
+  results: HagiTaskSourceBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.AddHagiTaskSourcesResponse.
+ * Use `create(AddHagiTaskSourcesResponseSchema)` to create a new message.
+ */
+export const AddHagiTaskSourcesResponseSchema: GenMessage<AddHagiTaskSourcesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 22);
+
+/**
+ * @generated from message hagicode.community.v1.HagiTaskSourceEnabledItemDto
+ */
+export type HagiTaskSourceEnabledItemDto = Message<"hagicode.community.v1.HagiTaskSourceEnabledItemDto"> & {
+  /**
+   * @generated from field: string source_id = 1;
+   */
+  sourceId: string;
+
+  /**
+   * @generated from field: bool enabled = 2;
+   */
+  enabled: boolean;
+};
+
+/**
+ * Describes the message hagicode.community.v1.HagiTaskSourceEnabledItemDto.
+ * Use `create(HagiTaskSourceEnabledItemDtoSchema)` to create a new message.
+ */
+export const HagiTaskSourceEnabledItemDtoSchema: GenMessage<HagiTaskSourceEnabledItemDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 23);
+
+/**
+ * @generated from message hagicode.community.v1.SetHagiTaskSourcesEnabledRequest
+ */
+export type SetHagiTaskSourcesEnabledRequest = Message<"hagicode.community.v1.SetHagiTaskSourcesEnabledRequest"> & {
+  /**
+   * @generated from field: repeated hagicode.community.v1.HagiTaskSourceEnabledItemDto items = 1;
+   */
+  items: HagiTaskSourceEnabledItemDto[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.SetHagiTaskSourcesEnabledRequest.
+ * Use `create(SetHagiTaskSourcesEnabledRequestSchema)` to create a new message.
+ */
+export const SetHagiTaskSourcesEnabledRequestSchema: GenMessage<SetHagiTaskSourcesEnabledRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 24);
+
+/**
+ * @generated from message hagicode.community.v1.SetHagiTaskSourcesEnabledResponse
+ */
+export type SetHagiTaskSourcesEnabledResponse = Message<"hagicode.community.v1.SetHagiTaskSourcesEnabledResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.community.v1.HagiTaskSourceBatchResultDto results = 1;
+   */
+  results: HagiTaskSourceBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.SetHagiTaskSourcesEnabledResponse.
+ * Use `create(SetHagiTaskSourcesEnabledResponseSchema)` to create a new message.
+ */
+export const SetHagiTaskSourcesEnabledResponseSchema: GenMessage<SetHagiTaskSourcesEnabledResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 25);
+
+/**
+ * @generated from message hagicode.community.v1.RemoveHagiTaskSourcesRequest
+ */
+export type RemoveHagiTaskSourcesRequest = Message<"hagicode.community.v1.RemoveHagiTaskSourcesRequest"> & {
+  /**
+   * @generated from field: repeated string source_ids = 1;
+   */
+  sourceIds: string[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.RemoveHagiTaskSourcesRequest.
+ * Use `create(RemoveHagiTaskSourcesRequestSchema)` to create a new message.
+ */
+export const RemoveHagiTaskSourcesRequestSchema: GenMessage<RemoveHagiTaskSourcesRequest> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 26);
+
+/**
+ * @generated from message hagicode.community.v1.RemoveHagiTaskSourcesResponse
+ */
+export type RemoveHagiTaskSourcesResponse = Message<"hagicode.community.v1.RemoveHagiTaskSourcesResponse"> & {
+  /**
+   * @generated from field: repeated hagicode.community.v1.HagiTaskSourceBatchResultDto results = 1;
+   */
+  results: HagiTaskSourceBatchResultDto[];
+};
+
+/**
+ * Describes the message hagicode.community.v1.RemoveHagiTaskSourcesResponse.
+ * Use `create(RemoveHagiTaskSourcesResponseSchema)` to create a new message.
+ */
+export const RemoveHagiTaskSourcesResponseSchema: GenMessage<RemoveHagiTaskSourcesResponse> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 27);
+
+/**
+ * @generated from message hagicode.community.v1.HagiTaskSourceBatchResultDto
+ */
+export type HagiTaskSourceBatchResultDto = Message<"hagicode.community.v1.HagiTaskSourceBatchResultDto"> & {
+  /**
+   * @generated from field: bool success = 1;
+   */
+  success: boolean;
+
+  /**
+   * @generated from field: string message = 2;
+   */
+  message: string;
+
+  /**
+   * gRPC status name of a failed item, for example InvalidArgument; empty on success.
+   *
+   * @generated from field: string error_status = 3;
+   */
+  errorStatus: string;
+
+  /**
+   * @generated from field: string error_code = 4;
+   */
+  errorCode: string;
+
+  /**
+   * Empty when an add failed.
+   *
+   * @generated from field: string id = 5;
+   */
+  id: string;
+
+  /**
+   * The display name; for a failed add, the name or else the path the item sent.
+   *
+   * @generated from field: string name = 6;
+   */
+  name: string;
+};
+
+/**
+ * Describes the message hagicode.community.v1.HagiTaskSourceBatchResultDto.
+ * Use `create(HagiTaskSourceBatchResultDtoSchema)` to create a new message.
+ */
+export const HagiTaskSourceBatchResultDtoSchema: GenMessage<HagiTaskSourceBatchResultDto> = /*@__PURE__*/
+  messageDesc(file_hagicode_community_v1_hagitask_sources, 28);
+
+/**
  * @generated from service hagicode.community.v1.HagiTaskSourcesService
  */
 export const HagiTaskSourcesService: GenService<{
@@ -522,6 +694,32 @@ export const HagiTaskSourcesService: GenService<{
     methodKind: "unary";
     input: typeof UpdateHagiTaskSourceOrderRequestSchema;
     output: typeof UpdateHagiTaskSourceOrderResponseSchema;
+  },
+  /**
+   * Batch forms of add, enablement and remove: 1 to 1000 items, run in order, one result each, no rollback.
+   *
+   * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.AddHagiTaskSources
+   */
+  addHagiTaskSources: {
+    methodKind: "unary";
+    input: typeof AddHagiTaskSourcesRequestSchema;
+    output: typeof AddHagiTaskSourcesResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.SetHagiTaskSourcesEnabled
+   */
+  setHagiTaskSourcesEnabled: {
+    methodKind: "unary";
+    input: typeof SetHagiTaskSourcesEnabledRequestSchema;
+    output: typeof SetHagiTaskSourcesEnabledResponseSchema;
+  },
+  /**
+   * @generated from rpc hagicode.community.v1.HagiTaskSourcesService.RemoveHagiTaskSources
+   */
+  removeHagiTaskSources: {
+    methodKind: "unary";
+    input: typeof RemoveHagiTaskSourcesRequestSchema;
+    output: typeof RemoveHagiTaskSourcesResponseSchema;
   },
 }> = /*@__PURE__*/
   serviceDesc(file_hagicode_community_v1_hagitask_sources, 0);

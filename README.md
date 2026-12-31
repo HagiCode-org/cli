@@ -47,7 +47,7 @@ hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id
 
 ## Batches
 
-`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing. The session cleanup commands take `--batch` too, with a result for each entry (see [Session Commands](#session-commands)). So do `hero create|update|delete` and `hero model create|update|delete`; the server reads what a write needs, and `hero delete --batch` needs `--yes`. The `skills local|base|kit` writes and `hero skills train|untrain|reset` take `--batch` in the same way, with a result for each entry.
+`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing. The session cleanup commands take `--batch` too, with a result for each entry (see [Session Commands](#session-commands)). So do `hero create|update|delete` and `hero model create|update|delete`; the server reads what a write needs, and `hero delete --batch` needs `--yes`. The `skills local|base|kit` writes and `hero skills train|untrain|reset` take `--batch` in the same way, with a result for each entry, and so do `skills preset enable|disable|uninstall` and `hagitask source add|enable|disable|remove`.
 
 ```bash
 printf '%s\n' '{"title":"First"}' '{"title":"Second"}' | hagi backlog item create --type task --batch -
