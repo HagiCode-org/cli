@@ -3,9 +3,22 @@ import { collectRepeatable } from "../../formatters/object"
 import { formatJson } from "../../formatters/json"
 import { formatHeroCreatedHuman } from "../../formatters/hero"
 import { addJsonOption, createCommandContext, type AppDependencies } from "../../runtime/commandContext"
+import { CliUsageError } from "../../runtime/errors"
 import { equipmentForCreate } from "../../runtime/heroLookup"
 import { requireSkillKitReference, resolveHeroSkillKitIds } from "../../runtime/skillKitLookup"
+import { addHeroBatchOption, heroBatchDefaults, readEntry, runHeroBatch, type BatchEntry, type BatchMember } from "./batch"
 import { requireHeroOptions, parseWholeNumber } from "./options"
+
+const BATCH_MEMBERS: Record<string, BatchMember> = {
+  name: "text",
+  cli: "text",
+  model: "text",
+  description: "text",
+  disabled: "flag",
+  sortOrder: "integer",
+  soulCatalogId: "text",
+  skillKit: "list",
+}
 
 export type HeroCreateOptions = {
   name?: string
@@ -16,13 +29,13 @@ export type HeroCreateOptions = {
   sortOrder?: string
   soulCatalogId?: string
   skillKit?: string[]
+  batch?: string
   json?: boolean
 }
 
 export function registerHeroCreateCommand(hero: Command, dependencies: AppDependencies): void {
   addJsonOption(
-    hero
-      .command("create")
+    addHeroBatchOption(hero.command("create"), "{name, cli, model, description?, disabled?, sortOrder?, soulCatalogId?, skillKit?: []} or a name; other options are defaults for the entries")
       .description("Create one Hero from an AgentCLI and a model. The equipment ids come from `hagi hero equipment list`.")
       .option("--name <name>", "Name of the new Hero.")
       .option("--cli <equipment-id>", "AgentCLI equipment id (see `hagi hero equipment list`).")
@@ -38,6 +51,11 @@ export function registerHeroCreateCommand(hero: Command, dependencies: AppDepend
         [],
       ),
   ).action(async function heroCreateAction(this: Command, options: HeroCreateOptions) {
+    if (options.batch !== undefined) {
+      await createInBatch(this, dependencies, options)
+      return
+    }
+
     requireHeroOptions([
       ["--name", options.name],
       ["--cli", options.cli],
@@ -73,5 +91,29 @@ export function registerHeroCreateCommand(hero: Command, dependencies: AppDepend
 
     const summary = { heroId: created.id ?? "", name: created.name }
     context.io.stdout(context.outputJson ? formatJson({ created: summary }) : formatHeroCreatedHuman(summary))
+  })
+}
+
+async function createInBatch(command: Command, dependencies: AppDependencies, options: HeroCreateOptions): Promise<void> {
+  if (options.name !== undefined) {
+    throw new CliUsageError("--name cannot be used with --batch: put the names in the entries.")
+  }
+  const defaults = heroBatchDefaults({ ...options, sortOrder: parseWholeNumber(options.sortOrder, "--sort-order") }, BATCH_MEMBERS)
+  await runHeroBatch(command, dependencies, options.batch!, {
+    build: (raw) => {
+      const entry: BatchEntry = { ...defaults, ...readEntry(raw, BATCH_MEMBERS, "name") }
+      return {
+        name: entry.name ?? "",
+        cliEquipmentId: entry.cli?.trim() ?? "",
+        modelEquipmentId: entry.model?.trim() ?? "",
+        description: entry.description,
+        disabled: entry.disabled === true,
+        sortOrder: entry.sortOrder,
+        soulCatalogId: entry.soulCatalogId,
+        skillKits: entry.skillKit ?? [],
+      }
+    },
+    send: (api, items) => api.createHeroes(items),
+    done: "Created",
   })
 }

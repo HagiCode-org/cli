@@ -4,6 +4,23 @@ import { renderKeyValueTable, renderTable } from "../../formatters/table"
 import { addJsonOption, createCommandContext, requireOptionValue, type AppDependencies } from "../../runtime/commandContext"
 import { CliUsageError } from "../../runtime/errors"
 import { loadStructuredJson } from "../../runtime/inputLoader"
+import { addHeroBatchOption, readEntry, runHeroBatch } from "./batch"
+
+/** One object entry of a model batch; the server checks its fields, so each bad entry is reported on its own. */
+function modelEntry(raw: unknown): Record<string, unknown> {
+  if (!raw || typeof raw !== "object" || Array.isArray(raw)) {
+    throw new CliUsageError("must be a JSON object.")
+  }
+  return raw as Record<string, unknown>
+}
+
+function refuseWithBatch(options: Record<string, unknown>, names: Record<string, string>): void {
+  for (const [name, flag] of Object.entries(names)) {
+    if (options[name] !== undefined) {
+      throw new CliUsageError(`${flag} cannot be used with --batch: put it in the entries.`)
+    }
+  }
+}
 
 function collectValues(value: string, previous: string[] = []): string[] {
   return [...previous, value]
@@ -87,19 +104,36 @@ export function registerHeroSettingsCommands(hero: Command, dependencies: AppDep
 
   const model = hero.command("model").description("Create, update, sync, or delete custom Hero model entries.")
 
-  addJsonOption(model.command("create").description("Create a custom model entry from structured JSON input."))
-    .requiredOption("--from <json-or-file>", "JSON CreateHeroModelDto payload.")
-    .action(async function heroModelCreateAction(this: Command, raw: { from: string }) {
+  addHeroBatchOption(addJsonOption(model.command("create").description("Create a custom model entry, or many with --batch, from structured JSON input.")), "a CreateHeroModelDto object")
+    .option("--from <json-or-file>", "JSON CreateHeroModelDto payload.")
+    .action(async function heroModelCreateAction(this: Command, raw: { from?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { from: "--from" })
+        await runHeroBatch(this, dependencies, raw.batch, { build: modelEntry, send: (api, items) => api.createHeroModels(items), done: "Created" })
+        return
+      }
       const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
       const context = createCommandContext(this, dependencies)
       const settings = await context.api.createHeroModel(body)
       context.io.stdout(context.outputJson ? formatJson(settings) : "Model created.\n")
     })
 
-  addJsonOption(model.command("update").description("Update a custom model entry from structured JSON input."))
-    .requiredOption("--id <model-id>", "Model id.")
-    .requiredOption("--from <json-or-file>", "JSON UpdateHeroModelDto payload.")
-    .action(async function heroModelUpdateAction(this: Command, raw: { id: string; from: string }) {
+  addHeroBatchOption(addJsonOption(model.command("update").description("Update a custom model entry, or many with --batch, from structured JSON input.")), "{id, plus the UpdateHeroModelDto fields}")
+    .option("--id <model-id>", "Model id.")
+    .option("--from <json-or-file>", "JSON UpdateHeroModelDto payload.")
+    .action(async function heroModelUpdateAction(this: Command, raw: { id?: string; from?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id", from: "--from" })
+        await runHeroBatch(this, dependencies, raw.batch, {
+          build: (item) => {
+            const { id, ...body } = modelEntry(item)
+            return { modelId: typeof id === "string" ? id : "", body }
+          },
+          send: (api, items) => api.updateHeroModels(items),
+          done: "Updated",
+        })
+        return
+      }
       const modelId = requireOptionValue(raw.id, "--id")
       const body = await loadStructuredJson<Record<string, unknown>>(requireOptionValue(raw.from, "--from"))
       const context = createCommandContext(this, dependencies)
@@ -120,10 +154,22 @@ export function registerHeroSettingsCommands(hero: Command, dependencies: AppDep
       context.io.stdout(context.outputJson ? formatJson(settings) : `Model ${modelId} synced.\n`)
     })
 
-  addJsonOption(model.command("delete").description("Delete a custom Hero model entry."))
-    .requiredOption("--id <model-id>", "Model id.")
-    .requiredOption("--agent-cli-id <id>", "Agent CLI id.")
-    .action(async function heroModelDeleteAction(this: Command, raw: { id: string; agentCliId: string }) {
+  addHeroBatchOption(addJsonOption(model.command("delete").description("Delete a custom Hero model entry, or many with --batch.")), "a model id, or {id, agentCliId}; --agent-cli-id is the default for the entries")
+    .option("--id <model-id>", "Model id.")
+    .option("--agent-cli-id <id>", "Agent CLI id.")
+    .action(async function heroModelDeleteAction(this: Command, raw: { id?: string; agentCliId?: string; batch?: string }) {
+      if (raw.batch !== undefined) {
+        refuseWithBatch(raw, { id: "--id" })
+        await runHeroBatch(this, dependencies, raw.batch, {
+          build: (item) => {
+            const entry = { agentCliId: raw.agentCliId, ...readEntry(item, { id: "text", agentCliId: "text" }, "id") } as { id?: string; agentCliId?: string }
+            return { modelId: entry.id ?? "", agentCliId: entry.agentCliId ?? "" }
+          },
+          send: (api, items) => api.deleteHeroModels(items),
+          done: "Deleted",
+        })
+        return
+      }
       const modelId = requireOptionValue(raw.id, "--id")
       const agentCliId = requireOptionValue(raw.agentCliId, "--agent-cli-id")
       const context = createCommandContext(this, dependencies)

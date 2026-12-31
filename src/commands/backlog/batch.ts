@@ -17,7 +17,7 @@ import { backlogActorFlags } from "./options"
 /** The most entries the server takes in one batch. */
 export const MAX_BACKLOG_BATCH_ITEMS = 1000
 
-export type BatchMember = "text" | "list" | "flag" | "revision"
+export type BatchMember = "text" | "list" | "flag" | "revision" | "integer"
 export type BatchEntry = Record<string, any>
 
 export function addBacklogBatchOption(command: Command, shape: string): Command {
@@ -93,6 +93,10 @@ export function readEntry(raw: unknown, members: Record<string, BatchMember>, id
     }
     if (kind === "flag" && typeof member !== "boolean") {
       throw new CliUsageError(`"${name}" must be true or false.`)
+    }
+
+    if (kind === "integer" && !Number.isInteger(member)) {
+      throw new CliUsageError(`"${name}" must be a whole number.`)
     }
 
     entry[name] = kind === "revision" ? String(member) : member

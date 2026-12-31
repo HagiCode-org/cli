@@ -564,6 +564,8 @@ import {
   TrainHeroSkillsResponseSchema,
   UpdateHeroDtoSchema,
   UpdateHeroResponseSchema,
+  DeleteHeroesResponseSchema,
+  UpdateHeroesResponseSchema,
 } from "../generated/grpc/hagicode/hero/v1/hero_pb"
 import {
   CreateHeroModelDtoSchema,
@@ -585,6 +587,14 @@ import {
   UpdateSpecialEmergencyTeamResponseSchema,
   GetHeroAvatarPortraitResponseSchema,
 } from "../generated/grpc/hagicode/hero/v1/hero_settings_pb"
+import {
+  CreateHeroModelDtoSchema as CreateHeroModelV2DtoSchema,
+  CreateHeroModelsResponseSchema,
+  DeleteHeroModelsResponseSchema,
+  HeroSettingsService as HeroSettingsV2Service,
+  UpdateHeroModelDtoSchema as UpdateHeroModelV2DtoSchema,
+  UpdateHeroModelsResponseSchema,
+} from "../generated/grpc/hagicode/hero/v2/hero_settings_pb"
 import {
   ApplyHeroScenarioFavoriteResponseSchema,
   CreateHeroScenarioFavoriteResponseSchema,
@@ -2171,6 +2181,44 @@ export type SessionTelemetryListInput = SessionTelemetryRangeInput & {
 }
 
 /** What one entry of a session batch did. A failure carries the gRPC status and business code of the single call. */
+export type HeroCreateBatchInput = {
+  name: string
+  cliEquipmentId: string
+  modelEquipmentId: string
+  description?: string
+  disabled: boolean
+  sortOrder?: number
+  soulCatalogId?: string
+  skillKits: string[]
+}
+
+export type HeroUpdateBatchInput = {
+  hero: string
+  name?: string
+  description?: string
+  isEnabled?: boolean
+  sortOrder?: number
+  cliEquipmentId?: string
+  modelEquipmentId?: string
+  skillKits: string[]
+  clearSkillKits: boolean
+  effort?: string
+  removeEffort: boolean
+}
+
+/** One result of a Hero or Hero model batch. A Hero result has `heroId` and `name`; a model result has `modelId` and `agentCliId`. */
+export type HeroBatchResult = {
+  success: boolean
+  message: string
+  errorStatus?: string
+  errorCode?: string
+  heroId?: string
+  name?: string
+  modelId?: string
+  agentCliId?: string
+  syncImpact?: { affectedHeroCount?: number; syncToken?: string }
+}
+
 export type SessionBatchResult = {
   sessionId: string
   success: boolean
@@ -2257,6 +2305,16 @@ export interface HagiApi {
   batchCreateHeroes(body: BatchCreateHeroesInput): Promise<HeroRecordDto[]>
   /** Replaces the Hero's fields through `UpdateHero`. The caller sends every field it means to keep. */
   updateHero(id: string, body: HeroWriteDto): Promise<HeroRecordDto>
+  /** Creates many Heroes through the `items` form of `BatchCreateHeroes`; results follow the order of the items. */
+  createHeroes(items: HeroCreateBatchInput[]): Promise<HeroBatchResult[]>
+  /** Changes many Heroes through `UpdateHeroes`; the server reads each Hero and applies only what its item sets. */
+  updateHeroes(items: HeroUpdateBatchInput[]): Promise<HeroBatchResult[]>
+  /** Deletes many Heroes, each named by id or name, through `DeleteHeroes`. */
+  deleteHeroes(heroes: string[]): Promise<HeroBatchResult[]>
+  /** The model batches of `hero.v2.HeroSettingsService`. */
+  createHeroModels(items: Record<string, unknown>[]): Promise<HeroBatchResult[]>
+  updateHeroModels(items: { modelId: string; body: Record<string, unknown> }[]): Promise<HeroBatchResult[]>
+  deleteHeroModels(items: { modelId: string; agentCliId: string }[]): Promise<HeroBatchResult[]>
   /** Clones one Hero through `CloneHero` and returns the clone. */
   cloneHero(id: string): Promise<HeroRecordDto>
   /** Deletes one Hero through `DeleteHero`. The backend refuses a built-in or read-only Hero. */
@@ -2858,6 +2916,7 @@ const cadenceDecider = () => createClient(DeciderService, getGrpcTransport())
 const presetTasks = () => createClient(PresetTasksService, getGrpcTransport())
 const heroes = () => createClient(HeroService, getGrpcTransport())
 const heroSettings = () => createClient(HeroSettingsService, getGrpcTransport())
+const heroModels = () => createClient(HeroSettingsV2Service, getGrpcTransport())
 const heroScenarios = () => createClient(HeroScenariosService, getGrpcTransport())
 const system = () => createClient(SystemService, getGrpcTransport())
 const systemInfo = () => createClient(SystemInfoService, getGrpcTransport())
@@ -3039,6 +3098,11 @@ async function result<T>(schema: GenMessage<Message>, response: Promise<Message>
 /** The results of a batch response, in input order. */
 async function resultList<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T[]> {
   return protoToDto<{ result?: T[] }>(schema, await response).result ?? []
+}
+
+/** The `results` of a Hero batch response, in input order. */
+async function heroResults(schema: GenMessage<Message>, response: Promise<Message>): Promise<HeroBatchResult[]> {
+  return protoToDto<{ results?: HeroBatchResult[] }>(schema, await response).results ?? []
 }
 
 /** Builds the entries of a batch request and names the one whose document does not fit the message. */
@@ -3273,6 +3337,17 @@ export function createGrpcHagiApi(): HagiApi {
     createHero: async (body) => result(CreateHeroResponseSchema, heroes().createHero({ body: dtoToProto(CreateHeroDtoSchema, body) })),
     batchCreateHeroes: async (body) => result(BatchCreateHeroesResponseSchema, heroes().batchCreateHeroes({ body: dtoToProto(BatchCreateHeroDtoSchema, body) })),
     updateHero: async (id, body) => result(UpdateHeroResponseSchema, heroes().updateHero({ id, body: dtoToProto(UpdateHeroDtoSchema, body) })),
+    createHeroes: async (items) => heroResults(BatchCreateHeroesResponseSchema, heroes().batchCreateHeroes({ items })),
+    updateHeroes: async (items) => heroResults(UpdateHeroesResponseSchema, heroes().updateHeroes({ items })),
+    deleteHeroes: async (refs) => heroResults(DeleteHeroesResponseSchema, heroes().deleteHeroes({ heroes: refs })),
+    createHeroModels: async (items) =>
+      heroResults(CreateHeroModelsResponseSchema, heroModels().createHeroModels({ items: numbered(items, (item) => dtoToProto(CreateHeroModelV2DtoSchema, item)) })),
+    updateHeroModels: async (items) =>
+      heroResults(
+        UpdateHeroModelsResponseSchema,
+        heroModels().updateHeroModels({ items: numbered(items, (item) => ({ modelId: item.modelId, body: dtoToProto(UpdateHeroModelV2DtoSchema, item.body) })) }),
+      ),
+    deleteHeroModels: async (items) => heroResults(DeleteHeroModelsResponseSchema, heroModels().deleteHeroModels({ items })),
     cloneHero: async (id) => result(CloneHeroResponseSchema, heroes().cloneHero({ id })),
     deleteHero: async (id) => {
       await heroes().deleteHero({ id })
