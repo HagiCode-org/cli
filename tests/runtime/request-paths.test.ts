@@ -347,14 +347,12 @@ describe("request paths for chat, proposal, hagitask, and vault commands", () =>
     })
   })
 
-  it("vault update reads the current vault first and keeps omitted fields", async () => {
+  it("vault update sends one patch and reads nothing", async () => {
     await run(["vault", "update", "--id", "vault-1", "--name", "Renamed"])
-    expect(recorded.map(rpcName)).toEqual(["VaultService/ListVaults", "VaultService/UpdateVault"])
-    expect(recorded[1].request.body).toMatchObject({
-      name: "Renamed",
-      physicalPath: "/vaults/main",
-    })
+    expect(recorded.map(rpcName)).toEqual(["VaultService/UpdateVault"])
+    expect(recorded[0].request).toMatchObject({ patch: { id: "vault-1", name: "Renamed" } })
   })
+
 
   it("vault delete sends deleteLocalFiles=true when requested", async () => {
     await run(["vault", "delete", "--id", "vault-1", "--delete-local-files"])
