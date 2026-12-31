@@ -470,6 +470,13 @@ import {
   LoopService,
   PauseAllLoopsResponseSchema,
   ResolveLoopDecisionResponseSchema,
+  CreateLoopsResponseSchema,
+  SetLoopsEnabledResponseSchema,
+  RunLoopsNowResponseSchema,
+  WakeLoopsResponseSchema,
+  SleepLoopsResponseSchema,
+  ArchiveLoopsResponseSchema,
+  ResolveLoopDecisionsResponseSchema,
   RunLoopNowResponseSchema,
   SetLoopEnabledResponseSchema,
   SetLoopNextRoundNoteResponseSchema,
@@ -2269,6 +2276,14 @@ export interface HagiApi {
   pauseAllLoops(): Promise<LoopSummary[]>
   archiveLoop(loopId: string): Promise<LoopSummary>
   resolveLoopDecision(loopId: string, decisionId: string, resolution: { answer?: string; ignore: boolean }): Promise<LoopDetail>
+  /** The Loop batches: one gRPC call each, one result per item in input order. */
+  createLoops(bodies: CreateLoopBody[]): Promise<HeroBatchResult[]>
+  setLoopsEnabled(items: { loopId: string; enabled: boolean }[]): Promise<HeroBatchResult[]>
+  runLoopsNow(loopIds: string[]): Promise<HeroBatchResult[]>
+  wakeLoops(items: { loopId: string; note?: string }[]): Promise<HeroBatchResult[]>
+  sleepLoops(loopIds: string[]): Promise<HeroBatchResult[]>
+  archiveLoops(loopIds: string[]): Promise<HeroBatchResult[]>
+  resolveLoopDecisions(items: { loopId: string; decisionId: string; answer?: string; ignore: boolean }[]): Promise<HeroBatchResult[]>
   /** An empty note removes the held one. */
   setLoopNextRoundNote(loopId: string, note: string): Promise<LoopDetail>
   listLoopRounds(loopId: string, page?: number, pageSize?: number): Promise<LoopRoundPage>
@@ -3327,6 +3342,14 @@ export function createGrpcHagiApi(): HagiApi {
     archiveLoop: async (loopId) => result(ArchiveLoopResponseSchema, loops().archiveLoop({ loopId })),
     resolveLoopDecision: async (loopId, decisionId, resolution) =>
       result(ResolveLoopDecisionResponseSchema, loops().resolveLoopDecision({ loopId, decisionId, answer: resolution.answer, ignore: resolution.ignore })),
+    createLoops: async (bodies) =>
+      heroResults(CreateLoopsResponseSchema, loops().createLoops({ items: numbered(bodies, (body) => dtoToProto(CreateLoopRequestDtoSchema, body)) })),
+    setLoopsEnabled: async (items) => heroResults(SetLoopsEnabledResponseSchema, loops().setLoopsEnabled({ items })),
+    runLoopsNow: async (loopIds) => heroResults(RunLoopsNowResponseSchema, loops().runLoopsNow({ loopIds })),
+    wakeLoops: async (items) => heroResults(WakeLoopsResponseSchema, loops().wakeLoops({ items })),
+    sleepLoops: async (loopIds) => heroResults(SleepLoopsResponseSchema, loops().sleepLoops({ loopIds })),
+    archiveLoops: async (loopIds) => heroResults(ArchiveLoopsResponseSchema, loops().archiveLoops({ loopIds })),
+    resolveLoopDecisions: async (items) => heroResults(ResolveLoopDecisionsResponseSchema, loops().resolveLoopDecisions({ items })),
     setLoopNextRoundNote: async (loopId, note) => result(SetLoopNextRoundNoteResponseSchema, loops().setLoopNextRoundNote({ loopId, note })),
     listLoopRounds: async (loopId, page, pageSize) => result(ListLoopRoundsResponseSchema, loops().listLoopRounds({ loopId, page, pageSize })),
     getReleaseNotes: async () => protoToDto<ReleaseNotes>(GetReleaseNotesResponseSchema, await releaseNotes().getReleaseNotes({})),

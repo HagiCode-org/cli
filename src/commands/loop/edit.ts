@@ -6,6 +6,8 @@ import { addJsonOption, createCommandContext, normalizeOptionalString, requireOp
 import { CliUsageError } from "../../runtime/errors"
 import { loadStructuredJson } from "../../runtime/inputLoader"
 import type { CreateLoopBody, LoopDetail, LoopDoneItem, LoopTimeWindow, UpdateLoopLedgerBody, UpdateLoopSettingsBody } from "../../runtime/loopTypes"
+import { addSkillBatchOption, refuseWithBatch, requiredMember, runSkillBatch } from "../skills/batch"
+import type { BatchMember } from "../hero/batch"
 import { addLoopIdOption, optionalPositiveAmount, optionalWholeInt, requireLoopId, type LoopIdOptions } from "./shared"
 
 type NewLoopOptions = {
@@ -45,11 +47,32 @@ function print(context: CommandContext, detail: LoopDetail, heading: string): vo
   context.io.stdout(context.outputJson ? formatJson(detail) : `${heading}\n${formatLoopDetailHuman(detail)}`)
 }
 
-/** The options `create` and `convert` share. */
+/** What an entry of `create --batch` may say: the option names of `create`. */
+const CREATE_MEMBERS: Record<string, BatchMember> = {
+  projectId: "text",
+  heroId: "text",
+  goal: "text",
+  acceptance: "text",
+  name: "text",
+  repository: "list",
+  showInSessionList: "flag",
+  allowPush: "flag",
+  // Numbers or strings; checked by the same parser as the options.
+  maxRoundsPerDay: "revision",
+  maxCostUsdPerDay: "revision",
+  timeZone: "text",
+}
+
+/** The body of one `create`, from the options or from a batch entry. */
+function createBody(options: NewLoopOptions & { projectId?: string; heroId?: string }): CreateLoopBody {
+  return { ...newLoopBody(options), projectId: requireOptionValue(options.projectId, "--project-id"), heroId: requireOptionValue(options.heroId, "--hero-id") }
+}
+
+/** The options `create` and `convert` share. `--goal` and `--acceptance` are checked by `newLoopBody`, so `--batch` can do without them. */
 function addNewLoopOptions(command: Command): Command {
   return command
-    .requiredOption("--goal <text>", "What the Loop works towards.")
-    .requiredOption("--acceptance <text>", "Acceptance criteria that tell when the goal is met.")
+    .option("--goal <text>", "What the Loop works towards. Required.")
+    .option("--acceptance <text>", "Acceptance criteria that tell when the goal is met. Required.")
     .option("--name <name>", "Loop name.")
     .option("--repository <path>", "Folder inside the project the Loop may change, for example repos/web. Repeat for more, 16 at most.", collectRepeatable)
     .option("--show-in-session-list", "Show the sessions of the Loop in session lists (default).")
@@ -72,6 +95,15 @@ function newLoopBody(options: NewLoopOptions): CreateLoopBody {
     maxCostUsdPerDay: optionalPositiveAmount(options.maxCostUsdPerDay, "--max-cost-usd-per-day"),
     timeZone: normalizeOptionalString(options.timeZone),
   }
+}
+
+/** Exactly one of an answer and `ignore`, named `choice` in the refusal. */
+function resolution(text: string | undefined, ignore: boolean | undefined, choice: string): { answer?: string; ignore: boolean } {
+  const answer = normalizeOptionalString(text)
+  if ((answer === undefined) === !ignore) {
+    throw new CliUsageError(`Give exactly one of ${choice}.`)
+  }
+  return { answer, ignore: ignore === true }
 }
 
 function refuseBoth(value: unknown, clear: boolean | undefined, flag: string, clearFlag: string): void {
@@ -122,9 +154,25 @@ async function settingsBody(options: SettingsOptions): Promise<UpdateLoopSetting
 
 export function registerLoopEditCommands(loop: Command, dependencies: AppDependencies): void {
   addNewLoopOptions(
-    addJsonOption(loop.command("create").description("Create a Loop and its controller session.")).requiredOption("--project-id <id>", "Owning project id.").requiredOption("--hero-id <id>", "Hero of the controller."),
-  ).action(async function loopCreateAction(this: Command, options: NewLoopOptions & { projectId: string; heroId: string }) {
-    const body = { ...newLoopBody(options), projectId: requireOptionValue(options.projectId, "--project-id"), heroId: requireOptionValue(options.heroId, "--hero-id") }
+    addSkillBatchOption(
+      addJsonOption(loop.command("create").description("Create a Loop and its controller session, or many with --batch.")),
+      "{projectId, heroId, goal, acceptance, name?, repository?: [], showInSessionList?, allowPush?, maxRoundsPerDay?, maxCostUsdPerDay?, timeZone?}; the other options are defaults for the entries",
+    )
+      .option("--project-id <id>", "Owning project id. Required.")
+      .option("--hero-id <id>", "Hero of the controller. Required."),
+  ).action(async function loopCreateAction(this: Command, options: NewLoopOptions & { projectId?: string; heroId?: string; batch?: string }) {
+    if (options.batch !== undefined) {
+      await runSkillBatch(this, dependencies, options.batch, {
+        members: CREATE_MEMBERS,
+        idKey: null,
+        defaults: options,
+        build: (entry) => createBody(entry as NewLoopOptions & { projectId?: string; heroId?: string }),
+        send: (api, bodies) => api.createLoops(bodies),
+        done: "Created",
+      })
+      return
+    }
+    const body = createBody(options)
     const context = createCommandContext(this, dependencies)
     print(context, await context.api.createLoop(body), "Loop created")
   })
@@ -206,19 +254,36 @@ export function registerLoopEditCommands(loop: Command, dependencies: AppDepende
       print(context, await context.api.updateLoopSettings(loopId, body), "Loop settings updated")
     })
 
-  addLoopIdOption(addJsonOption(loop.command("resolve-decision").description("Answer or ignore one open decision. The next round is told about it.")))
-    .requiredOption("--decision-id <id>", "Decision id from `loop get`.")
+  addSkillBatchOption(
+    addJsonOption(loop.command("resolve-decision").description("Answer or ignore one open decision, or many with --batch. The next round is told about it.")),
+    '{id, decisionId, answer} or {id, decisionId, ignore: true}; id is the Loop id',
+  )
+    .option("--id <id>", "Loop id.")
+    .option("--decision-id <id>", "Decision id from `loop get`.")
     .option("--answer <text>", "Your answer.")
     .option("--ignore", "Close the decision without an answer.")
-    .action(async function loopResolveDecisionAction(this: Command, options: LoopIdOptions & { decisionId: string; answer?: string; ignore?: boolean }) {
+    .action(async function loopResolveDecisionAction(this: Command, options: LoopIdOptions & { decisionId?: string; answer?: string; ignore?: boolean; batch?: string }) {
+      if (options.batch !== undefined) {
+        refuseWithBatch(options, { id: "--id", decisionId: "--decision-id", answer: "--answer", ignore: "--ignore" })
+        await runSkillBatch(this, dependencies, options.batch, {
+          members: { id: "text", decisionId: "text", answer: "text", ignore: "flag" },
+          idKey: null,
+          defaults: {},
+          build: (entry) => ({
+            loopId: requiredMember(entry, "id"),
+            decisionId: requiredMember(entry, "decisionId"),
+            ...resolution(entry.answer as string | undefined, entry.ignore as boolean | undefined, '"answer" or "ignore": true'),
+          }),
+          send: (api, items) => api.resolveLoopDecisions(items),
+          done: "Resolved",
+        })
+        return
+      }
       const loopId = requireLoopId(options)
       const decisionId = requireOptionValue(options.decisionId, "--decision-id")
-      const answer = normalizeOptionalString(options.answer)
-      if ((answer === undefined) === !options.ignore) {
-        throw new CliUsageError("Give exactly one of --answer <text> or --ignore.")
-      }
+      const chosen = resolution(options.answer, options.ignore, "--answer <text> or --ignore")
       const context = createCommandContext(this, dependencies)
-      print(context, await context.api.resolveLoopDecision(loopId, decisionId, { answer, ignore: options.ignore === true }), "Decision resolved")
+      print(context, await context.api.resolveLoopDecision(loopId, decisionId, chosen), "Decision resolved")
     })
 
   addLoopIdOption(addJsonOption(loop.command("note").description("Hold a message until the next round starts, or remove it.")))

@@ -47,7 +47,7 @@ hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id
 
 ## Batches
 
-`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing. The session cleanup commands take `--batch` too, with a result for each entry (see [Session Commands](#session-commands)). So do `hero create|update|delete` and `hero model create|update|delete`; the server reads what a write needs, and `hero delete --batch` needs `--yes`. The `skills local|base|kit` writes and `hero skills train|untrain|reset` take `--batch` in the same way, with a result for each entry, and so do `skills preset enable|disable|uninstall` and `hagitask source add|enable|disable|remove`.
+`hagi data` writes and key lookups, the `hagi backlog` item and milestone writes and the `hagi cadence` task and trigger writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing. The session cleanup commands take `--batch` too, with a result for each entry (see [Session Commands](#session-commands)). So do `hero create|update|delete` and `hero model create|update|delete`; the server reads what a write needs, and `hero delete --batch` needs `--yes`. The `skills local|base|kit` writes and `hero skills train|untrain|reset` take `--batch` in the same way, with a result for each entry, and so do `skills preset enable|disable|uninstall` and `hagitask source add|enable|disable|remove`, and `loop create|enable|disable|wake|sleep|run|archive|resolve-decision` (see [Loop commands](#loop-commands)).
 
 ```bash
 printf '%s\n' '{"title":"First"}' '{"title":"Second"}' | hagi backlog item create --type task --batch -
@@ -790,6 +790,7 @@ hagi loop rounds --id <loop-id>
 - `ledger set` needs the revision `get` printed; a stale one is refused (exit code `29`). `--done <file|->` replaces the finished items.
 - `disable` lets the running round finish; `stop` cancels it; `archive` ends the Loop for good.
 - `resolve-decision --id <loop-id> --decision-id <id> --answer <text>|--ignore` and `note --id <loop-id> --text <text>|--clear` feed the next round.
+- `create`, `enable`, `disable`, `wake`, `sleep`, `run`, `archive` and `resolve-decision` take `--batch <file|->` for 1 to 1000 entries in one server call, each succeeding or failing on its own; the entry shapes are in the [Loop reference](skills/hagi/references/loop.md#many-at-once).
 - Sessions of a hidden Loop are listed by `chat list` and `proposal list` only with `--include-loop-sessions`. Read one round with
   `chat messages --session-id <controller> --from-message-id <header message of the round> --before-message-id <header of the next>`.
 - A worker is a HagiTask session with repository scope and the `loop.id` and `loop.role=worker` metadata; the round message gives
