@@ -47,10 +47,10 @@ hagi hagitask create --title "Auto commit" --project-id <project-id> --prompt-id
 
 ## Batches
 
-`hagi batch <file>` (`-` reads stdin) runs up to 1000 hagi commands in one process, one JSON array of arguments per line. It is not a transaction. `--stop-on-error` stops at the first failure, `--json` reports each command, and the exit code is `30` when any command failed. `hagi data` writes and key lookups also take `--batch <file>`, which is one backend call under one lock.
+`hagi data` writes and key lookups and the `hagi backlog` item and milestone writes take `--batch <file>` (`-` reads stdin): up to 1000 entries, a JSON array or one JSON per line, sent as one backend call, all or nothing.
 
 ```bash
-printf '%s\n' '["backlog","item","create","--type","task","--title","A"]' '["backlog","item","create","--type","task","--title","B"]' | hagi batch -
+printf '%s\n' '{"title":"First"}' '{"title":"Second"}' | hagi backlog item create --type task --batch -
 ```
 
 ## Embedded Skills

@@ -1,7 +1,6 @@
 import { Command, CommanderError } from "commander"
 import { registerActivityCommands } from "./commands/activity"
 import { registerAgentCommands } from "./commands/agent"
-import { registerBatchCommand } from "./commands/batch"
 import { registerChatCommands } from "./commands/chat"
 import { registerCommitCommands } from "./commands/commit"
 import { registerSessionCommands } from "./commands/session"
@@ -84,7 +83,6 @@ export function createCliApp(dependencies: AppDependencies = createDefaultDepend
   registerMagpieCommands(program, dependencies)
   registerConfigCommands(program, dependencies)
   registerSystemCommands(program, dependencies)
-  registerBatchCommand(program, dependencies, (argv, inner, json) => runProgram(createCliApp(inner, json), argv, inner, json))
 
   return program
 }
