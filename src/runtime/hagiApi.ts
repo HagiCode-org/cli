@@ -901,6 +901,11 @@ export type ListSessionsInput = {
   projectIds?: string[]
   /** Also return the sessions of Loops that are hidden from the list. */
   includeLoopSessions?: boolean
+  /** Any of the four paging fields makes the backend return sessions oldest activity first. */
+  activeAfter?: string
+  activeBefore?: string
+  limit?: number
+  cursor?: string
 }
 
 /** One page of a session's messages. `order` `desc` (the backend default) returns the newest messages first. */
@@ -2305,7 +2310,8 @@ export interface HagiApi {
   cancelScheduledMessages(entries: { sessionId: string; scheduledMessageId: string }[]): Promise<SessionBatchResult[]>
   /** Sets the session's portrait choice (`show` or `hide`); an absent value clears it. */
   setSessionPortraitVisibility(sessionId: string, visibility?: string): Promise<PCode_Models_SessionResponseDto>
-  listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto>
+  /** `nextCursor` is set when a paged request has more sessions. */
+  listSessions(input: ListSessionsInput): Promise<PCode_Application_Contracts_Dto_SessionListResponseDto & { nextCursor?: string }>
   getSession(sessionId: string): Promise<PCode_Models_SessionResponseDto>
   /** Reads one page of a session's messages through the `GetSessionMessages` RPC. */
   getSessionMessages(sessionId: string, options?: SessionMessagesInput): Promise<PCode_Application_Contracts_Dto_MessageListResponseDto>
@@ -3169,6 +3175,14 @@ async function result<T>(schema: GenMessage<Message>, response: Promise<Message>
   return resultOf<T>(schema, await response)
 }
 
+/** Like `timestampFromDate`, but keeps the digits below a millisecond so a session time compares equal to itself. */
+function preciseTimestamp(value: string): Timestamp {
+  const digits = /\.(\d+)/.exec(value)?.[1] ?? ""
+  const timestamp = timestampFromDate(new Date(value.replace(/\.\d+/, "")))
+  timestamp.nanos = Number(digits.padEnd(9, "0"))
+  return timestamp
+}
+
 /** The results of a batch response, in input order. */
 async function resultList<T>(schema: GenMessage<Message>, response: Promise<Message>): Promise<T[]> {
   return protoToDto<{ result?: T[] }>(schema, await response).result ?? []
@@ -3363,18 +3377,24 @@ export function createGrpcHagiApi(): HagiApi {
     },
     setSessionPortraitVisibility: async (sessionId, visibility) =>
       result(SetSessionPortraitVisibilityResponseSchema, sessions().setSessionPortraitVisibility({ sessionId, visibility })),
-    listSessions: async (input) =>
-      result(
+    listSessions: async (input) => {
+      const page = protoToDto<{ result: PCode_Application_Contracts_Dto_SessionListResponseDto; nextCursor?: string }>(
         ListSessionsResponseSchema,
-        sessions().listSessions({
+        await sessions().listSessions({
           type: input.type,
           activeOnly: input.activeOnly,
           includeArchived: input.includeArchived,
           projectId: input.projectId,
           projectIds: input.projectIds ?? [],
           includeLoopSessions: input.includeLoopSessions,
+          activeAfter: input.activeAfter ? preciseTimestamp(input.activeAfter) : undefined,
+          activeBefore: input.activeBefore ? preciseTimestamp(input.activeBefore) : undefined,
+          pageSize: input.limit,
+          cursor: input.cursor,
         }),
-      ),
+      )
+      return page.nextCursor ? { ...page.result, nextCursor: page.nextCursor } : page.result
+    },
     getSession: async (sessionId) => result(GetSessionResponseSchema, sessions().getSession({ sessionId })),
     getSessionMessages: async (sessionId, options = {}) =>
       result(

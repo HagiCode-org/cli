@@ -8,12 +8,15 @@ export function toProposalSessionView(session: PCode_Models_SessionResponseDto):
   return toSessionView(session)
 }
 
-export function toProposalSessionListPayload(response: PCode_Application_Contracts_Dto_SessionListResponseDto): SessionListPayload {
-  return toSessionListPayload(response)
+export function toProposalSessionListPayload(
+  response: PCode_Application_Contracts_Dto_SessionListResponseDto & { nextCursor?: string },
+  paged = false,
+): SessionListPayload {
+  return toSessionListPayload(response, paged)
 }
 
-export function formatProposalSessionListHuman(sessions: ProposalSessionView[]): string {
-  return formatSessionListHuman("Proposal sessions", sessions)
+export function formatProposalSessionListHuman(sessions: ProposalSessionView[], nextCursor?: string | null): string {
+  return formatSessionListHuman("Proposal sessions", sessions, nextCursor)
 }
 
 export function formatProposalSessionSummaryHuman(session: ProposalSessionView, extras: Array<[string, string | undefined]> = []): string {

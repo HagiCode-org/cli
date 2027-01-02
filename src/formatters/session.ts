@@ -39,6 +39,8 @@ export type SessionResponseWithUserMetadata = PCode_Models_SessionResponseDto & 
 
 export type SessionListPayload = {
   sessions: SessionView[]
+  /** Present only on a paged request; null when no sessions remain. */
+  nextCursor?: string | null
 }
 
 function readIdValue(identifier?: IdLike | null): string {
@@ -90,18 +92,21 @@ export function toSessionView(session: SessionResponseWithUserMetadata): Session
   }
 }
 
-export function toSessionListPayload(response: PCode_Application_Contracts_Dto_SessionListResponseDto): SessionListPayload {
-  return {
-    sessions: response.sessions.map(toSessionView),
-  }
+export function toSessionListPayload(
+  response: PCode_Application_Contracts_Dto_SessionListResponseDto & { nextCursor?: string },
+  paged = false,
+): SessionListPayload {
+  const sessions = response.sessions.map(toSessionView)
+  return paged ? { sessions, nextCursor: response.nextCursor ?? null } : { sessions }
 }
 
-export function formatSessionListHuman(label: string, sessions: SessionView[]): string {
+export function formatSessionListHuman(label: string, sessions: SessionView[], nextCursor?: string | null): string {
+  const more = nextCursor ? `Next cursor: ${nextCursor}\n` : ""
   if (sessions.length === 0) {
-    return `No ${label.toLowerCase()} found.\n`
+    return `No ${label.toLowerCase()} found.\n${more}`
   }
 
-  return `${label} (${sessions.length})\n${renderTable(
+  const listing = `${label} (${sessions.length})\n${renderTable(
     [
       { header: "Session ID", value: (session) => session.sessionId },
       { header: "Title", value: (session) => session.title },
@@ -111,6 +116,7 @@ export function formatSessionListHuman(label: string, sessions: SessionView[]): 
     ],
     sessions,
   )}\n`
+  return `${listing}${more}`
 }
 
 export function formatSessionSummaryHuman(session: SessionView, extras: Array<[string, string | undefined]> = []): string {
