@@ -71,9 +71,12 @@ hagi project repositories --id <project-id> --json
 ```bash
 hagi proposal list --json
 hagi proposal list --project-id <project-id> --active-only --json
+hagi proposal list --include-archived --active-after <iso-time> --limit 50 --json
 hagi proposal get --session-id <session-id> --json
 hagi proposal messages --session-id <session-id> --last 1 --json
 ```
+
+A list holds at most 50 sessions. `--active-after` (exclusive), `--active-before` (inclusive), `--limit` (1-50) and `--cursor` work on both `proposal list` and `chat list`: with any of them the result is oldest activity first and JSON adds `nextCursor` (`null` on the last page). Pass it back as `--cursor` with the same filters.
 
 `proposal get` and `proposal messages` only read. `proposal get --wait` polls the status until it settles and changes nothing.
 
@@ -92,6 +95,7 @@ hagi vault files preview --id <vault-id> --path <relative-file> --json
 ```bash
 hagi chat list --json
 hagi chat list --project-id <project-id> --active-only --json
+hagi chat list --include-archived --active-before <iso-time> --cursor <next-cursor> --json
 hagi chat get --session-id <session-id> --json
 hagi chat messages --session-id <session-id> --json
 ```

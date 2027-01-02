@@ -522,6 +522,15 @@ hagi chat list --active-only
 hagi chat list --include-archived --json
 ```
 
+`chat list` and `proposal list` return at most 50 sessions. To read the whole history, page by activity time:
+
+```bash
+hagi chat list --include-archived --active-after 2026-01-01T00:00:00Z --limit 50 --json
+hagi chat list --include-archived --active-after 2026-01-01T00:00:00Z --limit 50 --cursor "$NEXT_CURSOR" --json
+```
+
+Any of `--active-after` (exclusive), `--active-before` (inclusive), `--limit` (1-50) or `--cursor` returns sessions oldest activity first, and the JSON output adds `nextCursor`, which is `null` on the last page. Repeat the same filters with `--cursor` to continue.
+
 Read details and recover history without starting work:
 
 ```bash
